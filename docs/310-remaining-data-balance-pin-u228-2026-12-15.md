@@ -2,19 +2,21 @@
 
 > 성격: 구현(게임 코드 개발)을 제외한 데이터/문서·검증 기록이다. 정적 검사, 런타임 시뮬레이션, CI 결과를 구분해 적는다. 역사 기록 플래그, parent v0.3, 감사 기준은 바꾸지 않았다.
 
-## 1. 데이터 반영 — 제안 오버레이 2종 (승인 아님)
+## 1. 데이터 반영 — 오버레이 2종 (2026-12-15 승인)
+
+> 2026-12-15 사용자 선택 A로 오버레이 2종을 승인했다. 두 파일 모두 `authoring_approved_2026_12_15`, `approved:true`이며 `enabled:false`·`executionAllowed:false`는 그대로다. 부상 원인 기록·단계 처치는 구현 범위로 남고, 물 부족 세계관은 활성화·메커니즘·해금 승인이 아니며 `candidate_not_activated`·자격 지급 0을 유지한다. 아래 본문은 제안 당시 기록을 보존한다.
 
 ### 1.1 부상 원인군 태깅
 
 51개 이벤트(`detailed-civilian-event-rules-v0.1-2026-12-08.json`, 전부 `approved:false`) 중 부상 I를 직접 올리는 이벤트는 **0개**다. `PHY.fire`는 별도 저작 outcome 선택 시에만 건강 에피소드가 가능하고, `PHY.vehicle_damage`·`SOC.*`는 자동 부상을 명시적으로 부정한다. 런타임 시나리오에도 부상 효과는 0건이며, 원인 필드·원인 저장 공간·T2-A/T2-B/T3·드레싱·가위는 없다.
 
-그래서 원본 장부를 고치지 않고 조건부 태깅 오버레이를 제안으로 추가했다: [injury-cause-tagging-overlay-v0.1-2026-12-15.json](research-data/injury-cause-tagging-overlay-v0.1-2026-12-15.json) (`authoring_proposal_not_approved`, `approved:false`). 4행(PHY.fire→열상·화상, ENV.cold→한랭, SOC.group_conflict/coercion_loss→외상)은 전부 "부상 outcome이 실제로 확정될 때만 receipt에 원인군 기록"이며, 이벤트가 부상을 일으킨다고 새로 주장하지 않는다(`injuryOccurrenceAuthored:false`).
+그래서 원본 장부를 고치지 않고 조건부 태깅 오버레이를 제안으로 추가했다: [injury-cause-tagging-overlay-v0.1-2026-12-15.json](research-data/injury-cause-tagging-overlay-v0.1-2026-12-15.json) (제안 당시 `authoring_proposal_not_approved` → 승인 후 `authoring_approved_2026_12_15`, `approved:true`). 4행(PHY.fire→열상·화상, ENV.cold→한랭, SOC.group_conflict/coercion_loss→외상)은 전부 "부상 outcome이 실제로 확정될 때만 receipt에 원인군 기록"이며, 이벤트가 부상을 일으킨다고 새로 주장하지 않는다(`injuryOccurrenceAuthored:false`).
 
-남은 결정: 오버레이 4행 승인, 열상·외상 발생원 신규 저작 여부(현재 발생원 없음), 부상 빈도/수준 저작. 원인 기록·단계 처치·겹친 부상 고정은 상태/저장 스키마 변경이라 구현 범위로 제외했다.
+남은 결정: 열상·외상 발생원 신규 저작 여부(현재 발생원 없음), 부상 빈도/수준 저작. 오버레이 4행은 2026-12-15 승인됐다. 원인 기록·단계 처치·겹친 부상 고정은 상태/저장 스키마 변경이라 구현 범위로 제외했다.
 
 ### 1.2 물 부족 해금 태그 발생 저작안
 
-`fictional_persistent_water_scarcity`는 v0.3 정본에서 `unapproved_authoring_tag`이며 발생할 방법이 없었다. 발생 경로 두 가지 OR을 제안 오버레이로 추가했다: [water-scarcity-tag-occurrence-overlay-v0.1-2026-12-15.json](research-data/water-scarcity-tag-occurrence-overlay-v0.1-2026-12-15.json) (`authoring_proposal_not_approved`).
+`fictional_persistent_water_scarcity`는 v0.3 정본에서 `unapproved_authoring_tag`이며 발생할 방법이 없었다. 발생 경로 두 가지 OR을 제안 오버레이로 추가했다: [water-scarcity-tag-occurrence-overlay-v0.1-2026-12-15.json](research-data/water-scarcity-tag-occurrence-overlay-v0.1-2026-12-15.json) (제안 당시 `authoring_proposal_not_approved` → 승인 후 `authoring_approved_2026_12_15`).
 
 - 경로 A: run manifest 변형 선택으로 저작된 지역 장기 축소 운영 조건(W04 이후, receipt 확정, 모든 run 강제 아님).
 - 경로 B: tier2 이상 용량 0 중단 2회 이상 + 누적 7일 판정(제안 저작값, 도달 빈도 검증 필요).
