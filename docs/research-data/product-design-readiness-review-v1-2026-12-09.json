@@ -1209,9 +1209,9 @@
     },
     {
       "path": "docs/300-first-release-scope-selection-proposal.md",
-      "bytes": 443258,
-      "sha256": "8a009ad21db4376f43e1bc4604155b20ea023d42e08483a6ea901bba2f8be22a",
-      "gitBlob": "4e1996f60ebd0f7d5d90509d8985e7dcaf4a314c",
+      "bytes": 445193,
+      "sha256": "6dfeafc1a730d273e841f5c3fc6feea7f6b7d727bde45e2c1ba6d3cde44ece2f",
+      "gitBlob": "939edfbcfa21cec9c03c0e61cfe1228cc8b02a0c",
       "meaning": "Exact current readiness-review dependency bytes; this ledger and its final audit report are committed separately to avoid self-hash cycles."
     },
     {
