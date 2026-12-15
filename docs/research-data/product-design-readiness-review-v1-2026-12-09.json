@@ -1167,9 +1167,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 8234,
-      "sha256": "d4e29a2dd06707626296f5a97791d6d8145c464eef3ed048cbcf6b21ad0eb60b",
-      "gitBlob": "64ae336cdd7690216f7d2e3f5c2adde5769c7389",
+      "bytes": 9003,
+      "sha256": "7690bbeed49bff9d429e97d20cb59649b91895d2f182d134a95fc219f1e1dd87",
+      "gitBlob": "c1e6dc1d65fa11215bf7799420692fc5281cc365",
       "meaning": "Exact current readiness-review dependency bytes; this ledger and its final audit report are committed separately to avoid self-hash cycles."
     },
     {

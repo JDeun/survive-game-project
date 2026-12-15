@@ -1,8 +1,8 @@
-# survive-game-project
+# 'Til When? (survive-game-project)
 
 한국의 현대 생활권을 배경으로 하는 싱글플레이 턴제 생존 시뮬레이션. 불변 거시 역사 속에서 시작 지역·계절 및 유한 자원과 인물 상태에 따라 개인 생존 이야기가 달라진다.
 
-**현재 단계: 남은 항목의 자료 조사·실증 기준 구체화 — REMAINING-RESEARCH-2026-12-09.** [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md)에 게임/UX·두 OS·국내 출시·에셋/지도/표시명 조사와 미실행 검증 사례62개를 연결했다. 구현 인계 기준은 PRODUCT-DESIGN-READINESS-2026-12-09이며 [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)를 따른다. 자료 조사 결과를 실제 제품/OS/권리/판매 인수 통과로 취급하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다.
+**현재 단계: 남은 항목의 자료 조사·실증 기준 구체화 — REMAINING-RESEARCH-2026-12-09.** [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md)에 게임/UX·두 OS·국내 출시·에셋/지도/표시명 조사와 미실행 검증 사례62개를 연결했다. 구현 인계 기준은 PRODUCT-DESIGN-READINESS-2026-12-09이며 [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)를 따른다. 자료 조사 결과를 실제 제품/OS/권리/판매 인수 통과로 취급하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다. 2026-12-15에는 구현을 제외한 남은 항목 중 B01 무로그인 공개 경로 추가 시도([307](docs/307-b01-official-source-public-route-update-2026-12-15.md), B01은 여전히 OPEN), 대화 B 루브릭 동결안 제안([308](docs/308-dialogue-b-rubric-freeze-proposal-2026-12-15.md), 채택·실행 아님), Q6 표본·62개 인수 사례 정적 대조([309](docs/309-q6-sampling-and-acceptance-cases-static-check-2026-12-15.md), 실행 검증 아님)를 기록했다.
 
 ## 프로젝트 기준
 
@@ -10,7 +10,7 @@
 
 | 영역 | 문서 |
 |---|---|
-| 남은 항목 조사 | [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md) · [구조화 조사 장부](docs/research-data/remaining-research-results-v1-2026-12-09.json) · [게임/UX302](docs/302-gameplay-and-ux-validation-research.md) · [OS303](docs/303-desktop-runtime-acceptance-research.md) · [국내 출시304](docs/304-korean-release-prerequisite-research.md) · [권리305](docs/305-asset-and-data-rights-research.md) |
+| 남은 항목 조사 | [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md) · [구조화 조사 장부](docs/research-data/remaining-research-results-v1-2026-12-09.json) · [게임/UX302](docs/302-gameplay-and-ux-validation-research.md) · [OS303](docs/303-desktop-runtime-acceptance-research.md) · [국내 출시304](docs/304-korean-release-prerequisite-research.md) · [권리305](docs/305-asset-and-data-rights-research.md) · [B01 공개 경로307](docs/307-b01-official-source-public-route-update-2026-12-15.md) · [루브릭 동결안308](docs/308-dialogue-b-rubric-freeze-proposal-2026-12-15.md) · [Q6·62 정적 대조309](docs/309-q6-sampling-and-acceptance-cases-static-check-2026-12-15.md) |
 | 게임 구조와 결정 | [불변 거시 세계146](docs/146-fixed-macro-world-and-procedural-survival-architecture.md) · [결정 기록03](docs/03-decisions-and-open-questions.md) |
 | 설계 완료 재검토 | [현재 재검토서301](docs/301-product-design-readiness-review.md) · [6개 보완·현재 검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json) |
 | 2026-12-08 기술 설계 이력 | [현재 통합본300 §59](docs/300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08) · [기술 완료/실제 인수 장부](docs/research-data/product-technical-design-completion-v1-2026-12-08.json) |
