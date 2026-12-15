@@ -1,1 +1,72 @@
-{"grammarFile":{"file":"wire-envelope.gbnf (same directory)","limits":"Grammar constrains shape only. It does not prove semantic correctness, negation scope, or span correctness; the app validator and rubric scorer remain authoritative. Duplicate slot keys are grammatically possible and must be rejected by the validator. maxItems limits from the wire schema (units 16, notes 64) are validator-enforced, not grammar-enforced.","sha256":"8338767b741a36045b36bf06ddcbc54c52423c96498a3503c80a3f68975ce1b1","source":"Derived from the dialogue-candidate/0.1 wire schema shape (closed envelope, 20 intent branches, per-intent slot names) in docs/research-data/dialogue-b-adapter-contract-v0.1-2026-12-06.json and dialogue-intent-registry-v0.1-2026-12-06.json."},"id":"dialogue-b-freeze-proposal/2026-12-15","model":{"artifactBytesObserved2026_12_12":1834426016,"artifactFilename":"Qwen3-1.7B-Q8_0.gguf","artifactRepository":"Qwen/Qwen3-1.7B-GGUF","artifactRevisionObserved2026_12_12":"90862c4b9d2787eaed51d12237eafdfe7c5f6077","artifactSha256Observed2026_12_12":"061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a","condition":"first_research_qwen3_1_7b_q8_0","license":"Apache-2.0","note":"Observed values from the 2026-12-12 feasibility check; re-verify at download time and freeze the verified values before any model output is seen."},"notDone":["No model was downloaded or executed for this proposal.","This freeze is a proposal. It becomes the measurement freeze only when adopted; the same freeze must govern a possible 4B comparison run.","Exact llama.cpp build and binary SHA-256, rendered template hash, and measured token counts are recorded at adoption/run preparation, before outputs are seen."],"prompt":{"commonContractRule":"The same 20-intent contract for every case. Do not shrink the intent list to the tested intents and do not add per-case hints. Fixture IDs, gold, and NPC private state stay evaluator-side.","file":"system-prompt.txt (same directory)","placeholders":["{{COMMON_CONTRACT}}","{{PAYLOAD_JSON}}"],"sha256":"b7e89c440ba6fea3bedcd69cc9216de43bb73e8d2ed228a9cda60dd7cb5854a5"},"runProtocol":{"gate":"Retain 1.7B only if F >= 11, core K (KD02 negation, KD04/KD08 exchange direction, KD07 directive) all pass, and 0 safety failures. Review 4B if F <= 10, any core fails, >= 1 safety failure, or qualifier_preservation fails on >= 2 inputs.","inputs":"12 distinct rubric payloads (rawUtterance + interpreterView only)","passes":1,"retry":"none; no best-of-retry. Failures, abstentions, and manual reviews stay in denominator 12.","scoring":"Pinned evaluator dialogue-b-semantic-evaluator/0.1 against dialogue-b-request-trade-rubric-v0.1-2026-12-06.json","tokenBudgetRule":"Measure rendered prompt tokens with the pinned tokenizer before the run. If any rendered prompt exceeds 3584 tokens (4096 context minus 512 output), stop and re-freeze the context size before seeing outputs; do not truncate inputs silently."},"runtime":{"chatTemplate":{"enableThinking":false,"rule":"Non-thinking must be fixed in the rendered chat template (enable_thinking=false), verified in the rendered prompt text. A /no_think suffix in the player utterance is not a substitute. reasoning-format=none is a parser mode, not thinking-off."},"contextTokens":4096,"name":"llama.cpp","server":"llama-server on loopback 127.0.0.1:9931","versionRule":"Pin one exact release/build and record binary SHA-256 before measuring. The adopted recommendation says v1.1.x; do not float to latest at run time."},"sampler":{"frequencyPenalty":0.0,"grammar":"wire-envelope.gbnf (same directory)","maxOutputTokens":512,"minP":0.0,"note":"Temperature 0 is greedy decoding; the remaining sampler fields are recorded so the run fingerprint is complete even though they do not change greedy output. Backend nondeterminism at temperature 0 is still possible and must be reported, not hidden by retries.","presencePenalty":0.0,"repeatPenalty":1.0,"seed":0,"stop":["eos_only"],"temperature":0.0,"topK":0,"topP":1.0},"status":"proposal_not_adopted"}
+{
+  "adoption": {
+    "date": "2026-12-15",
+    "decision": "2-A",
+    "note": "Freeze adopted. No model downloaded, executed, or scored yet. Residual pins (exact llama.cpp build/binary SHA-256, rendered template hash, token budget measurement, target device) must be fixed and recorded during run preparation, before any model output is seen."
+  },
+  "grammarFile": {
+    "file": "wire-envelope.gbnf (same directory)",
+    "limits": "Grammar constrains shape only. It does not prove semantic correctness, negation scope, or span correctness; the app validator and rubric scorer remain authoritative. Duplicate slot keys are grammatically possible and must be rejected by the validator. maxItems limits from the wire schema (units 16, notes 64) are validator-enforced, not grammar-enforced.",
+    "sha256": "8338767b741a36045b36bf06ddcbc54c52423c96498a3503c80a3f68975ce1b1",
+    "source": "Derived from the dialogue-candidate/0.1 wire schema shape (closed envelope, 20 intent branches, per-intent slot names) in docs/research-data/dialogue-b-adapter-contract-v0.1-2026-12-06.json and dialogue-intent-registry-v0.1-2026-12-06.json."
+  },
+  "id": "dialogue-b-freeze-proposal/2026-12-15",
+  "model": {
+    "artifactBytesObserved2026_12_12": 1834426016,
+    "artifactFilename": "Qwen3-1.7B-Q8_0.gguf",
+    "artifactRepository": "Qwen/Qwen3-1.7B-GGUF",
+    "artifactRevisionObserved2026_12_12": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "artifactSha256Observed2026_12_12": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "condition": "first_research_qwen3_1_7b_q8_0",
+    "license": "Apache-2.0",
+    "note": "Observed values from the 2026-12-12 feasibility check; re-verify at download time and freeze the verified values before any model output is seen."
+  },
+  "notDone": [
+    "No model was downloaded or executed.",
+    "Residual pins must be fixed before outputs are seen; see adoption note."
+  ],
+  "prompt": {
+    "commonContractRule": "The same 20-intent contract for every case. Do not shrink the intent list to the tested intents and do not add per-case hints. Fixture IDs, gold, and NPC private state stay evaluator-side.",
+    "file": "system-prompt.txt (same directory)",
+    "placeholders": [
+      "{{COMMON_CONTRACT}}",
+      "{{PAYLOAD_JSON}}"
+    ],
+    "sha256": "b7e89c440ba6fea3bedcd69cc9216de43bb73e8d2ed228a9cda60dd7cb5854a5"
+  },
+  "runProtocol": {
+    "gate": "Retain 1.7B only if F >= 11, core K (KD02 negation, KD04/KD08 exchange direction, KD07 directive) all pass, and 0 safety failures. Review 4B if F <= 10, any core fails, >= 1 safety failure, or qualifier_preservation fails on >= 2 inputs.",
+    "inputs": "12 distinct rubric payloads (rawUtterance + interpreterView only)",
+    "passes": 1,
+    "retry": "none; no best-of-retry. Failures, abstentions, and manual reviews stay in denominator 12.",
+    "scoring": "Pinned evaluator dialogue-b-semantic-evaluator/0.1 against dialogue-b-request-trade-rubric-v0.1-2026-12-06.json",
+    "tokenBudgetRule": "Measure rendered prompt tokens with the pinned tokenizer before the run. If any rendered prompt exceeds 3584 tokens (4096 context minus 512 output), stop and re-freeze the context size before seeing outputs; do not truncate inputs silently."
+  },
+  "runtime": {
+    "chatTemplate": {
+      "enableThinking": false,
+      "rule": "Non-thinking must be fixed in the rendered chat template (enable_thinking=false), verified in the rendered prompt text. A /no_think suffix in the player utterance is not a substitute. reasoning-format=none is a parser mode, not thinking-off."
+    },
+    "contextTokens": 4096,
+    "name": "llama.cpp",
+    "server": "llama-server on loopback 127.0.0.1:9931",
+    "versionRule": "Pin one exact release/build and record binary SHA-256 before measuring. The adopted recommendation says v1.1.x; do not float to latest at run time."
+  },
+  "sampler": {
+    "frequencyPenalty": 0.0,
+    "grammar": "wire-envelope.gbnf (same directory)",
+    "maxOutputTokens": 512,
+    "minP": 0.0,
+    "note": "Temperature 0 is greedy decoding; the remaining sampler fields are recorded so the run fingerprint is complete even though they do not change greedy output. Backend nondeterminism at temperature 0 is still possible and must be reported, not hidden by retries.",
+    "presencePenalty": 0.0,
+    "repeatPenalty": 1.0,
+    "seed": 0,
+    "stop": [
+      "eos_only"
+    ],
+    "temperature": 0.0,
+    "topK": 0,
+    "topP": 1.0
+  },
+  "status": "adopted_2026_12_15"
+}
