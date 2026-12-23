@@ -2,7 +2,7 @@
 
 기준 `b677d225bbc92d4d5af070e6458bda0ff0f5f0e5` · [292 §10~13](292-current-design-system.md) · [293](293-resource-efficient-asset-architecture-study.md) · [294](294-minimum-asset-primitive-and-sharing-boundary-study.md) · [호환성 계약 및 검증 장부](research-data/asset-composition-compatibility-contract-v0.1-2026-12-07.json).
 
-생성형 AI로 오프라인 제작하는 서로 다른 원본을 제한적으로 조합할 수 있는 제작/표현 규격 후보를 구체화한다. 120 planningId/16군 및 443 정본/기존 13 직접 구성·15 context의 권위와 미승인 상태를 그대로 둔다. ART-A/UI-A는 기존 작업 후보, Windows/macOS 선정·U21 동결 유지. 새 에셋·제품 renderer/importer·게임 기능·실제 파일 수량/압축/권리·최종 화풍 승인 없음.
+생성형 AI로 오프라인 제작하는 서로 다른 원본을 제한적으로 조합할 수 있는 제작/표현 규격 후보를 구체화한다. 120 planningId/16군 및 443 정본/기존 13 직접 구성·15 context의 권위와 미승인 상태를 그대로 둔다. 당시 ART-A/UI-A는 작업 후보였고, 이후 UI-A(Q12 A)·ART-B 도트(Q13 B)가 확정됐다(2026-12-11). Windows/macOS 선정·U21 동결 유지. 새 에셋·제품 renderer/importer·게임 기능·실제 파일 수량/압축/권리·최종 화풍 승인 없음.
 
 ## 1. 기술 근거와 설계 경계 (2026-12-07 조회)
 
@@ -53,7 +53,7 @@
 
 ## 4. 색상, 재질, 투명도 및 표현 변형
 
-- 기존 292 §3 의미색/§10.2 참고색 분리. ART-A 저채도 작업 후보를 유지하고 indexed 16/32색 도트 팔레트를 강제하지 않는다. material palette token(wood, fabric, wall 등)과 UI semantic token을 서로 다른 namespace/version으로 관리.
+- 기존 292 §3 의미색/§10.2 참고색 분리. 화풍은 ART-B 도트 확정(Q13 B)이며 자산별 팔레트 상한(초상 48·전신 64·아이템 16·아이콘 8·장면 64 잠정, 292 §25.1)을 적용한다. 종전 "indexed 도트 팔레트를 강제하지 않는다"는 ART-A 전제의 문구로 폐기한다. material palette token(wood, fabric, wall 등)과 UI semantic token을 서로 다른 namespace/version으로 관리.
 - 오프라인 제작 후보: sRGB/ICC 명시, PNG straight(unassociated) alpha. RGB를 선형 광값으로 변환해 기준 source-over 합성 후 출력 색공간으로 변환(알파/mask에는 sRGB 변환 안 함). 엔진/브라우저 backend의 실제 색공간/블렌딩 동작은 검수. premult 출력이 필요하면 선형 처리에서 정확히 한 번 premultiply 후 해당 렌더 blend와 일치. 파일의 straight alpha와 GPU storage를 혼동 금지.
 - 기준 식: premultiplied output c_o=C_s α_s+C_b α_b(1−α_s), α_o=α_s+α_b(1−α_s). 필요시 α_o>0일 때 straight C_o=c_o/α_o. α_o=0이면 출력 RGB 정책 명시. 예: C_s=.8/α_s=.5, C_b=.2/α_b=.5 → c_o=.45, α_o=.75. 실제 이미지 검수 결과가 아닌 scalar 산술.
 - 제한적인 palette swap은 지정 material mask 내부의 hue/base color/tone 조정만. 원본 명암/표면 특징/alpha/고정 identity·문자·semantic marker·안전 식별 영역 보존. 소재가 바뀌어 광택/섬유/윤곽이 달라지면 재질 texture 또는 별도 원본. recolor 후보는 실제 승인된 범위를 벗어나면 거절. 광원 변경은 가변 조명과 baked shadow의 충돌 확인.
