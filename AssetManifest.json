@@ -212,8 +212,8 @@
     {
       "path": "licenses/NOTICE.txt",
       "category": "licenses",
-      "bytes": 1127,
-      "sha256": "db8e26e6ecf3b57cd5c70d0674dd3d8eafdd0c9d6e37d7d51571e4cc0a5496ba"
+      "bytes": 4951,
+      "sha256": "4b11a3c00a3e26122a4cc82bed29d0e7172bc5d4b7bd6e43bff672ba18c26e30"
     },
     {
       "path": "licenses/ODbL-1.0.txt",
@@ -1958,8 +1958,8 @@
     {
       "path": "prototype/game.mjs",
       "category": "code",
-      "bytes": 39461,
-      "sha256": "96d48c9f4350be85ecddce9ab348f45aab9b6a732ffae777e0b9814dc4ff1dfa"
+      "bytes": 39624,
+      "sha256": "de257cf68718739834bf1d683dd41a8ac38ff60455821ec27767ef2c2b9190ec"
     },
     {
       "path": "prototype/index.html",
@@ -2018,8 +2018,8 @@
     {
       "path": "src/simulation/campaign.mjs",
       "category": "code",
-      "bytes": 16710,
-      "sha256": "30539440e40000f53438179d550f20c29086a88d24684a09733cae91fc5c4b54"
+      "bytes": 16828,
+      "sha256": "a6bd2c9421200b82e494824db9e006962e439aa67c0c1180ff2f4aa0893ec403"
     },
     {
       "path": "src/simulation/contracts.mjs",
@@ -2048,8 +2048,8 @@
     {
       "path": "src/simulation/equipment.mjs",
       "category": "code",
-      "bytes": 7357,
-      "sha256": "a83f3f981471408ecfc531388a78fb1a9b9267deebfea607bd14bbff7175ab08"
+      "bytes": 7430,
+      "sha256": "7bc71e7356ee576a37fc47fa2c26f1d0959ebedd21506ceeca45add89906e9f2"
     },
     {
       "path": "src/simulation/history.mjs",
@@ -2060,8 +2060,8 @@
     {
       "path": "src/simulation/incidents.mjs",
       "category": "code",
-      "bytes": 14015,
-      "sha256": "dfc62c8efb70964e7d91e721850cf3d83f68aa1b651b5c81d98c8760b443aa44"
+      "bytes": 14196,
+      "sha256": "03ba924243d250bfa2150474e64e10da5a724c393a3172ee906162d821cefae3"
     },
     {
       "path": "src/simulation/neighbors.mjs",
