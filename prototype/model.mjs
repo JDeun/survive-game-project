@@ -1,3 +1,4 @@
+import { walkMinutes } from '../src/simulation/physiology.mjs';
 export function publicScenario(config) {
   const ids = [...new Set([config.start, ...config.known])];
   const names = {H:'집',C:'편의점',M:'관리실',G:'지원 체육관',R:'역 앞'};
@@ -41,13 +42,13 @@ export function nextAcquisitionId(view){
 }
 
 export function moveEstimate(view,edge){
-  return Math.max(1,Math.ceil(edge.minutes*(100000+12*view.weightG)*(view.body.S<1500?125:100)*(100+15*view.body.I)/(142000*10000)));
+  return walkMinutes(edge.minutes,view.weightG,view.body);
 }
 
 export function createSession(engine){
   let state=null;
   return Object.freeze({
-    start(rows){if(state)throw Error('이미 시작된 회차입니다.');state=engine.prepare(rows.map(r=>[r.id,r.kind,r.x,r.y]));return engine.view(state)},
+    start(rows){if(state)throw Error('이미 시작된 회차입니다.');state=engine.prepare(Array.isArray(rows)?rows.map(r=>[r.id,r.kind,r.x,r.y]):rows);return engine.view(state)},
     restore(raw){if(state)throw Error('이미 시작된 회차입니다.');const restored=engine.restore(raw);state=restored;return engine.view(state)},
     view(){return state?engine.view(state):null},
     apply(command){if(!state)throw Error('먼저 준비를 확정하세요.');const result=engine.dispatch(state,command);state=result.state;return {result:result.result,reason:result.reason??null,view:engine.view(state)}},

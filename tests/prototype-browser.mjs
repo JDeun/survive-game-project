@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
-const port=4178,url='http://127.0.0.1:'+port+'/';
+const port=4178,url='http://127.0.0.1:'+port+'/prototype/index.html';
 const server=spawn(process.execPath,[fileURLToPath(new URL('../prototype/server.mjs',import.meta.url))],{env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','pipe']});
 let browser;
 const checks=[];
