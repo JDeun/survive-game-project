@@ -7473,10 +7473,10 @@
   },
   {
     "path": "src/simulation/campaign.mjs",
-    "sha256": "f98a324505d1886c95906ee6c561c7c20778bc156acf152ca8c3e4dc730de249",
+    "sha256": "9fb2e6221d760a093bb0cd3a7befed513b14382106b72191605707b8f97d466a",
     "category": "code",
-    "gitBlob": "6e7259797465f281db17f4fd769682804f9fae78",
-    "commit": "5666a28229b9c6907c3b7f318d5e2c559356576a",
+    "gitBlob": "5dcc87aaed1dcda52f9dd034f1672b1ccac1c015",
+    "commit": "4b0b1d181d0bd67a8529909db6efa24868c4420c",
     "clearedForRelease": false
   },
   {
@@ -7577,10 +7577,10 @@
   },
   {
     "path": "src/simulation/selected.mjs",
-    "sha256": "5e4300cbd87c80a3c35dad98dc598579ac4774f62dade31bc7ae75fea64da6fb",
+    "sha256": "7ff6aaae535b77cb7ef9ddced193a6cc69ba35be8960cc1cdc3219c48257207d",
     "category": "code",
-    "gitBlob": "0cc35c318390c5fe507473d2d2c7d45033a9b61b",
-    "commit": "5666a28229b9c6907c3b7f318d5e2c559356576a",
+    "gitBlob": "f9510c2781f7a16d74033b18504ff0a8e52e82c0",
+    "commit": "4b0b1d181d0bd67a8529909db6efa24868c4420c",
     "clearedForRelease": false
   },
   {
