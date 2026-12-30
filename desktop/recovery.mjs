@@ -45,7 +45,7 @@ export function append(path,payload,create,kind,checkpoint) {
       check(n,'기록 실패');offset+=n;
     }
     checkpoint(kind+'-append');
-    fsyncSync(fd);checkpoint(kind+'-sync');
+    checkpoint(kind+'-fsync',fd);fsyncSync(fd);checkpoint(kind+'-sync');
   }finally{closeSync(fd);}
   const last=frames(path).at(-1);
   check(last.head===recordHash(body),'기록 재검증');

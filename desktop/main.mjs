@@ -1,4 +1,4 @@
-import {nativeGate} from './native.mjs';
+import {nativeGate,crashLimit} from './native.mjs';
 import {app,BrowserWindow,ipcMain,protocol,session,utilityProcess,powerMonitor,dialog} from 'electron';
 import {writeFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
@@ -12,6 +12,8 @@ import {validateRequest} from './authority.mjs';
 const here=dirname(fileURLToPath(import.meta.url));
 const home='til://game/prototype/game.html';
 const smoke=process.argv.includes('--til-smoke');
+const lab=smoke&&process.argv.find(v=>/^--til-lab=[a-f0-9-]{36}$/.test(v))?.slice(10);
+const scenario=lab&&process.argv.find(v=>/^--til-case=[a-z0-9-]+$/.test(v))?.slice(11);
 if(smoke)app.setPath('userData',await mkdtemp(join(tmpdir(),'til-smoke-')));
 else {
   app.setName('survive-game');
@@ -24,6 +26,7 @@ if(!app.requestSingleInstanceLock())app.quit();
 else {
   if(smoke) setTimeout(()=>app.exit(2),25000).unref();
   start().catch(async error=>{
+    if(lab)console.error(error.stack);
     if(smoke)await writeFile(join(app.getPath('userData'),'error.txt'),String(error.stack));
     else dialog.showErrorBox('시작 실패','게임 파일과 저장소를 확인하세요.');
     app.exit(1);
@@ -37,7 +40,9 @@ async function start(){
     if(url.pathname.startsWith('/docs/'))return new Response(null,{status:404});
     if(url.pathname.startsWith('/src/') && url.pathname!=='/src/simulation/district.mjs')return new Response(null,{status:404});
     if(url.host!=='game'||!mime||req.method!=='GET')return new Response(null,{status:404});
-    return new Response(await readFile(join(here,'..',url.pathname)),{headers:{...security,'Content-Type':mime}});
+    const file=process.platform==='win32'&&url.pathname==='/licenses/Chromium.html'?
+      join(dirname(process.execPath),'LICENSES.chromium.html'):join(here,'..',url.pathname);
+    return new Response(await readFile(file),{headers:{...security,'Content-Type':mime}});
   });
   session.defaultSession.setPermissionRequestHandler((w,p,reply)=>reply(false));
   session.defaultSession.setPermissionCheckHandler(()=>false);
@@ -51,14 +56,26 @@ async function start(){
   let seq=0,stopping=false;
   const pending=new Map();
   if(process.argv.includes('--local-dialogue'))process.env.TIL_OLLAMA='1';
-  const worker=utilityProcess.fork(join(here,'authority.mjs'),[join(app.getPath('userData'),smoke?'campaign.sqlite':'storage/v1/world.sqlite3')]);
+  const labRoot=lab&&join(scenario==='full'?'/Volumes/TilFaultLab':tmpdir(),'til-lab-'+lab);
+  const db=lab?join(labRoot,'world.sqlite'):join(app.getPath('userData'),smoke?'campaign.sqlite':'storage/v1/world.sqlite3');
+  const retryUtility=crashLimit(),retryRenderer=crashLimit();
+  let worker;
   let utilityRuntime;
   const fault=smoke && process.argv.find(arg=>arg.startsWith('--til-fault='))?.split('=')[1];
+  function launch(){
+  worker=utilityProcess.fork(join(here,'authority.mjs'),[db,...(lab?[scenario]:[])]);
   worker.on('message',({id,error,result,runtime})=>{
     if(id===0){utilityRuntime=runtime;return;}
     const p=pending.get(id);
     if(!p)return;
     pending.delete(id);
+    if(!error&&p.requestId==='lab-attempt'&&['kill-main','kill-renderer','kill-utility'].includes(scenario)){
+      console.log('LAB_KILL '+scenario);
+      if(scenario==='kill-main')process.kill(process.pid,'SIGKILL');
+      if(scenario==='kill-renderer')web.forcefullyCrashRenderer();
+      else worker.kill();
+      return;
+    }
     if(!error && p.requestId==='smoke-turn' && ['main','utility','renderer'].includes(fault)){
       writeFileSync(join(app.getPath('userData'),'fault.json'),JSON.stringify({fault,utilityRuntime,engineEpoch:result.engineEpoch,revision:result.revision}));
       if(fault==='main')process.kill(process.pid,'SIGKILL');
@@ -70,12 +87,20 @@ async function start(){
   });
   worker.on('exit',()=>{
     for(const p of pending.values())p.reject(Error('저장 프로세스 종료'));
+    pending.clear();
     if(!stopping){
+      gate.bind();
+      if((!smoke||scenario==='loop-utility')&&retryUtility()){
+        launch();win.loadURL(home);return;
+      }
+      if(lab)console.log('LAB_STOP utility');
       if(!smoke)dialog.showErrorBox('저장 프로세스 종료','마지막 저장본은 그대로입니다. 다시 실행하세요.');
       app.exit(1);
     }
   });
-  const gate=nativeGate();
+  }
+  const gate=nativeGate(snapshot=>worker?.postMessage({snapshot}));
+  launch();
   web.on('did-start-navigation',(_event,details)=>{if(details.isMainFrame!==false && !details.isSameDocument)gate.bind();});
   const trusted=event=>event.sender===web && event.senderFrame===web.mainFrame && event.senderFrame.url===home;
   ipcMain.handle('binding',event=>{
@@ -91,8 +116,14 @@ async function start(){
     gate.signal(false);
     if(!web.isDestroyed())web.send('pause');
   }
+  web.on('before-input-event',(_event,input)=>{
+    if(input.type==='keyDown'&&input.key==='Escape'&&!input.isComposing&&!gate.state().paused){
+      pause();
+      if(win.isFocused()||smoke)gate.signal(true);
+    }
+  });
   for (const event of ['suspend','lock-screen','shutdown','user-did-resign-active'])powerMonitor.on(event,pause);
-  for (const event of ['blur','minimize','session-end','query-session-end'])win.on(event,pause);
+  for (const event of ['blur','hide','minimize','session-end','query-session-end'])win.on(event,pause);
   for(const event of ['focus','restore'])win.on(event,()=>{if(win.isFocused())gate.signal(true);});
   for(const event of ['resume','unlock-screen','user-did-become-active'])powerMonitor.on(event,()=>{if(win.isFocused())gate.signal(true);});
   ipcMain.handle('game',async(event,token,r)=>{
@@ -103,7 +134,7 @@ async function start(){
     const result=await new Promise((resolve,reject)=>{
       const id=++seq;
       pending.set(id,{resolve,reject,op:r.op,requestId:r.requestId});
-      worker.postMessage({id,request:r});
+      worker.postMessage({id,request:r,admission:gate.state()});
     });
     if(!result.historical && ['load','start','import'].includes(r.op) && !gate.resume(token,rev))
       throw Error('정지 상태입니다. 다시 이어 주세요.');
@@ -111,13 +142,23 @@ async function start(){
     return result;
 
   });
-  let crashes=0;
   web.on('render-process-gone',()=>{gate.bind();
-    if(fault==='renderer'){app.quit();return;}
-    if(!stopping && crashes++<2)win.loadURL(home);else app.quit();});
+    if(fault==='renderer'||scenario==='kill-renderer'){app.exit(1);return;}
+    if(!stopping&&retryRenderer()){
+      worker.postMessage({rotate:true});
+      win.loadURL(home);
+    }else{
+      if(lab)console.log('LAB_STOP renderer');
+      app.quit();
+    }});
   app.on('before-quit',()=>{stopping=true;worker.kill();});
   win.on('closed',()=>app.quit());
   await win.loadURL(home);
+  if(lab){
+    const {exercise}=await import('./exercise.mjs');
+    await exercise({app,win,gate,scenario,db,worker:()=>worker,pending});
+    return;
+  }
   if(smoke){
     const probes=[];
       if(process.argv.includes('--local-dialogue')){

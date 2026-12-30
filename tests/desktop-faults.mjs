@@ -6,7 +6,7 @@ import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createAuthority} from '../desktop/authority.mjs';
 import {hash} from '../desktop/recovery.mjs';
-const archive='dist/mac-arm64/Til When.app/Contents/Resources/app.asar';
+const archive=(process.env.TIL_APP??'dist/mac-arm64/Til When.app')+'/Contents/Resources/app.asar';
 const files=readdirSync(tmpdir()).filter(n=>/^til-smoke-[a-zA-Z0-9]{6}$/.test(n))
   .map(n=>join(tmpdir(),n,'fault.json')).filter(p=>existsSync(p)&&statSync(p).mtimeMs>=statSync(archive).mtimeMs);
 const output=[];

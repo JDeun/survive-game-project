@@ -1,15 +1,15 @@
 import { readFileSync,writeFileSync,readdirSync,existsSync,statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join,resolve } from 'node:path';
 import { strict as assert } from 'node:assert';
 import { DatabaseSync } from 'node:sqlite';
 import { getCurrentFuseWire } from '@electron/fuses';
 import { createHash } from 'node:crypto';
 import { storage } from '../desktop/storage.mjs';
-const path='dist/mac-arm64/Til When.app';
+const path=resolve(process.env.TIL_APP??'dist/mac-arm64/Til When.app');
 const archive=path+'/Contents/Resources/app.asar';
-const start=statSync(archive).mtimeMs;
+const start=process.argv.includes('--inspect')?statSync(archive).mtimeMs:Date.now();
 if(!process.argv.includes('--inspect')){
   execFileSync('open',['-W','-n',path,'--args','--til-smoke',...(process.argv.includes('--local-dialogue')?['--local-dialogue']:[])],{timeout:40000});
 }

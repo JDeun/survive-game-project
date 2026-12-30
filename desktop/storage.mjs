@@ -99,8 +99,12 @@ export function storage(path,{checkpoint=()=>{}}={}) {
   const publication=()=>records().findLast(r=>['backup','retire','deleted'].includes(r.kind));
   function checkBackup(){
     const entry=publication();
-    if(!entry?.backup || !existsSync(prior) || hash(readFileSync(prior))!==entry.backup)
-      throw Error('게시된 백업을 확인할 수 없습니다.');
+    function verify(name,digest){
+      if(!['backup','second','third'].includes(name)||!digest||hash(readFileSync(path+'.'+name))!==digest)
+        throw Error('게시된 백업을 확인할 수 없습니다.');
+    }
+    verify(entry?.latest??'backup',entry?.backup);
+    if(entry.second)verify(entry.previous??'second',entry.second);
     return entry;
   }
   function sanitizedCopy(target){
@@ -118,7 +122,7 @@ export function storage(path,{checkpoint=()=>{}}={}) {
     for(const name of readdirSync(dirname(path))){
       if(!name.startsWith(basename(path)+'.'))continue;
       const suffix=name.slice(basename(path).length);
-      if(/^\.(backup|second)$|^\.(?:(?:backup|second)\.)?(?:pending-|preserved-)?[a-f0-9-]{36}(?:-journal|-wal|-shm)?$/.test(suffix))
+      if(/^\.(backup|second|third)$|^\.(?:(?:backup|second|third)\.)?(?:pending-|preserved-)?[a-f0-9-]{36}(?:-journal|-wal|-shm)?$/.test(suffix))
         remove(join(dirname(path),name));
     }
     checkpoint('delete-copies');
@@ -153,9 +157,9 @@ export function storage(path,{checkpoint=()=>{}}={}) {
       if(read(slot).revision!==expected) throw Error('저장본이 바뀌었습니다. 다시 여세요.');
       db.prepare('INSERT OR REPLACE INTO saves(slot,revision,payload,checksum) VALUES(?,?,?,?)')
         .run(slot,revision,payload,proof);
-      log.stage({kind:'save',slot,revision,proof,request});
+      log.stage({kind:'save',slot,revision,proof,request,terminal:!!state.outcome});
       checkpoint('before-commit');db.exec('COMMIT');
-    }catch(e){db.exec('ROLLBACK');throw e;}
+    }catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e;}
     try{checkpoint('after-commit');barrier();}catch(e){block(e);throw e;}
     return revision;
   }
@@ -183,15 +187,32 @@ export function storage(path,{checkpoint=()=>{}}={}) {
       return {blocked:!db,backup:valid,failure};
     },
     async backup(){
-      const temp=await copy(db,prior);
-      checkpoint('backup-publish');renameSync(temp,prior);syncDir(path);
-      publish({kind:'backup',backup:hash(readFileSync(prior))});
+      const old=publication()?.backup?checkBackup():null;
+      const previous=old?(old.latest??'backup'):undefined;
+      const obsolete=old?.second?(old.previous??'second'):undefined;
+      const latest=['backup','second','third'].find(n=>n!==previous&&n!==obsolete);
+      const target=path+'.'+latest,temp=await copy(db,target);
+      checkpoint('backup-publish');renameSync(temp,target);syncDir(path);
+      checkpoint('backup-renamed');
+      publish({kind:'backup',latest,backup:hash(readFileSync(target)),previous,second:old?.backup});
+      checkpoint('backup-indexed');
+      if(obsolete)remove(path+'.'+obsolete);
     },
     async recover(){
       const entry=checkBackup();
-      const source=open(prior,true);
+      const source=open(path+'.'+(entry.latest??'backup'),true);
       let temp;
-      try {temp=await copy(source,path);} finally {source.close();}
+      try {
+        const anchor=source.prepare('SELECT * FROM recovery WHERE id=1').get();
+        const rows=frames(control);
+        if(anchor.pending||rows[anchor.generation-1]?.head!==anchor.head)throw Error('백업 기준점 불일치');
+        for(const row of source.prepare('SELECT * FROM saves').all()){
+          const saved=decode(row).state;
+          if(!saved.outcome&&rows.slice(anchor.generation).some(r=>r.payload.slot===row.slot&&r.payload.terminal))
+            throw Error('종료된 회차는 복구할 수 없습니다.');
+        }
+        temp=await copy(source,path);
+      } finally {source.close();}
       const candidate=open(temp);
       try {
         for(const row of candidate.prepare('SELECT * FROM saves').all()){
@@ -211,7 +232,7 @@ export function storage(path,{checkpoint=()=>{}}={}) {
         if(existsSync(path))renameSync(path,quarantine);
         for(const ext of ['-wal','-shm','-journal']) if(existsSync(path+ext))renameSync(path+ext,quarantine+ext);
         checkpoint('restore-rename');
-        renameSync(temp,path);syncDir(path);
+        renameSync(temp,path);syncDir(path);checkpoint('restore-swapped');
         db=open(path);log=journal(path,db,checkpoint);
         publish({kind:'restored',backup:entry.backup});failure=undefined;
       }catch(e){block(e);throw e;}

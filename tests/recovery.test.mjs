@@ -165,3 +165,23 @@ test('DRA12 durable retirement survives every cleanup interruption and sanitizes
     assert.equal(reopened.read(2).state.start.name,'보관할기록');reopened.close();
   }
 });
+
+test('DRA06 one automatic recovery per process per rolling minute',async()=>{
+  const {crashLimit}=await import('../desktop/native.mjs');
+  const renderer=crashLimit(),utility=crashLimit();
+  assert.ok(renderer(100)&&utility(100));
+  assert.ok(!renderer(60099)&&!utility(60099));
+  assert.ok(renderer(60100)&&utility(60100));
+});
+test('DRA11 interrupted publication retains previous pair and restore cannot reopen terminal',async()=>{
+  const path=file(),db=storage(path);
+  const s=campaign.prepare();db.write(1,0,s);await db.backup();await db.backup();db.close();
+  const hashes=()=>['.backup','.second'].map(ext=>hash(readFileSync(path+ext)));
+  const prior=hashes();
+  const broken=storage(path,{checkpoint:k=>{if(k==='backup-renamed')throw Error('중단');}});
+  await assert.rejects(broken.backup());broken.close();assert.deepEqual(hashes(),prior);
+  const live=storage(path);
+  live.write(1,1,campaign.dispatch(s,'abandon').state);
+  await assert.rejects(live.recover(),/종료/);
+  assert.equal(live.read(1).state.outcome,'ABANDONED');live.close();
+});

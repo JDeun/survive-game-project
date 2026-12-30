@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {hash} from './recovery.mjs';
-import {readFileSync} from 'node:fs';
+import {readFileSync,closeSync,mkdirSync} from 'node:fs';
 import {geography,sourceFiles} from '../prototype/map.mjs';
 import { storage } from './storage.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
@@ -27,13 +27,14 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
   const session=()=>({engineEpoch,sessionEpoch,paused});
   const reset=()=>{sessionEpoch=randomUUID();paused=true;};
   let geometry;
-  return async function execute(r) {
+  async function execute(r) {
     validateRequest(r);
     const {op,slot,revision}=r;
     if(op==='status'){
       if(r.engineEpoch!==undefined||r.sessionEpoch!==undefined||r.requestId!==undefined)throw Error('상태 요청 형식 오류');
-      const {blocked,backup}=store.status();
+      const {blocked,backup,failure}=store.status();
       const row=blocked?null:store.read(slot);
+      if(blocked&&process.parentPort&&process.argv[3])console.log('LAB_BLOCKED '+JSON.stringify(failure?.split(',')[0].slice(0,65)));
       return {...session(),blocked,backup,revision:row?.revision??0,hasSave:!!row?.state,unlocked:!!row?.state?.outcome?.startsWith('SURVIVED'),available:llmDialogue.available};
     }
     if((strict||r.engineEpoch!==undefined) && r.engineEpoch!==engineEpoch)throw Error('이전 실행입니다.');
@@ -88,17 +89,43 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
     const next=store.write(slot,revision,state,request);
     if(op!=='act'){sessionEpoch=randomUUID();paused=false;}
     return {...session(),revision:next,view};
-  };
+  }
+  return Object.assign(execute,{reset});
 }
 
 if(process.parentPort){
-  const run=createAuthority(process.argv[2],{strict:true});
+  let armed=false;
+  const fault=process.argv[3];
+  const run=createAuthority(process.argv[2],{strict:true,checkpoint:(key,fd)=>{
+    if(!armed||!fault)return;
+    if(fault==='restore-error'&&key==='restore-rename')mkdirSync(process.argv[2]);
+    if(fault==='backup-error'&&key==='backup-publish')mkdirSync(process.argv[2]+'.third');
+    if(fault==='sync-error'&&key==='profile-fsync')closeSync(fd);
+    if(fault===key){
+      console.log('LAB_KILL '+key);
+      process.kill(process.pid,'SIGKILL');
+    }
+  }});
   process.parentPort.postMessage({id:0,runtime:{node:process.versions.node,electron:process.versions.electron,arch:process.arch}});
-  let pending=Promise.resolve();
-  process.parentPort.on('message',({data:{id,request}})=>{
+  let pending=Promise.resolve(),native;
+  process.parentPort.on('message',({data:{id,request,rotate,snapshot,admission}})=>{
+    if(snapshot){
+      if(!native||snapshot.nativeRevision>native.nativeRevision)native=snapshot;
+      return;
+    }
     pending=pending.then(async()=>{
-      try {process.parentPort.postMessage({id,result:await run(request)});}
-      catch {process.parentPort.postMessage({id,error:'저장 또는 실행에 실패했습니다. 저장본과 여유 공간을 확인하세요.'});}
+      if(rotate){run.reset();return;}
+      armed=request.requestId==='lab-attempt';
+      try {
+        if(request.op==='act'){
+          await new Promise(resolve=>setImmediate(resolve));
+          if(!native||native.paused||native.binding!==admission.binding||
+              native.nativeRevision!==admission.nativeRevision)throw Error('정지 상태');
+        }
+        process.parentPort.postMessage({id,result:await run(request)});
+      }
+      catch (error){
+        if(fault)console.log('LAB_ERROR '+JSON.stringify({code:error.code,sqlite:error.errcode,stage:fault}));process.parentPort.postMessage({id,error:'저장 또는 실행에 실패했습니다. 저장본과 여유 공간을 확인하세요.'});}
     });
   });
 }
