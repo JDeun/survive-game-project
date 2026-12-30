@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,renameSync,chmodSync,existsSync,
-  rmdirSync,statfsSync,openSync,closeSync,writeSync,unlinkSync} from 'node:fs';
+  rmdirSync,statfsSync,lstatSync,openSync,closeSync,writeSync,unlinkSync} from 'node:fs';
 import {campaign} from '../src/simulation/campaign.mjs';
 import {activate} from '../src/simulation/incidents.mjs';
 import {storage} from '../desktop/storage.mjs';
@@ -111,6 +111,7 @@ for(const name of [...others,...cuts,...corrupt,...swaps,...deletion]){
     }
     const before=scan(dir),start=snapshot(path);
     if(['permission','full'].includes(name))writeFileSync(path+'.ready','');
+    const tempBefore=new Set(readdirSync(tmpdir()));
     const run=await launch(id,name,path);
     const last=run.rows.at(-1);
     const result={name,before,start,run};
@@ -159,6 +160,12 @@ for(const name of [...others,...cuts,...corrupt,...swaps,...deletion]){
         if(deletion.includes(name)){
           assert.equal(recovered.hasSave,false);assert.ok(!existsSync(profile));
           assert.equal(recovered.receipt.op,'delete');
+          const smokeRoots=readdirSync(tmpdir()).filter(n=>/^til-smoke-[a-zA-Z0-9]{6}$/.test(n)&&!tempBefore.has(n));
+          assert.equal(smokeRoots.length,2);
+          const privateFiles=smokeRoots.flatMap(root=>readdirSync(join(tmpdir(),root),{recursive:true}).map(n=>join(tmpdir(),root,n)))
+            .filter(file=>lstatSync(file).isFile());
+          for(const file of privateFiles)assert.ok(!readFileSync(file).includes(Buffer.from(token)),file);
+          result.scannedChromiumFiles=privateFiles.length;
           for(const n of readdirSync(dir,{recursive:true}))assert.ok(!readFileSync(join(dir,n)).includes(Buffer.from(token)),n);
           for(const suffix of ['','.backup','.second'])assert.deepEqual(snapshot(path+suffix).states.map(s=>s.slot),[2]);
         }

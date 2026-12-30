@@ -14,6 +14,8 @@ const setup=()=>{
   return s;
 };
 const site=ref=>ref.split('.')[ref.startsWith('lot.')?3:ref.startsWith('svc.radio.')?2:1];
+const operators={C:'N03',G:'N04',R:'N05',W:'N03'};
+const releaseRecipe={distribution:'SVC.supply_interruption',information:'GOV.local_admin_change'};
 const sky={heavy_rain:'heavyRain',strong_wind:'wind',snow:'snow',heat:'hot',cold:'veryCold',dry_period:'cool'};
 const contexts=['CON.air_conflict_context','CON.shelling_context','CON.ground_force_context'];
 const kinds={power:'blackout',thermal:'heating',communication:'signal',sanitation:'sanitation',supply:'supply',water:'water',local:'admin'};
@@ -44,23 +46,33 @@ function fixture(s,id,ref){
   if(['HLT.environment_assessment','HLT.use_hold','GOV.access_restriction'].includes(id)||id.startsWith('REC.')&&/clearance|release|restoration/.test(id)){
     const loc=site(ref),passage=['GOV.access_restriction','REC.restriction_release'].includes(id);
     const service=id==='REC.partial_restoration';
-    const p=physical(s,service?'SVC.supply_interruption':passage?'PHY.passage_blocked':'PHY.fire',
+    const p=physical(s,service?ref.startsWith('svc.radio.')?'SVC.communication_interruption':releaseRecipe[ref.split('.').at(-1)]:passage?'PHY.passage_blocked':'PHY.fire',
       service||passage?ref:'zone.'+loc+'.interior',passage?2:1);
     assert.ok(transition(s,p));
     e.parent=e.releases=p.cause;
     if(id.startsWith('REC.')){
       e.at=s.t=at+p.duration+6;
-      Object.assign(r,{at:s.t-1,started:at+p.duration,action:'search',actor:'N04',visible:true,available:true,cause:p.cause,revision:1});
+      const actor=ref.startsWith('svc.radio.')?'authority.radio.'+loc:operators[loc];
+      const worker=s.npcs.find(n=>n.id===actor);
+      if(worker)worker.loc=loc;
+      Object.assign(r,{at:s.t-1,started:at+p.duration,action:'search',actor,visible:true,available:true,
+        remaining:true,cause:p.cause,revision:1});
     }
   }
   if(id.startsWith('SOC.')||id==='REC.aid_distribution'){
-    const actor=ref.startsWith('actor.')?site(ref):'P';
-    Object.assign(r,{actor,other:'N02',action:id==='SOC.cooperation'?'handover':id.startsWith('REC.')?'claim_service':'resist',
+    const actor=ref.startsWith('actor.')?ref.slice(6):'P';
+    const person=s.npcs.find(n=>n.id===actor);
+    const other=s.npcs.find(n=>person&&n.id!==actor&&n.home===person.home);
+    Object.assign(r,{actor,other:other?.id,action:id==='SOC.cooperation'?'handover':id.startsWith('REC.')?'claim_service':'resist',
       loc:site(ref),quantity:1,consent:true,capacity:1,permitted:true,completed:true});
     if(ref.startsWith('edge.')){
       [r.from,r.to]=ref.slice(5).split('-');s.loc=id==='SOC.arrival'?r.to:r.from;
     }
-    if(id==='SOC.household_separation')s.npcs[0].loc='G';
+    if(id.startsWith('SOC.household')){
+      assert.ok(person&&other);
+      other.loc=person.home;
+      person.loc=id==='SOC.household_separation'?'G':other.loc;
+    }
   }
   if(['REC.aid_plan','REC.aid_arrival','REC.support_cancellation'].includes(id)){
     Object.assign(r,{batch:1,destination:'G',revision:1,due:at+60,W04:true,capacity:252,transported:true});
@@ -82,9 +94,10 @@ for(const row of eventSelection){
     const dormant=q1ActivationNote.conditionalDormant.includes(id);
     if(recipes[id])assert.deepEqual([...refs].sort(),recipes[id].refs);
     let scopes=rule.semanticTargetRefs.length?rule.semanticTargetRefs:refs.length?refs:['edition.'+id];
-    if(id.startsWith('SOC.household'))scopes=['actor.N01'];
+    if(id.startsWith('SOC.household'))scopes=setup().npcs.filter(n=>n.id!=='N09').map(n=>'actor.'+n.id);
+    else if(rule.eligibleActorRefs&&id.startsWith('SOC.'))scopes=rule.eligibleActorRefs;
     if(id==='REC.aid_distribution')scopes=refs;
-    if(/^REC\.(partial|assessment|restriction)/.test(id))scopes=[id==='REC.partial_restoration'?'svc.G.distribution':'entry.G'];
+    if(/^REC\.(partial|assessment|restriction)/.test(id))scopes=rule.semanticTargetRefs.filter(ref=>ref.startsWith(id==='REC.partial_restoration'?'svc.':'entry.'));
     for(const ref of scopes)for(const tier of recipes[id]?[1,2,3]:[null]){
       const s=setup(),e=tier?physical(s,id,ref,tier):fixture(s,id,ref);
       const before=structuredClone(s),q=s.region,loc=site(ref);
@@ -152,7 +165,8 @@ for(const row of eventSelection){
       else if(id==='HLT.hygiene_deterioration')assert.equal(capacityAt(s,ref),0);
       else if(!e.parent)assert.deepEqual(q.records.at(-1).receipt,e.receipt);
       s.t+=1440;
-      assert.deepEqual(q.records,after.region.records.concat(q.records.slice(after.region.records.length)));
+      assert.deepEqual(q.records.slice(0,after.region.records.length),after.region.records);
+      assert.equal(q.records.length,after.region.records.length+Number(!!tier&&id!=='PHY.stock_quality_loss'&&!id.startsWith('PHY.')));
     }
   });
 }

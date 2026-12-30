@@ -1,7 +1,7 @@
 import {strict as assert} from 'node:assert';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {existsSync,lstatSync,mkdtempSync,readFileSync,readdirSync,rmSync,statSync,writeFileSync} from 'node:fs';
+import {existsSync,lstatSync,mkdtempSync,readFileSync,readdirSync,rmSync,statSync,symlinkSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import asar from '@electron/asar';
@@ -44,6 +44,7 @@ const output={buildCommit:commands('git',['rev-parse','HEAD']).trim(),electron,m
 const mac=join(app,'Contents');
 const macAr=join(mac,'Resources/app.asar');
 output.dmg.payload=payload(macAr);
+assert.ok(!existsSync(join(mac,'Resources/default_app.asar')));
 commands('codesign',['--verify','--deep','--strict',app]);
 output.dmg.fuses=await fuses(app);
 const frameworks=files(join(mac,'Frameworks'));
@@ -52,10 +53,22 @@ for(const path of ['MacOS/Til When',...frameworks.map(p=>'Frameworks/'+p)]){
   const file=join(mac,path);
   if(lstatSync(file).isSymbolicLink())continue;
   if(!commands('file',['-b',file]).includes('Mach-O'))continue;
-  const libraries=commands('otool',['-L',file]).split('\n').slice(1).map(x=>x.trim().split(' (compatibility')[0]).filter(Boolean);
+  // otool parses parentheses in filenames as archive member syntax.
+  let detail;
+  if(file.includes('(')){
+    const temporary=mkdtempSync(join(tmpdir(),'til-macho-'));
+    try{const name=join(temporary,'helper');symlinkSync(file,name);detail=commands('otool',['-L',name]);}
+    finally{rmSync(temporary,{recursive:true,force:true});}
+  }else detail=commands('otool',['-L',file]);
+  const libraries=detail.split('\n').slice(1).map(x=>x.trim().split(' (compatibility')[0]).filter(Boolean);
   for(const dep of libraries){
     assert.match(dep,/^(\/System\/Library\/|\/usr\/lib\/|@rpath\/|@loader_path\/|@executable_path\/)/,path+' '+dep);
-    if(dep.startsWith('@rpath/'))assert.ok(existsSync(join(mac,'Frameworks',dep.slice(7))),dep);
+    if(dep.startsWith('@rpath/')){
+      const relative=dep.slice(7);
+      const packaged=existsSync(join(mac,'Frameworks',relative))||
+        frameworks.some(n=>n.endsWith('/'+relative)&&!lstatSync(join(mac,'Frameworks',n)).isSymbolicLink());
+      assert.ok(packaged,path+' '+dep);
+    }
     if(dep.startsWith('@loader_path/'))assert.ok(existsSync(resolve(file,'..',dep.slice(13))),dep);
     if(dep.startsWith('@executable_path/')&&path.startsWith('MacOS/'))
       assert.ok(existsSync(resolve(file,'..',dep.slice(17))),dep);

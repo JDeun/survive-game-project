@@ -6,6 +6,10 @@ export const slots={slot:1,revision:0,hasSave:false,backup:false,blocked:false,u
 let state,base;
 const key=()=> 'survive:WAR-KR-01:v1'+(slots.slot===1?'':':'+slots.slot);
 const earned=()=>localStorage.getItem(key()+':first-success')==='1';
+function savedSurvival(raw){
+  try{return JSON.parse(raw)?.outcome?.startsWith('SURVIVED')===true&&campaign.restore(raw).outcome.startsWith('SURVIVED');}
+  catch{return false;}
+}
 const request=(op,fields={})=>window.til.request({op,slot:slots.slot,revision:slots.revision,...fields});
 export async function select(slot){
   if(![1,2,3].includes(slot))throw Error('저장 칸 오류');
@@ -19,7 +23,7 @@ export async function select(slot){
     try{
       base=localStorage.getItem(key());
       slots.hasSave=base!==null;
-      slots.unlocked=earned()||!!base&&JSON.parse(base).outcome?.startsWith('SURVIVED');
+      slots.unlocked=earned()||savedSurvival(base);
       slots.backup=!!localStorage.getItem(key()+':backup');
       slots.blocked=false;
     } catch {slots.blocked=true;}
@@ -33,7 +37,7 @@ async function write(raw,success=false){
     const next=JSON.stringify({...JSON.parse(raw),revision:crypto.randomUUID()});
     localStorage.setItem(name,next);
     base=next;
-    if(success||slots.unlocked)localStorage.setItem(name+':first-success','1');
+    if(success||slots.unlocked){localStorage.setItem(name+':first-success','1');slots.unlocked=true;}
   });
   slots.unsaved=false;
   slots.hasSave=true;
@@ -49,7 +53,7 @@ export async function run(op,fields={}){
     if(!slots.unsaved)state=campaign.restore(base);
     return {view:campaign.view(state)};
   }
-  const next=op==='start'?campaign.prepare(fields.start,{unlocked:earned()||!!base&&!!campaign.restore(base).outcome?.startsWith('SURVIVED')}):op==='import'?campaign.restore(fields.raw):
+  const next=op==='start'?campaign.prepare(fields.start,{unlocked:earned()||savedSurvival(base)}):op==='import'?campaign.restore(fields.raw):
     campaign.dispatch(state,fields.id).state;
   try {await write(campaign.save(next),op==='act'&&next.outcome?.startsWith('SURVIVED'));}
   catch(error){
