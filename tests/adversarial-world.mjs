@@ -84,7 +84,7 @@ test('all authored purposes and additional command families execute, repeat or r
   bad.bag.produce=1;bad.lots.produce.exposure=bad.lots.produce.limit;
   const car=act(start(),'search','relocate_asset:scissors:1');
   car.car.condition=50;
-  const fixtures=[s,hall,shop,act(shop,'offer:1'),act(shop,'offer:1','wait:trade'),injured,car,
+  const fixtures=[s,hall,act(hall,'promise:N04'),shop,act(shop,'offer:1'),act(shop,'offer:1','wait:trade'),injured,car,
     packed,act(packed,'pack:pouch:cell'),bad,act(start(),'walk:G')];
   for(const id of ['SOC.group_conflict','SOC.cooperation','SOC.coercion_loss','ENV.cold']){
     const event=start();activate(event,{id,target:null});fixtures.push(event);
@@ -112,9 +112,9 @@ test('all authored purposes and additional command families execute, repeat or r
       else reject(edge,id);
     }
   }
-  const extras='abandon pass treat setup meal pack unpack discard sort_stock refuel repair drive invite request offer'.split(' ');
+  const extras='abandon pass treat setup meal pack unpack discard sort_stock refuel repair drive invite request offer promise cancel_promise'.split(' ');
   const expected=new Set([...registry.actions.map(a=>a.id.slice(7)),...extras]);
-  assert.equal(expected.size,41);assert.deepEqual(found,expected);
+  assert.equal(expected.size,43);assert.deepEqual(found,expected);
   console.log('command families',found.size,'distinct samples',variants.size);
 });
 
@@ -137,10 +137,11 @@ test('51 incidents, every offered response with and without resources, competing
     const choices=v.actions.filter(a=>a.group==='event');
     assert.ok(choices.length>=2);
     for(const option of choices){
-      const next=act(s,option.id);
+      let next=act(s,option.id);
       invariant(next,s);
-      assert.equal(next.pending.length,0);
       assert.equal(next.t,s.t+option.minutes);
+      while(next.job) next=act(next,next.job.response??'withdraw');
+      assert.equal(next.pending.length,0);
       assert.doesNotMatch(next.log[0].text,/undefined|NaN/);
       assert.ok(has(next,'wait:1'));
       seen.add(id+'/'+option.id);

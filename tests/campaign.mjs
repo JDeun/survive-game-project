@@ -363,9 +363,10 @@ test('each event opens a resolvable choice and can be dismissed without looping'
     const choices = game.view(s).actions.filter(a => a.group === 'event');
     assert.ok(choices.length >= 2, id);
     for (const option of choices) {
-      const result = act(s, option.id);
-      assert.equal(result.pending.length, 0, id);
+      let result = act(s, option.id);
       assert.equal(result.t, option.minutes);
+      while(result.job) result=act(result,result.job.response??'withdraw');
+      assert.equal(result.pending.length, 0, id);
     }
   }
 });

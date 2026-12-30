@@ -60,6 +60,13 @@ function decode(row){
   if (!Number.isSafeInteger(revision) || revision < 1 || digest(slot,revision,payload)!==checksum) throw Error('저장 무결성 오류');
   const state=JSON.parse(payload);
   if (!Object.hasOwn(state,'priorTurns')) state.priorTurns=state.journal.length;
+  if(!Object.hasOwn(state,'classic')){
+    // Old snapshots keep their schedule and rules, including in portable exports.
+    const initial=campaign.prepare(state.start);
+    for(const key of snapshotFields) if(!Object.hasOwn(state,key) && ['classic','deaths','commitments','npcClaims','hasProposals','nextSeq','job'].includes(key)) state[key]=initial[key];
+    state.classic=true;
+    state.npcs=state.npcs.map(n=>({...initial.npcs.find(other=>other.id===n.id),...n}));
+  }
   validateSnapshot(state);
   return {revision,state};
 }

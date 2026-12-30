@@ -164,8 +164,8 @@
     {
       "path": "desktop/storage.mjs",
       "category": "code",
-      "bytes": 6588,
-      "sha256": "8929c2c8887415aba476ace4a14aa3f92462e9873e2fb78146df28b7d1bc6b45"
+      "bytes": 7063,
+      "sha256": "20cc573f8609f48bed6c5163f50caac50a4ec7e6419cf742df0c629afcb494d8"
     },
     {
       "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
@@ -1946,8 +1946,8 @@
     {
       "path": "prototype/game.mjs",
       "category": "code",
-      "bytes": 37709,
-      "sha256": "4712e4878a3f24776d57778df5c8f7a84e7d25d4302ec9e97d2dec835750cfd1"
+      "bytes": 38046,
+      "sha256": "1d165939ae43991fcfee8c256db5c377b60797d7af4eb220d22d57634751b51b"
     },
     {
       "path": "prototype/index.html",
@@ -2000,14 +2000,14 @@
     {
       "path": "src/simulation/actions.mjs",
       "category": "code",
-      "bytes": 22311,
-      "sha256": "c425194fc96d2001700f61290f7da61621a41576f3732c2ae73b146d30c77085"
+      "bytes": 24028,
+      "sha256": "7845906a7571f7892c7cb79a65d21718596f06f3d0dca7b3b1b8bf24db0e5541"
     },
     {
       "path": "src/simulation/campaign.mjs",
       "category": "code",
-      "bytes": 13483,
-      "sha256": "ee44190b450c7bd4b885c93277c51a59aa4a632fe76ce06ee190bdef96bf8678"
+      "bytes": 14842,
+      "sha256": "1fb08d825f81fc3a585a7e3462834caba71f3f2a6f40bc7ad62ef0a72dfd6e61"
     },
     {
       "path": "src/simulation/contracts.mjs",
@@ -2024,8 +2024,8 @@
     {
       "path": "src/simulation/dialogue.mjs",
       "category": "code",
-      "bytes": 8872,
-      "sha256": "547997c6c509816602b5dcbe3aa2ad523b3b72925bc3334244094e836c921f89"
+      "bytes": 15205,
+      "sha256": "63d4fe21f4a20423be0f0638f3e0904a5ced1b16a84b76ea8046bd5fe275bb68"
     },
     {
       "path": "src/simulation/district.mjs",
@@ -2048,14 +2048,14 @@
     {
       "path": "src/simulation/incidents.mjs",
       "category": "code",
-      "bytes": 12269,
-      "sha256": "c1017cc49985299c1c62d6ea6f00fe8709f36eaf530fe7bad27e4f20d270e64e"
+      "bytes": 12294,
+      "sha256": "e8c4c94720f01f5a657dd2ab56ca4abfbce28b2c5b837b61cac126fc89e3df43"
     },
     {
       "path": "src/simulation/neighbors.mjs",
       "category": "code",
-      "bytes": 5541,
-      "sha256": "a536f7d94ac8ae3bdf7a7ff570cd26fee85e97564434eee693bde447d434b61f"
+      "bytes": 9207,
+      "sha256": "6df32e327d5fb787865d184809dcb593c8414bf3bb987fc4dfb51e21f06951ad"
     },
     {
       "path": "src/simulation/physiology.mjs",

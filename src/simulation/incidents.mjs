@@ -131,7 +131,7 @@ export function activate(s, event) {
     s.community.food += 56;
   }
   const neighbor = s.npcs.find(n => n.id === (['separate', 'reunion'].includes(type) ? 'N02' : 'N09'));
-  if (['departure', 'separate', 'arrival', 'reunion'].includes(type)) {
+  if (neighbor.deadAt==null && ['departure', 'separate', 'arrival', 'reunion'].includes(type)) {
     const away = ['departure', 'separate'].includes(type);
     neighbor.loc = away ? 'R' : neighbor.home;
     neighbor.busyUntil = s.t + (away ? DAY : 0);

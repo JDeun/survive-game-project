@@ -3,7 +3,7 @@ import { capacity, clock, day, items, places, random, routes, weight } from './d
 import { clamp, walkMinutes } from './physiology.mjs';
 import { affected, broadcast, closed, weatherNow } from './incidents.mjs';
 import { load, spoiled, storageActions, vehicleActions, drive } from './equipment.mjs';
-import { canTrade, greet, neighborsAt } from './neighbors.mjs';
+import { canTrade, greet, neighborsAt, settleCommitment } from './neighbors.mjs';
 
 export function injure(s, level, cause, source) {
   if (level <= s.body.I) return;
@@ -79,14 +79,19 @@ function record(s, text) {
 
 function respond(s, add) {
   const { type, id, heading, body, target } = s.pending[0];
-  const choice = (key, label, minutes, effect, activity = 'wait') =>
-    add('event', key, label, minutes, activity, () => {
+  const joint=!s.classic && (type==='coerce'||type==='conflict');
+  const choice = (key, label, minutes, effect, activity = 'wait') => {
+    if(joint && s.job?.response && key!==s.job.response)return;
+    add('event', key, s.job?.response?'계속 · '+label:label, joint?1:minutes, activity, () => {
       s.pending.shift();
       return effect();
-    });
+    },{joint});
+  };
   if (type === 'coerce' || type === 'conflict') {
+    if(joint && (s.job?.elapsed??0)<2 && !s.job?.response)
+      choice('wait:joint','대응을 늦춘다 · 남은 시간은 줄어든다',1);
     choice('resist', type === 'coerce' ? '손을 뿌리친다 · 부상 위험' : '사이에 선다 · 부상 위험', 3, () => {
-      if (random(s, 100) < 40) {
+      if ((s.job?.roll ?? random(s, 100)) < 40) {
         injure(s, 1 + random(s, 3), 'trauma', id);
         return '물건은 지켰다. 몸을 일으키기 어렵다. 부상 ' + s.body.I + '단계.';
       }
@@ -96,6 +101,15 @@ function respond(s, add) {
     if (s.bag.food && type === 'coerce') choice('handover:yield', '건조식 한 팩을 내준다', 3, () => {
       s.bag.food--;
       s.stats.lost++;
+      if(s.job){
+        s.community.food++;
+        // P4 transfer and impact are a single result. Earlier lethal damage skips both.
+        if(s.job.roll<15){
+          s.body.H=clamp(s.body.H-60);
+          if(!s.body.H){s.cause=['몸싸움'];s.outcome='DEAD';}
+          return '한 팩을 내줬다. 밀려 넘어지며 바닥에 어깨를 찧었다.';
+        }
+      }
       return '가방 끈을 놓는다. 한 끼가 사라졌다.';
     }, 'work');
     choice('withdraw', '뒤로 물러난다', 3, () => {
@@ -251,6 +265,17 @@ function people(s, add) {
       add('people', id + ':' + n.id, label, minutes, activity, effect, { npc: n.id, ...meta });
     talk('contact', n.met ? '안부 묻기' : '말 걸기', 1, 'wait', () => greet(s, n));
     if (!n.met) continue;
+    const promise=s.commitments.find(p=>p.npc===n.id && p.status==='open');
+    if (!s.classic && !promise && n.trust>0 && !s.commitments.some(p=>p.npc===n.id && day(p.at)===day(s.t))) {
+      talk('promise','물 한 병 건네기로 약속 · 12시간',1,'wait',()=>{
+        s.commitments.push({npc:n.id,at:s.t,due:s.t+720,status:'open',item:'water'});
+        return '“열두 시간 동안 기다릴게요.”';
+      });
+    }
+    if(promise) talk('cancel_promise','물 약속 거두기 · 신뢰 하락',1,'wait',()=>{
+      settleCommitment(s,n,'broken');
+      return '“미리 말해 주셔서 다른 데라도 가 볼 수 있겠네요.”';
+    });
     if (n.aided !== day(s.t)) talk('assist', '쉴 자리 살피기', 3, 'work', () => {
       n.trust++;
       n.aided = day(s.t);
@@ -261,6 +286,7 @@ function people(s, add) {
       if (s.bag[k]) talk('handover:' + k, items[k].name + ' 건네기', 1, 'work', () => {
         s.bag[k]--;
         n.bag[k]++;
+        if(k==='water') settleCommitment(s,n,'kept');
         n.trust += 2;
         s.stats.given++;
         // A gift immediately requested back must not farm morale on every cycle.
@@ -268,7 +294,7 @@ function people(s, add) {
         n.giftDay = day(s.t);
         return n.name + '의 손으로 ' + items[k].name + ' 한 개가 넘어갔다.';
       });
-      if (n.trust >= 2 && n.bag[k] && weight(s) + items[k].g <= capacity)
+      if (n.consent[k]!==false && n.trust >= 2 && n.bag[k] && weight(s) + items[k].g <= capacity)
         talk('request:' + k, items[k].name + ' 부탁하기', 1, 'work', () => {
           if (!n.bag[k]) return '이제 나눠 줄 몫이 없다.';
           n.bag[k]--;
@@ -300,6 +326,7 @@ function people(s, add) {
     }
     if (n.trust >= 2 && !['N03', 'N04', 'N05'].includes(n.id)) {
       talk('invite', '다음 길 동행 제안', 1, 'wait', () => {
+        n.consent.travel=true;
         s.companion = n.id;
         return '“다음 길까지만 같이 가요.” 이동에서 동행을 선택할 수 있다.';
       });
@@ -343,17 +370,22 @@ function people(s, add) {
   });
 }
 
+export function serviceOpen(s, loc, item) {
+  return !!s.depots[loc] && clock(s.t)>=540 && clock(s.t)<(loc==='R'?1140:1020) &&
+    !closed(s,loc) && !affected(s,'supply',loc) && !(loc==='G' && affected(s,'admin',loc)) &&
+    !(item==='water' && affected(s,'water',loc));
+}
+
 function services(s, add) {
   if (!s.inside) return;
   const depot = s.depots[s.loc];
-  const open = () => clock(s.t) >= 540 && clock(s.t) < (s.loc === 'R' ? 1140 : 1020) &&
-    !affected(s, 'supply') && !(s.loc === 'G' && affected(s, 'admin'));
+  const open = () => serviceOpen(s,s.loc,'food');
   if (depot && open()) for (const k of ['water', 'food']) {
-    if (k === 'water' && affected(s, 'water')) continue;
+    if (k === 'water' && affected(s, 'water',s.loc)) continue;
     for (const qty of [1, 5, 10]) {
       if (depot[k] < qty || weight(s) + items[k].g * qty > capacity) continue;
       add('stock', 'claim_service:' + k + ':' + qty, items[k].name + ' ' + qty + '개 배급받기', qty, 'wait', () => {
-        if (!open() || depot[k] < qty || (k === 'water' && affected(s, 'water'))) return '배급이 멈췄다. 받은 것은 없다.';
+        if (!open() || depot[k] < qty || (k === 'water' && affected(s, 'water',s.loc))) return '배급이 멈췄다. 받은 것은 없다.';
         depot[k] -= qty;
         s.bag[k] += qty;
         s.stats.claimed += qty;
@@ -377,7 +409,7 @@ function services(s, add) {
 function travel(s, add) {
   const weather = weatherNow(s);
   const dark = clock(s.t) < 360 || clock(s.t) >= 1140;
-  const companion = neighborsAt(s).find(n => n.id === s.companion && n.trust >= 2);
+  const companion = neighborsAt(s).find(n => n.id === s.companion && n.consent.travel!==false && n.trust >= 2);
   for (const edge of routes.filter(e => [e.a, e.b].includes(s.loc))) {
     const to = edge.a === s.loc ? edge.b : edge.a;
     if (affected(s, 'block', to)) continue;

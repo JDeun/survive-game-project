@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,mkdtempSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {campaign} from '../src/simulation/campaign.mjs';
+import {activate} from '../src/simulation/incidents.mjs';
+import {admit,propose,actorUniverse} from '../src/simulation/neighbors.mjs';
+import {act,start,at,view,has,reject,total} from './adversarial-helpers.mjs';
+import {storage} from '../desktop/storage.mjs';
+
+test('G03 DRA05 three-minute shared opportunity, late response and immutable paused DB',()=>{
+  const s=start();activate(s,{id:'SOC.coercion_loss'});
+  const a=act(s,'wait:joint');
+  assert.equal(a.job.elapsed,1);
+  assert.equal(a.job.reserved,1);
+  assert.ok(a.body.W<s.body.W);
+  const path=join(mkdtempSync(join(tmpdir(),'til-job-')),'world.sqlite');
+  const db=storage(path);db.write(1,0,a);db.close();
+  const reopened=storage(path),b=reopened.read(1).state;reopened.close();
+  assert.deepEqual(b.job,a.job);assert.deepEqual(b.body,a.body);
+  const mid=act(b,'resist');
+  assert.equal(mid.job.joined,1);assert.equal(mid.job.opportunity,a.job.opportunity);
+  assert.equal(mid.job.accepted_seq,a.job.accepted_seq);
+  assert.equal(mid.job.roll,a.job.roll);
+  reject(mid,'withdraw','eat');
+  const end=act(mid,'resist');assert.equal(end.t,3);assert.equal(end.job,null);
+  assert.deepEqual(end,act(a,'resist','resist'));
+});
+
+test('G17 P3 lethal cost preempts P4, lethal joint impact retains atomic handover',()=>{
+  const s=start();s.rng=1972;
+  activate(s,{id:'SOC.coercion_loss'});
+  const a=act(s,'handover:yield','handover:yield');
+  assert.ok(a.job.roll<15);
+  a.body.H=12;
+  const early=act({...a,body:{...a.body,W:0}},'handover:yield');
+  assert.equal(early.outcome,'DEAD');assert.equal(early.bag.food,s.bag.food);
+  const end=act(a,'handover:yield');
+  assert.equal(end.outcome,'DEAD');assert.equal(end.bag.food,s.bag.food-1);
+  assert.equal(end.community.food,1);assert.equal(total(end,'food'),total(s,'food'));
+  assert.deepEqual(end.cause,['몸싸움']);
+});
+
+test('G05 G10 G15 G16 proposal order, individual observation, stock contention, next P0 guards and no retries',()=>{
+  const refs=JSON.parse(readFileSync('docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json'));
+  assert.deepEqual(actorUniverse.slice(0,-1),refs.finalActionAuthoring.bindings.actorUniverse);
+  const s=at('G',959);
+  s.depots.G.food=1;
+  for(const n of s.npcs.slice(0,2)){
+    n.hunger=1;n.bag.food=0;n.loc='G';n.morning='G';
+  }
+  const observed=act(s,'wait:1');
+  assert.equal(observed.npcs[0].proposal,null);
+  assert.equal(observed.depots.G.food,1);
+  for(const n of observed.npcs.slice(0,2))propose(n,observed.t);
+  observed.hasProposals=true;
+  const reversed=structuredClone(observed);reversed.npcs.reverse();
+  for(const state of [observed,reversed]){
+    const previous=state.nextSeq;
+    assert.equal(admit(state,true,()=>true),previous);
+    const one=state.npcs.find(n=>n.id==='N01'), two=state.npcs.find(n=>n.id==='N02');
+    assert.equal(one.lastReceipt.accepted_seq,previous+1);
+    assert.equal(two.lastReceipt.status,'rejected');
+    assert.equal(two.lastReceipt.accepted_seq,null);
+    assert.equal(state.depots.G.food,0);assert.equal(one.bag.food,1);
+    propose(two,state.t);assert.equal(two.proposal,null);
+    assert.equal(state.nextSeq,previous+2);
+    assert.equal(view(state).people.find(n=>n.id==='N01').observation,undefined);
+  }
+  const morning=at('G',959);
+  const npc=morning.npcs[6];npc.morning='G';npc.hunger=1;npc.bag.food=0;
+  const queued=act(morning,'wait:1');
+  assert.ok(queued.npcs[6].proposal);assert.equal(queued.npcClaims.food,0);
+  const accepted=act(queued,'wait:1');
+  assert.equal(accepted.npcClaims.food,1);
+  assert.equal(accepted.depots.G.food,queued.depots.G.food-1);
+  for(const change of [s=>s.t++,s=>s.npcs[6].loc='C',s=>s.depots.G.food=0,s=>s.npcs[6].busyUntil+=1000]){
+    const bad=structuredClone(queued);change(bad);const end=act(bad,'wait:1');
+    assert.equal(end.npcClaims.food,0);assert.equal(end.npcs[6].lastReceipt.status,'rejected');
+  }
+});
+
+test('G10 personal consent, kept, withdrawn, expired promises, death and no resurrection',()=>{
+  const s=act(start(),'walk:G','contact:N04','assist:N04','promise:N04');
+  assert.equal(s.commitments[0].status,'open');
+  assert.equal(act(s,'handover:water:N04').commitments[0].status,'kept');
+  assert.equal(act(s,'cancel_promise:N04').commitments[0].status,'broken');
+  assert.deepEqual(campaign.restore(campaign.save(s)),s);
+  s.commitments[0].due=s.t;
+  assert.equal(act(s,'wait:1').commitments[0].status,'broken');
+  s.npcs[3].consent.water=false;
+  assert.equal(has(s,'request:water:N04'),false);
+  assert.ok(has(s,'request:food:N04'));
+  const home=at('H1',59),n=home.npcs[0];
+  n.bag.food=home.stores.H1.food=0;n.hunger=7;n.met=true;
+  const dead=act(home,'wait:1');
+  assert.equal(dead.deaths[0].at,60);assert.equal(dead.npcs[0].deadAt,60);
+  assert.ok(!has(act(dead,'wait:60'),'contact:N01'));
+  assert.equal(view(dead).deaths,undefined);
+});

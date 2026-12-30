@@ -2,11 +2,12 @@ import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
 import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, reserves, seasons, weight } from './district.mjs';
 import { activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
-import { neighborsAt, population, runShift } from './neighbors.mjs';
+import { neighborsAt, population, runShift, admit, observeDepot, expireCommitments } from './neighbors.mjs';
 import { equipment, ageFood, reconcile } from './equipment.mjs';
-import { options, searchLight } from './actions.mjs';
+import { options, searchLight, serviceOpen } from './actions.mjs';
 
-export const VERSION = 'WAR-KR-01/browser-4';
+export const VERSION = 'WAR-KR-01/browser-5';
+const CLASSIC = 'WAR-KR-01/browser-4';
 const PREVIOUS = 'WAR-KR-01/browser-3';
 const termination = createTerminationPolicy({ horizon: DEADLINE });
 const check = (valid, message) => { if (!valid) throw Error(message); };
@@ -28,7 +29,7 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     t: 0, rng: seed, outcome: null, cause: [], loc: 'HP', inside: true, visited: ['HP'],
     body: { H: 6000, W: 3900, N: 3600, S: 5400, T: 4800, I: 0 }, morale: 65, injury: null,
     bag, flask: 0, foldedWater: 0, worn: false, parka: false, installed: false, lit: false, power: { radio: 120, light: 120 },
-    warehouseTip: false, legacy:false, ...equipment(),
+    warehouseTip: false, classic:false, legacy:false, ...equipment(),
     transit: null, caches, searched: [], finds: {}, ...population(), agreement: null, companion: null,
     shop: { water: 48, food: 24, consigned: 0 }, warehouse: { food: 48, water: 96, proceeds: 0 },
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
@@ -88,6 +89,10 @@ function tick(s, action, grams) {
     const title = activate(s, s.calendar[s.cursor++]);
     s.log.unshift({ at: s.t, text: title });
   }
+  if(!s.classic) {
+    if(s.commitments.length)expireCommitments(s);
+    if(s.t%1440===960) observeDepot(s,(loc,item)=>serviceOpen(s,loc,item));
+  }
   if (!s.body.H) s.outcome = 'DEAD';
 }
 
@@ -98,6 +103,18 @@ function apply(s, id) {
   check(action, '지금은 실행할 수 없는 행동입니다.');
   const start = s.t, grams = weight(s);
   const previous={...s.bag};
+  const open=(loc,item)=>serviceOpen(s,loc,item);
+  const seq=admit(s,!s.job && id!=='abandon',open);
+  if(action.joint) {
+    const e=s.pending[0];
+    s.job??={accepted_seq:seq,opportunity:e.id+'@'+e.at,participants:['P',e.actor??'상대'],
+      started:s.t,elapsed:0,reserved:e.type==='coerce' && s.bag.food ? 1:0,
+      roll:random(s,100),response:null,joined:null};
+    if(!s.job.response && id!=='wait:joint') {
+      s.job.response=id;
+      s.job.joined=s.t;
+    }
+  }
   if (action.drive) {
     s.car.fuel--;
     s.car.condition=Math.max(0,s.car.condition-9);
@@ -111,7 +128,9 @@ function apply(s, id) {
   let interrupted = false;
   for (let i = 0; i < action.minutes && s.t < DEADLINE; i++) {
     if (id === 'search' && s.journal.length >= s.priorTurns && !searchLight(s, 1)) { interrupted = true; break; }
+    if(i && s.hasProposals)admit(s,false,open);
     tick(s, action, grams);
+    if(action.joint)s.job.elapsed++;
     if (s.outcome) break;
     if (action.emergency && action.helper && !neighborsAt(s).some(n => n.id === action.helper) && i + 1 < action.minutes) {
       interrupted = true;
@@ -137,8 +156,10 @@ function apply(s, id) {
   else if (interrupted && action.emergency && action.helper)
     message = '도움이 끊겼다. 응급 안정화 진행 ' + Math.floor((s.injury.progress ?? 0) / 1.2) + '%. 처치품은 쓰지 않았다.';
   else if (interrupted || s.t - start < action.minutes || (id.startsWith('barter:') && s.t === DEADLINE)) message = action.label + ' 도중 멈췄다.';
+  else if (action.joint && s.job.elapsed<3) message='가방 끈이 팽팽하다. '+(3-s.job.elapsed)+'분 남았다.';
   else if (action.npc && !neighborsAt(s).some(n => n.id === action.npc)) message = '상대가 먼저 자리를 떴다.';
   else message = action.finish?.() ?? action.label;
+  if(s.job && (s.job.elapsed===3 || s.outcome))s.job=null;
   reconcile(s,previous);
   s.morale = Math.min(100, Math.max(0, s.morale));
   for (const n of s.npcs) n.trust = Math.max(-5, Math.min(5, n.trust));
@@ -176,6 +197,8 @@ function view(s) {
     power: s.power, lit: s.lit, worn: s.worn, parka: s.parka, warehouseTip: s.warehouseTip,
     installed: s.installed, searched: s.searched.includes(s.loc), cache: s.caches[s.loc],
     depot: s.inside ? s.depots[s.loc] : null, event: s.transit ? null : s.pending[0], reports: s.reports, log: s.log,
+    job:s.job && {elapsed:s.job.elapsed,reserved:s.job.reserved,response:s.job.response},
+    commitments:s.commitments.map(({npc,at,due,status})=>({npc,at,due,status:status==='void'?(s.deaths.some(d=>d.npc===npc&&d.witnessed)?'closed':s.t>due?'broken':'open'):status})),
     people: nearby.map(n => ({ id: n.id, name: n.met || n.id.startsWith('N') ? n.name : '낯선 이웃',
       trust: n.met ? n.trust : null, hungry: n.met && n.hunger > 0 })),
     actions: options(s).map(({ finish, ...action }) => action),
@@ -194,7 +217,7 @@ function checksum({version,legacy,priorTurns,start,journal,t,outcome}) {
 
 function save(s) {
   // Pre-spoilage runs retain their browser-3 compatibility envelope.
-  const data = { version: s.legacy ? PREVIOUS : VERSION, legacy:s.legacy, start:s.start,
+  const data = { version: s.legacy ? PREVIOUS : s.classic ? CLASSIC : VERSION, legacy:s.legacy, start:s.start,
     journal:s.journal, priorTurns:s.priorTurns, t:s.t, outcome:s.outcome };
   return JSON.stringify({ ...data, checksum:checksum(data) });
 }
@@ -204,21 +227,22 @@ function restore(raw) {
   const data = JSON.parse(raw);
   const old = ['WAR-KR-01/browser-1','WAR-KR-01/browser-2'].includes(data?.version);
   const fields = ['version','legacy','priorTurns','start','journal','t','outcome','revision','checksum'];
-  check((old || data?.version === PREVIOUS || data?.version === VERSION) &&
+  check((old || [PREVIOUS,CLASSIC,VERSION].includes(data?.version)) &&
     Object.keys(data).every(k => fields.includes(k)) &&
     (data.revision === undefined || (typeof data.revision === 'string' && /^[a-f0-9-]{36}$/i.test(data.revision))) &&
     (old ? data.legacy === undefined : typeof data.legacy === 'boolean') &&
-    (data.version !== VERSION || data.legacy === false) &&
+    (![VERSION,CLASSIC].includes(data.version) || data.legacy === false) &&
     data.start && Object.getPrototypeOf(data.start) === Object.prototype && Object.keys(data.start).length === 5 &&
     ['name', 'seed', 'season', 'reserve', 'prep'].every(k => Object.hasOwn(data.start, k)) &&
     integer(data.t,0,DEADLINE) && Array.isArray(data.journal) && data.journal.length <= data.t + 128 &&
     [null,'DEAD','ABANDONED','SURVIVED','SURVIVED_IN_TRANSIT'].includes(data.outcome),
     '지원하지 않는 저장 형식입니다.');
-  if (data.version === VERSION || data.checksum !== undefined)
+  if ([VERSION,CLASSIC].includes(data.version) || data.checksum !== undefined)
     check(integer(data.priorTurns,0,data.journal.length) && data.checksum === checksum(data), '저장 무결성 오류');
   else check(data.priorTurns === undefined, '이전 기록 형식 오류');
   const s = prepare(data.start);
   s.legacy = old || data.legacy;
+  s.classic = data.version !== VERSION;
   // Preserve the old rules only for already completed turns, including on subsequent exports.
   s.priorTurns = data.priorTurns ?? data.journal.length;
   for (const id of data.journal) {

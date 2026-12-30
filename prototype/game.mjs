@@ -340,7 +340,8 @@ function inventory() {
 }
 
 function people() {
-  let html = '';
+  let html = v.commitments.map(p=>hint((peopleArtwork[p.npc]?.alt??p.npc)+' · 물 한 병 · '+
+    ({kept:'지킴',broken:'지키지 못함',closed:'종료',open:'남은 시간 '+duration(Math.max(0,p.due-v.t))})[p.status])).join('');
   if (v.location === 'C') html += heading('물물교환 · 09–18시') + (group('trade').length ?
     buttons(group('trade')) + hint('제안 후 30분 안에 이행하세요. 매시 정각부터 3분 간격으로 교환할 수 있습니다.') :
     hint('상점 안에서 김현우와 교환합니다. 밀봉된 생수나 여행 가방, 등산 배낭, 지퍼 파우치를 가져오세요.'));
@@ -361,7 +362,7 @@ function panel() {
     const vehicle = vehicleArtwork[incidentVehicles[id]];
     const symbol = id === 'HLT.illness_context' ? 'illness' : id.startsWith('CON.') ? 'unknown' : null;
     return '<div class="incident">' + heading(glyph(symbol) + title) + (vehicle ? illustration(vehicle) : '') +
-      '<p>' + body + '</p>' + buttons(group('event')) + '</div>';
+      '<p>' + body + '</p>' + (v.job?hint('남은 시간 '+(3-v.job.elapsed)+'분 · 건조식 '+v.job.reserved+'팩을 따로 두었다.'): '') + buttons(group('event')) + '</div>';
   }
   if (tab === 'stock') return supplies();
   if (tab === 'bag') return inventory();

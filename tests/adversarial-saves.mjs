@@ -32,7 +32,12 @@ test('portable checksum, same-duration edits, broken schema, versions, bounds an
   }
   const {checksum,priorTurns,...unsigned}=data;
   const prior={...unsigned,version:'WAR-KR-01/browser-3'};
-  assert.deepEqual(campaign.restore(JSON.stringify(prior)),{...trace,priorTurns:trace.journal.length});
+  const migrated=campaign.restore(JSON.stringify(prior));
+  assert.equal(migrated.classic,true);
+  assert.equal(migrated.priorTurns,trace.journal.length);
+  assert.deepEqual(migrated.bag,trace.bag);
+  assert.equal(migrated.loc,trace.loc);
+  assert.deepEqual(campaign.restore(campaign.save(migrated)),migrated);
   const oldDusk={...prior,start:start().start,journal:['wait:15','wait:15','wait:15',...Array(11).fill('wait:1'),'search'],t:61};
   const oldSearch=campaign.restore(JSON.stringify(oldDusk));
   assert.ok(oldSearch.car.found);

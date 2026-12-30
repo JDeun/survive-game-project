@@ -39,16 +39,17 @@ export function population() {
     stores[home].water--;
     stores[home].food--;
     return {
-      id, name, home, morning, afternoon, line, bag, trust: 0, met: false,
+      id, name, home, morning, afternoon, line:line??null, bag, trust: 0, met: false,
       loc: ['N03', 'N04', 'N05'].includes(id) ? morning : home,
+      deadAt:null, consent:{}, observation:null, proposal:null, received:[],
       hunger: 0, talked: 0, aided: 0, busyUntil: 0, shift: i % 4,
     };
   });
-  return { npcs, stores };
+  return { npcs, stores, deaths:[], commitments:[], npcClaims:{water:0,food:0}, hasProposals:false, nextSeq:1, job:null };
 }
 
 export function neighborsAt(s) {
-  return s.npcs.filter(n => n.loc === s.loc && n.busyUntil <= s.t);
+  return s.npcs.filter(n => n.deadAt == null && n.loc === s.loc && n.busyUntil <= s.t);
 }
 
 export function canTrade(s) {
@@ -60,7 +61,7 @@ export function canTrade(s) {
 export function runShift(s) {
   const time = clock(s.t);
   for (const n of s.npcs) {
-    if (n.busyUntil > s.t) continue;
+    if (n.deadAt != null || n.busyUntil > s.t) continue;
     if (n.id === 'N03' && n.hauling) {
       n.hauling = false;
       n.loc = 'C';
@@ -79,6 +80,7 @@ export function runShift(s) {
         }
         n.hunger = Math.max(0, n.hunger + (missed ? 1 : -1));
         if (missed && n.hunger === 2) n.trust--;
+        if (!s.classic && n.hunger >= 8) { death(s,n); continue; }
       }
       if (n.hunger && time === 600) n.loc = 'G';
       if (time === 900 && n.id.startsWith('B') && random(s, 4) === 0) n.loc = 'R';
@@ -115,7 +117,85 @@ export function greet(s, n) {
     n.trust++;
     s.morale = Math.min(100, s.morale + 4);
   }
+  if(!s.classic) for(const item of ['water','food']) n.consent[item]=!n.hunger || n.bag[item]>1;
   n.met = true;
   n.talked = day(s.t);
   return n.name + '  “' + reply + '”';
+}
+
+// The campaign adds N09 after the fixed authoring order.
+export const actorUniverse = ['P', ...residents.map(([id]) => id)];
+
+export function settleCommitment(s, n, status) {
+  const entry = s.commitments.find(p => p.npc === n.id && p.status === 'open');
+  if (!entry) return;
+  entry.status = status;
+  entry.closed = s.t;
+  if (status === 'broken') n.trust--;
+}
+
+export function expireCommitments(s) {
+  for (const entry of s.commitments) {
+    if (entry.status !== 'open' || entry.due >= s.t) continue;
+    settleCommitment(s, s.npcs.find(n => n.id === entry.npc), 'broken');
+  }
+}
+
+function death(s, n) {
+  n.deadAt = s.t;
+  n.proposal = null;
+  n.consent = {};
+  if (s.companion === n.id) s.companion = null;
+  if (n.id === 'N03') s.agreement = null;
+  const witnessed = n.loc === s.loc && !s.transit && n.busyUntil <= s.t;
+  s.deaths.push({ npc:n.id, at:s.t, loc:n.loc, cause:'결식', witnessed });
+  settleCommitment(s, n, 'void');
+  if (witnessed) s.log.unshift({at:s.t,text:(n.met?n.name:'한 이웃')+'의 숨이 멎었다. 곁에 놓인 그릇은 비어 있었다.'});
+}
+
+// P6 uses personal evidence only. Seeing the queue, consenting to share and
+// seeking a ration are separate decisions. Rejections wait for new evidence.
+export function propose(n, at) {
+  const seen=n.observation;
+  if (n.deadAt != null || !n.hunger || n.busyUntil>at || n.proposal ||
+      !seen || seen.at!==at || seen.at===n.lastAttempt || n.loc!==seen.loc || !seen.open) return;
+  const item=['food','water'].find(k=>!n.bag[k] && seen[k]>0);
+  if (item) n.proposal={actor:n.id, id:'claim_service:'+item+':1', loc:n.loc, at, expires:at+1};
+}
+
+export function observeDepot(s, open) {
+  for (const n of s.npcs) {
+    if(n.deadAt != null || n.busyUntil>s.t || !s.depots[n.loc]) continue;
+    const available=open(n.loc,'food');
+    n.observation={at:s.t,loc:n.loc,open:available,food:available?s.depots[n.loc].food:0,
+      water:open(n.loc,'water')?s.depots[n.loc].water:0};
+    // One household rota per week, one designated collection day per resident.
+    if ((day(s.t)-1)%7===actorUniverse.indexOf(n.id)%7) propose(n,s.t);
+    if(n.proposal) s.hasProposals=true;
+  }
+}
+
+// P0. Validate the frozen batch against current authority, never a UI-supplied
+// cost or an NPC's prior estimate. Earlier jobs keep their sequence.
+export function admit(s, player, open) {
+  let playerSeq;
+  if(player) playerSeq=s.nextSeq++;
+  if(!s.hasProposals) return playerSeq;
+  s.hasProposals=false;
+  const pending=s.npcs.filter(n=>n.proposal).sort((a,b)=>actorUniverse.indexOf(a.id)-actorUniverse.indexOf(b.id));
+  for(const n of pending) {
+    const p=n.proposal, item=p.id.split(':')[1];
+    n.proposal=null;
+    n.lastAttempt=p.at;
+    const eligible=p.actor===n.id && p.id==='claim_service:'+item+':1' && ['water','food'].includes(item) &&
+      n.deadAt==null && n.loc===p.loc && n.busyUntil<=s.t && n.hunger && !n.bag[item] &&
+      p.at===s.t && p.expires>s.t && n.observation?.at===p.at && n.observation[item]>0 &&
+      open(n.loc,item) && s.depots[n.loc]?.[item]>0;
+    n.lastReceipt={...p,accepted_seq:eligible?s.nextSeq++:null,status:eligible?'accepted':'rejected'};
+    if(!eligible)continue;
+    s.depots[n.loc][item]--;
+    n.bag[item]++;
+    s.npcClaims[item]++;
+  }
+  return playerSeq;
 }
