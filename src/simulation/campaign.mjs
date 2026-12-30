@@ -3,7 +3,7 @@ import {beginLedger,moveLot,transfer} from './resources.mjs';
 import {radioState,radioMinute} from './radio.mjs';
 import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
-import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, reserves, seasons, weight } from './district.mjs';
+import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, profiles, reserves, seasons, weight } from './district.mjs';
 import { slots } from './slots.mjs';
 import { activeEffects, activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
 import { neighborsAt, population, runShift, admit, observeDepot, expireCommitments } from './neighbors.mjs';
@@ -17,17 +17,18 @@ const termination = createTerminationPolicy({ horizon: DEADLINE });
 const check = (valid, message) => { if (!valid) throw Error(message); };
 const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
 
-const selectedProfiles=['reference.HP','reserve.low','reserve.medium','reserve.long'];
-function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14, prep = defaultPrep } = {}) {
+function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14, prep } = {},{unlocked=false}={}) {
   check(typeof name === 'string' && name.trim() && [...name].length <= 16 && !/[\p{C}]/u.test(name), '이름을 1~16자로 입력하세요.');
   check(integer(seed, 0, 4294967295), '회차 번호는 0~4294967295 사이의 정수입니다.');
-  const selected=selectedProfiles.includes(reserve);
+  const selected=typeof reserve==='string'&&Object.hasOwn(profiles,reserve);
+  if(prep===undefined)prep=selected?{full500:0,empty750:0}:defaultPrep;
   check(typeof season === 'string' && Object.hasOwn(seasons, season) && (selected||[3, 14, 64].includes(reserve)), '시작 조건을 확인하세요.');
   check(prep && Object.getPrototypeOf(prep) === Object.prototype &&
+    (selected?Object.keys(prep).length===2&&integer(prep.full500,0,2)&&integer(prep.empty750,0,unlocked?1:0)&&price(prep)<=4:
     Object.entries(prep).every(([k, n]) => Object.hasOwn(defaultPrep, k) && integer(n, 0, 20)) &&
-    price(prep) <= 100, '준비 물품이나 예산을 확인하세요.');
+    price(prep) <= 100), '준비 물품이나 예산을 확인하세요.');
   const bag = Object.fromEntries(Object.keys(items).map(k => [k, 0]));
-  Object.assign(bag, { light: 1, coat: 1, radio: 1, flask: 1, daypack: 1 }, prep);
+  Object.assign(bag, { light: 1, coat: 1, radio: 1, flask: 1, daypack: 1 }, selected?{water:1+prep.full500,food:1}:prep);
   const caches = Object.fromEntries(Object.keys(places).map(k => [k, {}]));
   Object.assign(caches.HP, reserves[selected?3:reserve]);
   const s = {
@@ -58,6 +59,10 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
   })) s.finds[place][item] = 1;
   if(selected){
     Object.assign(s,firstRegion(seed,season));
+    const [,large,medium,water,food,can,pouch,retort,snack]=profiles[reserve];
+    s.caches.HP={water:water-1,food:food-1};
+    Object.assign(s.region,{bottle:0,pantry:{large:large*2000,medium:medium*1000,can,pouch,retort,snack}});
+    s.log[0].text='집에 남은 생수는 '+(s.caches.HP.water*500+large*2000+medium*1000)+' mL다. 한 병과 건조식 한 팩을 챙겼다.';
     while(s.calendar[s.cursor]?.at===0)activate(s,s.calendar[s.cursor++]);
   }
   return s;
@@ -232,6 +237,7 @@ function view(s) {
     weather: weather ? catalogue[weather][0] : '흐림', body: s.body, morale: s.morale, injury: s.injury,
     hunger: 6000 - s.body.N, thirst: 6000 - s.body.W, fatigue: 6000 - s.body.S,
     notices: activeEffects(s),
+    bottle750:s.region&&s.start.prep.empty750?s.region.bottle:null,
     bag: s.bag, weightG: weight(s), flask: s.flask, foldedWater: s.foldedWater,
     lots:Object.fromEntries(Object.entries(s.lots).filter(([k])=>!s.legacy && (s.bag[k] || s.caches[s.loc][k]))),
     packed:s.packed, batteries:s.batteries.filter(b=>b.device!=='hall'||(s.loc==='G'&&s.inside)), car:s.car.found && s.car.loc===s.loc ? s.car : null,
@@ -286,7 +292,7 @@ function restore(raw) {
   if ([VERSION,CLASSIC].includes(data.version) || data.checksum !== undefined)
     check(integer(data.priorTurns,0,data.journal.length) && data.checksum === checksum(data), '저장 무결성 오류');
   else check(data.priorTurns === undefined, '이전 기록 형식 오류');
-  const s = prepare(data.start);
+  const s = prepare(data.start,{unlocked:true});
   s.legacy = old || data.legacy;
   s.classic = data.version !== VERSION;
   if(s.classic){s.calendar=schedule(s.start.seed,s.start.season,true);s.draws=[];}

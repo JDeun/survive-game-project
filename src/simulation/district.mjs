@@ -57,9 +57,9 @@ export const items = {
   'refrigerated-food': { name: '냉장 식품', g: 300, nutrition: 18 },
 };
 export const capacity = 10000;
-export const weight = s => s.flask + s.foldedWater + Object.entries(s.bag).reduce((m, [k, n]) => m + items[k].g * n, 0);
+export const weight = s => (s.region?(s.start.prep.empty750*100+s.region.bottle-30*s.bag.water):0) + s.flask + s.foldedWater + Object.entries(s.bag).reduce((m, [k, n]) => m + items[k].g * n, 0);
 export const defaultPrep = { water: 2, food: 2, aid: 2, cell: 2, blanket: 1 };
-export const price = prep => Object.entries(prep).reduce((p, [k, n]) => p + items[k].p * n, 0);
+export const price = prep => Object.hasOwn(prep,'full500')?2*(prep.full500+prep.empty750):Object.entries(prep).reduce((p, [k, n]) => p + items[k].p * n, 0);
 
 export function random(state, limit) {
   state.rng = (Math.imul(state.rng, 1664525) + 1013904223) >>> 0;
@@ -67,3 +67,10 @@ export function random(state, limit) {
 }
 
 export const bagLimits = { 'duffle-bag': 6, 'hiking-backpack': 8, pouch: 2 };
+
+export const profiles={
+  'reference.HP':['기준 집',0,0,12,6,0,0,0,0],
+  'reserve.low':['소량',1,2,4,4,2,1,1,1],
+  'reserve.medium':['중간',10,5,6,20,8,4,3,2],
+  'reserve.long':['장기',50,20,16,96,32,16,12,8],
+};

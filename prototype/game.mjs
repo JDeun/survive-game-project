@@ -6,7 +6,7 @@ import { artwork, peopleArtwork, portraitArtwork, scaledPortraits, itemArtwork, 
 import { ambience, cue, music, silence, sound, volume, toggleSound } from './audio.mjs';
 
 
-import { bagLimits, capacity, clock, DAY, defaultPrep, items, places, price, reserves, seasons } from '../src/simulation/district.mjs';
+import { bagLimits, capacity, clock, DAY, defaultPrep, items, places, price, profiles, reserves, seasons } from '../src/simulation/district.mjs';
 
 const root = document.querySelector('#game');
 const notice = document.querySelector('#notice');
@@ -196,19 +196,24 @@ function preparation() {
         <p class="hint">시작 조건과 회차 번호가 같으면 같은 세계에서 시작합니다.</p>
         <fieldset><legend>계절</legend><div class="switches">${Object.entries(seasons).map(([k, name]) =>
           `<label><input type="radio" name="season" value="${k}" ${k === 'autumn' ? 'checked' : ''}><span>${name}</span></label>`).join('')}</div></fieldset>
-        <fieldset><legend>집에 남은 비축분</legend><div class="switches">${Object.keys(reserves).map(k =>
+        <label>준비 방식<select name="profile"><option value="">자유 준비 · 기존 규칙</option>${Object.entries(profiles).map(([id,[title]])=>'<option value="'+id+'">첫 지역 · '+title+'</option>').join('')}</select></label>
+        <fieldset id="free-reserve"><legend>집에 남은 비축분</legend><div class="switches">${Object.keys(reserves).map(k =>
           `<label><input type="radio" name="reserve" value="${k}" ${k === '14' ? 'checked' : ''}><span>${k}일분</span></label>`).join('')}</div></fieldset>
         <p class="hint" id="reserve"></p>
         <p>배낭에는 겉옷, 손전등, 라디오, 빈 물통이 있습니다. 집에 둔 물건은 출발 뒤에 챙길 수 있습니다.</p>
       </div>
       <div>
-        <h2>준비 물품 <output id="price"></output></h2>
+        <div id="first-cart" hidden><label>추가 구매 · 예산 4P<select name="cart">
+          <option value="00">구매 안 함</option><option value="10">생수 500 mL 한 병 · 2P</option><option value="20">생수 500 mL 두 병 · 4P</option>
+          ${slots.unlocked?'<option value="01">빈 용기 750 mL · 2P</option><option value="11">생수 한 병과 빈 용기 · 4P</option>':''}
+        </select></label><p>집에서 생수 한 병과 건조식 한 팩을 먼저 챙깁니다. 이 칸에서 생존한 뒤에는 빈 용기도 살 수 있습니다.</p></div>
+        <div id="free-cart"><h2>준비 물품 <output id="price"></output></h2>
         ${Object.keys(defaultPrep).map(k => `<div class="line">
           ${itemLabel(k, ' · ' + items[k].p + 'P', items[k].note)}
           <div class="stepper">${btn('less:' + k, '−<span class="sr">' + items[k].name + ' 빼기</span>')}
             <output id="qty-${k}"></output>${btn('more:' + k, '+<span class="sr">' + items[k].name + ' 추가</span>')}</div>
           </div>`).join('')}
-        <p class="hint">준비 포인트는 시작 후에 쓸 수 없습니다.</p>
+        <p class="hint">준비 포인트는 시작 후에 쓸 수 없습니다.</p></div>
         <button class="primary" type="submit">이대로 시작${icon('arrow')}</button>
       </div>
     </div></form>
@@ -216,6 +221,14 @@ function preparation() {
 }
 
 function updatePrep() {
+  const profile=document.querySelector('[name=profile]').value;
+  document.querySelector('#first-cart').hidden=!profile;
+  document.querySelector('#free-cart').hidden=document.querySelector('#free-reserve').hidden=!!profile;
+  if(profile){
+    const [,large,medium,water,food,can,pouch,retort,snack]=profiles[profile];
+    document.querySelector('#reserve').textContent='생수 '+(large*2+medium+water/2)+' L · 건조식 '+food+'팩 · 그 밖의 식품 '+(can+pouch+retort+snack)+'개';
+    return;
+  }
   const cost = price(prep);
   document.querySelector('#price').textContent = cost + ' / 100 P';
   const { water, food } = reserves[document.querySelector('[name=reserve]:checked').value];
@@ -297,7 +310,7 @@ function supplies() {
   const stock = group('stock');
   const claimed = stock.filter(a => a.id.startsWith('claim_service'));
   const care=v.stockCare;
-  return heading('이곳에 둔 물건') + (care && (care.lost || v.cache.food>40) ? hint((care.classic?'40팩을 넘는 비축분은 7일마다 ¼을 잃습니다. 방습 점검으로 막을 수 있습니다.':'40팩을 넘으면 매주 습기로 ⅙을 잃을 수 있습니다. 점검하면 손실 확률이 55%에서 25%로 낮아집니다.')+' 누적 손실 '+care.lost+'팩'+(care.until>v.t?' · 점검 효과 '+duration(care.until-v.t):'')):'') + quality() + hint(stockList(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
+  return (v.bottle750!=null?hint('추가 물통 '+v.bottle750+' / 750 mL'):'')+heading('이곳에 둔 물건') + (care && (care.lost || v.cache.food>40) ? hint((care.classic?'40팩을 넘는 비축분은 7일마다 ¼을 잃습니다. 방습 점검으로 막을 수 있습니다.':'40팩을 넘으면 매주 습기로 ⅙을 잃을 수 있습니다. 점검하면 손실 확률이 55%에서 25%로 낮아집니다.')+' 누적 손실 '+care.lost+'팩'+(care.until>v.t?' · 점검 효과 '+duration(care.until-v.t):'')):'') + quality() + hint(stockList(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
     buttons(stock.filter(a => !claimed.includes(a))) +
     (['G', 'R'].includes(v.location) ? heading('배급' + (v.location === 'G' ? ' · 의원' : '')) +
       hint(v.location === 'G' ? '배급과 진료 09–17시' : '배급 09–19시') +
@@ -504,7 +517,7 @@ async function exclusive(fn){
   try {await fn();}catch(error){cue('reject');notify(error.message);}finally{busy=false;root.removeAttribute('aria-busy');}
 }
 root.addEventListener('change',e=>{
-  if(e.target.name==='reserve')updatePrep();
+  if(['profile','reserve'].includes(e.target.name))updatePrep();
   if(e.target.id!=='file')return;
   const file=e.target.files[0];
   e.target.value='';
@@ -533,7 +546,9 @@ root.addEventListener('submit', e=>{
       return;
     }
     if((slots.hasSave||slots.unsaved)&&!confirm('이전 회차와 그 기록을 새 회차로 교체할까요?'))return;
-    const start={...data,seed:Number(data.seed),reserve:Number(data.reserve),prep};
+    const {cart,profile,...fields}=data;
+    const start={...fields,seed:Number(data.seed),reserve:profile||Number(data.reserve),
+      prep:profile?{full500:Number(cart[0]),empty750:Number(cart[1])}:prep};
     const result=await run('start',{start});
     tab='body';cue('accept');show(result,true);
   });

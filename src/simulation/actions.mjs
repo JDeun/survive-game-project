@@ -191,6 +191,27 @@ function respond(s, add) {
 
 function inventory(s, add) {
   const b = s.bag;
+  if(s.region){
+    const p=s.region.pantry;
+    if(s.start.prep.empty750){
+      if(b.water&&s.region.bottle<=250)add('bag','pour:750','750 mL 용기에 생수 500 mL 옮기기',5,'work',()=>{
+        b.water--;s.region.bottle+=500;
+      });
+      if(s.region.bottle)add('body','drink:750','750 mL 용기에서 250 mL 마시기',3,'wait',()=>{
+        s.region.bottle-=250;s.body.W=clamp(s.body.W+900);s.stats.drunk+=0.5;
+      });
+    }
+    if(s.loc==='HP'&&s.inside){
+      for(const [key,label] of [['large','2 L'],['medium','1 L']])if(p[key])
+        add('stock','drink:'+key,label+' 병에서 500 mL 마시기 · 남은 양 '+p[key]+' mL',5,'work',()=>{
+          p[key]-=500;s.body.W=clamp(s.body.W+1800);s.stats.drunk++;
+        });
+      for(const [key,label,kcal] of [['can','통조림',500],['pouch','파우치식',500],['retort','레토르트',450],['snack','간식',350]])
+        if(p[key])add('stock','eat:'+key,label+' 먹기 · '+p[key]+'개 남음',4,'work',()=>{
+          p[key]--;s.body.N=clamp(s.body.N+Math.round(1.68*kcal));s.stats.eaten++;
+        });
+    }
+  }
   if (b.water) add('body', 'drink', '물 마시기', 5, 'work', () => { drink(s); });
   if (b.food) add('body', 'eat', '건조식 먹기', 4, 'work', () => { eat(s); });
   for (const [k, item] of Object.entries(items)) {

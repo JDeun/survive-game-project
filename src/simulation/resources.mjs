@@ -10,6 +10,14 @@ function inventory(s){
   function stock(owner,bag){
     for(const item in bag)if(units[item])set(owner,item,bag[item]*units[item]);
   }
+  if(s.region){
+    const p=s.region.pantry;
+    set('bottle750','water',s.region.bottle);
+    for(const k of ['large','medium'])set('HP.'+k,'water',p[k]);
+    for(const [key,kcal] of Object.entries({can:500,pouch:500,retort:450,snack:350}))
+      set('HP.'+key,'food',p[key]*kcal);
+    for(const [id,plan] of Object.entries(s.region.plans))stock('aid.'+id,plan);
+  }
   stock('P',s.bag);
   for(const name of ['shop','warehouse','community'])stock(name,s[name]);
   for(const name of ['stores','finds','caches','depots'])for(const key in s[name])stock(name+'.'+key,s[name][key]);
@@ -32,7 +40,11 @@ export function beginLedger(s){
   if(s.ledger)return;
   s.ledger={};
   for(const [item,owners] of Object.entries(inventory(s)))
-    for(const [owner,n] of Object.entries(owners))issue(s,item,owner,n);
+    for(const [owner,n] of Object.entries(owners)){
+      if(s.region&&item==='water'&&owner==='P'){
+        for(let i=0;i<n/500;i++){issue(s,item,owner,500);s.ledger.water.at(-1).origin=i?'PREP.W'+i:'HP.water.1';}
+      }else issue(s,item,owner,n);
+    }
 }
 
 export function moveLot(s,item,from,to,count,reason){
@@ -68,7 +80,7 @@ export function transfer(s,reason,fn) {
         gain-=n;d.left-=n;
       }
       if(gain){
-        if(reason==='REC.aid_distribution')issue(s,item,key,gain);
+        if(reason==='REC.aid_distribution'||reason==='REC.aid_plan'&&key.startsWith('aid.'))issue(s,item,key,gain);
         else s.ledger.error='미승인 공급';
       }
     }

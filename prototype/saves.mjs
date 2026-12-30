@@ -18,6 +18,7 @@ export async function select(slot){
     try{
       base=localStorage.getItem(key());
       slots.hasSave=base!==null;
+      slots.unlocked=!!base&&JSON.parse(base).outcome?.startsWith('SURVIVED');
       slots.backup=!!localStorage.getItem(key()+':backup');
       slots.blocked=false;
     } catch {slots.blocked=true;}
@@ -46,7 +47,7 @@ export async function run(op,fields={}){
     if(!slots.unsaved)state=campaign.restore(base);
     return {view:campaign.view(state)};
   }
-  const next=op==='start'?campaign.prepare(fields.start):op==='import'?campaign.restore(fields.raw):
+  const next=op==='start'?campaign.prepare(fields.start,{unlocked:!!base&&!!campaign.restore(base).outcome?.startsWith('SURVIVED')}):op==='import'?campaign.restore(fields.raw):
     campaign.dispatch(state,fields.id).state;
   try {await write(campaign.save(next));}
   catch(error){
