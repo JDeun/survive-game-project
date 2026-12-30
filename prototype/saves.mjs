@@ -5,6 +5,7 @@ export const desktop=!!window.til;
 export const slots={slot:1,revision:0,hasSave:false,backup:false,blocked:false,unsaved:false,available:false};
 let state,base;
 const key=()=> 'survive:WAR-KR-01:v1'+(slots.slot===1?'':':'+slots.slot);
+const earned=()=>localStorage.getItem(key()+':first-success')==='1';
 const request=(op,fields={})=>window.til.request({op,slot:slots.slot,revision:slots.revision,...fields});
 export async function select(slot){
   if(![1,2,3].includes(slot))throw Error('저장 칸 오류');
@@ -18,13 +19,13 @@ export async function select(slot){
     try{
       base=localStorage.getItem(key());
       slots.hasSave=base!==null;
-      slots.unlocked=!!base&&JSON.parse(base).outcome?.startsWith('SURVIVED');
+      slots.unlocked=earned()||!!base&&JSON.parse(base).outcome?.startsWith('SURVIVED');
       slots.backup=!!localStorage.getItem(key()+':backup');
       slots.blocked=false;
     } catch {slots.blocked=true;}
   }
 }
-async function write(raw){
+async function write(raw,success=false){
   const name=key();
   if(!navigator.locks) throw Error('저장 잠금을 지원하지 않습니다. 기록을 내보내세요.');
   await navigator.locks.request(name,()=>{
@@ -32,6 +33,7 @@ async function write(raw){
     const next=JSON.stringify({...JSON.parse(raw),revision:crypto.randomUUID()});
     localStorage.setItem(name,next);
     base=next;
+    if(success||slots.unlocked)localStorage.setItem(name+':first-success','1');
   });
   slots.unsaved=false;
   slots.hasSave=true;
@@ -47,9 +49,9 @@ export async function run(op,fields={}){
     if(!slots.unsaved)state=campaign.restore(base);
     return {view:campaign.view(state)};
   }
-  const next=op==='start'?campaign.prepare(fields.start,{unlocked:!!base&&!!campaign.restore(base).outcome?.startsWith('SURVIVED')}):op==='import'?campaign.restore(fields.raw):
+  const next=op==='start'?campaign.prepare(fields.start,{unlocked:earned()||!!base&&!!campaign.restore(base).outcome?.startsWith('SURVIVED')}):op==='import'?campaign.restore(fields.raw):
     campaign.dispatch(state,fields.id).state;
-  try {await write(campaign.save(next));}
+  try {await write(campaign.save(next),op==='act'&&next.outcome?.startsWith('SURVIVED'));}
   catch(error){
     if(op==='import')throw error;
     slots.unsaved=true;

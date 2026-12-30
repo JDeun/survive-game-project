@@ -157,7 +157,7 @@ export function storage(path,{checkpoint=()=>{}}={}) {
       if(read(slot).revision!==expected) throw Error('저장본이 바뀌었습니다. 다시 여세요.');
       db.prepare('INSERT OR REPLACE INTO saves(slot,revision,payload,checksum) VALUES(?,?,?,?)')
         .run(slot,revision,payload,proof);
-      log.stage({kind:'save',slot,revision,proof,request,terminal:!!state.outcome});
+      log.stage({kind:'save',slot,revision,proof,request,terminal:!!state.outcome,...(request?.op==='act'&&state.outcome?.startsWith('SURVIVED')?{survival:true}:{})});
       checkpoint('before-commit');db.exec('COMMIT');
     }catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e;}
     try{checkpoint('after-commit');barrier();}catch(e){block(e);throw e;}
@@ -170,6 +170,12 @@ export function storage(path,{checkpoint=()=>{}}={}) {
     return temp;
   }
   return {
+    unlocked(slot){
+      validateSlot(slot);
+      const recent=records().findLast(row=>row.slot===slot&&(row.kind==='retire'||row.survival));
+      if(recent)return recent.survival===true;
+      return !!read(slot).state?.outcome?.startsWith('SURVIVED');
+    },
     read,write,settings,close:()=>db?.close(),
     receipt(requestId){
       if(!db)throw Error('복구 보류');

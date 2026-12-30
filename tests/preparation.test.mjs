@@ -68,3 +68,27 @@ test('G15 purchase guards, complete matrix and trace export',()=>{
   if(process.env.TIL_RECORD)writeFileSync('docs/evidence/preparation-80.json',JSON.stringify({
     fields:['minute','action','location','carriedWater','carriedFood','GWater','GFood','npcFoodClaims'],evidence})+'\n');
 });
+
+test('G15 a durable first-success grants later attempts and is revoked by profile deletion',async()=>{
+  const {storage}=await import('../desktop/storage.mjs');
+  const {createAuthority}=await import('../desktop/authority.mjs');
+  const {mkdtempSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const path=join(mkdtempSync(join(tmpdir(),'til-preparation-')),'store.sqlite');
+  const db=storage(path),s=campaign.prepare({reserve:'reference.HP'});
+  s.t=56*DAY-1;
+  db.write(1,0,s);db.close();
+  const run=createAuthority(path),base={slot:1};
+  const status=()=>run({...base,op:'status',revision:0});
+  assert.ok(!(await status()).unlocked);
+  await run({...base,op:'act',id:'wait:1',revision:1,requestId:'survive-preparation'});
+  assert.ok((await status()).unlocked);
+  const start={...s.start,prep:{full500:0,empty750:1}};
+  await run({...base,op:'start',start,revision:2,requestId:'container-one'});
+  assert.ok((await status()).unlocked);
+  await run({...base,op:'start',start,revision:3,requestId:'container-two'});
+  await run({...base,op:'delete',revision:4,requestId:'reset-profile'});
+  assert.ok(!(await status()).unlocked);
+  await assert.rejects(run({...base,op:'start',start,revision:0,requestId:'container-locked'}),/예산/);
+});

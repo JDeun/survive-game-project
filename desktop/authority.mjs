@@ -35,7 +35,7 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
       const {blocked,backup,failure}=store.status();
       const row=blocked?null:store.read(slot);
       if(blocked&&process.parentPort&&process.argv[3])console.log('LAB_BLOCKED '+JSON.stringify(failure?.split(',')[0].slice(0,65)));
-      return {...session(),blocked,backup,revision:row?.revision??0,hasSave:!!row?.state,unlocked:!!row?.state?.outcome?.startsWith('SURVIVED'),available:llmDialogue.available};
+      return {...session(),blocked,backup,revision:row?.revision??0,hasSave:!!row?.state,unlocked:!blocked&&store.unlocked(slot),available:llmDialogue.available};
     }
     if((strict||r.engineEpoch!==undefined) && r.engineEpoch!==engineEpoch)throw Error('이전 실행입니다.');
     if((strict||r.sessionEpoch!==undefined) && r.sessionEpoch!==sessionEpoch)throw Error('닫힌 화면입니다.');
@@ -82,7 +82,7 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
       return {...session(),view:campaign.view(row.state),revision};
     }
     let state;
-    try{state=op==='start'?campaign.prepare(r.start,{unlocked:!!row.state?.outcome?.startsWith('SURVIVED')}):op==='import'?campaign.restore(r.raw):campaign.dispatch(row.state,r.id).state;}
+    try{state=op==='start'?campaign.prepare(r.start,{unlocked:store.unlocked(slot)}):op==='import'?campaign.restore(r.raw):campaign.dispatch(row.state,r.id).state;}
     catch(e){return reject(e);}
     const view=campaign.view(state);
     if(request)request.revision=revision+1;
