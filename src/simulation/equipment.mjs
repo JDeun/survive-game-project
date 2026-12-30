@@ -63,7 +63,7 @@ export function storageActions(s,add) {
   }
   if(s.legacy) return;
   if(s.inside && s.loc==='HP' && s.caches.HP.food>40 && s.sortedUntil<=s.t)
-    add('stock','sort_stock','비축 상자 방습 점검 · 14일 보호',90,'work',()=>{
+    add('stock','sort_stock',s.classic?'비축 상자 방습 점검 · 14일 보호':'비축 상자 방습 점검 · 14일간 손실 위험 감소',90,'work',()=>{
       s.sortedUntil=s.t+14*DAY;
       return '상자를 바닥에서 띄우고 젖은 포장을 갈았다.';
     },{indoor:true});

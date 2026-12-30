@@ -227,6 +227,7 @@ test('G13 G14 partial reception, late listener, noise, actual correction only an
   s.calendar=[{id:'SVC.communication_interruption',target:'C',at:9,duration:2}];
   const heard=act(s,'radio:C');
   assert.equal(heard.power.radio,100);
+  assert.match(view(heard).event.heading,/C 채널/);assert.doesNotMatch(view(heard).event.body,/공식 채널/);
   assert.equal(heard.received[0].minute,5);
   assert.equal(heard.npcs[3].received[0].minute,8);
   assert.deepEqual(heard.received.filter(r=>r.status==='noise').map(r=>r.minute),[9,10]);
@@ -269,4 +270,33 @@ test('G06 full public run reconciles personal, household, warehouse and relief l
   assert.equal(s.outcome,'SURVIVED');
   assert.equal(s.ledger.water.filter(l=>l.origin==='depots.G').length,5);
   for(const row of Object.values(auditResources(s)))assert.equal(row.issued,row.spent+row.remaining+row.lost);
+});
+
+test('G15 a ration visible at admission cannot be claimed twice when an NPC takes it before handover',()=>{
+  const s=at('G',959);
+  const n=s.npcs[6];
+  n.morning='G';n.hunger=1;n.bag.food=0;
+  s.depots.G.food=1;
+  const before=act(s,'wait:1');
+  assert.ok(has(before,'claim_service:food:1'));
+  const next=act(before,'claim_service:food:1');
+  assert.equal(next.t,961);
+  assert.equal(next.npcClaims.food,1);
+  assert.equal(next.depots.G.food,0);
+  assert.equal(next.bag.food,before.bag.food);
+  assert.equal(next.stats.claimed,0);
+  assert.equal(total(next,'food'),total(before,'food'));
+  auditResources(next);
+});
+
+test('damp checks reduce ordinary losses, severe damp can still reach the raised boxes',()=>{
+  for(const [seed,expected] of [[1,0],[2654435761,21]]){
+    const initial=start({reserve:64,seed});initial.calendar=[];
+    const checked=act(initial,'sort_stock');
+    for(const state of [initial,checked])state.t=7*1440-1;
+    assert.equal(act(initial,'wait:1').spoilage,21);
+    const result=act(checked,'wait:1');
+    assert.equal(result.spoilage,expected);
+    auditResources(result);
+  }
 });

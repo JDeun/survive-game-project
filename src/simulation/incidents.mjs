@@ -176,8 +176,9 @@ export function activate(s, event) {
     s.installed = false;
     if (s.injury && s.journal.length >= s.priorTurns) { s.injury.stable = false; s.injury.warmed = false; }
   }
-  const heading = (target ? (places[target]?.[0]??target+' 채널') + ' · ' : '') + title;
-  s.pending.push({ id, at: s.t, target, heading, body, type });
+  const scopedChannel=type==='signal' && target;
+  const heading = (target ? (scopedChannel?target+' 채널':places[target]?.[0]??target) + ' · ' : '') + title;
+  s.pending.push({ id, at: s.t, target, heading, body:scopedChannel?target+' 채널에서 잡음만 이어진다. 다른 채널의 소리를 확인해 보자.':body, type });
   s.stats.incidents++;
   return heading;
 }

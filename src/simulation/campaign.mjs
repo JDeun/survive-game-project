@@ -90,15 +90,16 @@ function tick(s, action, grams, first) {
     }
     if(s.loc==='G')s.log.unshift({at:s.t,text:'창고에서 남은 상자를 실어 왔다. 줄이 복도 끝까지 이어졌다.'});
   }
-  if (!s.legacy && s.t%(7*DAY)===0 && s.sortedUntil<s.t && s.caches.HP.food>40) {
+  if (!s.legacy && s.t%(7*DAY)===0 && s.caches.HP.food>40) {
     // Only damp storage weeks damage stock. Smaller losses keep neglected reserves viable.
     const risk={rng:(s.start.seed ^ Math.imul(s.t/(7*DAY),0x9e3779b1))>>>0};
-    const lost=s.classic ? Math.floor(s.caches.HP.food/4) :
-      random(risk,100)<55 ? Math.floor(s.caches.HP.food/6) : 0;
+    const checked=s.sortedUntil>=s.t;
+    const lost=s.classic ? (checked?0:Math.floor(s.caches.HP.food/4)) :
+      random(risk,100)<(checked?25:55) ? Math.floor(s.caches.HP.food/6) : 0;
     if(lost)moveLot(s,'food','caches.HP','damp',lost*1000,'lost');
     s.caches.HP.food-=lost;
     s.spoilage+=lost;
-    if(lost && s.loc==='HP') s.log.unshift({at:s.t,text:'바닥에 둔 건조식 '+lost+'팩이 젖었다.'});
+    if(lost && s.loc==='HP') s.log.unshift({at:s.t,text:(checked?'상자 안까지 물이 배었다. 건조식 ':'바닥에 둔 건조식 ')+lost+'팩이 젖었다.'});
   }
   if (s.transit) s.transit.elapsed += action.to ? 1 : -1;
   if (s.t % DAY === 0) s.morale -= s.body.W < 1200 || s.body.N < 1200 ? 10 : 5;
@@ -215,7 +216,7 @@ function view(s) {
     packed:s.packed, batteries:s.batteries.filter(b=>b.device!=='hall'||(s.loc==='G'&&s.inside)), car:s.car.found && s.car.loc===s.loc ? s.car : null,
     vehicles:parked(s).map(([key,v])=>({key,...v,...{name:fleet[key].name,detail:fleet[key].detail,
       motor:!!fleet[key].fuel,wear:fleet[key].wear,atBase:s.loc===fleet[key].base}})),
-    stockCare:s.loc==='HP' && !s.legacy ? {until:s.sortedUntil,lost:s.spoilage}:null,
+    stockCare:s.loc==='HP' && !s.legacy ? {classic:s.classic,until:s.sortedUntil,lost:s.spoilage}:null,
     corrections:s.received.filter(r=>r.correctedAt).map(r=>r.minute),
     receiver:s.classic?null:{channel:s.channels.radio,...(s.loc==='G'&&s.inside?{hall:s.channels.hall,hallQ:s.hallQ}: {})},
     power: s.power, lit: s.lit, worn: s.worn, parka: s.parka, warehouseTip: s.warehouseTip,
