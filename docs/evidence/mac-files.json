@@ -782,12 +782,12 @@
     "Contents/Frameworks/Til When Helper.app/Contents/MacOS/Til When Helper": "08784620efc9acdea0dc07d8e2e00198f27972fd2f703b8b7b737503d9d3860c",
     "Contents/Frameworks/Til When Helper.app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
     "Contents/Frameworks/Til When Helper.app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-    "Contents/Info.plist": "dfe1e088f2bb4b6fdc9289bc10cc3b377a4a5759db65f70a0d65e9e9c7639ff4",
-    "Contents/MacOS/Til When": "bda4e1032367bda2968c13663d25f4dbcf6db9f9f52b1dc461381b37be350c23",
+    "Contents/Info.plist": "31e75abd8dd61718a34c6e5ccf1034671be9b2d041fec9521730af4800098794",
+    "Contents/MacOS/Til When": "37f035a276d35c4a103d83854f3a725bc320a88b441459a48fc2a5e4bfb137d9",
     "Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-    "Contents/Resources/app.asar": "b4b822ccdb46bb670b409c3d3df7902a58fe6d9f94f1de036d3323925c3b28f8",
+    "Contents/Resources/app.asar": "3ef1f10f40c44cea05c8774a5fe56f7595c14cff3050e30138c07b017d9ea060",
     "Contents/Resources/icon.icns": "96cfd31f3800663e9c5990279fb46cdda543973992bfebbe268d23294c377a80",
-    "Contents/_CodeSignature/CodeResources": "59300b6f5a5592d05cdfb3d82e1446d7097ec852c77876780c820a0ee5bc0add"
+    "Contents/_CodeSignature/CodeResources": "e28c5fa64f1b450e58a86d62e567480bd626e427eca35749b73895ba412336b1"
   },
   "runtimeNotices": {
     "electron": "45.6.1",
@@ -823,5 +823,5 @@
   },
   "asarPaths": 332,
   "metadata": "e1fc014b65dbcaa579d94131d82ad4f90022deebe09c20faaf41119f5fee109b",
-  "manifest": "f4f998027dfbbd8e65339d102b6e4dc9fec53f3593858f0711d0c3bc6915887a"
+  "manifest": "ea1434dc6ad95602715bf210802f5c11cb9260d29ec5b2ca860857434967210e"
 }

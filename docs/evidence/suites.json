@@ -2,8 +2,8 @@
   "runtime": "v24.23.0",
   "platform": "darwin",
   "arch": "arm64",
-  "manifestSHA256": "f4f998027dfbbd8e65339d102b6e4dc9fec53f3593858f0711d0c3bc6915887a",
-  "buildCommit": "86ad9f6d9047e4eaaa8f72f96514a22114a26a92",
+  "manifestSHA256": "ea1434dc6ad95602715bf210802f5c11cb9260d29ec5b2ca860857434967210e",
+  "buildCommit": "b6d960652b1faaf579e803065430d9942df57275",
   "suites": {
     "test": {
       "version": "prototype-v0.1",
@@ -159,8 +159,8 @@
       "turns": 473
     },
     "test:hardening": {
-      "tests": 188,
-      "pass": 188,
+      "tests": 191,
+      "pass": 191,
       "fail": 0,
       "skipped": 0
     },
@@ -187,11 +187,11 @@
         "axe WCAG tags and horizontal fit"
       ],
       "loads": [
-        91,
-        73,
-        62,
-        61,
-        62
+        111,
+        79,
+        79,
+        92,
+        70
       ],
       "screens": [
         {
@@ -275,7 +275,7 @@
     "verify": [
       "412 identities, 13 bindings and 12 routes checked",
       "Lineage 337 repository copies, 0 unverified upstream records",
-      "{ assets: 337, runtime: 330, served: 322, bytes: 66190129 }"
+      "{ assets: 337, runtime: 330, served: 322, bytes: 66199645 }"
     ],
     "audio": {
       "ffmpeg": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",

@@ -106,12 +106,12 @@
 
 ## 2026-12-30 최종 검증
 
-**정식 인수 PASS 23 · FAIL 1 · BLOCKED-HUMAN 38.** [완료 보고서](docs/completion-acceptance-20261230.md) · [항목별 판정](docs/commercial-acceptance-20261230.md) · [전체 회귀 출력](docs/evidence/release-final.log)
+**정식 인수 PASS 23 · FAIL 0 · BLOCKED-HUMAN 39.** [완료 보고서](docs/completion-acceptance-20261230.md) · [항목별 판정](docs/commercial-acceptance-20261230.md) · [전체 회귀 출력](docs/evidence/release-final.log)
 
 - 첫 지역의 사건 정의 51개를 각각 실행했다. 계절·비축·구매 조합 80개에서 실제 수면과 이동, 권한과 운영 시간, 가구·창고·공중 배급의 차감과 보존을 확인했다.
 - 사용자 명령과 NPC 배급 제안은 같은 접수 검사를 통과한다. macOS의 실제 앱에서 낮은 nativeRevision, 이전 화면, 사칭과 추가 필드, 비공개 파일 접근을 거절했다.
 - SQLite 복사 후 검증된 두 사본을 보존하며 새 사본의 게시를 확정한다. **저장과 설정 → 이 칸의 프로필 삭제**는 앱이 보유한 사본들을 다시 정리한다. 사용자가 별도로 내보낸 기록은 별도 파일이다.
-- DMG에서 복사한 macOS 앱에서 시작, fuses, 38가지 장애 복구를 확인했다. DRA04의 긴 명령 내부 NPC 접수점에서의 native 정지는 미구현이다. Windows x64 ZIP의 파일과 고지를 대조했다. Windows 11과 서명 MSIX 실행은 외부 인수에 남아 있다.
+- DMG에서 복사한 macOS 앱에서 시작, fuses, 39가지 장애·경계 시험을 확인했다. DRA04는 긴 명령 안에서 분마다 제어권을 넘기고 NPC 접수 직전 main의 정지 상태를 확인한다. SQLite에 중단 지점과 원 요청을 보존한다. 앱을 다시 열고 명시적으로 이어갈 수 있다. 진행 중에는 SQLite 백업을 사용할 수 있고, 완료 뒤에는 기존 JSON 형식으로 내보낼 수 있다. Windows x64 ZIP의 파일과 고지를 대조했다. Windows 11과 서명 MSIX 실행은 외부 인수에 남아 있다.
 - 실행 아트와 행동음 266개를 프로젝트 소스에서 재생성하고, 제작 기록이 있는 ImageGen 편집본 1개의 입력·출력 해시를 대조했다. [자산 기록](AssetManifest.json)과 [외부 조건](COMMERCIAL-AUDIT.md)을 확인할 수 있다.
 
 지역은 [선정 패키지](RegionPackage.json)의 노드 344개와 웨이 68개를 사용한다. [기존 별도 XML 대조](docs/evidence/osm.json)를 유지했다. 사람의 장시간 플레이, 화면 낭독과 실제 한글 입력, 실물 기기 성능, 원본 이용 허가, 판매처 표시명, 서명과 공증은 승인되지 않았다.

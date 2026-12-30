@@ -1,8 +1,8 @@
 # 정식 인수 62건 · 2026-12-30
 
-빌드 입력은 `86ad9f6`이고 시험판은 0.3.0이다. G08과 G15는 준비 화면의 **첫 지역** 경로를 기준으로 실행했다. 기존 자유 준비 저장본은 해당 판본의 규칙으로 재생된다. 데스크톱 시험은 DMG에서 복사한 macOS arm64 앱을 사용했다. Windows x64 ZIP은 압축을 풀어 정적으로 검사했다. 원 연구 장부의 당시 승인과 판정은 그대로 보존했다.
+빌드 입력은 `b6d9606`이고 시험판은 0.3.0이다. G08과 G15는 준비 화면의 **첫 지역** 경로를 기준으로 실행했다. 기존 자유 준비 저장본은 해당 판본의 규칙으로 재생된다. 데스크톱 시험은 DMG에서 복사한 macOS arm64 앱을 사용했다. Windows x64 ZIP은 압축을 풀어 정적으로 검사했다. 원 연구 장부의 당시 승인과 판정은 그대로 보존했다.
 
-**PASS 23 · FAIL 1 · BLOCKED-HUMAN 38. 상용 출시 보류.** 이전 판정 대비 PASS +2, FAIL −13, BLOCKED-HUMAN +11다. 분야별 합계는 게임 18/0/0, 데스크톱 0/1/23, 사용성 0/0/8, 권리 5/0/7이다. [완료 보고서](completion-acceptance-20261230.md)에 실제 실행과 외부 조건을 기록했다.
+**PASS 23 · FAIL 0 · BLOCKED-HUMAN 39. 상용 출시 보류.** 직전 판정 대비 PASS 0, FAIL −1, BLOCKED-HUMAN +1이다. 분야별 합계는 게임 18/0/0, 데스크톱 0/0/24, 사용성 0/0/8, 권리 5/0/7이다. [완료 보고서](completion-acceptance-20261230.md)에 실제 실행과 외부 조건을 기록했다.
 
 ## 원문과 근거
 
@@ -24,7 +24,7 @@
 - **J** [분 단위 갈등·NPC·물자·방송·슬롯 시험](../tests/completion.test.mjs) · **D** [저장 및 중단 시험](../tests/recovery.test.mjs) · [패키지 중단 3종](evidence/desktop-faults.json)
 - **L** [배포 자산의 파일별 제작 근거](../AssetManifest.json) · [Git 사본 계보](../assets-source/lineage.json) · [재생성 증거](evidence/provenance-replay.log)
 - **Q** [51개 사건과 80개 준비 행렬의 회귀 시험](evidence/definitions-and-preparation.log) · [80개 원천 접근 추적](evidence/preparation-80.json)
-- **F** [DMG 설치 사본의 장애 시험 38건](evidence/packaged.json) · [DMG와 Windows ZIP 대조](evidence/packages.json) · [전체 회귀 시험](evidence/release-final.log)
+- **F** [DMG 설치 사본의 장애 시험 39건](evidence/packaged.json) · [DMG와 Windows ZIP 대조](evidence/packages.json) · [전체 회귀 시험](evidence/release-final.log)
 
 ## 게임
 
@@ -56,7 +56,7 @@
 | DRA01 | 네이티브 패키지·utilityProcess 시작 | BLOCKED-HUMAN | F·M DMG에서 복사한 앱으로 준비 진입과 utilityProcess를 실행했다. macOS main·utility Electron 45.6.1, Node 24.23.0, arm64, SQLite 설정·헤더 및 fuses를 확인했다. Windows 11 x64에서 서명된 설치본으로 같은 절차를 실행해야 한다. |
 | DRA02 | 정지·잠금·절전·복귀 | BLOCKED-HUMAN | A·M 경계 정지와 복귀 UI, blur·최소화·잠금·절전 콜백을 구현했다. 실기기 전환과 양 OS 이벤트 순서는 미측정이다. |
 | DRA03 | OS 종료 경로 분리 | BLOCKED-HUMAN | H SQLite 자식 프로세스를 예고 없이 중단했다. 실제 Windows 로그오프와 macOS 종료 콜백을 시험하지 않았다. |
-| DRA04 | 늦은 양성 native 상태·우선 pause | FAIL | F 실제 macOS 창 최소화와 Escape, IPC 경합, 오래된 revision·binding 거절, 명시 재개를 확인했다. 긴 명령은 utility에서 동기 실행하고 내부에서 다음 분의 NPC P0를 열 수 있다. 이미 실행 중인 명령의 그 경계에서 새 native pause를 처리하고 안전하게 이어 가는 구현과 패키지 증거가 남았다. 화면이 잠겨 포커스 대신 최소화·복원을 사용했다. |
+| DRA04 | 늦은 양성 native 상태·우선 pause | BLOCKED-HUMAN | F macOS DMG 설치 사본에서 60분 대기 중 NPC P0 직전인 960분에 Escape와 실제 창 최소화로 멈췄다. 재고 차감 전 진행과 대기 영수증을 보존했다. 이전 revision·binding을 거절했고 양성 신호만으로는 재개하지 않았다. 계속하기 뒤 1019분에 같은 요청을 한 번 완료했다. 최종 저장 해시는 중단 없는 실행과 같았다. Windows 11 설치본에서 같은 경로와 창·전원 이벤트 순서를 실행해야 한다. |
 | DRA05 | 공유 갈등 도중 세계 정지 | BLOCKED-HUMAN | F macOS 설치 사본에서 기존 공동 Job을 열어 실제 정지 신호를 넣었다. 게임 시각 11→11→12, 참가자·예약·accepted_seq·기회와 난수 보존을 확인했다. Windows 11 설치본으로 동일 경로를 실행해야 한다. |
 | DRA06 | main·utility·renderer 분리 중단 | BLOCKED-HUMAN | F macOS 설치 사본의 main·utility·renderer 각각을 ACK 전에 종료하고, 다시 열어 이전 수락 영수증과 정지·세션 교체를 확인했다. utility와 renderer 각각 60초 내 자동 복구 1회 뒤 멈췄다. Windows 11에서 각 프로세스 종료와 복구 창을 반복해야 한다. |
 | DRA07 | 실제 DB 설정 readback | BLOCKED-HUMAN | H·M·T 실제 파일 재개와 PRAGMA readback을 확인했다. DELETE·3·1·1·0·fullfsync 1, application_id 0x53564731이다. Windows 실측이 없다. |

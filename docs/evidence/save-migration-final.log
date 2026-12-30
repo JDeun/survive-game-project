@@ -1,59 +1,61 @@
-RUN ['node', '--test', 'tests/adversarial-saves.mjs', 'tests/recovery.test.mjs']
-✔ portable checksum, same-duration edits, broken schema, versions, bounds and deterministic next action (22.633209ms)
-✔ SQLite truncation, flipped payload, wrong checksum, invalid snapshots and stale writers (772.076625ms)
-✔ kill while COMMIT is blocked acquiring EXCLUSIVE, not just before or after it (341.1665ms)
-✔ d69a5ae browser-4 and SQLite v2 retain the same active trip and next turn (64.221541ms)
-✔ G04 G18 accepted, rejected and deleted profile receipts are historical only (621.663667ms)
-✔ DRA04 lower native revisions, obsolete windows, pause before busy and positive state only permits resume (0.327375ms)
+✔ portable checksum, same-duration edits, broken schema, versions, bounds and deterministic next action (29.591333ms)
+✔ SQLite truncation, flipped payload, wrong checksum, invalid snapshots and stale writers (1650.425792ms)
+✔ kill while COMMIT is blocked acquiring EXCLUSIVE, not just before or after it (510.06475ms)
+✔ d69a5ae browser-4 and SQLite v2 retain the same active trip and next turn (278.218ms)
+✔ DRA04 persists the minute before NPC P0, resumes after reopen and awards one original receipt (650.540792ms)
+✔ DRA04 another pause at a parked boundary cannot debit or commit a new revision (396.747583ms)
+✔ DRA04 a backup with pending intake cannot reactivate an already completed request (722.330166ms)
+✔ G04 G18 accepted, rejected and deleted profile receipts are historical only (1308.049916ms)
+✔ DRA04 lower native revisions, obsolete windows, pause before busy and positive state only permits resume (0.331125ms)
 before-commit [
-  '845e2320fade89599554b1e325825c30500e74af6bca3a4399b5059a691988fe',
-  '7e94c888209667d03109751ceac458e5b02541d71cace649665da935a2bceef9'
+  '891a862e7a14d9efb66756cdda61ab5a2c0156ecd8bf2ee83c089d9fe795d42f',
+  '15fb610931f4fc7af41f6c53042077e8c018064af0cabcecb76bb4e8e3e1b29b'
 ] no receipt
 after-commit [
-  '3cbed5b9669d61fa6a889ea2133261595fbb6f5d7301c5ddf33d253d136461ad',
-  '5718b8ed7f73239512e5bdbc8c4a718917bfe2fcb05555fddf2cdbc991245cb8'
+  'f9db35a5e5ee09ab5462c4d38754a3857c5b4c47348c7dfd6c733dd7d55e1613',
+  '500cfc5addf2a04066b0d0ac4c33d27c485555c87f6694d0796e7761292e6d8f'
 ] receipt 2
 profile-append [
-  '52cd7638a3c2dbdf6832cc3e2e5c11ae138abd4e9531ae0486e89b32acef4004',
-  '2595c78e70097007b4f566a7573b1cc46526a4f3a6385c71bb66b353b02b4c93'
+  '49dd6ad7fee60f205bcf9ad0feccaaf989a8aff0353aa33a81263d2182f31791',
+  '38eff515d77ccb639a8bab1bca4dbccdbdbb59b6c239bc5d5b5c767be3bc4b87'
 ] receipt 2
 profile-sync [
-  'e962367d0b88c05f5a4dc2f4cc2cf2743ae1fd79045f123ad11c055f0c1529be',
-  '8423f008b63da2d38cb77ce83a642ed8d114770d4cd8fa3d281d3c20bca08457'
+  'd5be99647ade8d29c949477ba6bc0a630791bc8d0fd5672b26a4c3ac2fccdc7a',
+  '0bab4178dda47491050b1bb2b473187ea70025c04f7209be3ceb887bbac208ea'
 ] receipt 2
 global-append [
-  'c7a9262f19014d52d5849451988ffc733d92c4cd361ea6fe77c3c170185a9ec2',
-  'e2a98a40f09474a6f29070fcf91f88f16bfa70ba8e3f543a227bcd227052a965'
+  '270f15c85e67874c3caa29e6114c4f3f49c236f3219e7cb28c912d3579e1d324',
+  'acd3239b0288064579bfdd03df9f0b0d1ab3cf937691f7a3cb259b5dce749606'
 ] receipt 2
 global-sync [
-  '7e8722e8a6c55e89ff3795a7590fa6e1862ee2a4c99e7ae8db1d65f4c560e903',
-  '55fd5234e37ed21ec17e6d9b666308a1f85d9509181d6e49954e870cc591cf6f'
+  'be60d00ecfa1a5c8181a28979b58c2fa5d77466e4d1e0d9694b8b3451b4f81d3',
+  'e1418f2d1612484e58840134cca92e917e71f3f397944f70ff52fa2cd7e605a4'
 ] receipt 2
 anchor [
-  '7f6afdd1a6623d64a2b9e2bdd3ec3fa28ae753f4bf4b8ae66d7aa397d8e954e8',
-  '637ec26d44f070dd979427e4e266744b688a9625e3e11f589d7686ab77913a30'
+  '53e5c1202993a740e820bb758a92b23e936337598bf83814a4ead55c44cfbd6b',
+  '4599a8d35f53dcabef5e90a967090912f30e11dba66c9935e39e6a84c84f6d44'
 ] receipt 2
 before-ack [
-  '5e564348c25bf9588a76e9da6ec48c2c4790dce1ec49b84a15ea568dd731af6a',
-  '7e25a84033a52dac28926ffd6b0383be725f405ea4e06d0afdf3126411951bad'
+  '8a40157d74b48992100f6733be2ef9de662868911a5e92199cff36e4e03fe441',
+  '68206726a7f6bc4d7cf7ef4e399043ed4a60984273590d22b50d0e16c585b8f3'
 ] receipt 2
 after-ack [
-  'afb8ce526079463fd3349d389a29c39f4f67bac38633eccfb7f9ab2797690d5a',
-  '7c6b026e9d71cb1c1c79e1536cd179a533a2ec300f3583aa2feb3894dd7363d2'
+  'b5a89d36c763c2b0619a203a005a72348ec2a870905f783babcad65937ce4d21',
+  '149a70ab0667af675869600f7cc36772d109ad3a47592571448595169142efe7'
 ] receipt 2
-✔ DRA06 DRA11 DRA23 restart and restore replace sessions, reject stale input and retain minimal receipt (416.164875ms)
-✔ DRA08 process interruption before/after COMMIT, both log append/sync, anchor and ACK (1565.529834ms)
-✔ DRA09 partial tails, wrong anchors, middle corruption and missing published names preserve all bytes (875.568875ms)
-✔ DRA10 injected log and publication errors never ACK, preservation on failed restore rename (929.829583ms)
-✔ DRA12 durable retirement survives every cleanup interruption and sanitizes both copies (1834.569958ms)
-✔ DRA06 one automatic recovery per process per rolling minute (0.727458ms)
-✔ DRA11 interrupted publication retains previous pair and restore cannot reopen terminal (262.6265ms)
-ℹ tests 13
+✔ DRA06 DRA11 DRA23 restart and restore replace sessions, reject stale input and retain minimal receipt (903.388792ms)
+✔ DRA08 process interruption before/after COMMIT, both log append/sync, anchor and ACK (3326.252875ms)
+✔ DRA09 partial tails, wrong anchors, middle corruption and missing published names preserve all bytes (1786.035416ms)
+✔ DRA10 injected log and publication errors never ACK, preservation on failed restore rename (1389.542084ms)
+✔ DRA12 durable retirement survives every cleanup interruption and sanitizes both copies (2643.98775ms)
+✔ DRA06 one automatic recovery per process per rolling minute (0.518292ms)
+✔ DRA11 interrupted publication retains previous pair and restore cannot reopen terminal (300.811459ms)
+ℹ tests 16
 ℹ suites 0
-ℹ pass 13
+ℹ pass 16
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 6596.672459
+ℹ duration_ms 11765.063916
 EXIT 0
