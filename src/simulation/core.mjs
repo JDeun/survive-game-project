@@ -1,3 +1,4 @@
+import { advanceBody, clamp, walkMinutes } from './physiology.mjs';
 import { createContract, SAVE_VERSION } from './contracts.mjs';
 
 /** Deterministic design prototype. State is private; render only view(state). */
@@ -10,7 +11,6 @@ export function createEngine(input) {
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   const int = (value, min = 0) => Number.isSafeInteger(value) && value >= min;
   const check = (condition, message) => { if (!condition) throw Error(message); };
-  const clamp = value => Math.max(0, Math.min(6000, value));
   const bodyKeys = ['H', 'W', 'N', 'S', 'T'];
   const edges = Object.fromEntries(cfg.edges.map(edge => [edge.id, edge]));
   const events = [...cfg.events].sort((a, b) =>
@@ -149,22 +149,11 @@ export function createEngine(input) {
   function stop(state, reason) { state.phase = 'TERMINAL'; state.outcome = reason; }
 
   function tick(state, activity) {
-    const body = state.body, kilograms = mass(state.bag) / 1000;
-    const place = state.world.places[state.loc];
-    const rates = {
-      wait: [3, 2, 5], rest: [2, 2, 12], work: [4, 3, -6],
-      move: [5, 4, -(12 + Math.ceil(2 * kilograms))],
-    }[activity];
+    const body = state.body, place = state.world.places[state.loc];
     const thermal = state.loc === 'TRANSIT' || activity === 'move' ? -18 :
       (place.heat && place.heatedThermal !== undefined ? place.heatedThermal : place.thermal) +
       (state.setup ? state.bag.reduce((sum, item) => sum + (definition(item).thermal ?? 0), 0) : 0);
-    const damage = (body.W === 0 ? 12 : 0) + (body.N === 0 ? 5 : 0) +
-      (body.T === 0 ? 12 : body.T < 1200 ? 8 : 0) +
-      (activity === 'move' && body.S === 0 ? 6 : 0) + 3 * body.I;
-    Object.assign(body, {
-      H: clamp(body.H - damage), W: clamp(body.W - rates[0]), N: clamp(body.N - rates[1]),
-      S: clamp(body.S + rates[2]), T: clamp(body.T + thermal),
-    });
+    advanceBody(body, activity, mass(state.bag), thermal);
     for (const key of bodyKeys) state.minimum[key] = Math.min(state.minimum[key], body[key]);
     state.t++;
     if (state.transit && activity === 'move') state.transit.elapsed++;
@@ -196,8 +185,7 @@ export function createEngine(input) {
   }
 
   function movementDuration(state, edge) {
-    return Math.max(1, Math.ceil(edge.minutes * (100000 + 12 * mass(state.bag)) *
-      (state.body.S < 1500 ? 125 : 100) * (100 + 15 * state.body.I) / (142000 * 10000)));
+    return walkMinutes(edge.minutes, mass(state.bag), state.body);
   }
 
   function getTool(state, id, kind) {

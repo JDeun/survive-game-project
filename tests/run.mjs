@@ -12,6 +12,7 @@ const suites = [
   ['optional-ending-demo', '../experiments/termination-demo.mjs'],
   ['sensitivity-method', './sensitivity.mjs'],
   ['prototype', './prototype.mjs'],
+  ['WAR-KR-01', './campaign.mjs'],
 ];
 const results = [];
 for (const [name, path] of suites) {

@@ -1,0 +1,180 @@
+import { advanceBody, clamp } from './physiology.mjs';
+import { createTerminationPolicy } from './termination.mjs';
+import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, reserves, seasons, weight } from './district.mjs';
+import { activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
+import { neighborsAt, population, runShift } from './neighbors.mjs';
+import { options } from './actions.mjs';
+
+export const VERSION = 'WAR-KR-01/browser-1';
+const termination = createTerminationPolicy({ horizon: DEADLINE });
+const check = (valid, message) => { if (!valid) throw Error(message); };
+const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
+
+function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14, prep = defaultPrep } = {}) {
+  check(typeof name === 'string' && name.trim() && [...name].length <= 16 && !/[\p{C}]/u.test(name), '이름을 1~16자로 입력하세요.');
+  check(integer(seed, 0, 4294967295), '회차 번호는 0~4294967295 사이의 정수입니다.');
+  check(typeof season === 'string' && Object.hasOwn(seasons, season) && [3, 14, 64].includes(reserve), '시작 조건을 확인하세요.');
+  check(prep && Object.getPrototypeOf(prep) === Object.prototype &&
+    Object.entries(prep).every(([k, n]) => Object.hasOwn(defaultPrep, k) && integer(n, 0, 20)) &&
+    price(prep) <= 100, '준비 물품이나 예산을 확인하세요.');
+  const bag = Object.fromEntries(Object.keys(items).map(k => [k, 0]));
+  Object.assign(bag, { light: 1, coat: 1, radio: 1, flask: 1 }, prep);
+  const caches = Object.fromEntries(Object.keys(places).map(k => [k, {}]));
+  Object.assign(caches.HP, reserves[reserve]);
+  const s = {
+    start: { name: name.trim(), seed, season, reserve, prep: { ...prep } },
+    t: 0, rng: seed, outcome: null, cause: [], loc: 'HP', inside: true, visited: ['HP'],
+    body: { H: 6000, W: 3900, N: 3600, S: 5400, T: 4800, I: 0 }, morale: 65, injury: null,
+    bag, flask: 0, worn: false, installed: false, lit: false, power: { radio: 120, light: 120 },
+    transit: null, caches, searched: [], finds: {}, ...population(), agreement: null, companion: null,
+    shop: { water: 48, food: 24, consigned: 0 }, warehouse: { food: 48, water: 96, proceeds: 0 },
+    depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
+    clinic: { aid: 4, dressing: 2 }, shipments: 0, community: { water: 0, food: 0 },
+    weather: null, effects: {}, pending: [], calendar: schedule(seed, season), cursor: 0,
+    reports: [], journal: [], log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
+    stats: { eaten: 0, drunk: 0, given: 0, lost: 0, claimed: 0, traded: 0, incidents: 0, injuries: 0 },
+  };
+  check(weight(s) <= capacity, '배낭이 너무 무겁습니다.');
+  for (const place of Object.keys(places)) {
+    const kind = ['water', 'food', 'cell', 'dressing'][random(s, 4)];
+    s.finds[place] = random(s, 4) ? { [kind]: 1 } : {};
+  }
+  Object.assign(s.finds, { HP: { scissors: 1, dressing: 1 }, C: {}, W: {}, G: { cell: 1 }, R: { dressing: 1 } });
+  return s;
+}
+
+function damageCauses(s, moving) {
+  const { W, N, T, S, I } = s.body;
+  return [!W && '탈수', !N && '굶주림', T < 1200 && '추위', moving && !S && '탈진', I && '부상'].filter(Boolean);
+}
+
+function tick(s, action, grams) {
+  const weather = weatherNow(s);
+  const moving = action.activity === 'move';
+  const cold = weather === 'ENV.cold' || weather === 'ENV.snow';
+  const winter = s.start.season === 'winter';
+  const indoor = s.inside && !moving;
+  const thermal = indoor ? 5 - (winter ? 2 : 0) - (cold ? 4 : 0) -
+    (affected(s, 'heating') ? 5 : 0) + (s.installed ? 6 : 0) + (s.worn ? 3 : 0) :
+    (winter || cold ? -18 : -5) + (s.worn ? 5 : 0);
+  if (s.body.H <= 50) s.cause = damageCauses(s, moving);
+  advanceBody(s.body, action.activity, grams, thermal);
+  if (weather === 'ENV.heat' || weather === 'ENV.dry_period') s.body.W = clamp(s.body.W - 1);
+  if (s.lit && --s.power.light === 0) s.lit = false;
+  if (action.id.startsWith('radio:')) s.power.radio -= 2;
+  s.t++;
+  if (s.transit) s.transit.elapsed += action.to ? 1 : -1;
+  if (s.t % DAY === 0) s.morale -= s.body.W < 1200 || s.body.N < 1200 ? 10 : 5;
+  if (s.t % 60 === 0 || s.npcs.some(n => n.hauling && n.busyUntil === s.t)) runShift(s);
+  while (s.calendar[s.cursor]?.at === s.t) {
+    const title = activate(s, s.calendar[s.cursor++]);
+    s.log.unshift({ at: s.t, text: title });
+  }
+  if (!s.body.H) s.outcome = 'DEAD';
+}
+
+// Choices are derived again against the private state, including for a replay.
+// No UI-provided cost, RNG result, item count or effect is ever applied.
+function apply(s, id) {
+  const action = options(s).find(x => x.id === id);
+  check(action, '지금은 실행할 수 없는 행동입니다.');
+  const start = s.t, grams = weight(s);
+  if (action.to) {
+    s.transit = { from: s.loc, to: action.to, elapsed: 0, duration: action.minutes };
+    s.inside = false;
+    s.installed = false;
+    if (s.injury) { s.injury.stable = false; s.injury.warmed = false; }
+  }
+  let interrupted = false;
+  for (let i = 0; i < action.minutes && s.t < DEADLINE; i++) {
+    tick(s, action, grams);
+    if (s.outcome) break;
+    if (action.emergency && action.helper && !neighborsAt(s).some(n => n.id === action.helper) && i + 1 < action.minutes) {
+      interrupted = true;
+      break;
+    }
+    if (action.to && affected(s, 'block', action.to)) {
+      interrupted = true;
+      break;
+    }
+    if ((action.indoor && !s.inside) || (id === 'plan' && s.pending.length)) {
+      interrupted = true;
+      break;
+    }
+  }
+  let message;
+  if (interrupted && action.emergency) {
+    if (!action.helper) s.injury.solo = true;
+    const progress = (s.injury.progress ?? 0) + (s.t - start) * (action.helper ? 2 : 1);
+    s.injury.progress = Math.min(119, progress);
+  }
+  if (interrupted && action.to) message = '진입로가 막혔다. 지나온 길로 돌아가야 한다.';
+  else if (s.outcome === 'DEAD') message = '행동을 마치지 못했다. ' + s.cause.join(' · ');
+  else if (interrupted && action.emergency && action.helper)
+    message = '도움이 끊겼다. 응급 안정화 진행 ' + Math.floor((s.injury.progress ?? 0) / 1.2) + '%. 처치품은 쓰지 않았다.';
+  else if (interrupted || s.t - start < action.minutes || (id.startsWith('barter:') && s.t === DEADLINE)) message = action.label + ' 도중 멈췄다.';
+  else if (action.npc && !neighborsAt(s).some(n => n.id === action.npc)) message = '상대가 먼저 자리를 떴다.';
+  else message = action.finish?.() ?? action.label;
+  s.morale = Math.min(100, Math.max(0, s.morale));
+  for (const n of s.npcs) n.trust = Math.max(-5, Math.min(5, n.trust));
+  s.outcome ??= termination.deadlineOutcome(s);
+  s.journal.push(id);
+  s.log.unshift({ at: s.t, text: message, cost: s.t - start });
+  s.log.length = Math.min(120, s.log.length);
+  check(weight(s) <= capacity && Object.values(s.bag).every(x => integer(x, 0, 10000)), '소지품 정산 오류');
+  return message;
+}
+
+function receipt(s) {
+  return {
+    outcome: s.outcome, at: s.t, location: s.loc, transit: s.transit, spent: price(s.start.prep),
+    causes: s.outcome === 'DEAD' ? s.cause : [], inventory: s.bag, grams: weight(s), stats: s.stats,
+    visited: s.visited.length, connections: s.npcs.filter(n => n.met && n.trust > 0).map(n => n.name),
+    turns: s.journal.length,
+  };
+}
+
+function view(s) {
+  const weather = weatherNow(s);
+  const nearby = s.transit ? [] : neighborsAt(s);
+  return structuredClone({
+    start: s.start, phase: s.outcome ? 'TERMINAL' : 'ACTIVE', outcome: s.outcome, t: s.t,
+    location: s.loc, transit: s.transit, inside: s.inside, closed: Boolean(closed(s, s.loc)), visited: s.visited,
+    weather: weather ? catalogue[weather][0] : '흐림', body: s.body, morale: s.morale, injury: s.injury,
+    hunger: 6000 - s.body.N, thirst: 6000 - s.body.W, fatigue: 6000 - s.body.S,
+    notices: Object.entries(s.effects).filter(([, e]) => e.until > s.t)
+      .map(([key, e]) => ({ key, target: e.target })),
+    bag: s.bag, weightG: weight(s), flask: s.flask, power: s.power, lit: s.lit, worn: s.worn,
+    installed: s.installed, searched: s.searched.includes(s.loc), cache: s.caches[s.loc],
+    depot: s.inside ? s.depots[s.loc] : null, event: s.transit ? null : s.pending[0], reports: s.reports, log: s.log,
+    people: nearby.map(n => ({ id: n.id, name: n.met || n.id.startsWith('N') ? n.name : '낯선 이웃',
+      trust: n.met ? n.trust : null, hungry: n.met && n.hunger > 0 })),
+    actions: options(s).map(({ finish, ...action }) => action),
+    receipt: s.outcome ? receipt(s) : null,
+  });
+}
+
+function save(s) {
+  return JSON.stringify({ version: VERSION, start: s.start, journal: s.journal, t: s.t, outcome: s.outcome });
+}
+
+function restore(raw) {
+  check(typeof raw === 'string' && raw.length < 4000000, '저장 파일 크기가 올바르지 않습니다.');
+  const data = JSON.parse(raw);
+  check(data?.version === VERSION && data.start && Object.getPrototypeOf(data.start) === Object.prototype &&
+    ['name', 'seed', 'season', 'reserve', 'prep'].every(k => Object.hasOwn(data.start, k)) && Array.isArray(data.journal) &&
+    data.journal.length <= DEADLINE + 128, '지원하지 않는 저장 형식입니다.');
+  const s = prepare(data.start);
+  for (const id of data.journal) apply(s, id);
+  check(s.t === data.t && s.outcome === data.outcome, '저장 기록을 재현할 수 없습니다.');
+  return s;
+}
+
+export const campaign = {
+  prepare, view, save, restore,
+  dispatch(state, id) {
+    const next = structuredClone(state);
+    const message = apply(next, id);
+    return { state: next, result: message };
+  },
+};
