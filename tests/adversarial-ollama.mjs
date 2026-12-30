@@ -5,6 +5,7 @@ import {createDialogue} from '../src/simulation/dialogue.mjs';
 import {attacks} from './adversarial-attacks.mjs';
 import samples from './adversarial-utterances.json' with {type:'json'};
 import transfer from './adversarial-transfer.json' with {type:'json'};
+import fresh from './dialogue-fresh.json' with {type:'json'};
 import holdout from './adversarial-holdout.json' with {type:'json'};
 import crosswalk from '../docs/research-data/dialogue-intent-crosswalk-v0.1-2026-12-06.json' with {type:'json'};
 
@@ -49,6 +50,9 @@ for(const row of crosswalk.dc02Choices.filter(r=>r.lane==='speech')){
   try {question=JSON.parse(row.sourceDefinition.textExpression);}catch{continue;} // omit context expressions
   await evaluate(row.key,question,row.registryId);
 }
+for(const [label,phrases] of Object.entries(fresh)){
+  for(const q of phrases)await evaluate('fresh',q,label);
+}
 for(const [label,phrases] of Object.entries(holdout)){
   for(const q of phrases)await evaluate('holdout',q,label);
 }
@@ -63,10 +67,14 @@ console.log('development',dev.length,score(dev),'KD single',kd.length,score(kd))
 const dc=rows.filter(r=>r.set.startsWith('CC'));
 console.log('DC literal',dc.length,score(dc));
 const frozen=rows.filter(r=>r.set==='holdout');
+console.log('fresh',score(rows.filter(r=>r.set==='fresh')));
 console.log('holdout',score(frozen));
 console.log('transfer',score(rows.filter(r=>r.set==='transfer')));
 console.table(rows.filter(r=>r.expected && r.combined!==r.expected));
-if(process.argv.includes('--record'))writeFileSync('docs/evidence/adversarial-ollama.json',JSON.stringify(rows,null,2)+'\n');
+if(process.argv.includes('--record'))writeFileSync('docs/evidence/dialogue-frozen.json',JSON.stringify(rows,null,2)+'\n');
 assert.ok(score(dev).combined>=100 && Object.keys(samples).every(k=>score(dev.filter(r=>r.expected===k)).combined>=4));
 assert.equal(frozen.length,100);
-assert.ok(score(frozen).combined>=70);
+assert.equal(new Set(rows.map(r=>r.question)).size,rows.length);
+assert.equal(rows.filter(r=>r.set==='fresh').length,100);
+assert.ok(score(frozen).combined>=90);
+assert.ok(score(rows.filter(r=>r.set==='fresh')).combined>=90);

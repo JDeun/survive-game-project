@@ -131,8 +131,13 @@ test('desktop ask authority with real SQLite, no state, hidden data, commands or
 });
 
 test('replay recorded model classifications through the current adapter, including the frozen holdout',async t=>{
-  const {default:rows}=await import('../docs/evidence/adversarial-ollama.json',{with:{type:'json'}});
+  const {default:rows}=await import('../docs/evidence/dialogue-frozen.json',{with:{type:'json'}});
   const {default:holdout}=await import('./adversarial-holdout.json',{with:{type:'json'}});
+  const {default:fresh}=await import('./dialogue-fresh.json',{with:{type:'json'}});
+  for(const label of labels){
+    assert.equal(fresh[label].length,5);
+    assert.deepEqual(rows.filter(r=>r.set==='fresh'&&r.expected===label).map(r=>r.question),fresh[label]);
+  }
   const unseen=rows.filter(row=>row.set==='holdout');
   assert.equal(unseen.length,100);
   assert.equal(new Set([...rows.map(r=>r.question)]).size,rows.length);
@@ -151,5 +156,5 @@ test('replay recorded model classifications through the current adapter, includi
     assert.equal(actual.intent,row.combined);
     assert.equal((await offline.reply(row.question)).intent,row.fallback);
   }
-  assert.ok(unseen.filter(r=>r.combined===r.expected).length>=70);
+  for(const set of ['holdout','fresh'])assert.ok(rows.filter(r=>r.set===set && r.combined===r.expected).length>=90);
 });
