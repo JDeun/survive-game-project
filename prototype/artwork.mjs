@@ -20,15 +20,24 @@ export const artwork = artworkMap('places', {
   title: '노을이 진 서울 주택가 골목 위로 전선이 얽혀 있고 멀리 아파트가 보인다.',
 });
 
+const scenes = {
+  night: '밤', dusk: '해 질 녘', rain: '호우', wet: '젖은 바닥', damaged: '갈라진 벽과 잔해',
+  'power-out': '정전', traces: '수색 뒤 흩어진 종이', spring: '봄빛', summer: '여름빛', winter: '겨울빛',
+};
 export const placeVariants = artworkMap('places-variants', Object.fromEntries(
   Object.entries(artwork).filter(([id]) => id !== 'title').flatMap(([id, { alt }]) =>
-    ['night', 'dusk', 'rain'].map(variant => [id + '-' + variant, alt]))));
+    Object.entries(scenes).map(([variant, label]) => [id + '-' + variant, label + ' · ' + alt]))));
 
-export function placeImage(id, minute, raining) {
+export function placeImage(id, minute, raining, { inside, notices = [], searched, start } = {}) {
+  const active = key => notices.some(e => e.id === key && (!e.target || e.target === id));
+  if (active('PHY.structural_damage') || active('PHY.fire')) return placeVariants[id + '-damaged'];
+  if (active('PHY.inundation') || (inside && raining)) return placeVariants[id + '-wet'];
+  if (active('SVC.power_interruption')) return placeVariants[id + '-power-out'];
   if (raining) return placeVariants[id + '-rain'];
   if (minute < 360 || minute >= 1140) return placeVariants[id + '-night'];
   if (minute < 420 || minute >= 1080) return placeVariants[id + '-dusk'];
-  return artwork[id];
+  if (searched) return placeVariants[id + '-traces'];
+  return placeVariants[id + '-' + start?.season] ?? artwork[id];
 }
 
 export const markerArtwork = artworkMap('markers', {
@@ -54,6 +63,7 @@ export const vehicleArtwork = artworkMap('vehicles', {
 });
 
 export const incidentVehicles = {
+  'PHY.passage_blocked': 'car', 'SOC.departure': 'bicycle', 'SOC.arrival': 'motorcycle',
   'PHY.vehicle_damage': 'bus', 'SVC.transport_interruption': 'cart',
   'REC.aid_arrival': 'relief-truck', 'REC.support_cancellation': 'relief-truck',
 };
@@ -69,6 +79,10 @@ export const portraitArtwork = artworkMap('people', {
   P: '짧은 검은 머리에 갈색 옷을 입은 주인공',
   'anon-1': '짧은 머리의 인물 윤곽', 'anon-2': '단발머리의 인물 윤곽', 'anon-3': '후드를 쓴 인물 윤곽',
 });
+
+const portraitIds = ['P', 'N01', 'N02', 'N03', 'N04', 'N05', 'N06', 'N07', 'N08'];
+export const scaledPortraits = Object.fromEntries([256, 384].map(size =>
+  [size, Object.fromEntries(portraitIds.map(id => [id, { src: `./assets/people-${size}/${id}.png` }]))]));
 
 // Describe visible features so a portrait never gives away an unmet neighbor's name.
 export const peopleArtwork = artworkMap('people', {

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork, glyphArtwork,
   markerArtwork, facility, endingArtwork, placeVariants, placeImage } from '../prototype/artwork.mjs';
+import { manifest } from '../assets-source/manifest.mjs';
+import { mapState, familiar, geography, sourceFiles } from '../prototype/map.mjs';
 import { audioFiles } from '../prototype/audio.mjs';
 import { campaign as game } from '../src/simulation/campaign.mjs';
 import { capacity, DAY, DEADLINE, history, items, places, routes, seasons, weight } from '../src/simulation/district.mjs';
@@ -75,10 +77,9 @@ test('all 25 neighbors have distinct 128×128 portraits without name spoilers', 
 const assets = new URL('../prototype/assets/', import.meta.url);
 const files = folder => readdirSync(new URL(folder + '/', assets)).sort();
 
-test('all 11 campaign items and 14 additions have distinct Korean-described 64×64 icons', () => {
-  const additions = ['gloves', 'mat', 'daypack', 'canned-food', 'foldable-water-container', 'duffle-bag',
-    'paper-record', 'produce', 'cooked-food', 'pouch', 'snack', 'hiking-backpack', 'winter-parka', 'refrigerated-food'];
-  assert.equal(Object.keys(items).length, 11);
+test('all 23 campaign items and two demo additions have distinct Korean-described 64×64 icons', () => {
+  const additions = ['gloves', 'mat'];
+  assert.equal(Object.keys(items).length, 23);
   assert.deepEqual(new Set(Object.keys(itemArtwork)), new Set([...Object.keys(items), ...additions]));
   assert.equal(Object.keys(itemArtwork).length, 25);
   assert.deepEqual(files('items'), Object.keys(itemArtwork).map(id => id + '.png').sort());
@@ -95,7 +96,7 @@ for (const [folder, images, count, width, height] of [
   ['glyphs', glyphArtwork, 31, 32, 32],
   ['markers', markerArtwork, 5, 64, 64],
   ['endings', endingArtwork, 4, 256, 144],
-  ['places-variants', placeVariants, 39, 256, 144],
+  ['places-variants', placeVariants, 130, 256, 144],
 ]) test(`${folder}: ${count} distinct ${width}×${height} PNGs match the catalog`, () => {
   assert.equal(Object.keys(images).length, count);
   assert.deepEqual(files(folder).map(file => './assets/' + folder + '/' + file), Object.values(images).map(i => i.src).sort());
@@ -113,7 +114,7 @@ test('player and three silhouettes, six vehicles and all four ending IDs are map
     assert.equal(endingArtwork[id].src, './assets/endings/ending-' + id.toLowerCase().replaceAll('_', '-') + '.png');
 });
 
-test('all 13 facilities have a marker and three variants, with rain overriding clock boundaries', () => {
+test('all 13 facilities have a marker and clock/weather variants', () => {
   assert.deepEqual(new Set(Object.keys(facility)), new Set(Object.keys(places)));
   assert.deepEqual(new Set(Object.values(facility)), new Set(Object.keys(markerArtwork)));
   for (const id of Object.keys(places)) {
@@ -125,12 +126,12 @@ test('all 13 facilities have a marker and three variants, with rain overriding c
   }
 });
 
-test('six existing UI cues plus eight 48 kHz PCM16 runtime WAVs, two 30-second stereo beds', () => {
+test('six existing UI cues plus eleven 48 kHz PCM16 runtime WAVs, two 30-second stereo beds', () => {
   const wavs = files('audio').filter(file => file.endsWith('.wav'));
   assert.deepEqual(wavs.map(file => './assets/audio/' + file), Object.values(audioFiles).sort());
   assert.equal(wavs.filter(file => file.startsWith('aud.ui.')).length, 6);
   const runtime = wavs.filter(file => !file.startsWith('aud.ui.'));
-  assert.equal(runtime.length, 8);
+  assert.equal(runtime.length, 11);
   for (const file of runtime) {
     const wav = readFileSync(new URL('audio/' + file, assets));
     assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
@@ -143,6 +144,196 @@ test('six existing UI cues plus eight 48 kHz PCM16 runtime WAVs, two 30-second s
   }
   for (const role of ['indoor', 'outdoor'])
     assert.equal(readFileSync(new URL('../prototype/' + audioFiles[role], import.meta.url)).length, 44 + 1440000 * 4);
+});
+
+test('the manifest pins each image, waveform, font, notice and geographic input with provenance', () => {
+  const file = JSON.parse(readFileSync(new URL('../AssetManifest.json', import.meta.url)));
+  assert.deepEqual(file, manifest());
+  for (const asset of file.assets) {
+    const category = file.categories[asset.category];
+    assert.ok(category.source && category.method && category.rights);
+  }
+  assert.equal(file.assets.filter(a => a.path.startsWith('assets-source/audio/')).length, 7);
+});
+
+test('music has exact 16-bar loops and full precision masters match the runtime renders', () => {
+  for (const role of ['neutral', 'tension', 'recovery', 'indoor', 'outdoor', 'rain-loop', 'wind-gust']) {
+    const name = audioFiles[role].split('/').at(-1);
+    const runtime = readFileSync(new URL('audio/' + name, assets));
+    const master = readFileSync(new URL('../assets-source/audio/' + name.replace('.wav', '.master24.wav'), import.meta.url));
+    assert.equal(master.toString('ascii', 0, 4), 'RIFF');
+    assert.deepEqual([20, 22, 34].map(offset => master.readUInt16LE(offset)), [1, 2, 24]);
+    assert.equal(master.readUInt32LE(24), 48000);
+    assert.equal(master.readUInt32LE(40), master.length - 44);
+    assert.equal((master.length - 44) / 6, (runtime.length - 44) / 4);
+    if (name.startsWith('aud.music.')) {
+      assert.equal(master.length, 44 + 2560000 * 6);
+      for (const offset of [0, 2]) {
+        const seam = runtime.readInt16LE(44 + offset) - runtime.readInt16LE(runtime.length - 4 + offset);
+        assert.ok(Math.abs(seam) < 165, name);
+      }
+    }
+    let precision = 0, peak = 0;
+    for (let i = 44, j = 44; i < master.length; i += 3, j += 2) {
+      const a = master.readIntLE(i, 3), b = runtime.readInt16LE(j);
+      if (Math.abs(a / 8388607 - b / 32767) > 1 / 32767) assert.fail(name + ' render differs at ' + j);
+      if (master[i] !== 0) precision++;
+      peak = Math.max(peak, Math.abs(a));
+    }
+    assert.ok(precision > (master.length - 44) / 6 && peak > 0 && peak < 8388607, name);
+  }
+});
+
+test('local damage, inundation, blackout, indoor rain, seasonal light and search traces select distinct scenes', () => {
+  for (const id of Object.keys(places)) {
+    const scene = (props, rain = false) => placeImage(id, 600, rain, props).src;
+    const expected = kind => placeVariants[id + '-' + kind].src;
+    assert.equal(scene({ inside: true }, true), expected('wet'));
+    assert.equal(scene({ inside: false }, true), expected('rain'));
+    for (const season of ['spring', 'summer', 'winter']) assert.equal(scene({ start: { season } }), expected(season));
+    assert.equal(scene({ searched: true }), expected('traces'));
+    for (const [incident, kind] of [['PHY.fire', 'damaged'], ['PHY.structural_damage', 'damaged'],
+      ['PHY.inundation', 'wet'], ['SVC.power_interruption', 'power-out']]) {
+      const s = at(id);
+      activate(s, { id: incident, target: incident.startsWith('PHY') ? id : null });
+      assert.equal(scene(game.view(s)), expected(kind));
+      s.t += 720;
+      assert.equal(scene(game.view(s)), artwork[id].src);
+    }
+    assert.equal(scene({ notices: [{ id: 'PHY.fire', target: 'elsewhere' }] }), artwork[id].src);
+  }
+});
+
+test('known roads match authored familiarity and selected OSM ways, without invented indoor geometry', () => {
+  const player = read('local-population-npc-lifecycle-rules-v0.1-2026-12-08.json').finalAuthoringBindings.actors[0];
+  assert.deepEqual(familiar, player.known.edgeRefs.map(id => id.slice(5)));
+  const [source, bindings] = sourceFiles.map(path => read(path.split('/').at(-1)));
+  const objects = new Map(source.objects.map(o => [o.sourceRef, o]));
+  assert.equal(objects.size, 412);
+  assert.deepEqual([...bindings.routes, ...bindings.backgroundInternalConnectors].map(r => r.id.slice(5)), routes.map(e => e.id));
+  for (const r of bindings.routes) {
+    assert.equal(r.sourcePathNodeRefs.length, r.sourceSegments.length + 1);
+    for (const [i, segment] of r.sourceSegments.entries()) {
+      assert.deepEqual([segment.from, segment.to], r.sourcePathNodeRefs.slice(i, i + 2));
+      const refs = objects.get(segment.wayRef).nodeRefs;
+      assert.ok(refs.some((ref, j) => ref === segment.from && [refs[j - 1], refs[j + 1]].includes(segment.to)));
+    }
+  }
+  const s = prepare();
+  s.visited = Object.keys(places);
+  const svg = geography(game.view(s), source, bindings);
+  assert.equal(svg.match(/<polyline /g).length, 8);
+  assert.equal(svg.match(/<polygon /g).length, 9);
+  assert.doesNotMatch(svg, /NaN|undefined/);
+});
+
+test('warehouse hearsay requires a received tip, persists on replay, and gives way to observation', () => {
+  const known = s => mapState(game.view(s));
+  const s = prepare();
+  assert.equal(known(s).nodes.W, 'undiscovered');
+  assert.equal(known(s).edges['C-W'], undefined);
+  assert.equal(known(act(s, 'radio:A')).nodes.W, 'undiscovered');
+  assert.equal(known(act(s, 'radio:C')).nodes.W, 'hearsay');
+  const tip = act(s, 'search', 'relocate_asset:paper-record:1', 'read_record:paper');
+  assert.equal(known(game.restore(game.save(tip))).edges['C-W'], 'hearsay');
+  const visited = act(tip, 'walk:G', 'walk:C', 'walk:W');
+  assert.equal(known(visited).nodes.W, 'observed');
+  assert.equal(known(visited).edges['C-W'], 'near');
+  assert.equal(known(visited).edges['HP-G'], 'walked');
+});
+
+test('map labels distinguish directional block, interruption, hazard, detour and expiry', () => {
+  const s = prepare(), path = state => mapState(game.view(state)).edges['HP-G'];
+  s.calendar = [{ at: 4, id: 'PHY.passage_blocked', target: 'G' }];
+  const stopped = act(s, 'walk:G');
+  assert.equal(path(stopped), 'retreat');
+  const back = act(stopped, 'access_or_return:retreat', 'pass');
+  assert.equal(path(back), 'blocked');
+  back.t += 720;
+  assert.equal(path(back), 'near');
+  activate(back, { id: 'PHY.vehicle_damage' });
+  assert.equal(path(back), 'detour');
+  activate(back, { id: 'HLT.environment_assessment', target: 'G' });
+  assert.equal(path(back), 'hazard');
+});
+
+test('browser-1 journal from c9f459d preserves time, body, agreement, mass and RNG on migration', () => {
+  const raw = { version: 'WAR-KR-01/browser-1', start: { name: '정민재', seed: 2026, season: 'autumn', reserve: 14,
+    prep: { water: 2, food: 2, aid: 2, cell: 2, blanket: 1 } },
+    journal: ['search', 'relocate_asset:scissors:1', 'sleep:12', 'sleep:4', 'walk:G', 'walk:C', 'access_or_return', 'offer:1'],
+    t: 1002, outcome: null };
+  const s = game.restore(JSON.stringify(raw));
+  assert.deepEqual(s.body, { H: 6000, W: 1780, N: 1522, S: 5262, T: 5830, I: 0 });
+  assert.equal(s.rng, 3034595830);
+  assert.equal(s.bag.daypack, 1);
+  assert.equal(weight(s), 4721);
+  assert.equal(s.agreement.id, 1002);
+  assert.equal(JSON.parse(game.save(s)).version, 'WAR-KR-01/browser-2');
+  assert.deepEqual(game.restore(game.save(s)), s);
+});
+
+test('all eleven additional finds move once, weigh their recorded mass and can be left and reclaimed', () => {
+  const extras = ['paper-record', 'foldable-water-container', 'cooked-food', 'produce', 'refrigerated-food',
+    'duffle-bag', 'hiking-backpack', 'pouch', 'winter-parka', 'snack', 'canned-food'];
+  for (const k of extras) {
+    const place = Object.keys(prepare().finds).find(id => prepare().finds[id][k]);
+    assert.ok(place && place !== 'W', k);
+    const s = act(at(place), 'search'), take = 'relocate_asset:' + k + ':1';
+    const got = act(s, take);
+    assert.equal(weight(got), weight(s) + items[k].g);
+    assert.equal(got.bag[k], 1);
+    assert.throws(() => act(got, take));
+    assert.equal(act(got, 'leave_asset:' + k + ':1', take).bag[k], 1);
+    if (items[k].nutrition) {
+      const fed = act(got, 'eat:' + k);
+      assert.equal(fed.body.N, got.body.N - 12 + items[k].nutrition * 60);
+      assert.equal(fed.bag[k], 0);
+      assert.throws(() => act(fed, 'eat:' + k));
+    }
+  }
+});
+
+test('foldable water is finite, counts toward mass and cannot be left full or sold as sealed', () => {
+  const s = at('G');
+  s.bag.water = 5;
+  const start = act(s, 'search', 'relocate_asset:foldable-water-container:1');
+  const full = act(start, ...Array(4).fill('pour:foldable-water-container'));
+  assert.equal(full.foldedWater, 2000);
+  assert.equal(weight(full), weight(start) - 200);
+  assert.ok(!has(full, 'pour:foldable-water-container'));
+  assert.ok(!has(full, 'leave_asset:foldable-water-container:1'));
+  full.loc = 'C';
+  assert.ok(!has(full, 'offer:2'));
+  const empty = act(full, ...Array(8).fill('drink:foldable-water-container'));
+  assert.equal(weight(empty), weight(full) - 2000);
+  assert.ok(has(empty, 'leave_asset:foldable-water-container:1'));
+});
+
+test('the parka replaces the coat and must come off before transfer', () => {
+  const s = act(at('Z2'), 'search', 'relocate_asset:winter-parka:1');
+  const coat = act(s, 'wear_or_remove'), warm = act(s, 'wear_or_remove:parka');
+  assert.ok(!has(coat, 'wear_or_remove:parka'));
+  assert.ok(!has(warm, 'wear_or_remove'));
+  assert.ok(!has(warm, 'leave_asset:winter-parka:1'));
+  assert.equal(act(warm, 'wait:60').body.T - act(coat, 'wait:60').body.T, 180);
+  assert.ok(has(act(warm, 'wear_or_remove:parka'), 'leave_asset:winter-parka:1'));
+});
+
+test('spare bags exchange atomically for shop rations and cannot claim warehouse consignment', () => {
+  for (const item of ['duffle-bag', 'pouch', 'hiking-backpack']) {
+    const s = at('C');
+    s.bag[item] = 1;
+    const agreed = act(s, 'offer:' + item, 'wait:trade');
+    const done = act(agreed, 'barter:901');
+    assert.deepEqual([done.shop[item], done.bag[item], done.bag.food, done.shop.food], [1, 0, 3, 23]);
+    assert.equal(done.bag.water, s.bag.water);
+    agreed.shop.food = 0;
+    agreed.shop.consigned = 1;
+    assert.deepEqual(act(agreed, 'barter:901').bag, agreed.bag);
+  }
+  const heavy = at('C');
+  Object.assign(heavy.bag, { pouch: 1, water: 11, food: 3 });
+  assert.ok(weight(heavy) <= capacity && !has(heavy, 'offer:pouch'));
 });
 
 test('only the Korean WOFF2 subset and OFL notice are bundled', () => {

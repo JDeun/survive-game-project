@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { browserSession } from './browser-session.mjs';
-import { artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork, glyphArtwork,
+import { artwork, peopleArtwork, portraitArtwork, scaledPortraits, itemArtwork, vehicleArtwork, glyphArtwork,
   markerArtwork, facility, endingArtwork, placeVariants } from '../prototype/artwork.mjs';
 import { audioFiles } from '../prototype/audio.mjs';
 import { defaultPrep, items, places } from '../src/simulation/district.mjs';
@@ -18,6 +19,12 @@ try {
   // Observe real playback, including detached Audio elements, without faking browser policy or media decoding.
   await page.addInitScript(() => {
     window.played = [];
+    window.tracks = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      window.tracks.push(this);
+      return start.apply(this, args);
+    };
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
       window.played.push(this);
@@ -28,6 +35,16 @@ try {
     const active = window.played.filter(a => a.loop && !a.paused);
     return active.length === 1 && active[0].getAttribute('src') === src && active[0].currentTime > 0;
   }, audioFiles[role]);
+  const hearMusic = role => {
+    const wav = readFileSync(new URL('../prototype/' + audioFiles[role], import.meta.url));
+    const samples = [48000, 99999, 2000000].map(i => [i, wav.readInt16LE(44 + i * 4) / 32768]);
+    return page.waitForFunction(samples => {
+      const source = window.tracks.at(-1);
+      return source?.loop && source.context.state === 'running' && source.context.currentTime > 0 &&
+        source.buffer.length === 2560000 && samples.every(([i, value]) =>
+          Math.abs(source.buffer.getChannelData(0)[i] - value) < .00001);
+    }, samples);
+  };
   const heardCue = role => page.waitForFunction(src =>
     window.played.some(a => !a.loop && a.getAttribute('src') === src && a.currentTime > 0), audioFiles[role]);
   let accept = true;
@@ -93,11 +110,13 @@ try {
   for (const [label, images, width, height, limit] of [
     ['scenes', artwork, 256, 144, 64],
     ['portraits', peopleArtwork, 128, 128, 32],
+    ['2x portraits', scaledPortraits[256], 256, 256, 48],
+    ['3x portraits', scaledPortraits[384], 384, 384, 48],
     ['player and anonymous portraits', portraitArtwork, 128, 128, 48],
     ['item icons', itemArtwork, 64, 64, 16],
     ['vehicles', vehicleArtwork, 128, 64, 32],
-    ['glyphs', glyphArtwork, 32, 32, 16],
-    ['markers', markerArtwork, 64, 64, 16],
+    ['glyphs', glyphArtwork, 32, 32, 8],
+    ['markers', markerArtwork, 64, 64, 8],
     ['endings', endingArtwork, 256, 144, 64],
     ['place variants', placeVariants, 256, 144, 64],
   ]) {
@@ -111,6 +130,26 @@ try {
     }
     checks.push(`server returns ${paths.length} ${label} as ${width}×${height} PNGs with at most ${limit} colors each`);
   }
+  for (const size of [256, 384]) {
+    const pairs = Object.entries(scaledPortraits[size]).map(([id, img]) =>
+      [(id === 'P' ? portraitArtwork.P : peopleArtwork[id]).src, img.src]);
+    check(await page.evaluate(async ({ size, pairs }) => {
+      const pixels = async src => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const ctx = new OffscreenCanvas(size, size).getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 0, 0, size, size);
+        return ctx.getImageData(0, 0, size, size).data;
+      };
+      for (const [source, output] of pairs) {
+        const original = await pixels(source), scaled = await pixels(output);
+        if (!original.every((v, i) => v === scaled[i])) return false;
+      }
+      return true;
+    }, { size, pairs }), 'all nine portraits match nearest-neighbor pixels at ' + size);
+  }
   for (const [path, mime] of [
     ...Object.values(audioFiles).map(path => [path, 'audio/wav']),
     ['./assets/font/NotoSansKR-subset.woff2', 'font/woff2'], ['./assets/font/OFL.txt', 'text/plain; charset=utf-8'],
@@ -121,7 +160,7 @@ try {
     }, path);
     assert.deepEqual(served, [200, mime, true], path);
   }
-  checks.push('all 14 WAVs, WOFF2 and OFL are served with correct MIME and nonempty bodies');
+  checks.push('all 17 WAVs, WOFF2 and OFL are served with correct MIME and nonempty bodies');
   const probe = await context.newPage();
   await probe.goto(url);
   const denied = await probe.evaluate(() => Promise.all([
@@ -140,23 +179,35 @@ try {
     await page.locator('nav .glyph').count() === 6 && await page.locator('.stat .glyph').count() === 6 &&
     await page.locator('.glyph').evaluateAll(nodes => nodes.every(n => n.alt === '' && n.getAttribute('aria-hidden') === 'true')) &&
     await page.getByRole('button', { name: '배낭', exact: true }).isVisible(), 'player portrait and decorative glyphs preserve tab names');
-  check(await page.evaluate(() => !window.played.length), 'no sound before explicit opt-in');
+  check(await page.locator('.identity img').evaluate(img => img.width === 128 &&
+    img.srcset.includes('people-256/P.png 2x') && img.srcset.includes('people-384/P.png 3x')), 'native portrait size and 2x/3x density sources');
+  check(await page.evaluate(() => !window.played.length && !window.tracks.length), 'no sound before explicit opt-in');
   await click('sound');
   await hearLoop('indoor');
+  await hearMusic('neutral');
+  await click('tab:move');
+  check(await page.locator('.map .undiscovered').count() === 9 && await page.locator('.map line').count() === 3 &&
+    !(await page.locator('.map').textContent()).includes('창고') && (await text('.mapKey')).includes('미발견'), 'initial map hides undiscovered locations and paths');
+  await click('tab:body');
   await click('do:search');
-  await checkItems('.stockItem', ['water', 'food', 'scissors', 'dressing']);
+  await checkItems('.stockItem', ['water', 'food', 'scissors', 'dressing', 'paper-record']);
   checks.push('storage and finite search results have matching icons');
   await click('do:relocate_asset:scissors:1');
   await click('do:relocate_asset:dressing:1');
+  await click('do:relocate_asset:paper-record:1');
   await click('tab:bag');
   check((await text('.inventory')).includes('가위'), 'search and collect a finite item');
-  await checkItems('.inventory .item', Object.keys(items));
-  checks.push('all 11 inventory icons render alongside the matching items on mobile');
+  await checkItems('.inventory .item', [...Object.keys(defaultPrep), 'coat', 'flask', 'radio', 'light',
+    'scissors', 'dressing', 'daypack', 'paper-record']);
+  checks.push('starting equipment and collected items render alongside matching icons on mobile');
+  await click('do:read_record:paper');
   await click('do:radio:A');
   await click('tab:log');
   check((await text('.contents')).includes('조직적인'), 'issued report in received records');
   await click('tab:move');
-  check(await page.evaluate(() => window.played.filter(a => a.loop).length === 1), 'tabs and inventory actions do not restart ambience');
+  check(await page.evaluate(() => window.played.filter(a => a.loop).length === 1 && window.tracks.length === 1), 'tabs and inventory actions do not restart ambience');
+  check(await page.locator('.map g.hearsay').count() === 1 && (await page.locator('.map g.hearsay').textContent()).includes('창고'),
+    'the note reveals the warehouse as hearsay');
   await click('do:walk:G');
   await hearLoop('outdoor');
   await heardCue('footsteps');
@@ -164,13 +215,17 @@ try {
   await click('do:access_or_return');
   await hearLoop('indoor');
   await click('sound');
-  check(await page.evaluate(() => window.played.every(a => a.paused)), 'walk plays footsteps, loops switch with entry and mute pauses all audio');
+  check(await page.evaluate(() => window.played.every(a => a.paused) && window.tracks.every(a => a.context.state === 'closed')), 'walk plays footsteps, loops switch with entry and mute pauses all audio');
   check(await showsArt('G') && await page.locator('.scene.inside').isVisible(), 'hall interior uses closer framing');
   await click('tab:move');
   check(await page.locator('.contents .map').isVisible() && await showsArt('G'), 'route map available alongside non-home artwork');
   const pins = await page.locator('.map image').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')).sort());
-  assert.deepEqual(pins, Object.values(facility).map(type => markerArtwork[type].src).sort());
-  checks.push('the map draws all 13 facility markers');
+  assert.deepEqual(pins, ['HP', 'G', 'C', 'R', 'W', 'H1', 'H4'].map(id => markerArtwork[facility[id]].src).sort());
+  checks.push('only known or reported facilities receive markers');
+  await page.locator('.geography summary').click();
+  await page.locator('.geometry svg').waitFor();
+  check(await page.locator('.geometry polyline').count() === 6 && await page.locator('.geometry polygon').count() === 7 &&
+    await page.locator('.geography a[download]').count() === 2 && await fits(), 'selected OSM geometry and download links for known area');
   await click('tab:people');
   const hallPortrait = page.locator('.contents h2 img.illustration');
   check(await showsImage(hallPortrait, portraitArtwork['anon-2']) && await fits(), 'unmet hall neighbor uses a silhouette on mobile');
@@ -182,8 +237,8 @@ try {
   await page.route('**/places-variants/G-dusk.png', route => route.abort(), { times: 1 });
   await click('continue');
   check((await text('.location')).includes('지원 회관') && position === await text('.clock'), 'reload preserves time and location');
-  await page.getByText(artwork.G.alt, { exact: true }).waitFor();
-  check(await fits() && await text('.scene') === artwork.G.alt, 'failed image leaves a readable Korean description');
+  await page.getByText(placeVariants['G-dusk'].alt, { exact: true }).waitFor();
+  check(await fits() && await text('.scene') === placeVariants['G-dusk'].alt, 'failed image leaves a readable Korean description');
   await page.route('**/people/N04.png', route => route.abort(), { times: 1 });
   await click('tab:people');
   await page.locator('.contents h2 img[src$="anon-2.png"]').waitFor();
@@ -198,24 +253,37 @@ try {
   await click('do:abandon');
   check(await text('.clock') === position, 'cancelling abandonment is inert');
   accept = true;
+  await click('sound');
   await click('do:abandon');
+  await hearMusic('neutral');
+  await click('sound');
   check((await text('h1')).includes('ABANDONED') && await showsEnding('ABANDONED'), 'terminal abandonment receipt and scene');
   await click('home');
+  await click('sound');
+  await hearMusic('neutral');
   await begin('1976');
   await click('do:sleep:1');
+  await hearMusic('tension');
   check(await showsArt('HP') && (await text('.clock')).includes('19:00'), 'night variant begins at 19:00');
   await click('do:sleep:12');
+  await hearMusic('neutral');
+  check(await page.evaluate(() => {
+    const [a, b, c] = window.tracks.slice(-3);
+    return a.buffer === c.buffer && a.buffer !== b.buffer && a.context === c.context;
+  }), 'title and daylight reuse the decoded neutral loop across a night transition');
   check(await showsArt('HP') && (await text('.clock')).includes('07:00'), 'daytime returns to the base scene');
   await click('do:sleep:12');
   await click('do:pass');
-  await click('sound');
   await hearLoop('indoor');
+  await hearMusic('tension');
+  check(await showsImage(page.locator('.scene img'), placeVariants['HP-wet']), 'night tension and indoor wet surface without falling rain');
   await click('tab:move');
   await click('do:walk:G');
   await hearLoop('rain-loop');
   check((await text('.clock')).includes('호우') && await showsArt('G'), 'heavy rain overrides night art and outdoor ambience');
   await click('do:access_or_return');
   await hearLoop('indoor');
+  check(await showsImage(page.locator('.scene img'), placeVariants['G-wet']), 'entering the hall removes rain streaks');
   await click('do:eat');
   await heardCue('eat');
   await click('do:drink');
@@ -237,11 +305,14 @@ try {
   check((await text('.incident h2')).includes('강풍') && await page.evaluate(() =>
     window.played.filter(a => a.src.includes('wind-gust')).length === 1), 'strong wind plays one gust');
   await click('home');
+  await hearMusic('neutral');
   check(await page.evaluate(() => window.played.every(a => !a.loop || a.paused)), 'leaving play stops ambience');
-  await click('sound');
   await begin();
   for (let i = 0; i < 8 && await key('do:abandon').count(); i++)
     await click(await key('do:pass').count() ? 'do:pass' : 'do:sleep:12');
+  check(await page.evaluate(() => window.tracks.every(a => a.context.state === 'closed') &&
+    window.played.every(a => a.paused)), 'death stops music, ambience and effects');
+  await click('sound');
   check((await text('h1')).includes('DEAD') && await showsEnding('DEAD'), 'no food or water ends the run with the death scene');
 
   await click('home');
@@ -252,6 +323,16 @@ try {
   check((await text('.carry')).includes('생수 1병 · 건조식 3팩'), 'accepted offer and atomic trade at the shop');
   await page.setViewportSize({ width: 1280, height: 820 });
   check(await showsArt('C') && await fits(), 'shop artwork on desktop');
+  for (const k of ['tab:move', 'do:walk:G', 'do:search', 'do:relocate_asset:foldable-water-container:1',
+    'tab:bag', 'do:pour:foldable-water-container']) await click(k);
+  const container = page.locator('.inventory .item').filter({ hasText: '접이식 물통' });
+  check(await showsImage(page.locator('.scene img'), placeVariants['G-traces']) &&
+    /500\s+mL/.test(await container.innerText()) && !await key('do:leave_asset:foldable-water-container:1').count(),
+    'daylight search traces and filled container are visible in play');
+  await click('tab:body');
+  await click('do:drink:foldable-water-container');
+  await click('tab:bag');
+  check(/250\s+mL/.test(await container.innerText()), 'a half serving remains in the foldable water container');
   await click('home');
   await begin();
   const visited = new Set();
@@ -277,17 +358,27 @@ try {
   }
   assert.deepEqual(visited, new Set(Object.keys(places)));
   checks.push('walking through all 13 locations updates the illustration and Korean alt text');
+  // Issue the entire route via real UI controls, never injected state or save edits.
+  const tabs = { body: 'body', place: 'body', stock: 'stock', bag: 'bag', move: 'move' };
+  await click('tab:move');
+  check(await page.locator('.map g.observed').count() === 13 && await page.locator('.map image').count() === 13,
+    'all 13 markers can be discovered on foot');
+  await click('tab:body');
   await click('home');
   await begin();
   let state = campaign.prepare({ seed: 2026 });
-  // Issue the entire route via real UI controls, never injected state or save edits.
-  const tabs = { body: 'body', place: 'body', stock: 'stock', bag: 'bag', move: 'move' };
-  const expectedVehicles = { 'PHY.vehicle_damage': 'bus', 'SVC.transport_interruption': 'cart', 'REC.aid_arrival': 'relief-truck' };
+  const expectedVehicles = { 'PHY.passage_blocked': 'car', 'SOC.departure': 'bicycle', 'SOC.arrival': 'motorcycle', 'PHY.vehicle_damage': 'bus', 'SVC.transport_interruption': 'cart', 'REC.aid_arrival': 'relief-truck' };
   const seenVehicles = new Set();
-  let road;
+  let road, recovery = false;
   while (!state.outcome && state.journal.length < 650) {
     const v = campaign.view(state), id = nextChoice(v);
     const a = v.actions.find(action => action.id === id);
+    if (!recovery && v.event?.id === 'REC.aid_distribution') {
+      await click('sound');
+      await hearMusic('recovery');
+      await click('sound');
+      recovery = true;
+    }
     const vehicle = expectedVehicles[v.event?.id];
     if (vehicle) {
       assert.ok(await showsImage(page.locator('.incident > img'), vehicleArtwork[vehicle]), v.event.id);
@@ -312,7 +403,8 @@ try {
     }
   }
   assert.deepEqual(seenVehicles, new Set(Object.values(expectedVehicles)));
-  checks.push('bus, cart and relief truck match the campaign incidents');
+  checks.push('all six vehicles match their campaign incidents');
+  check(recovery, 'a public distribution notice triggers recovery music');
   check((await text('h1')).includes('SURVIVED') && await showsEnding('SURVIVED'), '56-day campaign via browser actions and survival scene');
   await page.locator('summary').first().click();
   check((await text('details[open]')).includes('56일') && await fits(), 'elapsed time on the survival receipt');

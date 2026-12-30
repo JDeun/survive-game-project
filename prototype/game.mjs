@@ -1,10 +1,11 @@
+import { diagram, mapKey, geography, sourceFiles } from './map.mjs';
 import { createSession } from './model.mjs';
-import { artwork, peopleArtwork, portraitArtwork, itemArtwork, placeImage, facility, markerArtwork,
+import { artwork, peopleArtwork, portraitArtwork, scaledPortraits, itemArtwork, placeImage, facility, markerArtwork,
   glyphArtwork, incidentVehicles, vehicleArtwork, endingArtwork } from './artwork.mjs';
-import { ambience, cue, silence, sound, toggleSound } from './audio.mjs';
+import { ambience, cue, music, silence, sound, toggleSound } from './audio.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
 import { catalogue } from '../src/simulation/incidents.mjs';
-import { capacity, clock, DAY, defaultPrep, items, places, price, reserves, routes, seasons } from '../src/simulation/district.mjs';
+import { capacity, clock, DAY, defaultPrep, items, places, price, reserves, seasons } from '../src/simulation/district.mjs';
 
 const root = document.querySelector('#game');
 const notice = document.querySelector('#notice');
@@ -44,14 +45,20 @@ function notify(text) {
 }
 
 const raining = () => v.weather === catalogue['ENV.heavy_rain'][0];
-function syncAmbience() {
+function syncSound() {
+  if (page === 'ending' && v.outcome === 'DEAD') return silence();
   ambience(page !== 'play' ? null : v.inside ? 'indoor' : raining() ? 'rain-loop' : 'outdoor');
+  if (page !== 'play') return music('neutral');
+  const minute = clock(v.t);
+  const recovering = ['restore', 'release', 'clear', 'reunion', 'distribution'].includes(v.event?.type);
+  music(recovering ? 'recovery' : v.transit || minute < 360 || minute >= 1140 ||
+    ['fire', 'coerce', 'conflict', 'block'].includes(v.event?.type) ? 'tension' : 'neutral');
 }
 
 function actionCue(action, next) {
   if (next.outcome) {
     silence();
-    if (next.outcome !== 'DEAD') cue('complete');
+    if (next.outcome.startsWith('SURVIVED')) cue('complete');
     return;
   }
   cue(next.event ? 'receive' : 'accept');
@@ -81,14 +88,17 @@ function soundControl() {
   return btn('sound', icon(sound ? 'sound' : 'mute') + (sound ? '소리 켜짐' : '소리 꺼짐'), 'plain');
 }
 
-function illustration({ src, alt }, fallback) {
-  return `<img class="illustration" src="${src}" alt="${alt}"${fallback ? ' data-fallback="' + fallback + '"' : ''}>`;
+function illustration({ src, alt }, fallback, srcset) {
+  return `<img class="illustration" src="${src}" alt="${alt}"${srcset ? ' srcset="' + srcset + '"' : ''}${fallback ? ' data-fallback="' + fallback + '"' : ''}>`;
 }
 
 function portrait(id, met = true) {
   const fallback = 'anon-' + (1 + id.charCodeAt(id.length - 1) % 3);
   const image = id === 'P' ? portraitArtwork.P : met && peopleArtwork[id];
-  return image ? illustration(image, fallback) : illustration(portraitArtwork[fallback]);
+  if (!image) return illustration(portraitArtwork[fallback]);
+  const srcset = scaledPortraits[256][id] &&
+    `${image.src} 1x, ${scaledPortraits[256][id].src} 2x, ${scaledPortraits[384][id].src} 3x`;
+  return illustration(image, fallback, srcset);
 }
 
 function itemLabel(id, suffix, detail) {
@@ -102,6 +112,7 @@ root.addEventListener('error', e => {
   const fallback = portraitArtwork[img.dataset.fallback];
   if (fallback) {
     delete img.dataset.fallback;
+    img.removeAttribute('srcset');
     img.alt = fallback.alt;
     img.src = fallback.src;
   } else if (img.closest('.scene')) img.replaceWith(img.alt);
@@ -128,14 +139,14 @@ function home() {
 
 function guide() {
   return `<section class="sheet help">
-    ${btn('home', icon('back') + ' 처음으로', 'plain')}
+    <header>${btn('home', icon('back') + ' 처음으로', 'plain')}${soundControl()}</header>
     <h1>하루를 보내는 법</h1>
     <h2>시계는 선택할 때만 움직인다</h2>
     <p>화면을 읽고 탭을 옮기는 동안은 시간이 멈춥니다. 행동에 적힌 시간만큼 이웃들도 움직입니다. 전쟁이 끝나는 날은 미리 알 수 없습니다.</p>
     <h2>먼저, 오늘 먹을 것</h2>
     <p>물자에서 집에 둔 생수와 건조식을 챙기고 생활에서 먹고 마십니다. 수분과 영양이 바닥나거나 몸이 차가워지면 건강을 잃습니다. 잠을 자는 동안에도 물과 식량이 듭니다. 사기가 낮으면 이동이 길어집니다.</p>
     <h2>문 밖으로</h2>
-    <p>이동하면 건물 입구에 섭니다. 생활에서 안으로 들어가야 쉽니다. 지원 회관은 09–17시, 임시 대피소는 09–19시에 배급합니다. 상점에서는 09–18시에 김현우와 물을 건조식으로 바꿀 수 있습니다. 이웃에서 먼저 조건에 합의하세요.</p>
+    <p>이동하면 건물 입구에 섭니다. 생활에서 안으로 들어가야 쉽니다. 지원 회관은 09–17시, 임시 대피소는 09–19시에 배급합니다. 상점에서는 09–18시에 김현우와 생수나 여분의 가방을 건조식으로 바꿀 수 있습니다. 이웃에서 먼저 조건에 합의하세요.</p>
     <h2>다치면</h2>
     <p>부상은 매분 건강을 깎습니다. 집, 대피소, 운영 중인 회관 의원에서 처치하세요. 중상은 안정화 뒤 같은 곳에서 본처치를 받아야 합니다. 잃은 건강은 돌아오지 않습니다.</p>
     <p>이 브라우저에 한 회차가 자동 저장됩니다. 회차 포기는 되돌릴 수 없습니다. 모든 장소와 처치 효과는 게임 속 설정입니다.</p>
@@ -188,17 +199,18 @@ function updatePrep() {
   }
 }
 
-function map() {
-  const points = { HP: [36, 90], G: [153, 90], C: [276, 90], W: [390, 90],
-    H1: [96, 30], Z1: [26, 30], H2: [313, 30], Z2: [390, 30],
-    H3: [313, 158], Z3: [390, 158], H4: [96, 158], Z4: [26, 158], R: [208, 158] };
-  return `<svg class="map" viewBox="0 0 420 184" role="img" aria-label="생활권 연결도. 현재 위치 ${places[v.location][0]}">
-    ${routes.map(({ a, b }) => `<line x1="${points[a][0]}" y1="${points[a][1]}" x2="${points[b][0]}" y2="${points[b][1]}" class="${[a, b].includes(v.location) ? 'near' : ''}"/>`).join('')}
-    ${Object.entries(points).map(([k, [x, y]]) => `<g transform="translate(${x} ${y})" class="${v.location === k ? 'here' : ''}">
-      <circle r="4"/><image href="${markerArtwork[facility[k]].src}" x="-14" y="-26" width="28" height="28"/>
-      <text y="17">${places[k][0].replace(' 주택', '').replace(' 가구', '').replace('임시 ', '')}</text></g>`).join('')}
-  </svg>`;
-}
+root.addEventListener('toggle', async e => {
+  const details = e.target;
+  if (!details.open || !details.matches('.geography')) return;
+  const container = details.querySelector('.geometry');
+  if (container.querySelector('svg')) return;
+  try {
+    const data = await Promise.all(sourceFiles.map(async url => (await fetch(url)).json()));
+    if (details.isConnected) container.innerHTML = geography(v, ...data);
+  } catch {
+    container.textContent = '지리 자료를 읽지 못했습니다. 위 연결도는 계속 사용할 수 있습니다.';
+  }
+}, true);
 
 function stats() {
   const bars = { H: ['건강', 'health'], W: ['수분', 'thirst'], N: ['영양', 'hunger'],
@@ -262,10 +274,13 @@ function supplies() {
 
 function inventory() {
   return heading('배낭 <span>' + kg(v.weightG) + ' / ' + kg(capacity) + '</span>') +
-    '<div class="inventory">' + Object.entries(v.bag).filter(([, n]) => n).map(([k, n]) =>
-      itemLabel(k, ' × ' + n, kg(items[k].g * n + (k === 'flask' ? v.flask : 0)) +
-        (k === 'flask' ? ' · ' + v.flask + '&nbsp;mL' : ''))).join('') + '</div>' +
-    hint('손전등 ' + (v.lit ? '켜짐 ' : '꺼짐 ') + v.power.light + '분 · 라디오 ' + Math.floor(v.power.radio / 2) + '분 · 배낭 자체 0.65 kg') +
+    '<div class="inventory">' + Object.entries(v.bag).filter(([, n]) => n).map(([k, n]) => {
+      const ml = k === 'flask' ? v.flask : k === 'foldable-water-container' ? v.foldedWater : null;
+      const detail = items[k].trade ? '상점 교환용' : items[k].nutrition ? '영양 +' + items[k].nutrition : items[k].note;
+      return itemLabel(k, ' × ' + n, kg(items[k].g * n + (ml ?? 0)) +
+        (ml === null ? '' : ' · ' + ml + '&nbsp;mL') + '<br>' + detail);
+    }).join('') + '</div>' +
+    hint('손전등 ' + (v.lit ? '켜짐 ' : '꺼짐 ') + v.power.light + '분 · 라디오 ' + Math.floor(v.power.radio / 2) + '분') +
     buttons(group('bag').filter(a => !a.id.startsWith('leave'))) + heading('라디오') +
     (group('radio').length ? buttons(group('radio')) : hint('전지가 소진됐습니다. 새 전지를 교체하세요.')) +
     heading('이곳에 두기') + buttons(group('bag').filter(a => a.id.startsWith('leave')));
@@ -275,7 +290,7 @@ function people() {
   let html = '';
   if (v.location === 'C') html += heading('물물교환 · 09–18시') + (group('trade').length ?
     buttons(group('trade')) + hint('제안 후 30분 안에 이행하세요. 매시 정각부터 3분 간격으로 교환할 수 있습니다.') :
-    hint('상점 안에서 김현우와 교환합니다. 밀봉된 물이 필요합니다.'));
+    hint('상점 안에서 김현우와 교환합니다. 밀봉된 생수나 여행 가방, 등산 배낭, 지퍼 파우치를 가져오세요.'));
   if (!v.people.length) html += hint('말을 걸 수 있는 사람이 보이지 않습니다. 이웃들은 시간에 따라 자리를 옮깁니다.');
   return html + v.people.map(n => heading(portrait(n.id, n.trust !== null) + n.name + ' <span>' +
     (n.trust === null ? glyph('unknown') + '첫 만남' : '신뢰 ' + n.trust + (n.hungry ? ' · 끼니를 거름' : '')) + '</span>') +
@@ -287,7 +302,7 @@ function entries(rows) {
 }
 
 function panel() {
-  if (v.transit) return heading(glyph('blocked') + '이동 중 · 진입로 차단') + buttons(group('body'));
+  if (v.transit) return heading(glyph('blocked') + '이동 중 · 진입로 차단') + buttons(group('body')) + mapKey(v);
   if (v.event) {
     const { id, heading: title, body } = v.event;
     const vehicle = vehicleArtwork[incidentVehicles[id]];
@@ -300,8 +315,7 @@ function panel() {
   if (tab === 'people') return people();
   if (tab === 'move') return heading(glyph('route') + '걸어서 갈 수 있는 곳') + (group('move').length ? buttons(group('move')) : hint(glyph('blocked') + '현재 통행할 수 있는 길이 없습니다. 생활에서 시간을 보내고 다시 확인하세요.')) +
     hint('시간은 짐과 날씨, 몸 상태에 따라 달라집니다. 이동하면 펴 둔 담요를 접습니다.') +
-    map() + hint('가상 연결도 · 거리와 방향은 실제 지도가 아닙니다.') +
-    '<small>© OpenStreetMap contributors · ODbL 1.0</small>';
+    diagram(v) + mapKey(v);
   if (tab === 'log') return heading('받은 소식') + (entries(v.reports) || hint('방송을 듣거나 게시물을 확인하세요.')) +
     heading('최근 행동') + entries(v.log);
   return living();
@@ -325,11 +339,11 @@ function play() {
     </header>
     <div class="workspace">
       <aside>
-        <div class="scene ${v.inside ? 'inside' : ''}">${v.transit ? map() : illustration(placeImage(v.location, clock(v.t), raining()))}</div>
+        <div class="scene ${v.inside ? 'inside' : ''}">${v.transit ? diagram(v) : illustration(placeImage(v.location, clock(v.t), raining(), v))}</div>
         <div class="location">${v.transit ? glyph('route') : illustration(markerArtwork[facility[v.location]])}<h1>${v.transit ? '이동 중' : name}</h1><span>${v.transit ? places[v.transit.to][0] + ' 방향' : v.inside ? '실내' : '입구'}</span></div>
         <p class="description">${text}</p>
         <div class="identity">${portrait('P')}<div><strong>${esc(v.start.name)}</strong>
-          ${v.body.I ? glyph('injury') + '부상 ' + v.body.I + '단계' : '부상 없음'} · ${v.worn ? '겉옷 착용' : '겉옷 미착용'}${v.installed ? ' · 담요 사용' : ''}</div></div>
+          ${v.body.I ? glyph('injury') + '부상 ' + v.body.I + '단계' : '부상 없음'} · ${v.parka ? '방한 외투 착용' : v.worn ? '겉옷 착용' : '겉옷 미착용'}${v.installed ? ' · 담요 사용' : ''}</div></div>
         ${stats()}
         ${v.notices.length ? hint(v.notices.map(e => glyph(e.key === 'block' ? 'blocked' : 'hazard') + (e.target ? places[e.target][0] + ' ' : '') + effects[e.key]).join(' · ')) : ''}
         <div class="carry">${glyph('bag')} 생수 ${v.bag.water}병 · 건조식 ${v.bag.food}팩 · 처치품 ${v.bag.aid}개 <span>${kg(v.weightG)}</span></div>
@@ -378,7 +392,7 @@ function ending() {
       <p>${r.causes.includes('부상') ? '다친 후, 처치를 받을 곳까지 얼마나 걸렸을까?' : '다음에 같은 날이 온다면, 무엇을 남겨 둘까?'}</p>
       ${entries(v.log)}
     </details>
-    <div class="menu">${btn('prepare', '새 회차 준비' + icon('arrow'), 'primary')}${btn('home', '기록만 보고 닫기', 'plain')}</div>
+    <div class="menu">${btn('prepare', '새 회차 준비' + icon('arrow'), 'primary')}${btn('home', '기록만 보고 닫기', 'plain')}${soundControl()}</div>
   </section>`;
 }
 
@@ -386,7 +400,7 @@ function render(reset = false) {
   const focus = document.activeElement?.dataset.key;
   const scroll = document.querySelector('.contents')?.scrollTop;
   root.innerHTML = ({ home, guide, preparation, play, ending })[page]();
-  syncAmbience();
+  syncSound();
   if (page === 'preparation') updatePrep();
   if (reset) window.scrollTo(0, 0);
   else {
@@ -461,7 +475,7 @@ root.addEventListener('click', e => {
       page = 'preparation';
     } else if (key === 'sound') {
       toggleSound();
-      syncAmbience();
+      syncSound();
       e.target.closest('button').outerHTML = soundControl();
       root.querySelector('[data-key=sound]').focus({ preventScroll: true });
       cue('select');

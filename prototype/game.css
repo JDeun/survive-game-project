@@ -151,11 +151,35 @@ nav .active { color: var(--accent); border-bottom-color: var(--accent); backgrou
 .incident p { margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.85 }
 @keyframes reveal { from { clip-path: inset(0 0 3% 0); opacity: .65 } to { clip-path: inset(0); opacity: 1 } }
 .map { width: 100%; overflow: visible; padding: 1%; background: var(--surface) }
-.map line { stroke: #63717d; stroke-width: 1.5 }
-.map line.near { stroke: var(--accent); stroke-width: 2 }
+.map line { stroke: var(--road, #8998a6); stroke-width: 2; stroke-dasharray: var(--dash, none) }
+:is(.map, .lines) .near { --road: var(--accent) }
+:is(.map, .lines) .known { --dash: 6 4 }
+:is(.map, .lines) .hearsay { --dash: 2 4; --road: #d2bc99 }
+:is(.map, .lines) :is(.blocked, .retreat) { --road: var(--warn); --dash: 3 3 }
+:is(.map, .lines) :is(.detour, .hazard) { --road: var(--focus); --dash: 8 3 }
+.map line:is(.near, .blocked, .retreat, .hazard, .detour) { stroke-width: 3 }
 .map circle { fill: #c5d1d5; stroke: var(--surface); stroke-width: 2 }
-.map text { font-size: 10.5px; text-anchor: middle; fill: #d2dbde; paint-order: stroke; stroke: var(--surface); stroke-width: 3px }
+.map text { font-size: 11px; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px }
+.map .evidence, .map .undiscovered text { fill: var(--muted); font-size: 10px }
+.map .observed .evidence { fill: var(--accent) }
 .map .here circle, .map .here text { fill: var(--focus); font-weight: 700 }
+.mapKey { color: var(--muted); font-size: .88rem }
+.mapKey p, .lines { margin-top: .5rem }
+.mapKey dl { margin: .8rem 0 }
+.mapKey dl div { display: grid; grid-template-columns: 6rem 1fr; margin-block: .2rem }
+.mapKey dt { color: var(--ink) }
+.mapKey dd { margin: 0 }
+.lines { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--ink) }
+.lines i { display: inline-block; width: 1.6rem; border-top: 3px solid var(--road, #8998a6); margin-right: .4rem; vertical-align: middle }
+.lines :is(.known, .detour, .hazard) { border-top-style: dashed }
+.lines :is(.hearsay, .blocked, .retreat) { border-top-style: dotted }
+.mapKey a { color: var(--accent); text-underline-offset: .2em }
+.geography summary { padding-block: .7rem }
+.geometry svg { display: block; width: min(100%, 420px); margin: auto; background: var(--surface) }
+.geometry polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke }
+.geometry polygon { fill: var(--focus) }
+.identity img[srcset], h2 img[srcset] { width: 128px; height: 128px }
+h2:has(img[srcset]) { flex-wrap: wrap; justify-content: start }
 .play footer { padding-bottom: .8rem; border-top: 1px solid var(--line) }
 .ending, .help { max-width: 760px; line-height: 1.9 }
 .endingScene { position: relative; isolation: isolate; display: grid; align-items: end; aspect-ratio: 2; margin-bottom: 1.5rem }
@@ -223,6 +247,10 @@ summary { cursor: pointer; color: var(--accent); padding-block: .25rem }
   .choices { grid-template-columns: 1fr }
   .bar b { font-size: 1.15rem }
   .stats { column-gap: .5rem }
+}
+@media (max-width: 540px) {
+  .map text { font-size: 13px }
+  .map .evidence { font-size: 11px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *:before { transition: none !important; animation: none !important }

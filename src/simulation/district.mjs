@@ -43,9 +43,21 @@ export const items = {
   radio: { name: '라디오', g: 250, note: '공식 · 지역 · 주민 방송' },
   light: { name: '손전등', g: 200, note: '어두운 곳 수색 · 야간 이동' },
   flask: { name: '물통', g: 120, note: '1 L · 옮겨 담은 물은 교환 불가' },
+  daypack: { name: '소형 배낭', g: 650, note: '기본 장비 · 총 휴대 한도 10 kg' },
+  'canned-food': { name: '통조림', g: 400, nutrition: 28 },
+  'foldable-water-container': { name: '접이식 물통', g: 160, note: '2 L · 비워야 내려놓을 수 있음' },
+  'duffle-bag': { name: '여행 가방', g: 800, trade: true },
+  'paper-record': { name: '종이 수첩', g: 60, note: '가게 뒤편의 길에 관한 메모' },
+  produce: { name: '채소', g: 250, nutrition: 10 },
+  'cooked-food': { name: '조리식', g: 350, nutrition: 24 },
+  pouch: { name: '지퍼 파우치', g: 90, trade: true },
+  snack: { name: '간식', g: 100, nutrition: 8 },
+  'hiking-backpack': { name: '등산 배낭', g: 1100, trade: true },
+  'winter-parka': { name: '방한 외투', g: 950, note: '겉옷 대신 착용 · 한기 추가 완화' },
+  'refrigerated-food': { name: '냉장 식품', g: 300, nutrition: 18 },
 };
 export const capacity = 10000;
-export const weight = s => 650 + s.flask + Object.entries(s.bag).reduce((m, [k, n]) => m + items[k].g * n, 0);
+export const weight = s => s.flask + s.foldedWater + Object.entries(s.bag).reduce((m, [k, n]) => m + items[k].g * n, 0);
 export const defaultPrep = { water: 2, food: 2, aid: 2, cell: 2, blanket: 1 };
 export const price = prep => Object.entries(prep).reduce((p, [k, n]) => p + items[k].p * n, 0);
 

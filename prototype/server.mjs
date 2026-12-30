@@ -1,8 +1,9 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork, glyphArtwork,
+import {artwork, peopleArtwork, portraitArtwork, scaledPortraits, itemArtwork, vehicleArtwork, glyphArtwork,
  markerArtwork, endingArtwork, placeVariants} from './artwork.mjs';
+import {sourceFiles} from './map.mjs';
 import {audioFiles} from './audio.mjs';
 const allowed=new Map([
  ['/prototype/index.html','text/html; charset=utf-8'],['/prototype/style.css','text/css; charset=utf-8'],['/prototype/app.mjs','text/javascript; charset=utf-8'],['/prototype/model.mjs','text/javascript; charset=utf-8'],
@@ -13,13 +14,15 @@ for (const name of ['physiology', 'district', 'neighbors', 'incidents', 'actions
  allowed.set('/src/simulation/'+name+'.mjs','text/javascript; charset=utf-8');
 for (const src of Object.values(audioFiles))
  allowed.set(new URL(src,'http://localhost/prototype/').pathname,'audio/wav');
+for (const src of sourceFiles) allowed.set(src,'application/json; charset=utf-8');
+allowed.set('/prototype/map.mjs','text/javascript; charset=utf-8');
 allowed.set('/prototype/audio.mjs','text/javascript; charset=utf-8');
 allowed.set('/prototype/font.css','text/css; charset=utf-8');
 allowed.set('/prototype/assets/font/NotoSansKR-subset.woff2','font/woff2');
 allowed.set('/prototype/assets/font/OFL.txt','text/plain; charset=utf-8');
 allowed.set('/experiments/u151-review/assets/style-b.png','image/png');
 allowed.set('/prototype/artwork.mjs','text/javascript; charset=utf-8');
-for (const {src} of [artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork,
+for (const {src} of [artwork, peopleArtwork, portraitArtwork, ...Object.values(scaledPortraits), itemArtwork, vehicleArtwork,
  glyphArtwork, markerArtwork, endingArtwork, placeVariants].flatMap(Object.values))
  allowed.set(new URL(src,'http://localhost/prototype/').pathname,'image/png');
 allowed.set('/prototype/game.html','text/html; charset=utf-8');

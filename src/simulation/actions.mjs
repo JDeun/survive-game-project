@@ -168,17 +168,38 @@ function inventory(s, add) {
   const b = s.bag;
   if (b.water) add('body', 'drink', '물 마시기', 5, 'work', () => { drink(s); });
   if (b.food) add('body', 'eat', '건조식 먹기', 4, 'work', () => { eat(s); });
+  for (const [k, item] of Object.entries(items)) {
+    if (!b[k] || !item.nutrition) continue;
+    add('body', 'eat:' + k, item.name + ' 먹기 · 영양 +' + item.nutrition, 4, 'work', () => {
+      b[k]--;
+      s.body.N = clamp(s.body.N + item.nutrition * 60);
+      s.stats.eaten++;
+    });
+  }
   if (b.water && b.food) add('body', 'meal', '한 끼와 물 한 병', 9, 'work', () => { eat(s); drink(s); });
-  if (b.water && s.flask <= 500) add('bag', 'pour', '물통으로 옮기기 · 500 mL', 5, 'work', () => {
-    b.water--;
-    s.flask += 500;
+  for (const [k, field, size] of [['flask', 'flask', 1000], ['foldable-water-container', 'foldedWater', 2000]]) {
+    if (!b[k]) continue;
+    const name = items[k].name;
+    if (b.water && s[field] + 500 <= size)
+      add('bag', k === 'flask' ? 'pour' : 'pour:' + k, name + '으로 옮기기 · 500 mL', 5, 'work', () => {
+        b.water--;
+        s[field] += 500;
+      });
+    if (s[field]) add('body', 'drink:' + k, name + '에서 마시기 · 250 mL', 3, 'wait', () => {
+      s[field] -= 250;
+      s.body.W = clamp(s.body.W + 900);
+      s.stats.drunk += 0.5;
+    });
+  }
+  if (b['paper-record']) add('bag', 'read_record:paper', '수첩 펼치기', 2, 'wait', () => {
+    s.warehouseTip = true;
+    return record(s, '수첩 · “골목 상점 뒤로 돌아가면 창고가 있다. 문은 잠겨 있었다.”');
   });
-  if (s.flask) add('body', 'drink:flask', '물통에서 마시기 · 250 mL', 3, 'wait', () => {
-    s.flask -= 250;
-    s.body.W = clamp(s.body.W + 900);
-    s.stats.drunk += 0.5;
-  });
-  add('bag', 'wear_or_remove', s.worn ? '겉옷 벗기' : '겉옷 입기', 1, 'work', () => { s.worn = !s.worn; });
+  if (!s.parka) add('bag', 'wear_or_remove', s.worn ? '겉옷 벗기' : '겉옷 입기', 1, 'work', () => { s.worn = !s.worn; });
+  if (b['winter-parka'] && (!s.worn || s.parka))
+    add('bag', 'wear_or_remove:parka', s.parka ? '방한 외투 벗기' : '방한 외투 입기', 1, 'work', () => {
+      s.worn = s.parka = !s.parka;
+    });
   if (b.blanket && s.inside && !s.installed) add('body', 'setup', '담요 펴기', 30, 'work', () => {
     s.installed = true;
   }, { indoor: true });
@@ -194,7 +215,8 @@ function inventory(s, add) {
   }
   const cache = s.caches[s.loc];
   for (const [k, n] of Object.entries(b)) {
-    if (!n || !['water', 'food', 'aid', 'dressing', 'cell', 'blanket', 'scissors'].includes(k)) continue;
+    if (!n || ['daypack', 'coat', 'flask', 'light', 'radio'].includes(k) ||
+      (k === 'winter-parka' && s.parka) || (k === 'foldable-water-container' && s.foldedWater)) continue;
     for (const qty of [1, 5].filter(q => q <= n)) {
       add('bag', 'leave_asset:' + k + ':' + qty, items[k].name + ' ' + qty + '개 두기', qty, 'work', () => {
         b[k] -= qty;
@@ -273,34 +295,38 @@ function people(s, add) {
     }
   }
   if (!canTrade(s)) return;
-  for (const qty of [1, 2, 5]) {
-    if (s.bag.water < qty) continue;
-    add('trade', 'offer:' + qty, '물 ' + qty + '병 ↔ 건조식 ' + qty + '팩 제안', 1, 'wait', () => {
-      if (!canTrade(s)) return '상대가 자리를 비웠다.';
-      s.agreement = { id: s.t, qty, expires: s.t + 30 };
-      return '김현우가 고개를 끄덕였다. 30분 안에 교환을 마쳐야 한다.';
-    });
+  for (const pay of Object.keys(items).filter(k => k === 'water' || items[k].trade)) {
+    for (const qty of pay === 'water' ? [1, 2, 5] : [1]) {
+      if (s.bag[pay] < qty || weight(s) + (items.food.g - items[pay].g) * qty > capacity) continue;
+      const offer = pay === 'water' ? '물 ' + qty + '병' : items[pay].name + ' 1개';
+      add('trade', 'offer:' + (pay === 'water' ? qty : pay), offer + ' ↔ 건조식 ' + qty + '팩 제안', 1, 'wait', () => {
+        if (!canTrade(s)) return '상대가 자리를 비웠다.';
+        s.agreement = { id: s.t, qty, pay, offer, expires: s.t + 30 };
+        return '김현우가 고개를 끄덕였다. 30분 안에 교환을 마쳐야 한다.';
+      });
+    }
   }
   const a = s.agreement;
-  if (!a || s.t + 3 > a.expires || s.bag.water < a.qty) return;
+  if (!a || s.t + 3 > a.expires || s.bag[a.pay] < a.qty ||
+    weight(s) + (items.food.g - items[a.pay].g) * a.qty > capacity) return;
   if (s.t % 3) {
     add('trade', 'wait:trade', '교환 순서 기다리기', 3 - s.t % 3, 'wait');
     return;
   }
-  add('trade', 'barter:' + a.id, '합의 이행 · ' + a.qty + '병 ↔ ' + a.qty + '팩', 3, 'work', () => {
+  add('trade', 'barter:' + a.id, '합의 이행 · ' + a.offer + ' ↔ ' + a.qty + '팩', 3, 'work', () => {
     const shop = s.shop;
-    if (!canTrade(s) || s.t > a.expires || shop.food + shop.consigned < a.qty)
+    if (!canTrade(s) || s.t > a.expires || shop.food + (a.pay === 'water' ? shop.consigned : 0) < a.qty)
       return '교환이 성립하지 않았다. 양쪽 모두 그대로다.';
     const own = Math.min(a.qty, shop.food), fromW = a.qty - own;
     shop.food -= own;
     shop.consigned -= fromW;
-    shop.water += own;
+    shop[a.pay] = (shop[a.pay] ?? 0) + own;
     s.warehouse.proceeds += fromW;
-    s.bag.water -= a.qty;
+    s.bag[a.pay] -= a.qty;
     s.bag.food += a.qty;
     s.stats.traded += a.qty;
     s.agreement = null;
-    return '물 ' + a.qty + '병을 주고 건조식 ' + a.qty + '팩을 받았다.' + (fromW ? ' 창고 위탁분 ' + fromW + '팩.' : '');
+    return a.offer + ' ↔ 건조식 ' + a.qty + '팩 교환을 마쳤다.' + (fromW ? ' 창고 위탁분 ' + fromW + '팩.' : '');
   });
 }
 

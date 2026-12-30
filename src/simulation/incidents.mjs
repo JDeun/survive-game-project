@@ -20,7 +20,7 @@ export const catalogue = {
   'PHY.fire': ['계단의 연기', '복도 아래에서 연기가 올라온다. 출입이 중단됐다.', 'fire'],
   'PHY.inundation': ['무릎까지 찬 물', '입구가 잠겼다. 당분간 안으로 들어갈 수 없다.', 'close'],
   'PHY.structural_damage': ['기울어진 문틀', '문 위에 금지 표지가 붙었다. 건물 사용이 중단됐다.', 'close'],
-  'PHY.passage_blocked': ['막힌 진입로', '바리케이드가 섰다. 잠시 이곳으로 가는 길이 막혔다.', 'block'],
+  'PHY.passage_blocked': ['막힌 진입로', '바리케이드 앞에 승용차가 멈춰 섰다. 이곳으로 들어가는 길이 막혔다.', 'block'],
   'PHY.vehicle_damage': ['멈춘 버스', '차축이 내려앉은 버스가 차선을 가로막았다. 걸어서 돌아가야 한다.', 'detour'],
   'PHY.stock_quality_loss': ['부풀어 오른 봉지', '배급 상자에서 젖은 건조식이 나왔다. 먹을 수 없는 몫을 덜어 냈다.', 'spoil'],
   'SVC.power_interruption': ['정전', '냉장고 소리가 멎었다. 손전등 없이는 안쪽을 뒤질 수 없다.', 'blackout'],
@@ -31,8 +31,8 @@ export const catalogue = {
   'SVC.sanitation_interruption': ['닫힌 세면실', '하수관에서 냄새가 올라온다. 잠을 길게 청하기 어렵다.', 'sanitation'],
   'SVC.supply_interruption': ['빈 배급대', '배급대에 덮개가 씌워졌다. 인도가 잠시 중단된다.', 'supply'],
   'SVC.medical_interruption': ['진료 중단', '의원 문에 휴진이라고 쓰여 있다. 집과 대피소에서는 처치할 수 있다.', 'clinic'],
-  'SOC.departure': ['떠나는 사람', '짐을 묶은 이웃이 문 앞에서 한 번 뒤를 돌아본다.', 'departure'],
-  'SOC.arrival': ['늦은 도착', '커다란 가방을 안고 한 사람이 들어섰다. 다들 조금씩 자리를 옮겼다.', 'arrival'],
+  'SOC.departure': ['떠나는 사람', '짐을 묶은 자전거를 끌고 가던 이웃이 문 앞에서 한 번 뒤를 돌아본다.', 'departure'],
+  'SOC.arrival': ['늦은 도착', '오토바이 짐칸에서 가방을 내린 이웃이 들어섰다. 다들 조금씩 자리를 옮겼다.', 'arrival'],
   'SOC.cooperation': ['한 끼의 몫', '옆집에서 빈 그릇을 들고 왔다. 식탁에 수저를 하나 더 놓을 수 있다.', 'share'],
   'SOC.coercion_loss': ['내놓으라는 손', '누군가 가방 끈을 잡았다. 한 끼만 내놓으라고 한다.', 'coerce'],
   'SOC.group_conflict': ['끊어진 줄', '새치기를 했다는 말에 사람들이 몰린다. 가운데 아이의 신발이 벗겨졌다.', 'conflict'],
@@ -114,7 +114,7 @@ export function activate(s, event) {
   if (weatherEvent) s.weather = { id, until: s.t + DAY };
   if (['fire', 'close', 'block', 'detour', 'blackout', 'signal', 'heating', 'sanitation',
     'supply', 'clinic', 'hazard', 'admin', 'shelterGate', 'care'].includes(type)) {
-    s.effects[type] = { until: s.t + 720, target };
+    s.effects[type] = { id, until: s.t + 720, target };
   }
   if (['water', 'restrict', 'hold'].includes(type)) s.effects[type] = { until: s.t + DAY + 1, target };
   if (type === 'restore') delete s.effects.water;
@@ -151,7 +151,11 @@ export function broadcast(s, channel) {
   if (channel === 'B') return s.shipments ? '회관에서 구호 물품을 정리 중입니다.' :
     affected(s, 'supply') ? '오늘 배급이 중단됐습니다.' :
     '배급은 회관 09–17시, 대피소 09–19시입니다. 방문 전 재고는 보장하지 않습니다.';
-  if (channel === 'C') return ['“가게 주인은 아홉 시쯤에 와요. 저녁 여섯 시면 갑니다.”',
-    '“창고는 잠겨 있어요. 거기까지 갔다가 그냥 돌아왔어요.”',
-    '“다들 마시는 물부터 세요. 먹을 게 먼저 떨어질 수도 있는데.”'][day(s.t) % 3];
+  if (channel === 'C') {
+    const report = day(s.t) % 3;
+    if (report === 1) s.warehouseTip = true;
+    return ['“가게 주인은 아홉 시쯤에 와요. 저녁 여섯 시면 갑니다.”',
+    '“골목 상점 뒤로 창고까지 갔는데 문이 잠겨 있어요.”',
+    '“다들 마시는 물부터 세요. 먹을 게 먼저 떨어질 수도 있는데.”'][report];
+  }
 }

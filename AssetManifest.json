@@ -1,0 +1,1834 @@
+{
+  "version": 1,
+  "scope": "Browser assets, selected geographic inputs, style reference and offline audio masters",
+  "categories": {
+    "reference": {
+      "source": "experiments/u151-review/assets/style-b.png",
+      "method": "Existing style review reference, unchanged",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "places": {
+      "source": "04abacb",
+      "method": "Existing ART-B scene PNGs, 256x144, up to 64 colors. Earlier working files unavailable here.",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "people": {
+      "source": "8d4ba5a",
+      "method": "Existing 128px neighbor portraits. Earlier working files unavailable here.",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "items": {
+      "source": "8d4ba5a",
+      "method": "Existing 64px campaign item icons. Earlier working files unavailable here.",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "sprites": {
+      "source": "Staging A, c9f459d",
+      "method": "Generated sheets sliced, downsampled and palette reduced. Player, silhouettes, extra items and vehicles.",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "symbols": {
+      "source": "Staging B, c9f459d",
+      "method": "Indexed pixel glyphs and transparent facility markers. Original drawing recipe unavailable here.",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "endings": {
+      "source": "Staging B, c9f459d",
+      "method": "Generated scene sheets downsampled and quantized to 64 colors",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "lighting": {
+      "source": "prototype/assets/places, staging B at c9f459d",
+      "method": "Palette shifts and rain streak overlay for dusk, night and rain",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "overlays": {
+      "source": "prototype/assets/places",
+      "method": "assets-source/artwork.py, per-place overlays and palette transforms, 64 colors",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "portraits": {
+      "source": "prototype/assets/people",
+      "method": "assets-source/artwork.py, nearest-neighbor 2x and 3x",
+      "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
+    },
+    "font": {
+      "source": "https://github.com/google/fonts/tree/main/ofl/notosanskr",
+      "method": "Noto Sans KR 2.004-H2 variable, fontTools subset to WOFF2, original notice preserved",
+      "rights": "Copyright 2014-2021 Adobe. SIL OFL 1.1, see prototype/assets/font/OFL.txt. Subset name and notice review pending."
+    },
+    "geography": {
+      "source": "OSM-SEOUL-CITYHALL-20261208",
+      "method": "Existing selected evidence and fictional bindings served unchanged. See publication fields.",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0 for derived geography. https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "music": {
+      "source": "assets-source/music.py",
+      "method": "Original score, additive oscillators, circular tails, stereo PCM 48 kHz 24-bit master and 16-bit runtime",
+      "rights": "Original project synthesis. No external samples or recordings. Release review pending."
+    },
+    "ambience": {
+      "source": "Staging C, c9f459d and assets-source/ambience.py",
+      "method": "Seeded filtered noise and droplets, floating-point render checked against staged PCM16, PCM24 masters",
+      "rights": "Original project synthesis. No external samples or recordings. Release review pending."
+    },
+    "action": {
+      "source": "Staging C, c9f459d",
+      "method": "Seeded filtered noise and oscillators, mono PCM16",
+      "rights": "Original project synthesis. No external samples or recordings. Release review pending."
+    },
+    "ui": {
+      "source": "prototype/assets/audio/generate-ui-cues.py",
+      "method": "Sinusoidal tones and envelopes, mono PCM16",
+      "rights": "Original project synthesis. No external samples or recordings. Release review pending."
+    }
+  },
+  "assets": [
+    {
+      "path": "assets-source/audio/aud.ambience.indoor.base.v001.master24.wav",
+      "category": "ambience",
+      "bytes": 8640044,
+      "sha256": "576db750b844580b6983a1aa6f30ca7362471ee1c45116e97a3805d64faf25ec"
+    },
+    {
+      "path": "assets-source/audio/aud.ambience.outdoor.base.v001.master24.wav",
+      "category": "ambience",
+      "bytes": 8640044,
+      "sha256": "b94138749091de1d70fdd1e2ce370040c3b9321c055a3f61d3785b6e65b530db"
+    },
+    {
+      "path": "assets-source/audio/aud.ambience.rain-loop.conditional.v001.master24.wav",
+      "category": "ambience",
+      "bytes": 2304044,
+      "sha256": "819f5207364c791d5239c6615c9446726b0aff8e40e09814277eb5e96e1da7b4"
+    },
+    {
+      "path": "assets-source/audio/aud.ambience.wind-gust.conditional.v001.master24.wav",
+      "category": "ambience",
+      "bytes": 1296044,
+      "sha256": "55ba03155cbc8a6f9eabadc8efefe029fa6dd9bd6e87e33d3a72677508e86609"
+    },
+    {
+      "path": "assets-source/audio/aud.music.shared-theme.neutral.v001.master24.wav",
+      "category": "music",
+      "bytes": 15360044,
+      "sha256": "d2742fca3fcd679d9e9034c1775643e0e1d48fef0283d4543da85bd65bd7f049"
+    },
+    {
+      "path": "assets-source/audio/aud.music.shared-theme.recovery.v001.master24.wav",
+      "category": "music",
+      "bytes": 15360044,
+      "sha256": "1e53ca2a48da2f2d06950facc923efaea8097073cc18fcdc33420b99f22e180c"
+    },
+    {
+      "path": "assets-source/audio/aud.music.shared-theme.tension.v001.master24.wav",
+      "category": "music",
+      "bytes": 15360044,
+      "sha256": "1c6371ed8322ccc1fbdb270574058ae524d04b93aafc10b2c745ecfc6ccf7c5b"
+    },
+    {
+      "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
+      "category": "geography",
+      "bytes": 73486,
+      "sha256": "11a03c7b8b70b9ce1195671c05762dc61a447fccc2d2d87686d6adb54c6e85c7"
+    },
+    {
+      "path": "docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json",
+      "category": "geography",
+      "bytes": 135487,
+      "sha256": "6cc10220cc9c3bd0640f4e1bb1303f6fae95cd81f71c55331fe1cbc8137125c1"
+    },
+    {
+      "path": "experiments/u151-review/assets/style-b.png",
+      "category": "reference",
+      "bytes": 1629348,
+      "sha256": "bb3d57ded058d7b0db6d660208e15a7d8434cc72efbc12ee0fc09dc2044a6f16"
+    },
+    {
+      "path": "prototype/assets/audio/aud.action.drink.base.v001.wav",
+      "category": "action",
+      "bytes": 153644,
+      "sha256": "3d0a70dd9ef356a712e16869e238de8da1d0363970dae902e23e25f24b082783"
+    },
+    {
+      "path": "prototype/assets/audio/aud.action.eat.base.v001.wav",
+      "category": "action",
+      "bytes": 211244,
+      "sha256": "7b2dc62e0b0760bced14fda7717875afe94028cdbf63e34593c3c74377b202f2"
+    },
+    {
+      "path": "prototype/assets/audio/aud.action.footsteps.base.v001.wav",
+      "category": "action",
+      "bytes": 230444,
+      "sha256": "b75ccb9bd9a8e4b2bf5379b312e369ddb9b15e73f587ec34e2d65517d8853d79"
+    },
+    {
+      "path": "prototype/assets/audio/aud.action.wearing.base.v001.wav",
+      "category": "action",
+      "bytes": 192044,
+      "sha256": "7e508a30e3498497fd82e9fddee77d487be945c408ac5bbbad4a3d598586736f"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ambience.indoor.base.v001.wav",
+      "category": "ambience",
+      "bytes": 5760044,
+      "sha256": "2e9bddfcc6078df060089cd3d317262fca650d9221a2f971ad0d0ec5cc7771fe"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ambience.outdoor.base.v001.wav",
+      "category": "ambience",
+      "bytes": 5760044,
+      "sha256": "64a64b2793479b9caba7ccf12e19f6b281f8f9205c213b2a8c75b04003c75ca4"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ambience.rain-loop.conditional.v001.wav",
+      "category": "ambience",
+      "bytes": 1536044,
+      "sha256": "f7e844fe64aa0115057e604daf611d973b159df9709028308119ae9b6b0c5011"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ambience.wind-gust.conditional.v001.wav",
+      "category": "ambience",
+      "bytes": 864044,
+      "sha256": "be8ea0f89c7ce00f7c309d5f0786dec6fac0a80c56132a5276712d60718f42e4"
+    },
+    {
+      "path": "prototype/assets/audio/aud.music.shared-theme.neutral.v001.wav",
+      "category": "music",
+      "bytes": 10240044,
+      "sha256": "feb90a5d7de5ac3d4d42b89136f186234933889d78a0892f73617c35557f90cd"
+    },
+    {
+      "path": "prototype/assets/audio/aud.music.shared-theme.recovery.v001.wav",
+      "category": "music",
+      "bytes": 10240044,
+      "sha256": "c9c7a02dd55d32e41a910efbe3fc932b3aa5de58adb3a04f713720e38427e7bb"
+    },
+    {
+      "path": "prototype/assets/audio/aud.music.shared-theme.tension.v001.wav",
+      "category": "music",
+      "bytes": 10240044,
+      "sha256": "282534341f5ea0d8c6cf8ebe61cc8ea395c51d069bfab9bcae91e221551c28c4"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ui.accept.base.v001.wav",
+      "category": "ui",
+      "bytes": 11564,
+      "sha256": "8003249668218513d734fb3f3ab7029679621cdefd20f65ddeb89060c4897144"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ui.complete.base.v001.wav",
+      "category": "ui",
+      "bytes": 30764,
+      "sha256": "eab9fddcad96ed658a5cd8eb067663534094caed6c89fe0b152a973f47e3ba88"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ui.receive.base.v001.wav",
+      "category": "ui",
+      "bytes": 38444,
+      "sha256": "edc4c610d1a6177fc37d81c6534af4a8945eade361aee65a3bb54ea80a2bf31c"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ui.reject.base.v001.wav",
+      "category": "ui",
+      "bytes": 23084,
+      "sha256": "914c6554d46fdfa4377b6a04f6ac17ce163e571019039278c5bada7c05c9335c"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ui.review.base.v001.wav",
+      "category": "ui",
+      "bytes": 15404,
+      "sha256": "70fb319afda29259e43e539fee7e89e816fc3ed67461a2b807df743e8f67d566"
+    },
+    {
+      "path": "prototype/assets/audio/aud.ui.select.base.v001.wav",
+      "category": "ui",
+      "bytes": 7724,
+      "sha256": "af9200837a19f06fe4e784b182e0c09f2d67a2c38db8881bf6b95793100f949f"
+    },
+    {
+      "path": "prototype/assets/endings/ending-abandoned.png",
+      "category": "endings",
+      "bytes": 51620,
+      "sha256": "674780240df00b89b94721fb3dda2126109abfa5215972e95b05c38eb68f81c2"
+    },
+    {
+      "path": "prototype/assets/endings/ending-dead.png",
+      "category": "endings",
+      "bytes": 28310,
+      "sha256": "094157e55d8182dbc04211424e37da3f7d33b5af5c9bd9f8272ee21c9c0239f6"
+    },
+    {
+      "path": "prototype/assets/endings/ending-survived-in-transit.png",
+      "category": "endings",
+      "bytes": 47163,
+      "sha256": "b3a023449cc82912fc90f35df90e95954b37789699d46f6c23c5b6e4923ac634"
+    },
+    {
+      "path": "prototype/assets/endings/ending-survived.png",
+      "category": "endings",
+      "bytes": 37559,
+      "sha256": "a5671879375f22bdf9576382c5dd174b7c921c5873d71095b91d3d87576b785a"
+    },
+    {
+      "path": "prototype/assets/font/NotoSansKR-subset.woff2",
+      "category": "font",
+      "bytes": 1233496,
+      "sha256": "921a3ee4879595d84c24d0d85da21228ee68a9b40ce2ffbb72fe6de5e52798f8"
+    },
+    {
+      "path": "prototype/assets/font/OFL.txt",
+      "category": "font",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-01-move.png",
+      "category": "symbols",
+      "bytes": 390,
+      "sha256": "f2430e99d910dff924ed4c036a8e65cc5125ad15f1bf1bb8aa52c88734d5637f"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-02-search.png",
+      "category": "symbols",
+      "bytes": 334,
+      "sha256": "652f64df86980ae47ef6c55cb86760ab55ad57531de71c25db2989c98dc0607f"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-03-sleep.png",
+      "category": "symbols",
+      "bytes": 353,
+      "sha256": "f8b490c1161b41dded116f7a61306ffe36f967f27f533ab65b03c1d4f3b0f6fc"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-04-eat.png",
+      "category": "symbols",
+      "bytes": 225,
+      "sha256": "2f49a0ef95ff0b1b737ce5c6a25ee8ec635a0939962ad15644cd256be8d33f65"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-05-drink.png",
+      "category": "symbols",
+      "bytes": 260,
+      "sha256": "ff4af34e67649f75899b608088dbe62465c4d79b684719a4755a91b32f073e22"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-06-talk.png",
+      "category": "symbols",
+      "bytes": 248,
+      "sha256": "a052f09e8a1a62461c5824c3d614ccb657f6a4c5e2c5fd567541b4a362858a8e"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-07-trade.png",
+      "category": "symbols",
+      "bytes": 325,
+      "sha256": "94c88783ede762a2fd94e4727e03b005464b61734296d33ea83f8a9f92f1a855"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-08-bag.png",
+      "category": "symbols",
+      "bytes": 252,
+      "sha256": "69c73b0d1f5ef2455a837830a0bdffedda65c8711fedee2fbd35a5d63fffba37"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-09-repair.png",
+      "category": "symbols",
+      "bytes": 351,
+      "sha256": "b1b2f123a2fe738054084390495c5e1c46044c477b5e416617ed583d00e87db4"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-10-wait.png",
+      "category": "symbols",
+      "bytes": 312,
+      "sha256": "b196c1b1700f86a7130d3f79d61c8421d1e9352f14dd4c8adabb8c2f2558bc54"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-11-hide.png",
+      "category": "symbols",
+      "bytes": 390,
+      "sha256": "84cc4547f671b9a45a6fbab05e8f185d8949e7e54b47c145aa4ab395d53c7be6"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-12-health.png",
+      "category": "symbols",
+      "bytes": 339,
+      "sha256": "86c4e7d27ad7b389f55e3fbecffbc576487b9731dc1332dcb803d6085a1aeece"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+      "category": "symbols",
+      "bytes": 348,
+      "sha256": "1f2ddd0f062520c4989a81b6a4d1bbcfcc16edcfa9d95b5fb5d863f5e2e8fb75"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+      "category": "symbols",
+      "bytes": 333,
+      "sha256": "a2a7d522d1fbb474119028d58b412be460fc9fbf28fb2800ac09b89e5e48eb5f"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+      "category": "symbols",
+      "bytes": 202,
+      "sha256": "0565e7ec1f6f294af8db07152876e5c5bdd2105e367590e39c66b82544fad7e9"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-16-cold.png",
+      "category": "symbols",
+      "bytes": 293,
+      "sha256": "4d941ed55dc89f779a90dcf143301a6e9606c3330b04d29007f813cd324114b9"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-17-injury.png",
+      "category": "symbols",
+      "bytes": 323,
+      "sha256": "2819524ec2db2f3f1baf2e187026c0ed4a26f070275c4630097918da8f2ef926"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-18-illness.png",
+      "category": "symbols",
+      "bytes": 284,
+      "sha256": "3ce2cf05aa092f02cc0a2408d9c21e6194f56183e5e8aad4922d9b8cd9cc7d7b"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-19-morale.png",
+      "category": "symbols",
+      "bytes": 293,
+      "sha256": "55a3e6408a60eb8f20c3f89ffd8d574a6c73e521125a5f19d82a9732f5c899b7"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-20-danger.png",
+      "category": "symbols",
+      "bytes": 278,
+      "sha256": "afe39c21b64e0dd5e3c03efcb2acd52f07bd6ebfabe07d994748dea5e4cf84a3"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-21-unknown.png",
+      "category": "symbols",
+      "bytes": 295,
+      "sha256": "5d7ba3108aa1515a63d1fb02cb84222782a2349cc48b71632cf5eac32e991d6d"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-22-home.png",
+      "category": "symbols",
+      "bytes": 320,
+      "sha256": "e9f066550f4305261c2d3c875b8bb1e58fa00c85407166e97ba15f95b9279083"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-23-shop.png",
+      "category": "symbols",
+      "bytes": 251,
+      "sha256": "589047ee63582e99e789af57b8b2a3df0a097f5af75ed7d6df19222c1147577f"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-24-public.png",
+      "category": "symbols",
+      "bytes": 229,
+      "sha256": "e5bfdcd361b5a6a352d8002fd90ffb95cbfa0d3eb045e9481767039cce2213ed"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-25-transport.png",
+      "category": "symbols",
+      "bytes": 251,
+      "sha256": "05d1ae78659250a1b78718b088cb4a7ab190bfae6f4851b57b2b69bf065b87f0"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-26-support.png",
+      "category": "symbols",
+      "bytes": 310,
+      "sha256": "b33af8e4275e54fa53dcc5ad1f55a0a2521bc6714b2a1cf0b9b5d6309e461389"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-27-hazard.png",
+      "category": "symbols",
+      "bytes": 288,
+      "sha256": "e238515324836e5f45b758805576da3819e5f99693ea0a6404d3402888f840e7"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-28-blocked.png",
+      "category": "symbols",
+      "bytes": 258,
+      "sha256": "304c5b2f154739833ee31e28cf61fbc3e051bde78c8bd114e9cbd9bebffde1f5"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-29-route.png",
+      "category": "symbols",
+      "bytes": 379,
+      "sha256": "60e07065304b8a32abbb114bfcc51a2f0ec68e9b40c153e88f4cdf5563eafa7a"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-30-fog.png",
+      "category": "symbols",
+      "bytes": 277,
+      "sha256": "11abf756f117c86983b49d447a7f07b7e84a3d21e390b010bdfcb30eeccf82a9"
+    },
+    {
+      "path": "prototype/assets/glyphs/glyph-31-save.png",
+      "category": "symbols",
+      "bytes": 237,
+      "sha256": "d84c96e758e4e03fcccf646ba472059ef4bded9a68510b0a32495b3dbe8277c8"
+    },
+    {
+      "path": "prototype/assets/items/aid.png",
+      "category": "items",
+      "bytes": 2872,
+      "sha256": "cf63063c878dfad0a748cefbe73403cd02abb2a8f3bedf9a8870df4b40d92c69"
+    },
+    {
+      "path": "prototype/assets/items/blanket.png",
+      "category": "items",
+      "bytes": 2585,
+      "sha256": "cf5bc4d5272ea855681867a4625f1639f0affc43c8c5d94a5ba325edd97535c9"
+    },
+    {
+      "path": "prototype/assets/items/canned-food.png",
+      "category": "sprites",
+      "bytes": 2943,
+      "sha256": "9aa41ebbd1f736a898b3d827a4298ad8991277f9e0a8d24fafbfb126d90205c1"
+    },
+    {
+      "path": "prototype/assets/items/cell.png",
+      "category": "items",
+      "bytes": 1110,
+      "sha256": "4d6366c38501eab44ae9ec155c839279c977473c1466f93e3041f0b1b8212704"
+    },
+    {
+      "path": "prototype/assets/items/coat.png",
+      "category": "items",
+      "bytes": 3509,
+      "sha256": "76e1e4badd609e5af3fc0df65bfe8acb38080c130c486c8711e0f4e7261eaf8a"
+    },
+    {
+      "path": "prototype/assets/items/cooked-food.png",
+      "category": "sprites",
+      "bytes": 3503,
+      "sha256": "15a6c7e5299703bf7f0ceccc649379861ff241280e5cb57df60b2a512302f27f"
+    },
+    {
+      "path": "prototype/assets/items/daypack.png",
+      "category": "sprites",
+      "bytes": 3419,
+      "sha256": "3d904b21ffbdbab5e974f30b8517f1f76677e10a03a9526445bab0d75db5174b"
+    },
+    {
+      "path": "prototype/assets/items/dressing.png",
+      "category": "items",
+      "bytes": 2446,
+      "sha256": "b475e50fd3198e70979a417b45673505bd860e8f730423ed0d482980bd7a05ff"
+    },
+    {
+      "path": "prototype/assets/items/duffle-bag.png",
+      "category": "sprites",
+      "bytes": 3328,
+      "sha256": "31b77323dfd886cf54268160d0020c1ca3ea5e7aa25c3ece51e8b143c852a59d"
+    },
+    {
+      "path": "prototype/assets/items/flask.png",
+      "category": "items",
+      "bytes": 1566,
+      "sha256": "0afd9f0c2005649b12a82953faab0b428f195b13b4db0fdc221a9852670a2912"
+    },
+    {
+      "path": "prototype/assets/items/foldable-water-container.png",
+      "category": "sprites",
+      "bytes": 3141,
+      "sha256": "f7b1662fbd4dc8e47380dbaa58035a000b86303eb9af9abaa1b81ba71a3e947e"
+    },
+    {
+      "path": "prototype/assets/items/food.png",
+      "category": "items",
+      "bytes": 2732,
+      "sha256": "331d22625882007827e45d8fb145f173fbdfbbf7345d967acf4d2bd57138f03f"
+    },
+    {
+      "path": "prototype/assets/items/gloves.png",
+      "category": "sprites",
+      "bytes": 3488,
+      "sha256": "88c46c814a6375a537382a73f2885cf42e8cd5c3b5e2ef44002076d4c9cc8d12"
+    },
+    {
+      "path": "prototype/assets/items/hiking-backpack.png",
+      "category": "sprites",
+      "bytes": 3951,
+      "sha256": "7e318b1c91f96ff62f21bdcc46412ec05605337b4b6e3ad89ad23ed87baa8a47"
+    },
+    {
+      "path": "prototype/assets/items/light.png",
+      "category": "items",
+      "bytes": 2166,
+      "sha256": "6942f4eb08d450758cb88bf8c42b8f5e06a9e95cde01b8c569e1100d4a16c69e"
+    },
+    {
+      "path": "prototype/assets/items/mat.png",
+      "category": "sprites",
+      "bytes": 3606,
+      "sha256": "c0439ccc953a88d1f1fa5d244e6947ed9d655556a1b12f4bb9fc78ca803d5263"
+    },
+    {
+      "path": "prototype/assets/items/paper-record.png",
+      "category": "sprites",
+      "bytes": 2784,
+      "sha256": "8aad918dfa510e1a91c82040a28c1ea46a26eeb7fad1e66f24dde43cad08a4f1"
+    },
+    {
+      "path": "prototype/assets/items/pouch.png",
+      "category": "sprites",
+      "bytes": 2383,
+      "sha256": "86a049553f6cb420feb495f948a671c768d5842f4adaf06cd89c0aebd29c7aae"
+    },
+    {
+      "path": "prototype/assets/items/produce.png",
+      "category": "sprites",
+      "bytes": 2974,
+      "sha256": "b2ffbe69f5ddf71e13e557ee248f880683767955e8c03e1a47373160e5a610cc"
+    },
+    {
+      "path": "prototype/assets/items/radio.png",
+      "category": "items",
+      "bytes": 2557,
+      "sha256": "a86b1939c8c22ec84d6172395726ca4e9c0c2b12feb527b9e700cae641ee1381"
+    },
+    {
+      "path": "prototype/assets/items/refrigerated-food.png",
+      "category": "sprites",
+      "bytes": 2441,
+      "sha256": "0e666c08c2534b4ac474909b43b9c675d71bc6525d5d429fdd6f2279f166f20b"
+    },
+    {
+      "path": "prototype/assets/items/scissors.png",
+      "category": "items",
+      "bytes": 2101,
+      "sha256": "5922048f3dec4c5ac64c19e84f5b281fc6113bb425076592726eaaa1ec54e621"
+    },
+    {
+      "path": "prototype/assets/items/snack.png",
+      "category": "sprites",
+      "bytes": 2914,
+      "sha256": "087e4e93e4fea5822ae6ff5d14afa0ca10615293ba51db0dcf032073b896d2c0"
+    },
+    {
+      "path": "prototype/assets/items/water.png",
+      "category": "items",
+      "bytes": 1824,
+      "sha256": "b2408a18b9caddaf90d6434bb48cf1176ab7978eec46c5b5b0743ee7899587bc"
+    },
+    {
+      "path": "prototype/assets/items/winter-parka.png",
+      "category": "sprites",
+      "bytes": 2950,
+      "sha256": "54024e9409058525ab43c75617f1a67f802c224d03cab6c64843a0bfba1e16a0"
+    },
+    {
+      "path": "prototype/assets/markers/marker-commercial.png",
+      "category": "symbols",
+      "bytes": 737,
+      "sha256": "452bc9d7ea34a540854a63fa89e75949ea728a28a9f638f3f0049ccdae17c45c"
+    },
+    {
+      "path": "prototype/assets/markers/marker-public.png",
+      "category": "symbols",
+      "bytes": 747,
+      "sha256": "f5c2521ab3c40223a939d560dcc87f6178b36bc6a7522da55dfe5da072c16457"
+    },
+    {
+      "path": "prototype/assets/markers/marker-residential.png",
+      "category": "symbols",
+      "bytes": 777,
+      "sha256": "4789313ce8422c657c0114d0d9ef6896aaf91a3fc81ef7b1f049da88732373d9"
+    },
+    {
+      "path": "prototype/assets/markers/marker-support.png",
+      "category": "symbols",
+      "bytes": 741,
+      "sha256": "d21daf8f96546ab0e50397086fc6f7950f7a970c135d098c3877a5e76dc83640"
+    },
+    {
+      "path": "prototype/assets/markers/marker-transport.png",
+      "category": "symbols",
+      "bytes": 795,
+      "sha256": "04965173a5593e54cb6e6efb57c55e2cc974fc13999952ac8e873d3aeb8db88f"
+    },
+    {
+      "path": "prototype/assets/people-256/N01.png",
+      "category": "portraits",
+      "bytes": 8888,
+      "sha256": "38de0f4ec3e320bd003d0b916435b0a723abbd95c06b0915177cbcd60c562edf"
+    },
+    {
+      "path": "prototype/assets/people-256/N02.png",
+      "category": "portraits",
+      "bytes": 10255,
+      "sha256": "7b19cfbd098fe2ef512cfc9e50eaff3cc5136e41bdf32c8580866f495d4cef1b"
+    },
+    {
+      "path": "prototype/assets/people-256/N03.png",
+      "category": "portraits",
+      "bytes": 9087,
+      "sha256": "fdbf771942651c6c5a692bec5ccd48034dd2b5266ea7a3f2a86ce58ce0f49427"
+    },
+    {
+      "path": "prototype/assets/people-256/N04.png",
+      "category": "portraits",
+      "bytes": 9074,
+      "sha256": "3100af51b17902e0333161d85e304a49138c4477ceb6576733f1155c862c9309"
+    },
+    {
+      "path": "prototype/assets/people-256/N05.png",
+      "category": "portraits",
+      "bytes": 9270,
+      "sha256": "b89e9c2987abe19cf212757013b5ac909a71c39054e67c4e5c5fd02a8005b141"
+    },
+    {
+      "path": "prototype/assets/people-256/N06.png",
+      "category": "portraits",
+      "bytes": 10077,
+      "sha256": "a7d3f9cc01b4f16ae1f52dcd8b13304e1635eb053364f9a5d10709847f0a5eb7"
+    },
+    {
+      "path": "prototype/assets/people-256/N07.png",
+      "category": "portraits",
+      "bytes": 8765,
+      "sha256": "b8fc75b617fa6e1a6f38684c8c398cc1dcb89acaae590d7bc91ec4cf4d5861af"
+    },
+    {
+      "path": "prototype/assets/people-256/N08.png",
+      "category": "portraits",
+      "bytes": 9482,
+      "sha256": "bef53f80eace3187d5b61fb75fdcb019245710ea7e08adb109171895b6a2a1ed"
+    },
+    {
+      "path": "prototype/assets/people-256/P.png",
+      "category": "portraits",
+      "bytes": 18455,
+      "sha256": "126416265870571ea2af1d3ca53546e12188afc7e3b059d9e955cf41feadd9b3"
+    },
+    {
+      "path": "prototype/assets/people-384/N01.png",
+      "category": "portraits",
+      "bytes": 10599,
+      "sha256": "fb0287e1532ba978d7cf84ad87b9e9c92a5a350f1ffa5785eb510fdb49aed71b"
+    },
+    {
+      "path": "prototype/assets/people-384/N02.png",
+      "category": "portraits",
+      "bytes": 12182,
+      "sha256": "c2145c78ad3d4f4c43528e2021354e6cb70672b1d1b7c4ec1ae5ac0cab601391"
+    },
+    {
+      "path": "prototype/assets/people-384/N03.png",
+      "category": "portraits",
+      "bytes": 10715,
+      "sha256": "86d81caac0359621ce0dc63049c714621276771bf395ae3945011184c699aca3"
+    },
+    {
+      "path": "prototype/assets/people-384/N04.png",
+      "category": "portraits",
+      "bytes": 10800,
+      "sha256": "b088b4c81318b9433ebe71430e4b2927d74240476a19b0eb27b9dd82ab4884e3"
+    },
+    {
+      "path": "prototype/assets/people-384/N05.png",
+      "category": "portraits",
+      "bytes": 10902,
+      "sha256": "ad52cacdd6aace259976ea8b986bdd6753d0e92d09e2e94ea460197271041d50"
+    },
+    {
+      "path": "prototype/assets/people-384/N06.png",
+      "category": "portraits",
+      "bytes": 11801,
+      "sha256": "b8a6479154d58711c4008b55ca58395e7fb97ec58c67ef422baf5281da04a8a5"
+    },
+    {
+      "path": "prototype/assets/people-384/N07.png",
+      "category": "portraits",
+      "bytes": 10390,
+      "sha256": "af818297a512e901fe72a5d3392081e82087f1b7313f8524d5425fb9c61293b1"
+    },
+    {
+      "path": "prototype/assets/people-384/N08.png",
+      "category": "portraits",
+      "bytes": 11220,
+      "sha256": "5e8bb823f1dd6fc41d701c07b48f2dc68f230ea4a82bb10a8f8f08075794c93e"
+    },
+    {
+      "path": "prototype/assets/people-384/P.png",
+      "category": "portraits",
+      "bytes": 20820,
+      "sha256": "2583f80ecc9e2edd8e1789ca5b29002bcca8e52dccd2e1e3d00fc85ce4e7ffc6"
+    },
+    {
+      "path": "prototype/assets/people/B1_1.png",
+      "category": "people",
+      "bytes": 16761,
+      "sha256": "1c364f6b123989aaa436040a5aff646e72941b00667a7116bc7fdeb0f064576c"
+    },
+    {
+      "path": "prototype/assets/people/B1_2.png",
+      "category": "people",
+      "bytes": 15828,
+      "sha256": "978722de5924b6b4c96ec0b32d1f10e2f5e96fbb9401a2cca16270717ac148d8"
+    },
+    {
+      "path": "prototype/assets/people/B1_3.png",
+      "category": "people",
+      "bytes": 15972,
+      "sha256": "1524e8e62e88221e91e70b07d919031578d7a20abd67c78e7d5c85d1f45ba689"
+    },
+    {
+      "path": "prototype/assets/people/B1_4.png",
+      "category": "people",
+      "bytes": 16597,
+      "sha256": "bc2b068b260619a9bb33f415935202ad74499b14dc6a63610f1c87c458d8b6d7"
+    },
+    {
+      "path": "prototype/assets/people/B2_1.png",
+      "category": "people",
+      "bytes": 15423,
+      "sha256": "eac2fea283f8a0ecc62afa94c8f01ac9985b3a1a79eb1a2b4f27276dd3673f75"
+    },
+    {
+      "path": "prototype/assets/people/B2_2.png",
+      "category": "people",
+      "bytes": 17129,
+      "sha256": "f5ac781018e4e08ca18d65b027821361d618faf43e9d26b3c9a9a32de625eaf2"
+    },
+    {
+      "path": "prototype/assets/people/B2_3.png",
+      "category": "people",
+      "bytes": 15870,
+      "sha256": "87d4dc0f1c55c3f409f395fabe49cadb4a258999d4545bc46521fef36061446c"
+    },
+    {
+      "path": "prototype/assets/people/B2_4.png",
+      "category": "people",
+      "bytes": 15435,
+      "sha256": "28e796011362d2c22fc2fe58ea5304619d61285422bbe8573ec970bc3ccaad17"
+    },
+    {
+      "path": "prototype/assets/people/B3_1.png",
+      "category": "people",
+      "bytes": 16992,
+      "sha256": "1d0453d42d6e21d845d15aee3e18ed90a2f5288c8321e6b3803f5812939ad2ae"
+    },
+    {
+      "path": "prototype/assets/people/B3_2.png",
+      "category": "people",
+      "bytes": 17308,
+      "sha256": "b315e18821f9ecd48e224794b521424c0b5deea00bb67480ed36b5540ccf4df9"
+    },
+    {
+      "path": "prototype/assets/people/B3_3.png",
+      "category": "people",
+      "bytes": 18768,
+      "sha256": "2a727fb32fa7e6af283672d8f7fc68ab04deb7b71326bfef1220289d195525e0"
+    },
+    {
+      "path": "prototype/assets/people/B3_4.png",
+      "category": "people",
+      "bytes": 16995,
+      "sha256": "cd6fdfa291f5a879cb0ce9baae8521df65458ce9a47920f4d9b032baf1ed9475"
+    },
+    {
+      "path": "prototype/assets/people/B4_1.png",
+      "category": "people",
+      "bytes": 18769,
+      "sha256": "0929d8ab6f85dd4b5005d6cf95572c05b5789b6c538a877c524530de77d5c0fc"
+    },
+    {
+      "path": "prototype/assets/people/B4_2.png",
+      "category": "people",
+      "bytes": 19331,
+      "sha256": "e72ff3a8b72218e57e22385005585e7093310bb9fe42a6a6c6b3497696439a04"
+    },
+    {
+      "path": "prototype/assets/people/B4_3.png",
+      "category": "people",
+      "bytes": 17829,
+      "sha256": "49636fad85d585d81f2a4deb29c889a9f542cf0e4a9fb5ceb52be5ab4aa4d154"
+    },
+    {
+      "path": "prototype/assets/people/B4_4.png",
+      "category": "people",
+      "bytes": 17764,
+      "sha256": "44f3da6a6ae744698217d84c24683d97996ea3ea25829df7f8390beebdb74096"
+    },
+    {
+      "path": "prototype/assets/people/N01.png",
+      "category": "people",
+      "bytes": 6860,
+      "sha256": "97542f32dd6962a3664a170b5e1fa84722c4831f332531e5246c639129fd0270"
+    },
+    {
+      "path": "prototype/assets/people/N02.png",
+      "category": "people",
+      "bytes": 7813,
+      "sha256": "34e07264bf9d508d7d80154c7c805df23945178f0f49cfd8ebda95590be00162"
+    },
+    {
+      "path": "prototype/assets/people/N03.png",
+      "category": "people",
+      "bytes": 6898,
+      "sha256": "2122586dbf00f431e21191ab4c133e989ba3cd09415db1f7243416e87f7f6431"
+    },
+    {
+      "path": "prototype/assets/people/N04.png",
+      "category": "people",
+      "bytes": 6956,
+      "sha256": "09869cebe64b439bcd7019801b219a03277377e9cd23bd61b94f64c79629edd8"
+    },
+    {
+      "path": "prototype/assets/people/N05.png",
+      "category": "people",
+      "bytes": 7090,
+      "sha256": "7d62d15cbbc6e032e4e0f38d50a552f0612c89a7fe4da647dbe4cc82ed521ddb"
+    },
+    {
+      "path": "prototype/assets/people/N06.png",
+      "category": "people",
+      "bytes": 7795,
+      "sha256": "252156deb0d7025c67360b708d30257828bafd4b4893376e9bedd8e3f253b0ae"
+    },
+    {
+      "path": "prototype/assets/people/N07.png",
+      "category": "people",
+      "bytes": 6834,
+      "sha256": "243b953f516005302ba747fa8c2b3923df5f59d215dc4d321a29198526542d1f"
+    },
+    {
+      "path": "prototype/assets/people/N08.png",
+      "category": "people",
+      "bytes": 7332,
+      "sha256": "88907b3e9e0ee687f66e41fe0440ab91584e3f20a0cccf83eb5b3e409c6b6043"
+    },
+    {
+      "path": "prototype/assets/people/N09.png",
+      "category": "people",
+      "bytes": 14688,
+      "sha256": "b424f3f1e59b8271e425024bdf57637302fefa21dbd488d74cb7d190859c1c9e"
+    },
+    {
+      "path": "prototype/assets/people/P.png",
+      "category": "sprites",
+      "bytes": 16113,
+      "sha256": "d86266c37938ec90403ad626c916ad24ec124406b82f6034ecdfad9f9300a21a"
+    },
+    {
+      "path": "prototype/assets/people/anon-1.png",
+      "category": "sprites",
+      "bytes": 11824,
+      "sha256": "d3c9c04cbc322e18c5fe03000795ea31ca11802385473bcb115c8c3b1dd6c5ca"
+    },
+    {
+      "path": "prototype/assets/people/anon-2.png",
+      "category": "sprites",
+      "bytes": 13851,
+      "sha256": "d20604950db517cb933ee657d5aa5e74e23c3eebe76a4b9fc44f2be5b1946a99"
+    },
+    {
+      "path": "prototype/assets/people/anon-3.png",
+      "category": "sprites",
+      "bytes": 15621,
+      "sha256": "187c0f26e66cd569bec7a5480783b51685f1b96122e9ded9569c9d349d1fbb77"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-damaged.png",
+      "category": "overlays",
+      "bytes": 19959,
+      "sha256": "9a22e6551b74ee43184c79b0555d6fc7ecea8dfe764bb6d41639069bc7da4777"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-dusk.png",
+      "category": "lighting",
+      "bytes": 41533,
+      "sha256": "547ceb742a7803039e3f2156e46b83fbd55ee7d666cf4a8529d39400eac2bb00"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-night.png",
+      "category": "lighting",
+      "bytes": 37767,
+      "sha256": "a67addcd9cfebba7784c43066a6cdce0f1aeafb6f860758505e433e45db410a9"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-power-out.png",
+      "category": "overlays",
+      "bytes": 18127,
+      "sha256": "21700410a2dde3ae8ffcbc18424fa10ee890e9b941e8aa361f1e8f824b84d873"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-rain.png",
+      "category": "lighting",
+      "bytes": 41151,
+      "sha256": "7b2be6e39a0b9777f40d84df74b87df55cdfca86fb45878f1297fb384c6bf593"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-spring.png",
+      "category": "overlays",
+      "bytes": 20025,
+      "sha256": "f49056d4ca91843281f6cca4cc94c3314c1106cc2c93f17a074ee086a4112fbb"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-summer.png",
+      "category": "overlays",
+      "bytes": 20025,
+      "sha256": "abfae5622b02d813d4815a5f15ee998bb8d092ba4f2e0af9fd987e777a068ce4"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-traces.png",
+      "category": "overlays",
+      "bytes": 19868,
+      "sha256": "e909e952c52e580189d56c2b7d73b92fe22eaff9c6ec5ac9ca53f034f2891222"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-wet.png",
+      "category": "overlays",
+      "bytes": 19602,
+      "sha256": "8fb036d5477905e18fdd2491fbf301149b46503c0aa4d52341e570cb1f832484"
+    },
+    {
+      "path": "prototype/assets/places-variants/C-winter.png",
+      "category": "overlays",
+      "bytes": 20025,
+      "sha256": "e3ed1b3566fcc58fa294cd1c10641765c1dab6829c8a986da9f03f1282f73601"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-damaged.png",
+      "category": "overlays",
+      "bytes": 19106,
+      "sha256": "82474ca6ead0fe23281105ca2cbf5b2443b6aed8bb59d485fea87293519070cb"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-dusk.png",
+      "category": "lighting",
+      "bytes": 40678,
+      "sha256": "e057a7f090ac3eb35b1623a29718582c7f83e928d8ade891de9f4d5c07d67bde"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-night.png",
+      "category": "lighting",
+      "bytes": 38271,
+      "sha256": "489581fec3db59c2cc553d4a917ed87fef54dddf0f30b1dbb0004f4dc8d772c7"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-power-out.png",
+      "category": "overlays",
+      "bytes": 18866,
+      "sha256": "b22272511523a6dffd5efbd58ce33fd84b592147aa0ed2d5bf3515d18bb2d32d"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-rain.png",
+      "category": "lighting",
+      "bytes": 40490,
+      "sha256": "6148924501d850cb03427782c4ffe6c8b121f24f6f939c92e768d11a530f33fb"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-spring.png",
+      "category": "overlays",
+      "bytes": 19516,
+      "sha256": "4d44b7cd23ca328b33a6044072be24355158fd922f7e66c85dbad324e72ca321"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-summer.png",
+      "category": "overlays",
+      "bytes": 19516,
+      "sha256": "4dce81eac51a3e97d6d59b650697986ef2862a4d636610f00e54088f95c4da13"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-traces.png",
+      "category": "overlays",
+      "bytes": 19288,
+      "sha256": "21d9506fef23f431bf785c9f124c79f641311ba39fd5875bdcdaa94b73090356"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-wet.png",
+      "category": "overlays",
+      "bytes": 19222,
+      "sha256": "78abd27d6fc7b19e370153e6ddc4d002ffc457742c8987c553375b82e5374269"
+    },
+    {
+      "path": "prototype/assets/places-variants/G-winter.png",
+      "category": "overlays",
+      "bytes": 19516,
+      "sha256": "7d92f79e6ea42342b224f02027e9efe4ee046b628427eb1391292cafccb01f4e"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-damaged.png",
+      "category": "overlays",
+      "bytes": 22447,
+      "sha256": "f5600372a6be7687d1e0c58a346a63d265839268a12f025379f0b72eebcf9995"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-dusk.png",
+      "category": "lighting",
+      "bytes": 53232,
+      "sha256": "c2a25bd035b2aa6f5aa40c6c2c6252b8ea2b4caeabd5276f108b8fb1dad03972"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-night.png",
+      "category": "lighting",
+      "bytes": 48638,
+      "sha256": "ea81d831ce11d78280135e4bea02dc813230d47e88a8de2d9e1d59161ad21118"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-power-out.png",
+      "category": "overlays",
+      "bytes": 22507,
+      "sha256": "22f7bc8faab24922962d4a8bd0b6eca552e2988e035257fae92bbe106b1e2e57"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-rain.png",
+      "category": "lighting",
+      "bytes": 52986,
+      "sha256": "376b532fa140b4937dd1af1c7a1fd28773f779c87feafdc10a95ae8d9fdd866f"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-spring.png",
+      "category": "overlays",
+      "bytes": 22605,
+      "sha256": "f59335bdd3e427e145a506c901db340a54b2887e5ff99792e0b3c56f87da1913"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-summer.png",
+      "category": "overlays",
+      "bytes": 22605,
+      "sha256": "c0357a6623c70aa2518219acae12433fc05ecee975c747296bb702a8b5c81bb1"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-traces.png",
+      "category": "overlays",
+      "bytes": 22486,
+      "sha256": "45a1c87c5ad4565ee7a31bc8befdb708ab9ec3dfb91947d5298b0357f09b253e"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-wet.png",
+      "category": "overlays",
+      "bytes": 22177,
+      "sha256": "01dc650c71b5f1ca1376c71a89aea4dfc3475f6220205e4353f31487732adbf4"
+    },
+    {
+      "path": "prototype/assets/places-variants/H1-winter.png",
+      "category": "overlays",
+      "bytes": 22605,
+      "sha256": "e092af5e3e214f2516bd0f058fd39b3f00a0cd989870ec1f086748f227b58f9f"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-damaged.png",
+      "category": "overlays",
+      "bytes": 19524,
+      "sha256": "0592a8b1792e1486f64bc2535434a9cadf7f1a43db0a63fb3793f34c5e14efcd"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-dusk.png",
+      "category": "lighting",
+      "bytes": 38764,
+      "sha256": "45bf341b6d2c8bc62c1cf19fc3700726c1c4daa83f3d1d27ce54b618039688e4"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-night.png",
+      "category": "lighting",
+      "bytes": 34657,
+      "sha256": "df52ea7a0ba4b4922263ebbcaf6481681f5076e99b4950c9ccc6b8d8a36b4eaa"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-power-out.png",
+      "category": "overlays",
+      "bytes": 18067,
+      "sha256": "90cb30014fe8251997000eebaa6601635b3687e5dfcd815d486b6666b1f1c3f9"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-rain.png",
+      "category": "lighting",
+      "bytes": 38217,
+      "sha256": "d5cebdd1a5d7ad9cb1fc22d753bd1a6ef95158ed3262fa75778a7b9f2f3ef98f"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-spring.png",
+      "category": "overlays",
+      "bytes": 19772,
+      "sha256": "ecbf923bf053182640c2b6ee6120ea86c64f82e8403e380d5bbacbcbf482f2a9"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-summer.png",
+      "category": "overlays",
+      "bytes": 19772,
+      "sha256": "d08d9c734360572c7847b1a6cbf49bf8ef527e4a0d9390536a74d12411cecd81"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-traces.png",
+      "category": "overlays",
+      "bytes": 19688,
+      "sha256": "e5e7723d0fd71c183a8edac28d572b3b8b675d087bf967857aa89cad5e1ebc81"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-wet.png",
+      "category": "overlays",
+      "bytes": 19295,
+      "sha256": "d77dea9027c7d400c2c510f02fbd67be69386cfb0e49abf4df1a8f348c1f7f0c"
+    },
+    {
+      "path": "prototype/assets/places-variants/H2-winter.png",
+      "category": "overlays",
+      "bytes": 19772,
+      "sha256": "9f02fb9659ef70fc999afe3b304304eba3237ece569b0f4c44059b81aea0a002"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-damaged.png",
+      "category": "overlays",
+      "bytes": 20740,
+      "sha256": "d74c7ee0cbee9a4daff120870dab5ee1979af1cf2a011e75bbaa6cb1945e35a9"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-dusk.png",
+      "category": "lighting",
+      "bytes": 42287,
+      "sha256": "d749aa60fa2e197ee95bcfc13e4f618350d5a34b68e4fbf1af93cba104a8ce0e"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-night.png",
+      "category": "lighting",
+      "bytes": 37861,
+      "sha256": "140802ebb8bf6ac1ac3bee4b6a4882f85fd6c42762f34e232f4a35f6792c4a90"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-power-out.png",
+      "category": "overlays",
+      "bytes": 19720,
+      "sha256": "4510a6ca9b74054945198acbedb16a90d4a373bc7dc15ea9c6308694e4618059"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-rain.png",
+      "category": "lighting",
+      "bytes": 42554,
+      "sha256": "0d99582719756461b6d01f1708d271859537e00436533dee1348a18633a9f8b1"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-spring.png",
+      "category": "overlays",
+      "bytes": 21224,
+      "sha256": "88eea334f03c373aec5ab6bdc17ed67ec11c8141e2a47f4b53574e9d7c9930bf"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-summer.png",
+      "category": "overlays",
+      "bytes": 21224,
+      "sha256": "f7a5851d1e63ad5b8c6b0ecc8b829422ce9b58edcfbbf3fecac3e5db28a77241"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-traces.png",
+      "category": "overlays",
+      "bytes": 21101,
+      "sha256": "6d8e6859af989e43b2b372ccd129055b4fcabcf1e10438d0e2571b799b4952f4"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-wet.png",
+      "category": "overlays",
+      "bytes": 21035,
+      "sha256": "c992172668d8bd756d6943b48ef9f1a96d181fbf6f005543f7f56ee44f4a8a7d"
+    },
+    {
+      "path": "prototype/assets/places-variants/H3-winter.png",
+      "category": "overlays",
+      "bytes": 21224,
+      "sha256": "c03233457e12ff5b97a14fb8350cbe142ec20b2a2a9209145df0c64f7ebd2e70"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-damaged.png",
+      "category": "overlays",
+      "bytes": 21723,
+      "sha256": "995c00ce9228d6ec5022870cd71b262faddbbbc852b5babd0a3075768f3b2bb6"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-dusk.png",
+      "category": "lighting",
+      "bytes": 43939,
+      "sha256": "529f8e4e4b62c98d79138ec8458b6278b39c07237395c75098fccc97a02241dd"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-night.png",
+      "category": "lighting",
+      "bytes": 38515,
+      "sha256": "3849d2e9846dd12161be85e4fe5673385f0304913749311cf750f423ddd6e879"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-power-out.png",
+      "category": "overlays",
+      "bytes": 20348,
+      "sha256": "7a0c15cb8e3aad1753590d2df2d8c32418087968efbb266856cfea4c08d3a796"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-rain.png",
+      "category": "lighting",
+      "bytes": 43822,
+      "sha256": "cc936b33304002c1c61bfba50bf1d326165fc5dae5140d5cf0b13feb9ffd3762"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-spring.png",
+      "category": "overlays",
+      "bytes": 21998,
+      "sha256": "238425af45aa1a94a53a16a26fb7bb149568a3eea3a5761af1fbfa7a11b26056"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-summer.png",
+      "category": "overlays",
+      "bytes": 21998,
+      "sha256": "01c065e38fe57492b195533124d219ab99b0441aa794606c18f1b7521aa38c4f"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-traces.png",
+      "category": "overlays",
+      "bytes": 21833,
+      "sha256": "f0ff6d6b5e02cc6280b9cdeda0c3b00282447cdd64761459e7d272630c464508"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-wet.png",
+      "category": "overlays",
+      "bytes": 21588,
+      "sha256": "233295b2380b4c76c96febf955bb38bd1fbd8abe0fe9ba581a86bee3d90e2d66"
+    },
+    {
+      "path": "prototype/assets/places-variants/H4-winter.png",
+      "category": "overlays",
+      "bytes": 21998,
+      "sha256": "d98be1fb7d5c64ad22f94ddf46c4207c972b925def599a005e813b090a2633ec"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-damaged.png",
+      "category": "overlays",
+      "bytes": 20942,
+      "sha256": "25fc8b92a487be8caea1e9debd9e967b0703b05157f86e2c5207fdb94f727f29"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-dusk.png",
+      "category": "lighting",
+      "bytes": 43909,
+      "sha256": "4b01fdd9aa2650427f0a8632136e4a799b5633719b1ae9e75768038fe43885da"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-night.png",
+      "category": "lighting",
+      "bytes": 38721,
+      "sha256": "4fd230d52cd1e8e5cc910b7fcb275552f8b5f49f9763151383c553156bce6dee"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-power-out.png",
+      "category": "overlays",
+      "bytes": 19528,
+      "sha256": "f9d49aff9156dc7a00f5beb84d06e625ccdd7e0daef3280605d2528451f1ee16"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-rain.png",
+      "category": "lighting",
+      "bytes": 44257,
+      "sha256": "c445223efb2a7222c508a8c0921ee6a3b60792ec5e242692ce88cfe1a13aa46e"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-spring.png",
+      "category": "overlays",
+      "bytes": 21182,
+      "sha256": "ab5ed6691b2f1e5f8065896a749e485f1eced8ab079d247d25536648490593e2"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-summer.png",
+      "category": "overlays",
+      "bytes": 21182,
+      "sha256": "c2a7b8818970009c2578bdf08c9a9d628747c8cad24e2ef21f53b7954300bdaa"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-traces.png",
+      "category": "overlays",
+      "bytes": 21146,
+      "sha256": "2313f80a85958475808ccf9cf0e18fbb87d03e299432131f0fe541efc8d50430"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-wet.png",
+      "category": "overlays",
+      "bytes": 20850,
+      "sha256": "673b83ca4302d232fdf1dc6a1913a9e908a641c48c37987a1a8348952eaf72b5"
+    },
+    {
+      "path": "prototype/assets/places-variants/HP-winter.png",
+      "category": "overlays",
+      "bytes": 21182,
+      "sha256": "b13b628b05581b735c674b1e2a7947b491a28fe8a2fa84920e4284821d8aadd7"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-damaged.png",
+      "category": "overlays",
+      "bytes": 20831,
+      "sha256": "6dcd42c16be13f88bdac62bb43fe7ebdb4eaf30265b470b1f0e14234e4cb0bd1"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-dusk.png",
+      "category": "lighting",
+      "bytes": 45072,
+      "sha256": "400c1ba53e987ceaf7e6d073b47f3a28393e0ebef2eed0053d4d80e5f673ce19"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-night.png",
+      "category": "lighting",
+      "bytes": 41965,
+      "sha256": "1eadbf3702e0d083783cdbe62ef44b4083450ca7b00b5572c4751be2fbe622f8"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-power-out.png",
+      "category": "overlays",
+      "bytes": 20417,
+      "sha256": "d9f05b674d5f7cde859495852a14fb6906de84d96dca9ca934dfa12b9f41f0c8"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-rain.png",
+      "category": "lighting",
+      "bytes": 46593,
+      "sha256": "04d233babba56089c4043859fd2d9bd8ae92488210a8fa2501b1059a4b6374b1"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-spring.png",
+      "category": "overlays",
+      "bytes": 20954,
+      "sha256": "a7cf25b522bb13cf46ea232c43b1f8bf41897d8237ead070e86c8d9030ce83ec"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-summer.png",
+      "category": "overlays",
+      "bytes": 20954,
+      "sha256": "99bc2b0afea5a19d84f77265697bf61b0a1f4c075223666b74e3461a91b50d39"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-traces.png",
+      "category": "overlays",
+      "bytes": 20738,
+      "sha256": "6ad763375ab308172701d3a3d01ef90acf7270a65b46e90b8217287ac4173afb"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-wet.png",
+      "category": "overlays",
+      "bytes": 20848,
+      "sha256": "1e6a329026230e8fc54d3fab44edabc3f5eace176552afae39a0629265ba7e5b"
+    },
+    {
+      "path": "prototype/assets/places-variants/R-winter.png",
+      "category": "overlays",
+      "bytes": 20954,
+      "sha256": "dcd88b318441b6f3ae970349526ce378d3c7ba3cdb65eeb0b052f181be946937"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-damaged.png",
+      "category": "overlays",
+      "bytes": 20655,
+      "sha256": "64bf010b02c69341861f41b425226d37a540cf9b366ec640c2539ffe9a7a0729"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-dusk.png",
+      "category": "lighting",
+      "bytes": 44418,
+      "sha256": "3ab364b3a856ff88aa50593a09c8ddc3ffff7b1fb9254daaf2fa26c3bed70b66"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-night.png",
+      "category": "lighting",
+      "bytes": 40302,
+      "sha256": "00ac088c470a8186447b77f46adbb5080f7a3c8bf5d5151ab7d4aab852668a69"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-power-out.png",
+      "category": "overlays",
+      "bytes": 20689,
+      "sha256": "754e9705446b96237ec1a09e93449b705dea2d9806ffbd4935ed15a8915244aa"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-rain.png",
+      "category": "lighting",
+      "bytes": 44818,
+      "sha256": "7da94c5442a69ac1e59c5f1880e57bb5fee29de9bb437a0a89cb5b93bae431ad"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-spring.png",
+      "category": "overlays",
+      "bytes": 20850,
+      "sha256": "8a2eeae4ce60fa506f59032d8cb95602c1ca61f3681bfff3742aeadc77f6e1b3"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-summer.png",
+      "category": "overlays",
+      "bytes": 20849,
+      "sha256": "c2979e537bee3bc151bb36747d24e0d62cb5cbd278fd270674f71e5906415ed0"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-traces.png",
+      "category": "overlays",
+      "bytes": 20663,
+      "sha256": "572764ddc4afec401d50757d1224a8461c9996620867e116922b74ed42cb7654"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-wet.png",
+      "category": "overlays",
+      "bytes": 20748,
+      "sha256": "b2bc88b68facdea2fd93d38f679bb23a768c3172d70a455f0fab2be97f13305a"
+    },
+    {
+      "path": "prototype/assets/places-variants/W-winter.png",
+      "category": "overlays",
+      "bytes": 20849,
+      "sha256": "26f9dc811cfbf230447c738abcb51ce092880e46428f21a86636db3296c535d1"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-damaged.png",
+      "category": "overlays",
+      "bytes": 22262,
+      "sha256": "9b223da44d0adae95e164f77965bd72cf3489f446a7ba55942d6d2258360d15b"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-dusk.png",
+      "category": "lighting",
+      "bytes": 49680,
+      "sha256": "cff20d1aeec2ba6a06bb01318f3aac5e8ea0f3720e2e1c93cd38058fe113efc5"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-night.png",
+      "category": "lighting",
+      "bytes": 45375,
+      "sha256": "c1a4191f06007fddf50c665844263b95a1323200b20da949208fe972a9172ea0"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-power-out.png",
+      "category": "overlays",
+      "bytes": 21359,
+      "sha256": "b2f314629d1c4b56cf4a8d7d178835d970541b5e30c4d525a803f84da4bfc243"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-rain.png",
+      "category": "lighting",
+      "bytes": 51025,
+      "sha256": "f88da2ff4a69c8a8f6229bea9887e2ded82cbafd5048a1f81bf37cd2b770f18a"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-spring.png",
+      "category": "overlays",
+      "bytes": 22341,
+      "sha256": "34968a6aee93395f8a8f223d93c6e8d757315ff0383f79016f431e24cf84b738"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-summer.png",
+      "category": "overlays",
+      "bytes": 22341,
+      "sha256": "bb91ef3d00267ef08641096cf47c4c4f8dcf123dbcaee80958012f92b8c61851"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-traces.png",
+      "category": "overlays",
+      "bytes": 22249,
+      "sha256": "ec8ff187018b08c0941526e2a40c91d8f4331268bf2ed23f116aea5556210620"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-wet.png",
+      "category": "overlays",
+      "bytes": 22250,
+      "sha256": "f0bc4496b9951d17099c57a9c384ede123652f7903487cab82bf6ab9be45ba5a"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z1-winter.png",
+      "category": "overlays",
+      "bytes": 22342,
+      "sha256": "a5b185e6517496dcf5a3fa873f6cc84d3987201c2ad0b8ebb63e6767c6d61e0e"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-damaged.png",
+      "category": "overlays",
+      "bytes": 17140,
+      "sha256": "5e82b0b2426d677f85f3bf37e3a71e8c31cc77609ff4ac0c82aa0f616f96b762"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-dusk.png",
+      "category": "lighting",
+      "bytes": 34538,
+      "sha256": "a77dd21875d89e289a51b8fbc15dcb79163f844eab4b8782ea6b00a99ebf4c7e"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-night.png",
+      "category": "lighting",
+      "bytes": 31073,
+      "sha256": "a365865ff81bd4392f0f49b2580da8337409b75f161005f51932a02425dfa3ea"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-power-out.png",
+      "category": "overlays",
+      "bytes": 16404,
+      "sha256": "191b7eaa3a7eedc9798e2739a014bc84696b3f683f809c7e2142c8b34d542287"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-rain.png",
+      "category": "lighting",
+      "bytes": 35009,
+      "sha256": "68bfb4ce060b4bbbd1e21a300299ab167956323707984eead03d82bfb2b1c543"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-spring.png",
+      "category": "overlays",
+      "bytes": 17334,
+      "sha256": "9dfb7668793f8c750539af643786ae0cad81efaf1dcb2b4ac17c2ff30647d3ef"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-summer.png",
+      "category": "overlays",
+      "bytes": 17334,
+      "sha256": "2b35c30fbd4a48a46fb941a86cf09e6b4d1f1394a8ebe4282fbfb3d419a71f3c"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-traces.png",
+      "category": "overlays",
+      "bytes": 17179,
+      "sha256": "fee8aa511dd2c34b4d765546db46864fc07680475486d56bc0191cc02213b083"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-wet.png",
+      "category": "overlays",
+      "bytes": 17160,
+      "sha256": "7c4c3b5abd7205cfc679533d94a7815735b4f5db827c21d2161c321b75af7bc3"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z2-winter.png",
+      "category": "overlays",
+      "bytes": 17334,
+      "sha256": "5014c40677db5e1747d53265496e56fac052f8c35341e941984a04183c880328"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-damaged.png",
+      "category": "overlays",
+      "bytes": 22719,
+      "sha256": "293d15f15776a56bbc24b8c1c1ffdfe6eaa15fd656258ba8e0b4a82c44c94a72"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-dusk.png",
+      "category": "lighting",
+      "bytes": 43361,
+      "sha256": "4ec6f93a3aec0b5708519ee1b555ed9c106ffaeaddb61b559a5f16d3187a6866"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-night.png",
+      "category": "lighting",
+      "bytes": 37521,
+      "sha256": "a14803c2edcc237f80965e0dd932ed926995b6977692d71a371af4f5470854fd"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-power-out.png",
+      "category": "overlays",
+      "bytes": 21361,
+      "sha256": "e7dce4bb192ee8fa1ca252538c56833f07a6fe666f88d15aac29a67659a49f33"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-rain.png",
+      "category": "lighting",
+      "bytes": 42808,
+      "sha256": "8d08423c32dd4b64d1245661df6229668b6c754df0ad7baa9ad19271b937a30f"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-spring.png",
+      "category": "overlays",
+      "bytes": 22810,
+      "sha256": "4fb8ab1364986efd1a345b09015cd458d744e4d09d91a0a8ec58725ce9a6f3eb"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-summer.png",
+      "category": "overlays",
+      "bytes": 22810,
+      "sha256": "48afdf2bf43fdc300a50f6067b77efc96de035b74a8c977998f41e8ec6e22f55"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-traces.png",
+      "category": "overlays",
+      "bytes": 22640,
+      "sha256": "373a14a740c4908dab651b8333e9e795631cb6b00dcddd51ef69117cd44b4bd5"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-wet.png",
+      "category": "overlays",
+      "bytes": 22459,
+      "sha256": "c044e844eff3f0cfd595fec5722c9a75d84dcc233fadadf8517b7b15d6e0b834"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z3-winter.png",
+      "category": "overlays",
+      "bytes": 22810,
+      "sha256": "c3bb6e7db4913ab976e9036ebfb721d71a4ea5cde3ff0ad477ef887c8cc1aae7"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-damaged.png",
+      "category": "overlays",
+      "bytes": 19095,
+      "sha256": "63736a2388259a5fb14fedb062d85a2b7d82760e1564dafe502d58a3e6268786"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-dusk.png",
+      "category": "lighting",
+      "bytes": 43117,
+      "sha256": "f885c8bc0b1d4c9c4fca6009aee2ca387822d3550095a272dfcfc9d53a4720e0"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-night.png",
+      "category": "lighting",
+      "bytes": 39821,
+      "sha256": "3303ccea8bc5d3b8308f36736dd82e46a0db8cf971b4010390d9465c7b25122e"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-power-out.png",
+      "category": "overlays",
+      "bytes": 18518,
+      "sha256": "56b15e98ee417ea930cb55f21ec8571f1ff37c3a0e3f0743820b0375503ecea2"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-rain.png",
+      "category": "lighting",
+      "bytes": 43635,
+      "sha256": "1412d3ba1399e4008484fa65e42219b29b9ae0668688993f6092d95997a38538"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-spring.png",
+      "category": "overlays",
+      "bytes": 19145,
+      "sha256": "d2a5fb7c7892837f0ba36a398f39f298ec375bf5aab4e6e0ae34d2400f03ef6a"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-summer.png",
+      "category": "overlays",
+      "bytes": 19146,
+      "sha256": "1815f0385251719401ac85c83e1ecaa150b0c0b793bd2f9d087be40d5076ea31"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-traces.png",
+      "category": "overlays",
+      "bytes": 19045,
+      "sha256": "bc18978dda3e52664ef5a4c4781f455577425546431bca0a091054b4b608d9c4"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-wet.png",
+      "category": "overlays",
+      "bytes": 18899,
+      "sha256": "344cdd44121c39296a9b2b9ccb4e01c559eb40a987577ff7143dfdef313817ce"
+    },
+    {
+      "path": "prototype/assets/places-variants/Z4-winter.png",
+      "category": "overlays",
+      "bytes": 19145,
+      "sha256": "70572cb2e40e319be4fabc9952939c750dbe81c5dee46e41b373d327099c6724"
+    },
+    {
+      "path": "prototype/assets/places/C.png",
+      "category": "places",
+      "bytes": 41605,
+      "sha256": "a050ac0b5246afae79868ee44655d00f03940115c5b299834f85aa7e344ef418"
+    },
+    {
+      "path": "prototype/assets/places/G.png",
+      "category": "places",
+      "bytes": 41064,
+      "sha256": "b1b14b992761ce1a6633f0b1c71e15c9d4c7629f9d0a025ce25634d1d4572203"
+    },
+    {
+      "path": "prototype/assets/places/H1.png",
+      "category": "places",
+      "bytes": 57611,
+      "sha256": "c5e1433e1874ab5490051892830c66e49e4b071c2fb9ef25bf597979268b6163"
+    },
+    {
+      "path": "prototype/assets/places/H2.png",
+      "category": "places",
+      "bytes": 39214,
+      "sha256": "2eac7a1ea334283df81679d7d15daed3974ff868c2d4fa1be9aae393652094d0"
+    },
+    {
+      "path": "prototype/assets/places/H3.png",
+      "category": "places",
+      "bytes": 44300,
+      "sha256": "8864464fffb8f55a3dcc89eb5c217735b48cb586a48d8e2f3fef17e463ef7ea5"
+    },
+    {
+      "path": "prototype/assets/places/H4.png",
+      "category": "places",
+      "bytes": 44281,
+      "sha256": "9e91142dd407d04f1b63a4f9127ef1421ca0b96b9936bd8f4d6ffbe029c033da"
+    },
+    {
+      "path": "prototype/assets/places/HP.png",
+      "category": "places",
+      "bytes": 43765,
+      "sha256": "703b066b60d5b0a0e8177921565e12aec82288468d42d9ba83a6a724bc74c7ba"
+    },
+    {
+      "path": "prototype/assets/places/R.png",
+      "category": "places",
+      "bytes": 44690,
+      "sha256": "0032a151d9f7fbd03f69d86fb7e97268dc69cec2665ccfbc95c2695cee95b1a7"
+    },
+    {
+      "path": "prototype/assets/places/W.png",
+      "category": "places",
+      "bytes": 44474,
+      "sha256": "7f47f50e500b7cd0d3dc6ca7844eaa77a092972247bcd5ff6646074f67b67486"
+    },
+    {
+      "path": "prototype/assets/places/Z1.png",
+      "category": "places",
+      "bytes": 54034,
+      "sha256": "53c77a052b8dc7151055e0c98e7cc4c5246331cabe2144d4e86ef10d9c61e536"
+    },
+    {
+      "path": "prototype/assets/places/Z2.png",
+      "category": "places",
+      "bytes": 35690,
+      "sha256": "0dc369fb1b236759d7c6e4a5bb67eef8c1b964365bfb38b6347b6501c87c5c4a"
+    },
+    {
+      "path": "prototype/assets/places/Z3.png",
+      "category": "places",
+      "bytes": 43774,
+      "sha256": "04a7d4e36d1fb10ecc28aabf452ecfb49aeef2d7ea42035ed266f831b1b4132c"
+    },
+    {
+      "path": "prototype/assets/places/Z4.png",
+      "category": "places",
+      "bytes": 43201,
+      "sha256": "a18e2bc4a9c57bfeb8095259c8b644db53b7863d3d0e53d0772ad05d2bc97ebc"
+    },
+    {
+      "path": "prototype/assets/places/title.png",
+      "category": "places",
+      "bytes": 51671,
+      "sha256": "e8fc5d6cc1bd774991b24d22372ef82ddd10b62ee9ae807d145fd54807b7be45"
+    },
+    {
+      "path": "prototype/assets/vehicles/bicycle.png",
+      "category": "sprites",
+      "bytes": 8122,
+      "sha256": "0c041f66e0add2871b52f4eafc1661a8f1be886b9873e3bbb725de47ab99eba5"
+    },
+    {
+      "path": "prototype/assets/vehicles/bus.png",
+      "category": "sprites",
+      "bytes": 6891,
+      "sha256": "9683f2181f0408a7458e157d2973929a963757158bafcf7a5871b03c22a3776f"
+    },
+    {
+      "path": "prototype/assets/vehicles/car.png",
+      "category": "sprites",
+      "bytes": 7050,
+      "sha256": "68e710969e8df1390db95042def55cb0f9f7defc7fdf6fc8c542d1d5a48460e8"
+    },
+    {
+      "path": "prototype/assets/vehicles/cart.png",
+      "category": "sprites",
+      "bytes": 5158,
+      "sha256": "15f1d39abe4031530fe21779ad5672a10922aac4c2e150984ae72aaaf2707a11"
+    },
+    {
+      "path": "prototype/assets/vehicles/motorcycle.png",
+      "category": "sprites",
+      "bytes": 6695,
+      "sha256": "ca3f5d03509a1c0e9b02cd3e2027eb5c8800fc2c828286e323088c507d704773"
+    },
+    {
+      "path": "prototype/assets/vehicles/relief-truck.png",
+      "category": "sprites",
+      "bytes": 6300,
+      "sha256": "5a0552f5f284dbed4996542a40f984d8509970e70d4d26f6027491284266ce0f"
+    }
+  ]
+}

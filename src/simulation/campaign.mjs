@@ -5,7 +5,7 @@ import { activate, affected, catalogue, closed, schedule, weatherNow } from './i
 import { neighborsAt, population, runShift } from './neighbors.mjs';
 import { options } from './actions.mjs';
 
-export const VERSION = 'WAR-KR-01/browser-1';
+export const VERSION = 'WAR-KR-01/browser-2';
 const termination = createTerminationPolicy({ horizon: DEADLINE });
 const check = (valid, message) => { if (!valid) throw Error(message); };
 const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
@@ -18,14 +18,15 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     Object.entries(prep).every(([k, n]) => Object.hasOwn(defaultPrep, k) && integer(n, 0, 20)) &&
     price(prep) <= 100, '준비 물품이나 예산을 확인하세요.');
   const bag = Object.fromEntries(Object.keys(items).map(k => [k, 0]));
-  Object.assign(bag, { light: 1, coat: 1, radio: 1, flask: 1 }, prep);
+  Object.assign(bag, { light: 1, coat: 1, radio: 1, flask: 1, daypack: 1 }, prep);
   const caches = Object.fromEntries(Object.keys(places).map(k => [k, {}]));
   Object.assign(caches.HP, reserves[reserve]);
   const s = {
     start: { name: name.trim(), seed, season, reserve, prep: { ...prep } },
     t: 0, rng: seed, outcome: null, cause: [], loc: 'HP', inside: true, visited: ['HP'],
     body: { H: 6000, W: 3900, N: 3600, S: 5400, T: 4800, I: 0 }, morale: 65, injury: null,
-    bag, flask: 0, worn: false, installed: false, lit: false, power: { radio: 120, light: 120 },
+    bag, flask: 0, foldedWater: 0, worn: false, parka: false, installed: false, lit: false, power: { radio: 120, light: 120 },
+    warehouseTip: false,
     transit: null, caches, searched: [], finds: {}, ...population(), agreement: null, companion: null,
     shop: { water: 48, food: 24, consigned: 0 }, warehouse: { food: 48, water: 96, proceeds: 0 },
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
@@ -40,6 +41,12 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     s.finds[place] = random(s, 4) ? { [kind]: 1 } : {};
   }
   Object.assign(s.finds, { HP: { scissors: 1, dressing: 1 }, C: {}, W: {}, G: { cell: 1 }, R: { dressing: 1 } });
+  // Add finite finds without consuming a draw from the browser-1 replay stream.
+  for (const [place, item] of Object.entries({
+    HP: 'paper-record', G: 'foldable-water-container', R: 'cooked-food', H1: 'produce',
+    H2: 'refrigerated-food', H3: 'duffle-bag', H4: 'hiking-backpack', Z1: 'pouch',
+    Z2: 'winter-parka', Z3: 'snack', Z4: 'canned-food',
+  })) s.finds[place][item] = 1;
   return s;
 }
 
@@ -58,7 +65,7 @@ function tick(s, action, grams) {
     (affected(s, 'heating') ? 5 : 0) + (s.installed ? 6 : 0) + (s.worn ? 3 : 0) :
     (winter || cold ? -18 : -5) + (s.worn ? 5 : 0);
   if (s.body.H <= 50) s.cause = damageCauses(s, moving);
-  advanceBody(s.body, action.activity, grams, thermal);
+  advanceBody(s.body, action.activity, grams, thermal + (s.parka ? 3 : 0));
   if (weather === 'ENV.heat' || weather === 'ENV.dry_period') s.body.W = clamp(s.body.W - 1);
   if (s.lit && --s.power.light === 0) s.lit = false;
   if (action.id.startsWith('radio:')) s.power.radio -= 2;
@@ -143,8 +150,9 @@ function view(s) {
     weather: weather ? catalogue[weather][0] : '흐림', body: s.body, morale: s.morale, injury: s.injury,
     hunger: 6000 - s.body.N, thirst: 6000 - s.body.W, fatigue: 6000 - s.body.S,
     notices: Object.entries(s.effects).filter(([, e]) => e.until > s.t)
-      .map(([key, e]) => ({ key, target: e.target })),
-    bag: s.bag, weightG: weight(s), flask: s.flask, power: s.power, lit: s.lit, worn: s.worn,
+      .map(([key, e]) => ({ key, target: e.target, id: e.id })),
+    bag: s.bag, weightG: weight(s), flask: s.flask, foldedWater: s.foldedWater,
+    power: s.power, lit: s.lit, worn: s.worn, parka: s.parka, warehouseTip: s.warehouseTip,
     installed: s.installed, searched: s.searched.includes(s.loc), cache: s.caches[s.loc],
     depot: s.inside ? s.depots[s.loc] : null, event: s.transit ? null : s.pending[0], reports: s.reports, log: s.log,
     people: nearby.map(n => ({ id: n.id, name: n.met || n.id.startsWith('N') ? n.name : '낯선 이웃',
@@ -161,7 +169,7 @@ function save(s) {
 function restore(raw) {
   check(typeof raw === 'string' && raw.length < 4000000, '저장 파일 크기가 올바르지 않습니다.');
   const data = JSON.parse(raw);
-  check(data?.version === VERSION && data.start && Object.getPrototypeOf(data.start) === Object.prototype &&
+  check([VERSION, 'WAR-KR-01/browser-1'].includes(data?.version) && data.start && Object.getPrototypeOf(data.start) === Object.prototype &&
     ['name', 'seed', 'season', 'reserve', 'prep'].every(k => Object.hasOwn(data.start, k)) && Array.isArray(data.journal) &&
     data.journal.length <= DEADLINE + 128, '지원하지 않는 저장 형식입니다.');
   const s = prepare(data.start);
