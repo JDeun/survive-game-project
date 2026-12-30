@@ -1,3 +1,4 @@
+import {nativeGate} from './native.mjs';
 import {app,BrowserWindow,ipcMain,protocol,session,utilityProcess,powerMonitor,dialog} from 'electron';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -63,27 +64,44 @@ async function start(){
       app.exit(1);
     }
   });
-  let paused=false;
+  const gate=nativeGate();
+  web.on('did-start-navigation',(_event,details)=>{if(details.isMainFrame!==false && !details.isSameDocument)gate.bind();});
+  const trusted=event=>event.sender===web && event.senderFrame===web.mainFrame && event.senderFrame.url===home;
+  ipcMain.handle('binding',event=>{
+    if(!trusted(event))throw Error('접근 거부');
+    return gate.state().binding;
+  });
+  ipcMain.handle('pause-world',(event,token)=>{
+    if(!trusted(event) || gate.state().binding!==token)throw Error('접근 거부');
+    gate.signal(false);
+    if(win.isFocused()||smoke)gate.signal(true);
+  });
   function pause(){
-    paused=true;
+    gate.signal(false);
     if(!web.isDestroyed())web.send('pause');
   }
   for (const event of ['suspend','lock-screen','shutdown','user-did-resign-active'])powerMonitor.on(event,pause);
   for (const event of ['blur','minimize','session-end','query-session-end'])win.on(event,pause);
-  ipcMain.handle('game',(event,r)=>{
-    if(event.sender!==web||event.senderFrame!==web.mainFrame||event.senderFrame.url!==home)throw Error('접근 거부');
+  for(const event of ['focus','restore'])win.on(event,()=>{if(win.isFocused())gate.signal(true);});
+  for(const event of ['resume','unlock-screen','user-did-become-active'])powerMonitor.on(event,()=>{if(win.isFocused())gate.signal(true);});
+  ipcMain.handle('game',async(event,token,r)=>{
+    if(!trusted(event))throw Error('접근 거부');
     validateRequest(r);
-    if(paused && r.op==='act')throw Error('정지 상태');
-    if(['load','start','import'].includes(r.op))paused=false;
-    if(pending.size>=4)throw Error('처리 중');
-    return new Promise((resolve,reject)=>{
+    gate.check(token,r.op,pending.size>=4 || (r.op==='act' && [...pending.values()].some(p=>p.op!=='geometry')));
+    const rev=gate.state().nativeRevision;
+    const result=await new Promise((resolve,reject)=>{
       const id=++seq;
-      pending.set(id,{resolve,reject});
+      pending.set(id,{resolve,reject,op:r.op});
       worker.postMessage({id,request:r});
     });
+    if(!result.historical && ['load','start','import'].includes(r.op) && !gate.resume(token,rev))
+      throw Error('정지 상태입니다. 다시 이어 주세요.');
+    if(r.op==='recover'||r.op==='delete'){gate.signal(false);gate.signal(win.isFocused()||smoke);}
+    return result;
+
   });
   let crashes=0;
-  web.on('render-process-gone',()=>{if(!stopping && crashes++<2)win.loadURL(home);else app.quit();});
+  web.on('render-process-gone',()=>{gate.bind();if(!stopping && crashes++<2)win.loadURL(home);else app.quit();});
   app.on('before-quit',()=>{stopping=true;worker.kill();});
   win.on('closed',()=>app.quit());
   await win.loadURL(home);

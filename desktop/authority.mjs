@@ -1,3 +1,5 @@
+import {randomUUID} from 'node:crypto';
+import {hash} from './recovery.mjs';
 import {readFileSync} from 'node:fs';
 import {geography,sourceFiles} from '../prototype/map.mjs';
 import { storage } from './storage.mjs';
@@ -5,15 +7,25 @@ import { campaign } from '../src/simulation/campaign.mjs';
 import { llmDialogue } from '../src/simulation/dialogue.mjs';
 
 export function validateRequest(r) {
-  const keys={geometry:[],status:[],load:[],backup:[],recover:[],health:[],export:[],import:['raw'],act:['id'],start:['start'],ask:['question','npc']};
+  const keys={delete:[],receipt:[],geometry:[],status:[],load:[],backup:[],recover:[],health:[],export:[],import:['raw'],act:['id'],start:['start'],ask:['question','npc']};
   if(!r || typeof r.op!=='string' || !Object.hasOwn(keys,r.op) || ![1,2,3].includes(r.slot) ||
     !Number.isSafeInteger(r.revision) || r.revision<0 ||
-    JSON.stringify(Object.keys(r).sort())!==JSON.stringify(['op','slot','revision',...keys[r.op]].sort())) throw Error('요청 형식 오류');
+    JSON.stringify(Object.keys(r).sort())!==JSON.stringify(['op','slot','revision',...keys[r.op],...['requestId','engineEpoch','sessionEpoch'].filter(k=>Object.hasOwn(r,k))].sort())) throw Error('요청 형식 오류');
+  for(const key of ['engineEpoch','sessionEpoch','requestId'])
+    if(Object.hasOwn(r,key) && (typeof r[key]!=='string'||!(/^[a-zA-Z0-9_-]{1,80}$/).test(r[key])))throw Error('요청 식별자 오류');
+  if((r.op==='receipt'||r.op==='delete')&&!r.requestId)throw Error('요청 번호 없음');
   if(r.op==='start' && (!r.start || JSON.stringify(Object.keys(r.start).sort())!==JSON.stringify(['name','prep','reserve','season','seed']))) throw Error('준비 형식 오류');
   for(const key of keys[r.op]) if(key!=='start' && (typeof r[key]!=='string'||r[key].length>(key==='raw'?4000000:120))) throw Error('입력 형식 오류');
 }
-export function createAuthority(path) {
-  const store=storage(path);
+const canonical=value=>value && typeof value==='object'?
+  Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
+
+export function createAuthority(path,{strict=false,checkpoint}={}) {
+  const store=storage(path,{checkpoint});
+  const engineEpoch=randomUUID();
+  let sessionEpoch=randomUUID(),paused=true;
+  const session=()=>({engineEpoch,sessionEpoch,paused});
+  const reset=()=>{sessionEpoch=randomUUID();paused=true;};
   let geometry;
   return async function execute(r) {
     validateRequest(r);
@@ -21,12 +33,36 @@ export function createAuthority(path) {
     if(op==='status'){
       const {blocked,backup}=store.status();
       const row=blocked?null:store.read(slot);
-      return {blocked,backup,revision:row?.revision??0,hasSave:!!row?.state,available:llmDialogue.available};
+      return {...session(),blocked,backup,revision:row?.revision??0,hasSave:!!row?.state,available:llmDialogue.available};
     }
-    if(op==='recover'){ await store.recover();return {}; }
+    if((strict||r.engineEpoch!==undefined) && r.engineEpoch!==engineEpoch)throw Error('이전 실행입니다.');
+    if((strict||r.sessionEpoch!==undefined) && r.sessionEpoch!==sessionEpoch)throw Error('닫힌 화면입니다.');
+    if(op==='recover'){await store.recover();reset();return session();}
     if(op==='health')return {available:await llmDialogue.health()};
+    const tracked=['load','start','act','import','delete'].includes(op);
+    if(strict && tracked && !r.requestId)throw Error('요청 번호 없음');
+    const {engineEpoch:engine,sessionEpoch:screen,...body}=r;
+    const fingerprint=hash(JSON.stringify(canonical(body)));
+    const request=tracked && r.requestId?{requestId:r.requestId,slot,op,fingerprint,status:'accepted',revision}:undefined;
+    const prior=r.requestId && store.receipt(r.requestId);
+    if(op==='receipt'||prior){
+      if(!prior||prior.slot!==slot)throw Error('영수증 없음');
+      if(op!=='receipt' && prior.fingerprint!==fingerprint)throw Error('같은 요청 번호에 다른 내용입니다.');
+      const {fingerprint:privateHash,...receipt}=prior;
+      return {receipt,historical:true};
+    }
+    if(strict && paused && op==='act')throw Error('정지 상태');
     const row=store.read(slot);
-    if(row.revision!==revision) throw Error('저장본이 바뀌었습니다.');
+    function reject(error){
+      if(request)store.remember({...request,status:'rejected'});
+      throw error;
+    }
+    if(row.revision!==revision)return reject(Error('저장본이 바뀌었습니다.'));
+    if(op==='delete'){
+      if(!row.state)return reject(Error('빈 저장 칸입니다.'));
+      store.retire(slot,request);reset();
+      return {...session(),revision:0};
+    }
     if(op==='backup'){await store.backup();return {};}
     if(op==='geometry'){
       geometry??=sourceFiles.map(path=>JSON.parse(readFileSync(new URL('..'+path,import.meta.url))));
@@ -37,15 +73,25 @@ export function createAuthority(path) {
       if(row.state.outcome || !campaign.view(row.state).people.some(n=>n.id===r.npc && n.trust!==null))throw Error('대화할 수 없습니다.');
       return llmDialogue.reply(r.question);
     }
-    if(op==='load')return {view:campaign.view(row.state),revision};
-    const state=op==='start'?campaign.prepare(r.start):op==='import'?campaign.restore(r.raw):campaign.dispatch(row.state,r.id).state;
+    if(op==='load'){
+      if(!row.state)return reject(Error('빈 저장 칸입니다.'));
+      if(request)store.remember(request);
+      paused=false;
+      return {...session(),view:campaign.view(row.state),revision};
+    }
+    let state;
+    try{state=op==='start'?campaign.prepare(r.start):op==='import'?campaign.restore(r.raw):campaign.dispatch(row.state,r.id).state;}
+    catch(e){return reject(e);}
     const view=campaign.view(state);
-    return {revision:store.write(slot,revision,state),view};
+    if(request)request.revision=revision+1;
+    const next=store.write(slot,revision,state,request);
+    if(op!=='act'){sessionEpoch=randomUUID();paused=false;}
+    return {...session(),revision:next,view};
   };
 }
 
 if(process.parentPort){
-  const run=createAuthority(process.argv[2]);
+  const run=createAuthority(process.argv[2],{strict:true});
   let pending=Promise.resolve();
   process.parentPort.on('message',({data:{id,request}})=>{
     pending=pending.then(async()=>{

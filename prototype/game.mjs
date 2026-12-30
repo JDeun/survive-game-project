@@ -1,5 +1,5 @@
 import { diagram, mapKey, geography, sourceFiles } from './map.mjs';
-import { slots, select, run, saveAgain, recover, backup, exportSave, desktop, ask, health } from './saves.mjs';
+import { slots, select, deleteProfile, run, saveAgain, recover, backup, exportSave, desktop, ask, health } from './saves.mjs';
 
 import { artwork, peopleArtwork, portraitArtwork, scaledPortraits, itemArtwork, placeImage, facility, markerArtwork,
   glyphArtwork, incidentVehicles, vehicleArtwork, endingArtwork } from './artwork.mjs';
@@ -126,6 +126,7 @@ function home() {
       <div class="menu">
         ${hasSave ? btn('continue', '이어하기' + icon('arrow'), 'primary') : ''}
         ${btn('prepare', '새로 시작' + icon('arrow'), hasSave ? '' : 'primary')}
+        ${slots.lastReceipt?hint('직전 요청 · '+({accepted:'저장 확인',rejected:'거절됨',unknown:'완료 여부 미확인'})[slots.lastReceipt]):''}
         ${btn('guide', '플레이 방법' + icon('log'), 'plain')}
         ${btn('settings','저장과 설정 · '+slots.slot+'번 칸','plain')}
         ${slots.blocked || slots.unsaved ? '<p class="warning">저장 불가 · 저장과 설정을 확인하세요.</p>':''}
@@ -147,6 +148,7 @@ function preferences(){
       ${btn('export','기록 내보내기','',!canSave)}
       ${btn('import','기록 가져오기','',slots.blocked)}
       ${btn('backup',desktop?'전체 백업':'이 칸 백업','',!slots.hasSave||slots.unsaved)}
+      ${desktop?btn('delete','이 칸의 프로필 삭제','danger',!slots.hasSave||slots.blocked):''}
       ${btn('recover',desktop?'전체 백업 복원':'이 칸 복원','',!slots.backup)}
     </div>
     <input type="file" id="file" accept=".json,application/json" hidden>
@@ -550,6 +552,12 @@ root.addEventListener('click',e=>e.target.closest('[data-key]') && exclusive(asy
   if(key==='import')return root.querySelector('#file').click();
   if(key==='health'){await health();render();notify(slots.available?'로컬 모델에 연결했습니다.':'기본 대화를 사용합니다.');return;}
   if(key==='backup'){await backup();render();notify('백업했습니다.');return;}
+  if(key==='delete' && desktop){
+    if(confirm('이 칸의 기록과 복구 사본을 삭제할까요? 전체 백업은 남은 칸의 현재 상태로 교체됩니다. 되돌릴 수 없습니다.')){
+      await deleteProfile();render();notify('프로필을 삭제했습니다.');
+    }
+    return;
+  }
   if(key==='recover'){
     if(confirm(desktop?'세 칸 모두 백업 시점으로 돌릴까요?':'이 칸을 백업 시점으로 돌릴까요?')){
       await recover();render();notify('복원했습니다. 이어하기로 확인하세요.');
@@ -576,6 +584,7 @@ root.addEventListener('click',e=>e.target.closest('[data-key]') && exclusive(asy
     catch{notify('저장 기록을 읽지 못했습니다. 원본은 그대로 남아 있습니다.');}
     return;
   }
+  if(key==='pause')await window.til?.pause();
   if(key==='save'){await saveAgain();notify('이 기기에 저장했습니다.');}
   else if(key==='prepare'){prep={...defaultPrep};page='preparation';}
   else if(key==='sound'){
@@ -593,7 +602,7 @@ function pause(){
   if(page==='play'){page='pause';render(true);}
 }
 window.til?.onPause(pause);
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy&&!composing)pause();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy&&!composing && page==='play'){window.til?.pause();pause();}});
 window.addEventListener('error',()=>notify('오류가 발생했습니다. 새로고침 후 마지막 저장본을 확인하세요.'));
 try {await select(1);render();}
 catch {root.textContent='기록을 열 수 없습니다. 앱을 다시 실행하세요.';}

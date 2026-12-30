@@ -1,5 +1,7 @@
+import {basename,dirname,join} from 'node:path';
+import {frames,hash,journal,profilePath} from './recovery.mjs';
 import { DatabaseSync, backup } from 'node:sqlite';
-import { existsSync, renameSync, statSync } from 'node:fs';
+import { closeSync,existsSync,fsyncSync,openSync,readFileSync,readdirSync,renameSync,statSync,unlinkSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { capacity, DEADLINE, items, places, weight } from '../src/simulation/district.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
@@ -71,13 +73,70 @@ function decode(row){
   validateSnapshot(state);
   return {revision,state};
 }
-export function storage(path) {
-  let db, failure;
+function sync(path){
+  const fd=openSync(path,'r');
+  try{fsyncSync(fd);}finally{closeSync(fd);}
+}
+const remove=file=>{if(existsSync(file))unlinkSync(file);};
+const syncDir=path=>{if(process.platform!=='win32')sync(dirname(path));};
+
+export function storage(path,{checkpoint=()=>{}}={}) {
+  const prior=path+'.backup',control=path+'.control.log';
+  let db, failure, log;
+  function block(e){
+    failure=e.message;
+    db?.close();db=null;
+  }
+  function barrier(){
+    try{log.finish();checkpoint('before-ack');}
+    catch(e){block(e);throw e;}
+  }
+  function publish(record){
+    log.stage(record);barrier();
+  }
+  function records(){return db?log.records():frames(control).map(r=>r.payload);}
+  const publication=()=>records().findLast(r=>['backup','retire','deleted'].includes(r.kind));
+  function checkBackup(){
+    const entry=publication();
+    if(!entry?.backup || !existsSync(prior) || hash(readFileSync(prior))!==entry.backup)
+      throw Error('게시된 백업을 확인할 수 없습니다.');
+    return entry;
+  }
+  function sanitizedCopy(target){
+    const temp=target+'.pending-'+randomUUID();
+    db.prepare('VACUUM INTO ?').run(temp);
+    sync(temp);open(temp,true).close();renameSync(temp,target);syncDir(target);
+    return hash(readFileSync(target));
+  }
+  function cleanup(intent){
+    const {slot,epoch,request}=intent;
+    db.prepare('DELETE FROM saves WHERE slot=?').run(slot);
+    checkpoint('delete-db');
+    remove(profilePath(path,epoch));checkpoint('delete-profile');
+    // Only generated private copies from this installation are eligible.
+    for(const name of readdirSync(dirname(path))){
+      if(!name.startsWith(basename(path)+'.'))continue;
+      const suffix=name.slice(basename(path).length);
+      if(/^\.(backup|second)$|^\.(?:(?:backup|second)\.)?(?:pending-|preserved-)?[a-f0-9-]{36}(?:-journal|-wal|-shm)?$/.test(suffix))
+        remove(join(dirname(path),name));
+    }
+    checkpoint('delete-copies');
+    const backup=sanitizedCopy(prior),second=sanitizedCopy(path+'.second');
+    for(const file of [prior,path+'.second']){
+      const copy=open(file,true);
+      try{if(copy.prepare('SELECT 1 FROM saves WHERE slot=?').get(slot))throw Error('삭제 검증 실패');}
+      finally{copy.close();}
+    }
+    publish({kind:'deleted',slot,epoch,request,backup,second});
+  }
   try {
-    if(!existsSync(path) && (existsSync(path+'.backup')||existsSync(path+'-journal'))) throw Error('기본 저장 파일 없음');
+    if(!existsSync(path) && [prior,path+'-journal',control].some(existsSync))throw Error('기본 저장 파일 없음');
     db=open(path);
-  } catch(e){failure=e.message;}
-  const prior=path+'.backup';
+    log=journal(path,db,checkpoint);
+    const latest=records().at(-1);
+    if(latest.kind==='retire')cleanup(latest);
+    if(publication()?.backup)checkBackup();
+  }catch(e){block(e);}
   const settings=()=>Object.fromEntries(['journal_mode','synchronous','foreign_keys','secure_delete','trusted_schema','fullfsync','user_version','application_id']
     .map(k=>[k,db.prepare('PRAGMA '+k).get()[k]]));
   function read(slot){
@@ -85,34 +144,53 @@ export function storage(path) {
     if (!db) throw Error('저장소를 열 수 없습니다. 원본은 보존했습니다.');
     return decode(db.prepare('SELECT * FROM saves WHERE slot=?').get(slot));
   }
-  function write(slot,expected,state){
-    validateSlot(slot);
-    validateSnapshot(state);
+  function write(slot,expected,state,request){
+    validateSlot(slot);validateSnapshot(state);
     db.exec('BEGIN IMMEDIATE');
+    const revision=expected+1,payload=JSON.stringify(state),proof=digest(slot,revision,payload);
     try{
       if(read(slot).revision!==expected) throw Error('저장본이 바뀌었습니다. 다시 여세요.');
-      const revision=expected+1,payload=JSON.stringify(state);
       db.prepare('INSERT OR REPLACE INTO saves(slot,revision,payload,checksum) VALUES(?,?,?,?)')
-        .run(slot,revision,payload,digest(slot,revision,payload));
-      db.exec('COMMIT');
-      return revision;
+        .run(slot,revision,payload,proof);
+      log.stage({kind:'save',slot,revision,proof,request});
+      checkpoint('before-commit');db.exec('COMMIT');
     }catch(e){db.exec('ROLLBACK');throw e;}
+    try{checkpoint('after-commit');barrier();}catch(e){block(e);throw e;}
+    return revision;
   }
   async function copy(source,destination) {
-    const temp=destination+'.'+randomUUID();
+    const temp=destination+'.pending-'+randomUUID();
     await backup(source,temp);
-    open(temp,true).close();
+    sync(temp);open(temp,true).close();
     return temp;
   }
   return {
     read,write,settings,close:()=>db?.close(),
-    status:()=>({blocked:!db,backup:existsSync(prior),failure}),
-    async backup(){renameSync(await copy(db,prior),prior);},
+    receipt(requestId){
+      if(!db)throw Error('복구 보류');
+      return records().findLast(r=>r.kind!=='retire' && r.request?.requestId===requestId)?.request;
+    },
+    remember(request){publish({kind:'receipt',request});},
+    retire(slot,request){
+      validateSlot(slot);
+      publish({kind:'retire',slot,request});
+      try{checkpoint('retired');cleanup(records().at(-1));}catch(e){block(e);throw e;}
+    },
+    status(){
+      let valid=false;
+      try{checkBackup();valid=true;}catch{}
+      return {blocked:!db,backup:valid,failure};
+    },
+    async backup(){
+      const temp=await copy(db,prior);
+      checkpoint('backup-publish');renameSync(temp,prior);syncDir(path);
+      publish({kind:'backup',backup:hash(readFileSync(prior))});
+    },
     async recover(){
+      const entry=checkBackup();
       const source=open(prior,true);
       let temp;
       try {temp=await copy(source,path);} finally {source.close();}
-      // Ensure commands from before a restore cannot apply to the replacement.
       const candidate=open(temp);
       try {
         for(const row of candidate.prepare('SELECT * FROM saves').all()){
@@ -120,13 +198,22 @@ export function storage(path) {
           candidate.prepare('UPDATE saves SET revision=?,checksum=? WHERE slot=?')
             .run(revision,digest(row.slot,revision,row.payload),row.slot);
         }
+        if(db)publish({kind:'restore-intent',backup:entry.backup});
+        // Preserve the installation receipt history across an explicit rollback.
+        const head=frames(control).at(-1);
+        candidate.prepare('UPDATE recovery SET generation=?,head=?,pending=NULL WHERE id=1').run(head.sequence,head.head);
       } finally {candidate.close();}
+      sync(temp);
       db?.close();db=null;
       const quarantine=path+'.preserved-'+randomUUID();
-      if(existsSync(path))renameSync(path,quarantine);
-      for(const ext of ['-wal','-shm','-journal']) if(existsSync(path+ext))renameSync(path+ext,quarantine+ext);
-      renameSync(temp,path);
-      db=open(path);failure=undefined;
+      try{
+        if(existsSync(path))renameSync(path,quarantine);
+        for(const ext of ['-wal','-shm','-journal']) if(existsSync(path+ext))renameSync(path+ext,quarantine+ext);
+        checkpoint('restore-rename');
+        renameSync(temp,path);syncDir(path);
+        db=open(path);log=journal(path,db,checkpoint);
+        publish({kind:'restored',backup:entry.backup});failure=undefined;
+      }catch(e){block(e);throw e;}
     },
   };
 }

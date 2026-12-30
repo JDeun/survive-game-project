@@ -1,5 +1,27 @@
 const { contextBridge, ipcRenderer } = require('electron');
+const binding=ipcRenderer.invoke('binding');
+let session;
 contextBridge.exposeInMainWorld('til', {
-  request: request => ipcRenderer.invoke('game',request),
+  request: async request => {
+    const token=await binding;
+    if(request.op!=='status' && !session)throw Error('저장 칸을 다시 여세요.');
+    const r={...request};
+    if(r.op!=='status')Object.assign(r,session);
+    if(['load','start','act','import','delete'].includes(r.op))r.requestId??=crypto.randomUUID();
+    const key='til:last-request:'+r.slot;
+    if(r.requestId && r.op!=='receipt')localStorage.setItem(key,r.requestId);
+    const result=await ipcRenderer.invoke('game',token,r);
+    if(r.op==='status' && !result.blocked && localStorage.getItem(key)){
+      try{
+        const previous=await ipcRenderer.invoke('game',token,{op:'receipt',slot:r.slot,revision:0,
+          requestId:localStorage.getItem(key),engineEpoch:result.engineEpoch,sessionEpoch:result.sessionEpoch});
+        result.lastReceipt=previous.receipt.status;
+      }catch{result.lastReceipt='unknown';}
+    }
+    if(r.requestId && r.op!=='receipt' && localStorage.getItem(key)===r.requestId)localStorage.removeItem(key);
+    if(result.engineEpoch)session={engineEpoch:result.engineEpoch,sessionEpoch:result.sessionEpoch};
+    return result;
+  },
+  pause: async()=>ipcRenderer.invoke('pause-world',await binding),
   onPause: fn => ipcRenderer.on('pause',()=>fn()),
 });

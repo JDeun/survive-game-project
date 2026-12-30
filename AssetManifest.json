@@ -146,26 +146,38 @@
     {
       "path": "desktop/authority.mjs",
       "category": "code",
-      "bytes": 3015,
-      "sha256": "ac44e4324789e682b820985415b7f3b765ddec524bbf187919c2723533d8fc94"
+      "bytes": 5643,
+      "sha256": "a4f9fb3d38f1457890e4a60ec2ed88ef4af94421f6aa4a728edf121d9de72150"
     },
     {
       "path": "desktop/main.mjs",
       "category": "code",
-      "bytes": 7766,
-      "sha256": "9742c29c13352336416b60625135c770e51c728d7435b6406e932fcd5538a03a"
+      "bytes": 8887,
+      "sha256": "aadcba28b874c0b1d4380657c6a5909be6e962c123cbdfee864b8a5a973d2d42"
+    },
+    {
+      "path": "desktop/native.mjs",
+      "category": "code",
+      "bytes": 1068,
+      "sha256": "16f58961178d5d152ff37e69cbd1b7cb967710055d1e4b1d39cda603a30bab5b"
     },
     {
       "path": "desktop/preload.cjs",
       "category": "code",
-      "bytes": 214,
-      "sha256": "138ef7286d74d0c3e5986efe312382b83432a65254b69522f43d50cb76676fb8"
+      "bytes": 1418,
+      "sha256": "e94dd2c7e49975b48d1118813cf2dd5290a89365dcc92124708ae273fd8a16c0"
+    },
+    {
+      "path": "desktop/recovery.mjs",
+      "category": "code",
+      "bytes": 5245,
+      "sha256": "1e3d4b44054db83be1d97b351a9b2bb0ff34427ab7ca145291acfb0584a468a0"
     },
     {
       "path": "desktop/storage.mjs",
       "category": "code",
-      "bytes": 7145,
-      "sha256": "abd13c4d741bfaf6d24e3638142502b11a64ff842dd9056da0df63bbdf995d85"
+      "bytes": 11014,
+      "sha256": "bc04a34cf1ce63bdc1c53bb22f6a49ccf0ed4d79aae6277caf6f8c473ec0843a"
     },
     {
       "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
@@ -1946,8 +1958,8 @@
     {
       "path": "prototype/game.mjs",
       "category": "code",
-      "bytes": 38793,
-      "sha256": "d6aa1ac9fd1c95dbb5191148b180c155360121cc5fde1397d8ed74dee9506cdb"
+      "bytes": 39461,
+      "sha256": "96d48c9f4350be85ecddce9ab348f45aab9b6a732ffae777e0b9814dc4ff1dfa"
     },
     {
       "path": "prototype/index.html",
@@ -1970,8 +1982,8 @@
     {
       "path": "prototype/saves.mjs",
       "category": "code",
-      "bytes": 3532,
-      "sha256": "7c94cefbc387637443623fd63654a1a71ebfa19026fb59ac00a7bc8e9e4ea615"
+      "bytes": 3689,
+      "sha256": "fd5dc9f328780e2eff17cb736f10e8a450615c2cf4b2ab43d24057d6467ab896"
     },
     {
       "path": "prototype/server.mjs",

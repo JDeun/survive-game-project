@@ -92,3 +92,9 @@ export async function ask(npc,question){
 export async function health(){
   slots.available=desktop && (await request('health')).available;
 }
+
+export async function deleteProfile(){
+  if(!desktop)throw Error('데스크톱 전용입니다.');
+  await request('delete');
+  await select(slots.slot);
+}
