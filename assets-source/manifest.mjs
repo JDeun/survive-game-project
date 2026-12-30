@@ -17,7 +17,7 @@ const categories = {
   overlays: ['prototype/assets/places', 'assets-source/artwork.py, per-place overlays and palette transforms, 64 colors', review],
   portraits: ['prototype/assets/people', 'assets-source/artwork.py, nearest-neighbor 2x and 3x', review],
   code: ['Project source', 'Unbundled ES modules, HTML, CSS, desktop entry points and scenarios', 'Project code, release review pending'],
-  licenses: ['Electron 45.8.3 distribution, ODC, project notices', 'Offline license bundle', 'See licenses/NOTICE.txt'],
+  licenses: ['Electron 45.6.1 distribution, ODC, project notices', 'Offline license bundle', 'See licenses/NOTICE.txt'],
   font: ['notofonts/noto-cjk@523d033d6cb47f4a80c58a35753646f5c3608a78', 'Unmodified Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf and LICENSE',
     'Copyright 2014-2021 Adobe. SIL OFL 1.1, see prototype/assets/font/OFL.txt. Reserved name Source.'],
   geography: ['OSM-SEOUL-CITYHALL-20261208', 'Selected evidence, internal game bindings, separate ODbL object and path extracts. See scripts/region.mjs.',

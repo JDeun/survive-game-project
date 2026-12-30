@@ -59,7 +59,7 @@
       "rights": "Project code, release review pending"
     },
     "licenses": {
-      "source": "Electron 45.8.3 distribution, ODC, project notices",
+      "source": "Electron 45.6.1 distribution, ODC, project notices",
       "method": "Offline license bundle",
       "rights": "See licenses/NOTICE.txt"
     },
@@ -200,8 +200,8 @@
     {
       "path": "licenses/Chromium.html",
       "category": "licenses",
-      "bytes": 5608861,
-      "sha256": "c53638bf45845d195cc3db2c21163eb4b515e7c8e4dd2d3637881d4be235f1b8"
+      "bytes": 5598206,
+      "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618"
     },
     {
       "path": "licenses/Electron.txt",
