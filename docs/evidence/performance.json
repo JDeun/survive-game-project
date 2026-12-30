@@ -14,15 +14,15 @@
   },
   "fixture": "SQLite snapshot write incl. BEGIN IMMEDIATE, stale revision check and COMMIT; paired simulations separately timed",
   "durableMs": {
-    "n": 888,
-    "median": 13.809,
-    "p95": 24.126,
-    "max": 227.303
+    "n": 900,
+    "median": 51.783,
+    "p95": 78.033,
+    "max": 313.65
   },
   "longTurnMs": {
-    "n": 203,
-    "median": 0.517,
-    "p95": 1.148,
-    "max": 2.54
+    "n": 209,
+    "median": 0.938,
+    "p95": 1.928,
+    "max": 7.452
   }
 }
