@@ -50,7 +50,8 @@ try {
   let accept = true;
   page.on('dialog', dialog => accept ? dialog.accept() : dialog.dismiss());
   const key = id => page.locator('[data-key="' + id + '"]');
-  const click = id => key(id).click();
+  const settled = async p => p.locator('#game:not([aria-busy])').waitFor();
+  const click = async id => { await key(id).click(); await settled(page); };
   const text = async selector => (await page.locator(selector).innerText()).trim();
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth &&
     [...document.querySelectorAll('.contents')].every(el => el.scrollWidth <= el.clientWidth));
@@ -80,6 +81,7 @@ try {
     await checkItems('.preparation .line', Object.keys(defaultPrep));
     await page.locator('[name=seed]').fill(seed);
     await page.locator('button[type=submit]').click();
+    await settled(page);
   };
   await page.goto(url);
   check(await text('h1') === "'Til When?" && await fits(), 'mobile campaign title screen');
@@ -152,7 +154,7 @@ try {
   }
   for (const [path, mime] of [
     ...Object.values(audioFiles).map(path => [path, 'audio/wav']),
-    ['./assets/font/NotoSansKR-subset.woff2', 'font/woff2'], ['./assets/font/OFL.txt', 'text/plain; charset=utf-8'],
+    ['./assets/font/NotoSansKR-VF.ttf', 'font/ttf'], ['./assets/font/OFL.txt', 'text/plain; charset=utf-8'],
   ]) {
     const served = await page.evaluate(async path => {
       const r = await fetch(path);
@@ -160,7 +162,7 @@ try {
     }, path);
     assert.deepEqual(served, [200, mime, true], path);
   }
-  checks.push('all 17 WAVs, WOFF2 and OFL are served with correct MIME and nonempty bodies');
+  checks.push('all 17 WAVs, TTF and OFL are served with correct MIME and nonempty bodies');
   const probe = await context.newPage();
   await probe.goto(url);
   const denied = await probe.evaluate(() => Promise.all([
@@ -412,7 +414,7 @@ try {
   await click('continue');
   check((await text('h1')).includes('SURVIVED'), 'closed receipt survives reload');
   for (const key of ['do:sleep:8', 'do:wait:15', 'tab:move', 'do:walk:H4'])
-    await road.locator('[data-key="' + key + '"]').click();
+    { await road.locator('[data-key="' + key + '"]').click(); await settled(road); }
   check((await road.locator('h1').innerText()).includes('SURVIVED_IN_TRANSIT') && await showsEnding('SURVIVED_IN_TRANSIT', road),
     'survived on the road before reaching H4 with the in-transit scene');
   await road.locator('summary').first().click();

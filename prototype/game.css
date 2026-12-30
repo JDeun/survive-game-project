@@ -255,3 +255,36 @@ summary { cursor: pointer; color: var(--accent); padding-block: .25rem }
 @media (prefers-reduced-motion: reduce) {
   *, *:before { transition: none !important; animation: none !important }
 }
+[hidden] { display:none !important }
+.settings label { display:flex; gap:.75rem; align-items:center; padding-block:.65rem; flex-wrap:wrap }
+.settings input[type=checkbox] { width:1.35rem; height:1.35rem }
+.settings input { accent-color:var(--accent) }
+.settings a { color:var(--accent) }
+.slots { display:flex; gap:.5rem }
+.slots button { flex:1; justify-content:center }
+.ask { margin-top:1.25rem }
+.ask p { color:var(--accent) }
+.large { font-size:20px }
+.reduce *, .reduce *::before, .reduce *::after { transition:none !important; animation:none !important }
+.tools, footer { flex-wrap:wrap }
+button, .item, .line > *, .workspace > *, .stepper { min-width:0 }
+button:focus-visible { scroll-margin-block:5rem }
+@media (max-width:540px) {
+  .large .inventory, .large .choices { grid-template-columns:1fr }
+  .large .stepper { gap:.3rem }
+  .large .stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .large .line { flex-wrap:wrap }
+}
+.slots .primary { margin:0 }
+.slots button { padding-inline:.3rem; white-space:nowrap }
+.settings header { flex-wrap:wrap }
+.settings header button { gap:.3rem; padding-inline:0 }
+h2:has(img[src*="/vehicles/"]) { justify-content:start }
+h2 img[src*="/vehicles/"] { width:128px; height:64px }
+.choices:not(:empty) + .choices:not(:empty), .choices + .map { margin-top:.75rem }
+#notice:not(:empty) { width:max-content; max-width:min(94vw,38rem); pointer-events:none }
+@media (max-width:400px) {
+  .settings header, .settings .slots { font-size:.88rem }
+  .tools { width:100%; justify-content:space-between }
+  .tools button { padding-inline:.1rem }
+}

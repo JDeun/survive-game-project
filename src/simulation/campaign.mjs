@@ -3,9 +3,10 @@ import { createTerminationPolicy } from './termination.mjs';
 import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, reserves, seasons, weight } from './district.mjs';
 import { activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
 import { neighborsAt, population, runShift } from './neighbors.mjs';
+import { equipment, ageFood, reconcile } from './equipment.mjs';
 import { options } from './actions.mjs';
 
-export const VERSION = 'WAR-KR-01/browser-2';
+export const VERSION = 'WAR-KR-01/browser-3';
 const termination = createTerminationPolicy({ horizon: DEADLINE });
 const check = (valid, message) => { if (!valid) throw Error(message); };
 const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
@@ -22,11 +23,11 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
   const caches = Object.fromEntries(Object.keys(places).map(k => [k, {}]));
   Object.assign(caches.HP, reserves[reserve]);
   const s = {
-    start: { name: name.trim(), seed, season, reserve, prep: { ...prep } },
+    start: { name: name.trim().normalize('NFC'), seed, season, reserve, prep: { ...prep } },
     t: 0, rng: seed, outcome: null, cause: [], loc: 'HP', inside: true, visited: ['HP'],
     body: { H: 6000, W: 3900, N: 3600, S: 5400, T: 4800, I: 0 }, morale: 65, injury: null,
     bag, flask: 0, foldedWater: 0, worn: false, parka: false, installed: false, lit: false, power: { radio: 120, light: 120 },
-    warehouseTip: false,
+    warehouseTip: false, legacy:false, ...equipment(),
     transit: null, caches, searched: [], finds: {}, ...population(), agreement: null, companion: null,
     shop: { water: 48, food: 24, consigned: 0 }, warehouse: { food: 48, water: 96, proceeds: 0 },
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
@@ -57,7 +58,7 @@ function damageCauses(s, moving) {
 
 function tick(s, action, grams) {
   const weather = weatherNow(s);
-  const moving = action.activity === 'move';
+  const moving = action.activity === 'move' || action.drive;
   const cold = weather === 'ENV.cold' || weather === 'ENV.snow';
   const winter = s.start.season === 'winter';
   const indoor = s.inside && !moving;
@@ -67,9 +68,18 @@ function tick(s, action, grams) {
   if (s.body.H <= 50) s.cause = damageCauses(s, moving);
   advanceBody(s.body, action.activity, grams, thermal + (s.parka ? 3 : 0));
   if (weather === 'ENV.heat' || weather === 'ENV.dry_period') s.body.W = clamp(s.body.W - 1);
+  if (!s.legacy) ageFood(s);
+  if (s.lit) s.batteries.findLast(b=>b.device==='light').spent++;
+  if (action.id.startsWith('radio:')) s.batteries.findLast(b=>b.device==='radio').spent+=2;
   if (s.lit && --s.power.light === 0) s.lit = false;
   if (action.id.startsWith('radio:')) s.power.radio -= 2;
   s.t++;
+  if (!s.legacy && s.t%(7*DAY)===0 && s.sortedUntil<s.t && s.caches.HP.food>40) {
+    const lost=Math.floor(s.caches.HP.food/4);
+    s.caches.HP.food-=lost;
+    s.spoilage+=lost;
+    if(s.loc==='HP') s.log.unshift({at:s.t,text:'바닥에 둔 건조식 '+lost+'팩이 젖었다.'});
+  }
   if (s.transit) s.transit.elapsed += action.to ? 1 : -1;
   if (s.t % DAY === 0) s.morale -= s.body.W < 1200 || s.body.N < 1200 ? 10 : 5;
   if (s.t % 60 === 0 || s.npcs.some(n => n.hauling && n.busyUntil === s.t)) runShift(s);
@@ -86,6 +96,11 @@ function apply(s, id) {
   const action = options(s).find(x => x.id === id);
   check(action, '지금은 실행할 수 없는 행동입니다.');
   const start = s.t, grams = weight(s);
+  const previous={...s.bag};
+  if (action.drive) {
+    s.car.fuel--;
+    s.car.condition=Math.max(0,s.car.condition-9);
+  }
   if (action.to) {
     s.transit = { from: s.loc, to: action.to, elapsed: 0, duration: action.minutes };
     s.inside = false;
@@ -122,6 +137,7 @@ function apply(s, id) {
   else if (interrupted || s.t - start < action.minutes || (id.startsWith('barter:') && s.t === DEADLINE)) message = action.label + ' 도중 멈췄다.';
   else if (action.npc && !neighborsAt(s).some(n => n.id === action.npc)) message = '상대가 먼저 자리를 떴다.';
   else message = action.finish?.() ?? action.label;
+  reconcile(s,previous);
   s.morale = Math.min(100, Math.max(0, s.morale));
   for (const n of s.npcs) n.trust = Math.max(-5, Math.min(5, n.trust));
   s.outcome ??= termination.deadlineOutcome(s);
@@ -152,6 +168,9 @@ function view(s) {
     notices: Object.entries(s.effects).filter(([, e]) => e.until > s.t)
       .map(([key, e]) => ({ key, target: e.target, id: e.id })),
     bag: s.bag, weightG: weight(s), flask: s.flask, foldedWater: s.foldedWater,
+    lots:Object.fromEntries(Object.entries(s.lots).filter(([k])=>!s.legacy && (s.bag[k] || s.caches[s.loc][k]))),
+    packed:s.packed, batteries:s.batteries, car:s.car.found && s.car.loc===s.loc ? s.car : null,
+    stockCare:s.loc==='HP' && !s.legacy ? {until:s.sortedUntil,lost:s.spoilage}:null,
     power: s.power, lit: s.lit, worn: s.worn, parka: s.parka, warehouseTip: s.warehouseTip,
     installed: s.installed, searched: s.searched.includes(s.loc), cache: s.caches[s.loc],
     depot: s.inside ? s.depots[s.loc] : null, event: s.transit ? null : s.pending[0], reports: s.reports, log: s.log,
@@ -163,17 +182,21 @@ function view(s) {
 }
 
 function save(s) {
-  return JSON.stringify({ version: VERSION, start: s.start, journal: s.journal, t: s.t, outcome: s.outcome });
+  return JSON.stringify({ version: VERSION, legacy:s.legacy, start: s.start, journal: s.journal, t: s.t, outcome: s.outcome });
 }
 
 function restore(raw) {
   check(typeof raw === 'string' && raw.length < 4000000, '저장 파일 크기가 올바르지 않습니다.');
   const data = JSON.parse(raw);
-  check([VERSION, 'WAR-KR-01/browser-1'].includes(data?.version) && data.start && Object.getPrototypeOf(data.start) === Object.prototype &&
+  check([VERSION, 'WAR-KR-01/browser-2', 'WAR-KR-01/browser-1'].includes(data?.version) && data.start && Object.getPrototypeOf(data.start) === Object.prototype &&
     ['name', 'seed', 'season', 'reserve', 'prep'].every(k => Object.hasOwn(data.start, k)) && Array.isArray(data.journal) &&
     data.journal.length <= DEADLINE + 128, '지원하지 않는 저장 형식입니다.');
   const s = prepare(data.start);
-  for (const id of data.journal) apply(s, id);
+  s.legacy=data.version!==VERSION || data.legacy===true;
+  for (const id of data.journal) {
+    check(typeof id==='string' && id.length<=128,'행동 형식 오류');
+    apply(s, id);
+  }
   check(s.t === data.t && s.outcome === data.outcome, '저장 기록을 재현할 수 없습니다.');
   return s;
 }

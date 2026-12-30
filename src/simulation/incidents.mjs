@@ -120,6 +120,7 @@ export function activate(s, event) {
   if (type === 'restore') delete s.effects.water;
   if (type === 'release') delete s.effects.restrict;
   if (type === 'clear') delete s.effects.hold;
+  if (id === 'PHY.vehicle_damage') s.car.condition=Math.max(0,s.car.condition-30);
   if (type === 'spoil') s.depots.G.food = Math.max(0, s.depots.G.food - 3);
   if (type === 'unload') s.shipments++;
   if (type === 'distribution' && s.shipments > 0) {

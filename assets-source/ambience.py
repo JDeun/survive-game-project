@@ -148,7 +148,12 @@ def wind_gust():
 def master(role, x):
     name = f"aud.ambience.{role}.v001"
     pcm16 = (x * 32767).astype("<i2").tobytes()
-    assert pcm16 == (RUNTIME / f"{name}.wav").read_bytes()[44:], name
+    if role.startswith("wind-gust"):
+        with wave.open(str(RUNTIME / f"{name}.wav"), "wb") as w:
+            w.setparams((2, 2, SR, len(x), "NONE", "PCM"))
+            w.writeframes(pcm16)
+    else:
+        assert pcm16 == (RUNTIME / f"{name}.wav").read_bytes()[44:], name
     write24(OUT / f"{name}.master24.wav", x)
 
 
@@ -157,4 +162,4 @@ if __name__ == "__main__":
     master("indoor.base", norm_rms(indoor(), -30) * 10 ** (-1.63 / 20))
     master("outdoor.base", norm_rms(outdoor(), -30) * 10 ** (-2.61 / 20))
     master("rain-loop.conditional", rain_loop())
-    master("wind-gust.conditional", wind_gust())
+    master("wind-gust.conditional", wind_gust() * 10 ** (-8.3 / 20))

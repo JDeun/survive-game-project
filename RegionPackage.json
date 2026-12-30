@@ -1,0 +1,34 @@
+{
+  "schema": "RegionPackage/1",
+  "id": "REGION-SEOUL-CITYHALL-DESIGN-20261208",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "source": {
+    "bytes": 6933233,
+    "contentType": "application/xml; charset=utf-8",
+    "format": "osm_xml",
+    "httpStatus": 200,
+    "md5": "5c5a5dbd2c95f843cc20ddb1f1d7adb1",
+    "sha256": "a561c95ded8860711179d70452b5866fdc409e58e98add1738e4e67e0a8f8103",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.972,37.5615,126.984,37.5715"
+  },
+  "files": [
+    {
+      "path": "/docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
+      "sha256": "11a03c7b8b70b9ce1195671c05762dc61a447fccc2d2d87686d6adb54c6e85c7"
+    },
+    {
+      "path": "/docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json",
+      "sha256": "6cc10220cc9c3bd0640f4e1bb1303f6fae95cd81f71c55331fe1cbc8137125c1"
+    },
+    {
+      "path": "/licenses/ODbL-1.0.txt",
+      "sha256": "24677a27770d0baf4c615b0292432564322ad98d7ff54c52b605bf3122d136c1"
+    }
+  ],
+  "nodes": 344,
+  "ways": 68,
+  "roadPaths": 8,
+  "fictionalInteriors": 4,
+  "limitations": "선정 부분집합. 시설 역할, 출입구, 실내 연결과 통행 시간은 허구다. 실제 안내에 사용할 수 없다."
+}

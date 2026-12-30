@@ -1,6 +1,7 @@
 {
-  "version": 1,
-  "scope": "Browser assets, selected geographic inputs, style reference and offline audio masters",
+  "version": 2,
+  "packEligibility": false,
+  "scope": "Served resources, desktop code and offline masters. ASAR packaging metadata and self hash covered separately.",
   "categories": {
     "reference": {
       "source": "experiments/u151-review/assets/style-b.png",
@@ -52,10 +53,20 @@
       "method": "assets-source/artwork.py, nearest-neighbor 2x and 3x",
       "rights": "Project artwork. Original generation records and commercial clearance remain unverified."
     },
+    "code": {
+      "source": "Project source",
+      "method": "Unbundled ES modules, HTML, CSS, desktop entry points and scenarios",
+      "rights": "Project code, release review pending"
+    },
+    "licenses": {
+      "source": "Electron 45.8.3 distribution, ODC, project notices",
+      "method": "Offline license bundle",
+      "rights": "See licenses/NOTICE.txt"
+    },
     "font": {
-      "source": "https://github.com/google/fonts/tree/main/ofl/notosanskr",
-      "method": "Noto Sans KR 2.004-H2 variable, fontTools subset to WOFF2, original notice preserved",
-      "rights": "Copyright 2014-2021 Adobe. SIL OFL 1.1, see prototype/assets/font/OFL.txt. Subset name and notice review pending."
+      "source": "notofonts/noto-cjk@523d033d6cb47f4a80c58a35753646f5c3608a78",
+      "method": "Unmodified Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf and LICENSE",
+      "rights": "Copyright 2014-2021 Adobe. SIL OFL 1.1, see prototype/assets/font/OFL.txt. Reserved name Source."
     },
     "geography": {
       "source": "OSM-SEOUL-CITYHALL-20261208",
@@ -85,6 +96,12 @@
   },
   "assets": [
     {
+      "path": "RegionPackage.json",
+      "category": "geography",
+      "bytes": 1280,
+      "sha256": "6e90e2a9994b2a6c0b8fc57a37a6e85813c225ccbd92c380e3bb28c2fdfb2d76"
+    },
+    {
       "path": "assets-source/audio/aud.ambience.indoor.base.v001.master24.wav",
       "category": "ambience",
       "bytes": 8640044,
@@ -106,7 +123,7 @@
       "path": "assets-source/audio/aud.ambience.wind-gust.conditional.v001.master24.wav",
       "category": "ambience",
       "bytes": 1296044,
-      "sha256": "55ba03155cbc8a6f9eabadc8efefe029fa6dd9bd6e87e33d3a72677508e86609"
+      "sha256": "30a624e9661554090ce9b551302c116200f0a9b202851da9d76b5a02d8fbe15c"
     },
     {
       "path": "assets-source/audio/aud.music.shared-theme.neutral.v001.master24.wav",
@@ -124,7 +141,31 @@
       "path": "assets-source/audio/aud.music.shared-theme.tension.v001.master24.wav",
       "category": "music",
       "bytes": 15360044,
-      "sha256": "1c6371ed8322ccc1fbdb270574058ae524d04b93aafc10b2c745ecfc6ccf7c5b"
+      "sha256": "15e3783e416ee95663c2fae42e6d12a468d45c3d023790f3a705565e1e8a0144"
+    },
+    {
+      "path": "desktop/authority.mjs",
+      "category": "code",
+      "bytes": 2688,
+      "sha256": "11110dd06346ccb6d65f9f7aac26a915216e48595a12e86a6520e674bca101c7"
+    },
+    {
+      "path": "desktop/main.mjs",
+      "category": "code",
+      "bytes": 7391,
+      "sha256": "d41f6eb00d335bad8b585cb327dcfcb7ff51ba144e610b2cfa5e8e44bc798a9b"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "category": "code",
+      "bytes": 214,
+      "sha256": "138ef7286d74d0c3e5986efe312382b83432a65254b69522f43d50cb76676fb8"
+    },
+    {
+      "path": "desktop/storage.mjs",
+      "category": "code",
+      "bytes": 5149,
+      "sha256": "52b7af2e72ae529f16c84a0c574159b497c1619d696f18dc636fe9c952f5b329"
     },
     {
       "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
@@ -143,6 +184,42 @@
       "category": "reference",
       "bytes": 1629348,
       "sha256": "bb3d57ded058d7b0db6d660208e15a7d8434cc72efbc12ee0fc09dc2044a6f16"
+    },
+    {
+      "path": "licenses/Chromium.html",
+      "category": "licenses",
+      "bytes": 5608861,
+      "sha256": "c53638bf45845d195cc3db2c21163eb4b515e7c8e4dd2d3637881d4be235f1b8"
+    },
+    {
+      "path": "licenses/Electron.txt",
+      "category": "licenses",
+      "bytes": 1096,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    },
+    {
+      "path": "licenses/NOTICE.txt",
+      "category": "licenses",
+      "bytes": 1122,
+      "sha256": "738c3f04fdfd32fe43a883ddc2dd414b31c0d376429df787349385700a2d22ab"
+    },
+    {
+      "path": "licenses/ODbL-1.0.txt",
+      "category": "licenses",
+      "bytes": 25106,
+      "sha256": "24677a27770d0baf4c615b0292432564322ad98d7ff54c52b605bf3122d136c1"
+    },
+    {
+      "path": "prototype/app.mjs",
+      "category": "code",
+      "bytes": 18518,
+      "sha256": "846029edf2ab7eba8969f9275bde400aeabdc3b737812fb837a4e93a8d3a3393"
+    },
+    {
+      "path": "prototype/artwork.mjs",
+      "category": "code",
+      "bytes": 8555,
+      "sha256": "14537fa4bc094154106edfefae6b5f683d1d1fee788ccb989592f414b90ff351"
     },
     {
       "path": "prototype/assets/audio/aud.action.drink.base.v001.wav",
@@ -190,7 +267,7 @@
       "path": "prototype/assets/audio/aud.ambience.wind-gust.conditional.v001.wav",
       "category": "ambience",
       "bytes": 864044,
-      "sha256": "be8ea0f89c7ce00f7c309d5f0786dec6fac0a80c56132a5276712d60718f42e4"
+      "sha256": "b26a7cf36f81ab28066fa5fb93527be4aaa75c947d0bfe63dc90db30ae8ece24"
     },
     {
       "path": "prototype/assets/audio/aud.music.shared-theme.neutral.v001.wav",
@@ -208,7 +285,7 @@
       "path": "prototype/assets/audio/aud.music.shared-theme.tension.v001.wav",
       "category": "music",
       "bytes": 10240044,
-      "sha256": "282534341f5ea0d8c6cf8ebe61cc8ea395c51d069bfab9bcae91e221551c28c4"
+      "sha256": "26c594c54ec2a4ca4b78b6404e9d0aab8c52fa7ed2e6395347dd24e2f247bc3a"
     },
     {
       "path": "prototype/assets/audio/aud.ui.accept.base.v001.wav",
@@ -271,16 +348,16 @@
       "sha256": "a5671879375f22bdf9576382c5dd174b7c921c5873d71095b91d3d87576b785a"
     },
     {
-      "path": "prototype/assets/font/NotoSansKR-subset.woff2",
+      "path": "prototype/assets/font/NotoSansKR-VF.ttf",
       "category": "font",
-      "bytes": 1233496,
-      "sha256": "921a3ee4879595d84c24d0d85da21228ee68a9b40ce2ffbb72fe6de5e52798f8"
+      "bytes": 10415420,
+      "sha256": "9e1d729e7e2b36f9ef439da102f8c134c10aabe46f1c843bf0aca5c043b86f76"
     },
     {
       "path": "prototype/assets/font/OFL.txt",
       "category": "font",
-      "bytes": 4388,
-      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
     },
     {
       "path": "prototype/assets/glyphs/glyph-01-move.png",
@@ -1829,6 +1906,156 @@
       "category": "sprites",
       "bytes": 6300,
       "sha256": "5a0552f5f284dbed4996542a40f984d8509970e70d4d26f6027491284266ce0f"
+    },
+    {
+      "path": "prototype/audio.mjs",
+      "category": "code",
+      "bytes": 3520,
+      "sha256": "349277573e96cb915ccd9f5115a806d3305daf97b982a763c10598e86d7079e1"
+    },
+    {
+      "path": "prototype/font.css",
+      "category": "code",
+      "bytes": 158,
+      "sha256": "5338a7ece2eeb7624da769d0cf5c70bb63736caaf0b984b5d39d6b61ab04798b"
+    },
+    {
+      "path": "prototype/game.css",
+      "category": "code",
+      "bytes": 17235,
+      "sha256": "5024c82b7baa4a6f772097c77d8649b23e901f000d9d1b310a4827bf7eca7f5e"
+    },
+    {
+      "path": "prototype/game.html",
+      "category": "code",
+      "bytes": 468,
+      "sha256": "9971260a20615d90fc7ddd40ca907d23f092db12962ba622c09b2b1e4a3730bc"
+    },
+    {
+      "path": "prototype/game.mjs",
+      "category": "code",
+      "bytes": 37244,
+      "sha256": "2a8a3b187e643232c76073d231fefa566d58f6af1041b2bc72acbbe02a82c3cc"
+    },
+    {
+      "path": "prototype/index.html",
+      "category": "code",
+      "bytes": 370,
+      "sha256": "903635490587eec0bfd7f6793a0234f0c4ab18209bc9e6f40814d85eff640f6b"
+    },
+    {
+      "path": "prototype/map.mjs",
+      "category": "code",
+      "bytes": 6898,
+      "sha256": "709959908c3b2fba3a032cd0246ba987860a1f4b660f021efa833f4ea9511c1a"
+    },
+    {
+      "path": "prototype/model.mjs",
+      "category": "code",
+      "bytes": 6319,
+      "sha256": "61b95eaa68ed902a341c0bc8562a415c408b0b44611665dba2c142f15de081c5"
+    },
+    {
+      "path": "prototype/saves.mjs",
+      "category": "code",
+      "bytes": 3293,
+      "sha256": "b3f8ebd14b38709b259c2659c27cfa6846b51164589e84e7bb1d2934678912df"
+    },
+    {
+      "path": "prototype/server.mjs",
+      "category": "code",
+      "bytes": 4040,
+      "sha256": "8b99201c0f917288a8c97f8430df4629f4751fbd2d69728ac565af34d0f769c0"
+    },
+    {
+      "path": "prototype/style.css",
+      "category": "code",
+      "bytes": 4019,
+      "sha256": "5579456a514cb0802cc57f8bf9168fe6dc28d978f0781fb479ebf4fd7922275c"
+    },
+    {
+      "path": "scenarios/winter-disruption-demo.json",
+      "category": "code",
+      "bytes": 6296,
+      "sha256": "1aea4b3a2c18b49fc55f3a973989745f4a4d8e68f6d5f1686a794b5f1d586c16"
+    },
+    {
+      "path": "scenarios/winter-evacuation-demo.json",
+      "category": "code",
+      "bytes": 6018,
+      "sha256": "3c2237f78a4289a2d3e96086e14841799d209cecd078f02ccf3f625ec821a1e0"
+    },
+    {
+      "path": "src/simulation/actions.mjs",
+      "category": "code",
+      "bytes": 21369,
+      "sha256": "8edc5f4a9aea95f6cf0a96ab35e3345affa9e2c75ce756930d6061f76b55cfc0"
+    },
+    {
+      "path": "src/simulation/campaign.mjs",
+      "category": "code",
+      "bytes": 11591,
+      "sha256": "63917ae2ab9a311bf3fcdaa2a46f6e56e2caf0c51af3b5f2dfec25c9f44c6802"
+    },
+    {
+      "path": "src/simulation/contracts.mjs",
+      "category": "code",
+      "bytes": 15580,
+      "sha256": "26714def237e3ee4ca2affb679b7f37e5686f5c608d9a9b6d734ac1a6343ae62"
+    },
+    {
+      "path": "src/simulation/core.mjs",
+      "category": "code",
+      "bytes": 18445,
+      "sha256": "ee896943ae108e3b34533a520dbefae255f9d5cf830f2a0eb5958c21a466940d"
+    },
+    {
+      "path": "src/simulation/dialogue.mjs",
+      "category": "code",
+      "bytes": 2672,
+      "sha256": "987458a3cdc767410c151a4e5b3e94e2830ca48f85c9808f0a5da02c0d0076b6"
+    },
+    {
+      "path": "src/simulation/district.mjs",
+      "category": "code",
+      "bytes": 4697,
+      "sha256": "ca7a26c02339ecedfa47b29cd904bae60336532e8e17f3f01ad95f9657bce329"
+    },
+    {
+      "path": "src/simulation/equipment.mjs",
+      "category": "code",
+      "bytes": 4653,
+      "sha256": "f3fff263fa4a9d0218a3bdadd2be5739dd7f6d516bc59b40a26d24e1681f84f0"
+    },
+    {
+      "path": "src/simulation/history.mjs",
+      "category": "code",
+      "bytes": 6229,
+      "sha256": "e4dabb78482863eb8bfe0b49742ff4eaa76c66f03bb021af24554dc580f3b8f8"
+    },
+    {
+      "path": "src/simulation/incidents.mjs",
+      "category": "code",
+      "bytes": 12147,
+      "sha256": "75a8839de1d3ebb08b692e76f9352e5b549a901056db739240e09d768f6dba70"
+    },
+    {
+      "path": "src/simulation/neighbors.mjs",
+      "category": "code",
+      "bytes": 5541,
+      "sha256": "a536f7d94ac8ae3bdf7a7ff570cd26fee85e97564434eee693bde447d434b61f"
+    },
+    {
+      "path": "src/simulation/physiology.mjs",
+      "category": "code",
+      "bytes": 977,
+      "sha256": "ecf46ccb7785679669117d41d0ba04bae5eaf81c7a8a38e9815ce0d86ed6fb50"
+    },
+    {
+      "path": "src/simulation/termination.mjs",
+      "category": "code",
+      "bytes": 3989,
+      "sha256": "a84e84b5325067c8cb590ae02af2c20b549d28b6a42c22ff7d7cfaef29f3039f"
     }
   ]
 }

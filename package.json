@@ -9,9 +9,66 @@
     "play": "node prototype/server.mjs",
     "test:prototype": "node tests/prototype.mjs",
     "test:browser": "node tests/prototype-browser.mjs",
-    "test:campaign-browser": "node tests/campaign-browser.mjs"
+    "test:campaign-browser": "node tests/campaign-browser.mjs",
+    "desktop": "electron .",
+    "desktop:install": "install-electron",
+    "package:mac": "electron-builder --mac dir --arm64 --publish never",
+    "test:desktop": "node tests/desktop-smoke.mjs",
+    "test:hardening": "node --test tests/hardening.test.mjs",
+    "test:access": "node tests/access.mjs",
+    "balance": "node scripts/balance.mjs",
+    "region": "node scripts/region.mjs",
+    "audio": "node scripts/audio.mjs",
+    "verify": "node scripts/verify.mjs",
+    "package:smoke": "npm run package:mac && codesign --force --deep --sign - \"dist/mac-arm64/Til When.app\" && codesign --verify --deep \"dist/mac-arm64/Til When.app\"",
+    "test:release": "npm test && npm run test:hardening && npm run verify && npm run test:browser && npm run test:campaign-browser && npm run test:access"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "fast-xml-parser": "^5.12.2",
+    "ffmpeg-static": "^5.3.0",
     "playwright": "^1.66.0"
+  },
+  "version": "0.3.0",
+  "description": "전시 생활권 생존 시뮬레이션",
+  "author": "Til When project",
+  "main": "desktop/main.mjs",
+  "overrides": {
+    "minimatch@>=7": "^11.0.8",
+    "semver@7.7.4": "^7.8.6",
+    "tar": "^8.2.1"
+  },
+  "build": {
+    "appId": "kr.tilwhen.game",
+    "productName": "Til When",
+    "asar": true,
+    "files": [
+      "desktop/**/*",
+      "prototype/**/*",
+      "!prototype/**/*.py",
+      "src/simulation/**/*",
+      "scenarios/winter-{disruption,evacuation}-demo.json",
+      "experiments/u151-review/assets/style-b.png",
+      "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
+      "docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json",
+      "licenses/**/*",
+      "RegionPackage.json",
+      "AssetManifest.json"
+    ],
+    "mac": {
+      "identity": null,
+      "category": "public.app-category.games",
+      "icon": "assets-source/til.icns"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "electronDist": "node_modules/electron/dist"
   }
 }

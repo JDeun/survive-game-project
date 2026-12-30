@@ -1,0 +1,19 @@
+'Til When? · 0.3.0 · 비공개 시험판
+
+지도 © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+선정한 지리 자료와 파생 도형은 ODbL 1.0으로 제공한다. 동봉한 ODbL-1.0.txt와
+RegionPackage.json에 원본 출처와 제공 파일의 SHA-256을 기록했다. 이동 화면의
+원자료에서 데이터와 경로 대응표를 저장할 수 있다. 인물과 내부 설정은 허구다.
+
+Noto Sans KR Variable 2.004
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+SIL OFL 1.1 · prototype/assets/font/OFL.txt
+notofonts/noto-cjk 523d033d6cb47f4a80c58a35753646f5c3608a78
+Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf 및 루트 LICENSE, 무수정.
+
+Electron 및 Chromium 배포 고지는 Electron.txt, Chromium.html에 있다.
+Ollama와 모델 가중치는 포함하지 않는다.
+그림과 소리의 입력 출처 및 가공 기록은 AssetManifest.json에 있다.
+기존 생성 그림의 입력·도구 판본·이용 조건과 원본 작업 기록은 일부 미확보다.
+이 묶음은 해당 그림의 상업적 사용 허가를 증명하지 않는다.

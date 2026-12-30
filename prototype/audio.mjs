@@ -11,6 +11,16 @@ for (const role of ['neutral', 'tension', 'recovery'])
   audioFiles[role] = `./assets/audio/aud.music.shared-theme.${role}.v001.wav`;
 
 export let sound = false;
+let level=1;
+export function volume(value) {
+  level=Math.min(1,Math.max(0,value));
+  if(loop) loop.volume=.42*level;
+  for(const audio of playing)audio.volume=.24*level;
+  if(track) {
+    track.volume.cancelScheduledValues(context.currentTime);
+    track.volume.setTargetAtTime(.19*level,context.currentTime,.03);
+  }
+}
 let loop;
 let context, track, request;
 const scores = new Map();
@@ -65,7 +75,7 @@ export async function music(role) {
       track.source.stop(now + 1.5);
     }
     gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(.19, now + 1.5);
+    gain.gain.linearRampToValueAtTime(.19*level, now + 1.5);
     source.start();
     track = { role, source, volume: gain.gain };
   } catch {
@@ -82,14 +92,14 @@ export function ambience(name) {
   const audio = new Audio(src);
   loop = audio;
   audio.loop = true;
-  audio.volume = 0.42;
+  audio.volume = 0.42*level;
   audio.play().catch(() => { if (loop === audio) loop = null; });
 }
 
 export function cue(name) {
   if (!sound) return;
   const audio = new Audio(audioFiles[name]);
-  audio.volume = 0.24;
+  audio.volume = 0.24*level;
   playing.add(audio);
   const done = () => playing.delete(audio);
   audio.addEventListener('ended', done, { once: true });

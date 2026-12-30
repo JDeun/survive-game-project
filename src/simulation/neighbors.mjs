@@ -104,7 +104,7 @@ export const templateDialogue = {
     return line ?? '저녁이 되면 어제랑 오늘이 잘 구분이 안 돼요.';
   },
 };
-export const llmDialogue = { available: false, reply() { throw Error('검증된 대화 모델이 연결되지 않았습니다.'); } };
+export { llmDialogue } from './dialogue.mjs';
 
 export function greet(s, n) {
   const previous = n.talked === day(s.t);

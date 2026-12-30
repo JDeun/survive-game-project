@@ -64,7 +64,7 @@ def section(role):
 
 if __name__ == '__main__':
     for role in ('neutral', 'tension', 'recovery'):
-        x = section(role)
+        x = section(role) * (10 ** (1.2 / 20) if role == 'tension' else 1)
         name = f'aud.music.shared-theme.{role}.v001'
         assert x.shape == (2560000, 2) and np.max(np.abs(x[0] - x[-1])) < .005
         print(role, 'RMS, sample peak dBFS', 20 * np.log10([np.sqrt(np.mean(x*x)), np.max(np.abs(x))]))

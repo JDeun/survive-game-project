@@ -1,15 +1,16 @@
 import { diagram, mapKey, geography, sourceFiles } from './map.mjs';
-import { createSession } from './model.mjs';
+import { slots, select, run, saveAgain, recover, backup, exportSave, desktop, ask, health } from './saves.mjs';
+
 import { artwork, peopleArtwork, portraitArtwork, scaledPortraits, itemArtwork, placeImage, facility, markerArtwork,
   glyphArtwork, incidentVehicles, vehicleArtwork, endingArtwork } from './artwork.mjs';
-import { ambience, cue, music, silence, sound, toggleSound } from './audio.mjs';
-import { campaign } from '../src/simulation/campaign.mjs';
-import { catalogue } from '../src/simulation/incidents.mjs';
-import { capacity, clock, DAY, defaultPrep, items, places, price, reserves, seasons } from '../src/simulation/district.mjs';
+import { ambience, cue, music, silence, sound, volume, toggleSound } from './audio.mjs';
+
+
+import { bagLimits, capacity, clock, DAY, defaultPrep, items, places, price, reserves, seasons } from '../src/simulation/district.mjs';
 
 const root = document.querySelector('#game');
 const notice = document.querySelector('#notice');
-const saveKey = 'survive:WAR-KR-01:v1';
+
 const title = "'Til When?";
 const tabs = { body: '생활', stock: '물자', bag: '배낭', move: '이동', people: '이웃', log: '기록' };
 const tabGlyphs = { body: 'health', stock: 'search', bag: 'bag', move: 'move', people: 'talk', log: 'save' };
@@ -25,7 +26,20 @@ const pad = n => String(n).padStart(2, '0');
 const hour = t => pad(Math.floor(clock(t) / 60)) + ':' + pad(clock(t) % 60);
 const date = t => Math.floor((t + 1080) / DAY) + 1 + '일째';
 const duration = m => [m >= 60 ? Math.floor(m / 60) + '시간' : '', m % 60 ? m % 60 + '분' : ''].filter(Boolean).join(' ');
-let session, v, page = 'home', tab = 'body', prep, saved = false, storageError = false, timer;
+let v, page='home',tab='body',prep,timer,busy=false,composing=false;
+const settings={volume:80,large:false,reduce:false};
+try {
+  const stored=JSON.parse(localStorage.getItem('til:settings') || '{}');
+  if(Number.isInteger(stored.volume)&&stored.volume>=0&&stored.volume<=100)settings.volume=stored.volume;
+  settings.large=stored.large===true;
+  settings.reduce=stored.reduce===true;
+}catch{}
+function applySettings(){
+  volume(settings.volume/100);
+  document.documentElement.classList.toggle('large',settings.large);
+  document.documentElement.classList.toggle('reduce',settings.reduce);
+}
+applySettings();
 const paths = {
   sound: '<path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/>',
   mute: '<path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6"/>',
@@ -44,7 +58,7 @@ function notify(text) {
   timer = setTimeout(() => { notice.textContent = ''; }, 4200);
 }
 
-const raining = () => v.weather === catalogue['ENV.heavy_rain'][0];
+const raining = () => v.weather === '호우';
 function syncSound() {
   if (page === 'ending' && v.outcome === 'DEAD') return silence();
   ambience(page !== 'play' ? null : v.inside ? 'indoor' : raining() ? 'rain-loop' : 'outdoor');
@@ -65,23 +79,6 @@ function actionCue(action, next) {
   const effect = action.activity === 'move' ? 'footsteps' : actionSounds[action.id.split(':')[0]];
   if (effect) cue(effect);
   if (next.event?.id === 'ENV.strong_wind') cue('wind-gust');
-}
-
-function stored() {
-  try { return localStorage.getItem(saveKey); }
-  catch { storageError = true; return null; }
-}
-
-function persist() {
-  try {
-    localStorage.setItem(saveKey, session.serialize());
-    saved = true;
-    storageError = false;
-  } catch {
-    storageError = true;
-    saved = false;
-    notify('기기 저장 실패. 이 창을 닫으면 진행 상황을 잃을 수 있습니다.');
-  }
 }
 
 function soundControl() {
@@ -120,8 +117,7 @@ root.addEventListener('error', e => {
 }, true);
 
 function home() {
-  const current = session && !saved;
-  const hasSave = current || stored();
+  const hasSave = slots.hasSave || slots.unsaved;
   return `<section class="cover">
     ${illustration(artwork.title)}
     <div class="coverMenu">
@@ -131,9 +127,39 @@ function home() {
         ${hasSave ? btn('continue', '이어하기' + icon('arrow'), 'primary') : ''}
         ${btn('prepare', '새로 시작' + icon('arrow'), hasSave ? '' : 'primary')}
         ${btn('guide', '플레이 방법' + icon('log'), 'plain')}
+        ${btn('settings','저장과 설정 · '+slots.slot+'번 칸','plain')}
+        ${slots.blocked || slots.unsaved ? '<p class="warning">저장 불가 · 저장과 설정을 확인하세요.</p>':''}
       </div>
     </div>
     <footer><span>틸웬 · 서울, 가상의 생활권</span>${soundControl()}</footer>
+  </section>`;
+}
+
+function preferences(){
+  const canSave=slots.hasSave||slots.unsaved;
+  return `<section class="sheet help settings">
+    <header>${btn('home',icon('back')+' 처음으로','plain')}${soundControl()}</header>
+    <h1>저장과 설정</h1>
+    <h2>회차 보관 <span>${desktop?'SQLite':'이 브라우저'}</span></h2>
+    <div class="slots">${[1,2,3].map(i=>btn('slot:'+i,i+'번 칸',slots.slot===i?'primary':'')).join('')}</div>
+    <p class="hint">${slots.blocked?'저장소를 열 수 없습니다. 원본은 그대로입니다.':slots.unsaved?'저장되지 않은 진행이 있습니다. 먼저 파일로 내보내세요.':slots.hasSave?'저장된 회차가 있습니다.':'빈칸입니다.'}</p>
+    <div class="choices">
+      ${btn('export','기록 내보내기','',!canSave)}
+      ${btn('import','기록 가져오기','',slots.blocked)}
+      ${btn('backup',desktop?'전체 백업':'이 칸 백업','',!slots.hasSave||slots.unsaved)}
+      ${btn('recover',desktop?'전체 백업 복원':'이 칸 복원','',!slots.backup)}
+    </div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <h2>화면과 소리</h2>
+    <label>전체 음량 <output id="volume">${settings.volume}%</output><input type="range" name="volume" value="${settings.volume}" min="0" max="100"></label>
+    <label><input type="checkbox" name="large" ${settings.large?'checked':''}>큰 글자</label>
+    <label><input type="checkbox" name="reduce" ${settings.reduce?'checked':''}>움직임 줄이기</label>
+    ${desktop?heading('이웃 대화')+hint('로컬 모델을 켠 경우 질문만 이 기기의 Ollama로 보냅니다. 연결이 끊기면 기본 대화를 사용합니다.')+btn('health',slots.available?'로컬 연결 확인됨':'로컬 연결 확인'):''}
+    <details><summary>제작과 이용 고지</summary>
+      <p>© OpenStreetMap contributors · ODbL 1.0</p>
+      <p>글꼴 Noto Sans KR · © 2014–2021 Adobe</p>
+      ${[['/licenses/NOTICE.txt','출처'],['/licenses/ODbL-1.0.txt','ODbL'],['./assets/font/OFL.txt','OFL'],['/licenses/Electron.txt','Electron'],['/licenses/Chromium.html','Chromium'],['/RegionPackage.json','지역 자료 목록']].map(([path,label])=>'<a download href="'+path+'">'+label+'</a>').join(' · ')}
+    </details>
   </section>`;
 }
 
@@ -149,7 +175,7 @@ function guide() {
     <p>이동하면 건물 입구에 섭니다. 생활에서 안으로 들어가야 쉽니다. 지원 회관은 09–17시, 임시 대피소는 09–19시에 배급합니다. 상점에서는 09–18시에 김현우와 생수나 여분의 가방을 건조식으로 바꿀 수 있습니다. 이웃에서 먼저 조건에 합의하세요.</p>
     <h2>다치면</h2>
     <p>부상은 매분 건강을 깎습니다. 집, 대피소, 운영 중인 회관 의원에서 처치하세요. 중상은 안정화 뒤 같은 곳에서 본처치를 받아야 합니다. 잃은 건강은 돌아오지 않습니다.</p>
-    <p>이 브라우저에 한 회차가 자동 저장됩니다. 회차 포기는 되돌릴 수 없습니다. 모든 장소와 처치 효과는 게임 속 설정입니다.</p>
+    <p>선택한 칸에 행동마다 저장합니다. 집을 수색하면 차 열쇠를 찾습니다. 비축 상자의 습기와 냉장 식품의 노출 시간을 살피세요. 회차 포기는 되돌릴 수 없습니다. 모든 장소와 처치 효과는 게임 속 설정입니다.</p>
     ${btn('prepare', '시작 준비' + icon('arrow'), 'primary')}
   </section>`;
 }
@@ -263,7 +289,8 @@ function living() {
 function supplies() {
   const stock = group('stock');
   const claimed = stock.filter(a => a.id.startsWith('claim_service'));
-  return heading('이곳에 둔 물건') + hint(stockList(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
+  const care=v.stockCare;
+  return heading('이곳에 둔 물건') + (care && (care.lost || v.cache.food>40) ? hint('7일마다 40팩을 넘는 비축 상자에서 방습을 하지 않으면 ¼을 잃습니다. 누적 손실 '+care.lost+'팩'+(care.until>v.t?' · 보호 '+duration(care.until-v.t):'')):'') + quality() + hint(stockList(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
     buttons(stock.filter(a => !claimed.includes(a))) +
     (['G', 'R'].includes(v.location) ? heading('배급' + (v.location === 'G' ? ' · 의원' : '')) +
       hint(v.location === 'G' ? '배급과 진료 09–17시' : '배급 09–19시') +
@@ -272,6 +299,25 @@ function supplies() {
     hint('가방이 무거우면 한 번에 챙길 수 있는 양이 줄어듭니다.');
 }
 
+function quality(){
+  return Object.entries(v.lots).map(([k,lot])=>hint(items[k].name+' · '+(lot.exposure>=lot.limit?'변질됨':'섭취 가능')+' · 냉장 '+lot.cold+'분 / 상온 '+lot.warm+'분')).join('');
+}
+function packing(){
+  return Object.entries(bagLimits).filter(([k])=>v.bag[k]).map(([k,limit])=>{
+    const bag=v.packed[k]??{};
+    return heading(items[k].name+' · '+Object.values(bag).reduce((a,b)=>a+b,0)+' / '+limit+'칸')+
+      hint(stockList(bag)||'빈 가방입니다. 가방은 비워야 내려놓거나 교환할 수 있습니다.')+
+      buttons(group('packing').filter(a=>a.id.split(':')[1]===k));
+  }).join('');
+}
+function vehicle(){
+  const car=v.car;
+  if(!car)return '';
+  return heading(illustration(vehicleArtwork.car)+'승용차')+
+    hint('연료 '+car.fuel+' / 5 · 상태 '+car.condition+'%'+(car.condition<=9?' · 운행 불가':'')+(v.location==='HP'?' · 보관 연료 '+car.spare:''))+
+    hint('한 번에 연료 1칸과 상태 9%를 씁니다. 막힌 도로와 실내 통로는 운전할 수 없습니다. 고장 시 가위로 한 번 정비할 수 있습니다.')+
+    buttons(group('vehicle'))+buttons(group('move').filter(a=>a.drive));
+}
 function inventory() {
   return heading('배낭 <span>' + kg(v.weightG) + ' / ' + kg(capacity) + '</span>') +
     '<div class="inventory">' + Object.entries(v.bag).filter(([, n]) => n).map(([k, n]) => {
@@ -281,6 +327,8 @@ function inventory() {
         (ml === null ? '' : ' · ' + ml + '&nbsp;mL') + '<br>' + detail);
     }).join('') + '</div>' +
     hint('손전등 ' + (v.lit ? '켜짐 ' : '꺼짐 ') + v.power.light + '분 · 라디오 ' + Math.floor(v.power.radio / 2) + '분') +
+    quality()+packing()+hint('나머지는 기본 배낭에 둡니다. 모든 가방의 합계는 10 kg 이내입니다.')+
+    hint('전지 '+v.batteries.length+'개 장착 이력 · 누적 소모 '+v.batteries.reduce((a,b)=>a+b.spent,0)+'q · 조명 1q, 라디오 2q / 분')+
     buttons(group('bag').filter(a => !a.id.startsWith('leave'))) + heading('라디오') +
     (group('radio').length ? buttons(group('radio')) : hint('전지가 소진됐습니다. 새 전지를 교체하세요.')) +
     heading('이곳에 두기') + buttons(group('bag').filter(a => a.id.startsWith('leave')));
@@ -294,7 +342,7 @@ function people() {
   if (!v.people.length) html += hint('말을 걸 수 있는 사람이 보이지 않습니다. 이웃들은 시간에 따라 자리를 옮깁니다.');
   return html + v.people.map(n => heading(portrait(n.id, n.trust !== null) + n.name + ' <span>' +
     (n.trust === null ? glyph('unknown') + '첫 만남' : '신뢰 ' + n.trust + (n.hungry ? ' · 끼니를 거름' : '')) + '</span>') +
-    buttons(group('people').filter(a => a.npc === n.id))).join('');
+    buttons(group('people').filter(a => a.npc === n.id))+(n.trust===null?'':`<form class="ask" data-npc="${n.id}"><label>${n.name}에게 짧게 묻기<input required maxlength="120" name="question"></label><button>묻기 · ${slots.available?'로컬 분류':'기본 대화'}</button><p role="status"></p></form>`)).join('');
 }
 
 function entries(rows) {
@@ -313,9 +361,9 @@ function panel() {
   if (tab === 'stock') return supplies();
   if (tab === 'bag') return inventory();
   if (tab === 'people') return people();
-  if (tab === 'move') return heading(glyph('route') + '걸어서 갈 수 있는 곳') + (group('move').length ? buttons(group('move')) : hint(glyph('blocked') + '현재 통행할 수 있는 길이 없습니다. 생활에서 시간을 보내고 다시 확인하세요.')) +
+  if (tab === 'move') return heading(glyph('route') + '걸어서 갈 수 있는 곳') + (group('move').length ? buttons(group('move').filter(a=>!a.drive)) : hint(glyph('blocked') + '현재 통행할 수 있는 길이 없습니다. 생활에서 시간을 보내고 다시 확인하세요.')) +
     hint('시간은 짐과 날씨, 몸 상태에 따라 달라집니다. 이동하면 펴 둔 담요를 접습니다.') +
-    diagram(v) + mapKey(v);
+    vehicle()+diagram(v) + mapKey(v);
   if (tab === 'log') return heading('받은 소식') + (entries(v.reports) || hint('방송을 듣거나 게시물을 확인하세요.')) +
     heading('최근 행동') + entries(v.log);
   return living();
@@ -335,7 +383,7 @@ function play() {
   return `<div class="play">
     <header class="bar"><b>${title}</b>
       <div class="clock">${date(v.t)} <strong>${hour(v.t)}</strong> · ${seasons[v.start.season]} · ${v.weather}</div>
-      <div class="tools">${soundControl()}${btn('save', glyph('save') + (storageError ? '저장 재시도' : '저장'), 'plain')}${btn('home', '처음으로', 'plain')}</div>
+      <div class="tools">${soundControl()}${btn('save', glyph('save') + (slots.unsaved ? '저장 재시도' : '저장'), 'plain')}${btn('pause','정지','plain')}${btn('home', '처음으로', 'plain')}</div>
     </header>
     <div class="workspace">
       <aside>
@@ -356,7 +404,7 @@ function play() {
         <div class="contents">${panel()}</div>
       </section>
     </div>
-    <footer><span>${storageError ? '저장 실패 · 창을 닫지 마세요' : '자동 저장됨'} · 회차 ${v.start.seed}</span>${btn('do:abandon', '회차 포기', 'plain danger')}</footer>
+    <footer><span>${slots.unsaved ? '저장 실패 · 처음으로 → 저장과 설정에서 내보내세요' : '자동 저장됨'} · 회차 ${v.start.seed}</span>${btn('do:abandon', '회차 포기', 'plain danger')}</footer>
   </div>`;
 }
 
@@ -399,14 +447,18 @@ function ending() {
 function render(reset = false) {
   const focus = document.activeElement?.dataset.key;
   const scroll = document.querySelector('.contents')?.scrollTop;
-  root.innerHTML = ({ home, guide, preparation, play, ending })[page]();
+  root.innerHTML = ({ home, guide, preparation, play, ending,settings:preferences,
+    pause:()=>'<section class="sheet help"><h1>잠시 멈춤</h1><p>기록과 시간은 그대로입니다.</p><div class="menu">'+btn('continue','계속하기','primary')+btn('home','처음으로')+'</div></section>' })[page]();
   syncSound();
   if (page === 'preparation') updatePrep();
-  if (reset) window.scrollTo(0, 0);
+  const anchor=root.querySelector(v?.event && page==='play'?'.incident h2':'h1');
+  if(anchor)anchor.tabIndex=-1;
+  if (reset) {window.scrollTo(0,0);anchor?.focus({preventScroll:true});}
   else {
     if (scroll && document.querySelector('.contents')) document.querySelector('.contents').scrollTop = scroll;
     const previous = Array.from(root.querySelectorAll('button')).find(b => b.dataset.key === focus);
-    previous?.focus({ preventScroll: true });
+    if(previous&&!previous.disabled)previous.focus({preventScroll:true});
+    else if(focus)(root.querySelector('.contents button')??anchor)?.focus();
   }
 }
 
@@ -417,78 +469,118 @@ function playView(next, reset) {
   if (!v.outcome && (v.event || v.transit)) root.querySelector('.panel')?.scrollIntoView({ block: 'nearest' });
 }
 
-root.addEventListener('change', e => { if (e.target.name === 'reserve') updatePrep(); });
-root.addEventListener('submit', e => {
+root.addEventListener('compositionstart',()=>{composing=true;});
+root.addEventListener('compositionend',()=>{composing=false;});
+root.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&(composing||e.isComposing||e.keyCode===229))e.preventDefault();
+});
+root.addEventListener('input',e=>{
+  const field=e.target;
+  if(!Object.hasOwn(settings,field.name))return;
+  notice.textContent='';
+  settings[field.name]=field.type==='range'?Number(field.value):field.checked;
+  applySettings();
+  document.querySelector('#volume').textContent=settings.volume+'%';
+  try {localStorage.setItem('til:settings',JSON.stringify(settings));}catch{notify('설정을 저장하지 못했습니다.');}
+});
+async function exclusive(fn){
+  if(busy)return;
+  busy=true;root.setAttribute('aria-busy','true');
+  try {await fn();}catch(error){cue('reject');notify(error.message);}finally{busy=false;root.removeAttribute('aria-busy');}
+}
+root.addEventListener('change',e=>{
+  if(e.target.name==='reserve')updatePrep();
+  if(e.target.id!=='file')return;
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  exclusive(async()=>{
+    if(file.size>4000000)throw Error('저장 파일이 너무 큽니다.');
+    if(!confirm('선택한 칸의 기록을 가져온 회차로 바꿀까요?'))return;
+    try{await run('import',{raw:await file.text()});}
+    catch{throw Error('가져오지 못했습니다. 기존 기록은 그대로입니다.');}
+    render();notify('기록을 가져왔습니다.');
+  });
+});
+function show(result,reset){
+  if(result.warning)notify(result.warning);
+  if(page==='pause' && busy && result.view.t!==v.t){v=result.view;return;}
+  playView(result.view,reset);
+}
+root.addEventListener('submit', e=>{
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target));
-  try {
-    const next = createSession(campaign);
-    const state = next.start({ ...data, seed: Number(data.seed), reserve: Number(data.reserve), prep });
-    if ((stored() || session && !saved) && !confirm('이전 회차와 그 기록을 새 회차로 교체할까요?')) return;
-    session = next;
-    tab = 'body';
-    persist();
-    cue('accept');
-    playView(state, true);
-  } catch (error) { notify(error.message); }
+  if(composing)return;
+  exclusive(async()=>{
+    const data=Object.fromEntries(new FormData(e.target));
+    if(e.target.matches('.ask')){
+      const result=await ask(e.target.dataset.npc,data.question);
+      e.target.querySelector('p').textContent=result.text+(result.fallback?' · 기본 대화':' · 로컬 분류');
+      return;
+    }
+    if((slots.hasSave||slots.unsaved)&&!confirm('이전 회차와 그 기록을 새 회차로 교체할까요?'))return;
+    const start={...data,seed:Number(data.seed),reserve:Number(data.reserve),prep};
+    const result=await run('start',{start});
+    tab='body';cue('accept');show(result,true);
+  });
 });
 
-root.addEventListener('click', e => {
-  const key = e.target.closest('button')?.dataset.key;
-  if (!key) return;
-  const [command, arg] = key.split(':');
-  try {
-    if (command === 'more' || command === 'less') {
-      prep[arg] += command === 'more' ? 1 : -1;
-      updatePrep();
-      cue('select');
-      return;
-    }
-    if (command === 'do') {
-      const id = key.slice(3), action = v.actions.find(a => a.id === id);
-      if (action.confirm && !confirm(id === 'abandon' ? '지금 회차를 포기할까요? 이 선택은 되돌릴 수 없습니다.' : '관계를 잃거나 다칠 수 있습니다. 실행할까요?')) return;
-      const result = session.apply(id);
-      const moved = !!action.to || !!v.transit;
-      if (moved || id === 'access_or_return') tab = 'body';
-      if (id === 'search') tab = 'stock';
-      persist();
-      actionCue(action, result.view);
-      playView(result.view, moved || id === 'search' || !!result.view.event || !!v.event);
-      return;
-    }
-    if (key === 'continue') {
-      if (saved || !session) {
-        const next = createSession(campaign);
-        next.restore(stored());
-        session = next;
-        saved = true;
-      }
-      tab = 'body';
-      playView(session.view(), true);
-      return;
-    }
-    if (key === 'save') {
-      persist();
-      if (saved) notify('이 브라우저에 저장했습니다.');
-    } else if (key === 'prepare') {
-      prep = { ...defaultPrep };
-      page = 'preparation';
-    } else if (key === 'sound') {
-      toggleSound();
-      syncSound();
-      e.target.closest('button').outerHTML = soundControl();
-      root.querySelector('[data-key=sound]').focus({ preventScroll: true });
-      cue('select');
-      return;
-    } else if (command === 'tab') tab = arg;
-    else page = key;
-    cue(command === 'tab' ? 'select' : 'review');
-    render(!['tab', 'save'].includes(command));
-    if (command === 'tab') document.querySelector('.contents').scrollTop = 0;
-  } catch (error) {
-    cue('reject');
-    notify(key === 'continue' ? '저장 기록을 읽지 못했습니다. 원본은 그대로 남아 있습니다.' : error.message);
+root.addEventListener('click',e=>e.target.closest('[data-key]') && exclusive(async()=>{
+  const key=e.target.closest('button')?.dataset.key;
+  if(!key)return;
+  notice.textContent='';
+  const [command,arg]=key.split(':');
+  if(command==='slot'){
+    if(slots.unsaved&&!confirm('저장하지 못한 진행이 사라집니다. 칸을 다시 열까요?'))return;
+    await select(Number(arg));render();return;
   }
-});
-
-render();
+  if(key==='export')return exportSave();
+  if(key==='import')return root.querySelector('#file').click();
+  if(key==='health'){await health();render();notify(slots.available?'로컬 모델에 연결했습니다.':'기본 대화를 사용합니다.');return;}
+  if(key==='backup'){await backup();render();notify('백업했습니다.');return;}
+  if(key==='recover'){
+    if(confirm(desktop?'세 칸 모두 백업 시점으로 돌릴까요?':'이 칸을 백업 시점으로 돌릴까요?')){
+      await recover();render();notify('복원했습니다. 이어하기로 확인하세요.');
+    }
+    return;
+  }
+  if(command==='more'||command==='less'){
+    prep[arg]+=command==='more'?1:-1;
+    updatePrep();cue('select');return;
+  }
+  if(command==='do'){
+    const id=key.slice(3),action=v.actions.find(a=>a.id===id);
+    if(action.confirm&&!confirm(id==='abandon'?'지금 회차를 포기할까요? 이 선택은 되돌릴 수 없습니다.':'관계를 잃거나 다칠 수 있습니다. 실행할까요?'))return;
+    const result=await run('act',{id});
+    const moved=!!action.to||!!v.transit;
+    if(moved||id==='access_or_return')tab='body';
+    if(id==='search')tab='stock';
+    actionCue(action,result.view);
+    show(result,moved||id==='search'||!!result.view.event||!!v.event);return;
+  }
+  if(key==='continue'){
+    if(page!=='pause')tab='body';
+    try{show(await run('load'),true);}
+    catch{notify('저장 기록을 읽지 못했습니다. 원본은 그대로 남아 있습니다.');}
+    return;
+  }
+  if(key==='save'){await saveAgain();notify('이 기기에 저장했습니다.');}
+  else if(key==='prepare'){prep={...defaultPrep};page='preparation';}
+  else if(key==='sound'){
+    toggleSound();syncSound();
+    e.target.closest('button').outerHTML=soundControl();
+    root.querySelector('[data-key=sound]').focus({preventScroll:true});cue('select');return;
+  }
+  else if(command==='tab')tab=arg;
+  else page=key;
+  cue(command==='tab'?'select':'review');
+  render(!['tab','save'].includes(command));
+  if(command==='tab')document.querySelector('.contents').scrollTop=0;
+}));
+function pause(){
+  if(page==='play'){page='pause';render(true);}
+}
+window.til?.onPause(pause);
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy&&!composing)pause();});
+window.addEventListener('error',()=>notify('오류가 발생했습니다. 새로고침 후 마지막 저장본을 확인하세요.'));
+try {await select(1);render();}
+catch {root.textContent='기록을 열 수 없습니다. 앱을 다시 실행하세요.';}

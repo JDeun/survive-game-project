@@ -1,6 +1,8 @@
-import { capacity, clock, day, history, items, places, random, routes, weight } from './district.mjs';
+import { history } from './history.mjs';
+import { capacity, clock, day, items, places, random, routes, weight } from './district.mjs';
 import { clamp, walkMinutes } from './physiology.mjs';
 import { affected, broadcast, closed, weatherNow } from './incidents.mjs';
+import { load, spoiled, storageActions, vehicleActions, drive } from './equipment.mjs';
 import { canTrade, greet, neighborsAt } from './neighbors.mjs';
 
 export function injure(s, level, cause, source) {
@@ -170,8 +172,13 @@ function inventory(s, add) {
   if (b.food) add('body', 'eat', '건조식 먹기', 4, 'work', () => { eat(s); });
   for (const [k, item] of Object.entries(items)) {
     if (!b[k] || !item.nutrition) continue;
+    if (spoiled(s,k)) {
+      add('bag','discard:'+k,item.name+' 폐기',1,'work',()=>{ b[k]--; });
+      continue;
+    }
     add('body', 'eat:' + k, item.name + ' 먹기 · 영양 +' + item.nutrition, 4, 'work', () => {
       b[k]--;
+      if (spoiled(s,k)) return '상한 냄새가 나서 버렸다.';
       s.body.N = clamp(s.body.N + item.nutrition * 60);
       s.stats.eaten++;
     });
@@ -209,13 +216,14 @@ function inventory(s, add) {
   if (b.cell) for (const k of ['radio', 'light']) {
     if (s.power[k] || (k === 'light' && s.lit)) continue;
     add('bag', 'replace_cell:' + k, items[k].name + ' 전지 교체', 2, 'work', () => {
+      s.batteries.push({device:k,at:s.t,spent:0});
       s.power[k] = 120;
       b.cell--;
     });
   }
   const cache = s.caches[s.loc];
   for (const [k, n] of Object.entries(b)) {
-    if (!n || ['daypack', 'coat', 'flask', 'light', 'radio'].includes(k) ||
+    if (!n || load(s,k) || ['daypack', 'coat', 'flask', 'light', 'radio'].includes(k) ||
       (k === 'winter-parka' && s.parka) || (k === 'foldable-water-container' && s.foldedWater)) continue;
     for (const qty of [1, 5].filter(q => q <= n)) {
       add('bag', 'leave_asset:' + k + ':' + qty, items[k].name + ' ' + qty + '개 두기', qty, 'work', () => {
@@ -297,7 +305,7 @@ function people(s, add) {
   if (!canTrade(s)) return;
   for (const pay of Object.keys(items).filter(k => k === 'water' || items[k].trade)) {
     for (const qty of pay === 'water' ? [1, 2, 5] : [1]) {
-      if (s.bag[pay] < qty || weight(s) + (items.food.g - items[pay].g) * qty > capacity) continue;
+      if (load(s,pay) || s.bag[pay] < qty || weight(s) + (items.food.g - items[pay].g) * qty > capacity) continue;
       const offer = pay === 'water' ? '물 ' + qty + '병' : items[pay].name + ' 1개';
       add('trade', 'offer:' + (pay === 'water' ? qty : pay), offer + ' ↔ 건조식 ' + qty + '팩 제안', 1, 'wait', () => {
         if (!canTrade(s)) return '상대가 자리를 비웠다.';
@@ -307,7 +315,7 @@ function people(s, add) {
     }
   }
   const a = s.agreement;
-  if (!a || s.t + 3 > a.expires || s.bag[a.pay] < a.qty ||
+  if (!a || load(s,a.pay) || s.t + 3 > a.expires || s.bag[a.pay] < a.qty ||
     weight(s) + (items.food.g - items[a.pay].g) * a.qty > capacity) return;
   if (s.t % 3) {
     add('trade', 'wait:trade', '교환 순서 기다리기', 3 - s.t % 3, 'wait');
@@ -372,6 +380,7 @@ function travel(s, add) {
     const delay = (storm ? 8 : 0) + (affected(s, 'detour') ? 10 : 0) + (s.morale < 25 ? 5 : 0);
     const minutes = walkMinutes(edge.minutes + delay, weight(s), s.body);
     const risk = edge.risk + (storm ? 6 : 0) + (dark && (!s.lit || s.power.light < minutes) ? 5 : 0) + (affected(s, 'hazard', to) ? 10 : 0);
+    drive(s,add,to,edge,risk,delay,injure);
     for (const escort of companion ? [null, companion] : [null]) {
       const chance = escort ? Math.floor(risk / 2) : risk;
       const id = (escort ? 'travel_together:' : 'walk:') + to;
@@ -433,10 +442,11 @@ export function options(s) {
   if (!s.searched.includes(s.loc) && (!night && !affected(s, 'blackout') || s.lit && s.power.light >= 5) && s.loc !== 'W')
     add('place', 'search', '주변 수색', 5, 'work', () => {
       s.searched.push(s.loc);
+      if(s.loc==='HP') s.car.found=true;
       const finds = s.finds[s.loc];
       delete s.finds[s.loc];
       for (const [k, n] of Object.entries(finds)) s.caches[s.loc][k] = (s.caches[s.loc][k] ?? 0) + n;
-      return Object.keys(finds).length ? '발견한 물건을 보관 목록에 적었다. ' +
+      return Object.keys(finds).length ? (s.loc==='HP' ? '차 열쇠를 찾았다. 이동에서 차를 쓸 수 있다. ' : '') + '발견한 물건을 보관 목록에 적었다. ' +
         Object.entries(finds).map(([k, n]) => items[k].name + ' ' + n).join(' · ') : '서랍 안에는 먼지만 남았다.';
     });
   add('place', 'read_record', '게시물 읽기', 2, 'wait', () =>
@@ -447,6 +457,8 @@ export function options(s) {
       return record(s, key + ' 채널 · ' + (broadcast(s, key) ?? report[2] + ' — ' + report[3]));
     });
   }
+  storageActions(s,add);
+  vehicleActions(s,add);
   inventory(s, add);
   treatment(s, add);
   services(s, add);

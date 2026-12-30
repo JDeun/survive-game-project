@@ -1,3 +1,4 @@
+import { history } from '../src/simulation/history.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork, glyphArtwork,
@@ -6,7 +7,7 @@ import { manifest } from '../assets-source/manifest.mjs';
 import { mapState, familiar, geography, sourceFiles } from '../prototype/map.mjs';
 import { audioFiles } from '../prototype/audio.mjs';
 import { campaign as game } from '../src/simulation/campaign.mjs';
-import { capacity, DAY, DEADLINE, history, items, places, routes, seasons, weight } from '../src/simulation/district.mjs';
+import { capacity, DAY, DEADLINE, items, places, routes, seasons, weight } from '../src/simulation/district.mjs';
 import { activate, catalogue, schedule } from '../src/simulation/incidents.mjs';
 import { injure } from '../src/simulation/actions.mjs';
 import { llmDialogue } from '../src/simulation/neighbors.mjs';
@@ -268,7 +269,7 @@ test('browser-1 journal from c9f459d preserves time, body, agreement, mass and R
   assert.equal(s.bag.daypack, 1);
   assert.equal(weight(s), 4721);
   assert.equal(s.agreement.id, 1002);
-  assert.equal(JSON.parse(game.save(s)).version, 'WAR-KR-01/browser-2');
+  assert.equal(JSON.parse(game.save(s)).version, 'WAR-KR-01/browser-3');
   assert.deepEqual(game.restore(game.save(s)), s);
 });
 
@@ -336,10 +337,10 @@ test('spare bags exchange atomically for shop rations and cannot claim warehouse
   assert.ok(weight(heavy) <= capacity && !has(heavy, 'offer:pouch'));
 });
 
-test('only the Korean WOFF2 subset and OFL notice are bundled', () => {
-  assert.deepEqual(files('font'), ['NotoSansKR-subset.woff2', 'OFL.txt']);
-  assert.equal(readFileSync(new URL('font/NotoSansKR-subset.woff2', assets)).toString('ascii', 0, 4), 'wOF2');
-  assert.match(readFileSync(new URL('font/OFL.txt', assets), 'utf8'), /SIL OPEN FONT LICENSE Version 1.1/);
+test('only the Korean unmodified TTF and OFL notice are bundled', () => {
+  assert.deepEqual(files('font'), ['NotoSansKR-VF.ttf', 'OFL.txt']);
+  assert.equal(readFileSync(new URL('font/NotoSansKR-VF.ttf', assets)).readUInt32BE(0), 65536);
+  assert.match(readFileSync(new URL('font/OFL.txt', assets), 'utf8'), /SIL OPEN FONT LICENSE\s+Version 1.1/);
 });
 
 test('all 51 catalogue identities match and are schedulable', () => {
@@ -526,7 +527,7 @@ test('talk and assist unlock company, help costs stock, LLM is unavailable', () 
   assert.equal(moved.npcs[0].loc, moved.loc);
   assert.equal(moved.loc, 'G');
   assert.equal(llmDialogue.available, false);
-  assert.throws(() => llmDialogue.reply());
+  assert.equal(typeof llmDialogue.health, "function");
 });
 
 test('barter needs mutual agreement then a valid three-minute slot', () => {
@@ -698,7 +699,7 @@ test('mid-route horizon keeps the true position, exact arrival is ordinary survi
 
 test('a complete stay-at-home route can finish on the road and reload mid-step', () => {
   let s = prepare({ reserve: 64 });
-  while (s.t < DEADLINE - 720 && !s.outcome) s = act(s, nextChoice(game.view(s)));
+  while (s.t < DEADLINE - 720 && !s.outcome) s = act(s, has(s,'sort_stock') ? 'sort_stock' : nextChoice(game.view(s)));
   while (s.t < DEADLINE - 1 && !s.outcome) {
     const left = DEADLINE - 1 - s.t;
     s = act(s, s.pending.length ? nextChoice(game.view(s)) : 'wait:' + (left >= 60 ? 60 : left >= 15 ? 15 : 1));

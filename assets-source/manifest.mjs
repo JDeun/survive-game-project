@@ -1,7 +1,7 @@
 // Regenerate from the repository root with node assets-source/manifest.mjs.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { sourceFiles } from '../prototype/map.mjs';
+import { allowed } from '../prototype/server.mjs';
 
 const review = 'Project artwork. Original generation records and commercial clearance remain unverified.';
 const synth = 'Original project synthesis. No external samples or recordings. Release review pending.';
@@ -16,8 +16,10 @@ const categories = {
   lighting: ['prototype/assets/places, staging B at c9f459d', 'Palette shifts and rain streak overlay for dusk, night and rain', review],
   overlays: ['prototype/assets/places', 'assets-source/artwork.py, per-place overlays and palette transforms, 64 colors', review],
   portraits: ['prototype/assets/people', 'assets-source/artwork.py, nearest-neighbor 2x and 3x', review],
-  font: ['https://github.com/google/fonts/tree/main/ofl/notosanskr', 'Noto Sans KR 2.004-H2 variable, fontTools subset to WOFF2, original notice preserved',
-    'Copyright 2014-2021 Adobe. SIL OFL 1.1, see prototype/assets/font/OFL.txt. Subset name and notice review pending.'],
+  code: ['Project source', 'Unbundled ES modules, HTML, CSS, desktop entry points and scenarios', 'Project code, release review pending'],
+  licenses: ['Electron 45.8.3 distribution, ODC, project notices', 'Offline license bundle', 'See licenses/NOTICE.txt'],
+  font: ['notofonts/noto-cjk@523d033d6cb47f4a80c58a35753646f5c3608a78', 'Unmodified Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf and LICENSE',
+    'Copyright 2014-2021 Adobe. SIL OFL 1.1, see prototype/assets/font/OFL.txt. Reserved name Source.'],
   geography: ['OSM-SEOUL-CITYHALL-20261208', 'Existing selected evidence and fictional bindings served unchanged. See publication fields.',
     '© OpenStreetMap contributors, ODbL 1.0 for derived geography. https://opendatacommons.org/licenses/odbl/1-0/'],
   music: ['assets-source/music.py', 'Original score, additive oscillators, circular tails, stereo PCM 48 kHz 24-bit master and 16-bit runtime', synth],
@@ -28,8 +30,10 @@ const categories = {
 
 const originalItems = ['water', 'food', 'aid', 'cell', 'blanket', 'dressing', 'scissors', 'coat', 'radio', 'light', 'flask'];
 function category(path) {
-  if (path.startsWith('docs/')) return 'geography';
+  if (path.startsWith('licenses/')) return 'licenses';
+  if (path==='RegionPackage.json' || path.startsWith('docs/')) return 'geography';
   if (path.startsWith('experiments/')) return 'reference';
+  if (/\.(mjs|cjs|html|css|json)$/.test(path))return 'code';
   const [folder, file] = path.split('/').slice(-2);
   if (folder === 'audio') return file.split('.')[1];
   if (folder.startsWith('people-')) return 'portraits';
@@ -42,19 +46,16 @@ function category(path) {
 }
 
 export function manifest() {
-  const paths = [...sourceFiles.map(path => path.slice(1)), 'experiments/u151-review/assets/style-b.png'];
-  for (const root of ['prototype/assets', 'assets-source/audio']) {
-    for (const name of readdirSync(root, { recursive: true })) {
-      if (/\.(png|woff2|txt|wav)$/.test(name)) paths.push(root + '/' + name.replaceAll('\\', '/'));
-    }
-  }
+  const paths=[...allowed.keys()].map(path=>path.slice(1));
+  paths.push('prototype/server.mjs',...readdirSync('desktop').map(f=>'desktop/'+f),
+    ...readdirSync('assets-source/audio').filter(f=>f.endsWith('.wav')).map(f=>'assets-source/audio/'+f));
   const assets = paths.sort().map(path => {
     const data = readFileSync(path);
     const key = category(path);
     if (!categories[key]) throw Error('Unclassified asset ' + path);
     return { path, category: key, bytes: data.length, sha256: createHash('sha256').update(data).digest('hex') };
   });
-  return { version: 1, scope: 'Browser assets, selected geographic inputs, style reference and offline audio masters',
+  return { version: 2, packEligibility:false, scope: 'Served resources, desktop code and offline masters. ASAR packaging metadata and self hash covered separately.',
     categories: Object.fromEntries(Object.entries(categories).map(([key, [source, method, rights]]) =>
       [key, { source, method, rights }])), assets };
 }
