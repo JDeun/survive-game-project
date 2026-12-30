@@ -1,7 +1,8 @@
 import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
 import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, reserves, seasons, weight } from './district.mjs';
-import { activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
+import { slots } from './slots.mjs';
+import { activeEffects, activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
 import { neighborsAt, population, runShift, admit, observeDepot, expireCommitments } from './neighbors.mjs';
 import { equipment, ageFood, reconcile, fleet, parked } from './equipment.mjs';
 import { options, searchLight, serviceOpen } from './actions.mjs';
@@ -34,7 +35,7 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     shop: { water: 48, food: 24, consigned: 0 }, warehouse: { food: 48, water: 96, proceeds: 0 },
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
     clinic: { aid: 4, dressing: 2 }, shipments: 0, community: { water: 0, food: 0 },
-    weather: null, effects: {}, pending: [], calendar: schedule(seed, season), cursor: 0,
+    weather: null, effects: {}, pending: [], calendar: schedule(seed, season), draws: slots(seed,season).receipts, cursor: 0,
     reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
     stats: { eaten: 0, drunk: 0, given: 0, lost: 0, claimed: 0, traded: 0, incidents: 0, injuries: 0 },
   };
@@ -65,7 +66,7 @@ function tick(s, action, grams) {
   const winter = s.start.season === 'winter';
   const indoor = s.inside && !moving;
   const thermal = indoor ? 5 - (winter ? 2 : 0) - (cold ? 4 : 0) -
-    (affected(s, 'heating') ? 5 : 0) + (s.installed ? 6 : 0) + (s.worn ? 3 : 0) :
+    (affected(s, 'heating',s.loc) ? 5 : 0) + (s.installed ? 6 : 0) + (s.worn ? 3 : 0) :
     (winter || cold ? -18 : -5) + (s.worn ? 5 : 0);
   if (s.body.H <= 50) s.cause = damageCauses(s, moving);
   advanceBody(s.body, action.activity, grams, thermal + (s.parka ? 3 : 0));
@@ -76,18 +77,29 @@ function tick(s, action, grams) {
   if (s.lit && --s.power.light === 0) s.lit = false;
   if (action.id.startsWith('radio:')) s.power.radio -= 2;
   s.t++;
+  if(!s.classic && s.t===6*DAY && !affected(s,'supply','G')) {
+    for(const [item,quota] of [['food',18],['water',24]]){
+      const count=Math.min(s.warehouse[item],quota);
+      s.warehouse[item]-=count;
+      s.depots.G[item]+=count;
+    }
+    if(s.loc==='G')s.log.unshift({at:s.t,text:'창고에서 남은 상자를 실어 왔다. 줄이 복도 끝까지 이어졌다.'});
+  }
   if (!s.legacy && s.t%(7*DAY)===0 && s.sortedUntil<s.t && s.caches.HP.food>40) {
-    const lost=Math.floor(s.caches.HP.food/4);
+    // Only damp storage weeks damage stock. Smaller losses keep neglected reserves viable.
+    const risk={rng:(s.start.seed ^ Math.imul(s.t/(7*DAY),0x9e3779b1))>>>0};
+    const lost=s.classic ? Math.floor(s.caches.HP.food/4) :
+      random(risk,100)<55 ? Math.floor(s.caches.HP.food/6) : 0;
     s.caches.HP.food-=lost;
     s.spoilage+=lost;
-    if(s.loc==='HP') s.log.unshift({at:s.t,text:'바닥에 둔 건조식 '+lost+'팩이 젖었다.'});
+    if(lost && s.loc==='HP') s.log.unshift({at:s.t,text:'바닥에 둔 건조식 '+lost+'팩이 젖었다.'});
   }
   if (s.transit) s.transit.elapsed += action.to ? 1 : -1;
   if (s.t % DAY === 0) s.morale -= s.body.W < 1200 || s.body.N < 1200 ? 10 : 5;
   if (s.t % 60 === 0 || s.npcs.some(n => n.hauling && n.busyUntil === s.t)) runShift(s);
   while (s.calendar[s.cursor]?.at === s.t) {
     const title = activate(s, s.calendar[s.cursor++]);
-    s.log.unshift({ at: s.t, text: title });
+    if(title)s.log.unshift({ at: s.t, text: title });
   }
   if(!s.classic) {
     if(s.commitments.length)expireCommitments(s);
@@ -189,8 +201,7 @@ function view(s) {
     location: s.loc, transit: s.transit, inside: s.inside, closed: Boolean(closed(s, s.loc)), visited: s.visited,
     weather: weather ? catalogue[weather][0] : '흐림', body: s.body, morale: s.morale, injury: s.injury,
     hunger: 6000 - s.body.N, thirst: 6000 - s.body.W, fatigue: 6000 - s.body.S,
-    notices: Object.entries(s.effects).filter(([, e]) => e.until > s.t)
-      .map(([key, e]) => ({ key, target: e.target, id: e.id })),
+    notices: activeEffects(s),
     bag: s.bag, weightG: weight(s), flask: s.flask, foldedWater: s.foldedWater,
     lots:Object.fromEntries(Object.entries(s.lots).filter(([k])=>!s.legacy && (s.bag[k] || s.caches[s.loc][k]))),
     packed:s.packed, batteries:s.batteries, car:s.car.found && s.car.loc===s.loc ? s.car : null,
@@ -246,6 +257,7 @@ function restore(raw) {
   const s = prepare(data.start);
   s.legacy = old || data.legacy;
   s.classic = data.version !== VERSION;
+  if(s.classic){s.calendar=schedule(s.start.seed,s.start.season,true);s.draws=[];}
   // Preserve the old rules only for already completed turns, including on subsequent exports.
   s.priorTurns = data.priorTurns ?? data.journal.length;
   for (const id of data.journal) {

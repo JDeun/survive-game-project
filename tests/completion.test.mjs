@@ -131,3 +131,68 @@ test('all five additional vehicles discovered from home, distinct access, fuel, 
   reject(heavy,'drive:bicycle:G');
   reject(act(start(),'walk:G','search'),'drive:bus:H1');
 });
+
+import {groups,drawSlot,slots,recipes} from '../src/simulation/slots.mjs';
+import {affected,closed} from '../src/simulation/incidents.mjs';
+
+test('G08 overlapping causes, target guard, exact release and expiration preserve unrelated closures',()=>{
+  const s=start();
+  activate(s,{id:'GOV.access_restriction',cause:'one',target:'G',duration:5});
+  activate(s,{id:'GOV.access_restriction',cause:'two',target:'G',duration:10});
+  activate(s,{id:'GOV.access_restriction',cause:'three',target:'R',duration:20});
+  assert.equal(view(s).notices.length,3);
+  activate(s,{id:'REC.restriction_release',releases:'one',target:'G'});
+  assert.ok(closed(s,'G'));assert.ok(!closed(s,'C'));
+  s.t=9;assert.ok(affected(s,'restrict','G'));
+  s.t=10;assert.ok(!closed(s,'G'));assert.ok(closed(s,'R'));
+  s.t=20;assert.ok(!closed(s,'R'));
+});
+
+test('G09 every group, stage, percentile and tier agrees with Q1 weights, absence and tier masks retain none mass',()=>{
+  const ref=JSON.parse(readFileSync('docs/research-data/detailed-civilian-event-rules-v0.1-2026-12-08.json'));
+  assert.deepEqual(groups,ref.generation.groups);
+  for(const [id,r] of Object.entries(recipes))assert.deepEqual(r.refs,ref.designCompletionRevision.q1EventBindings[id].actualTarget.refs.sort());
+  for(const group of groups)for(const stage of ['early','middle','late']){
+    let offset=0;
+    for(const [i,count] of group.weights[stage].entries()){
+      const id=group.eventMap[group.outcomes[i]];
+      for(let j=0;j<count;j++,offset++) for(let level=0;level<100;level++){
+        const result=drawSlot(group,stage,'mild',offset,level,0);
+        const tier=level<60?1:level<90?2:3;
+        assert.equal(result.status,!id?'none':id==='PHY.passage_blocked' && tier===1?'tier-mask':'selected');
+        assert.equal(result.id,id);
+        if(id)assert.equal(result.tier,tier);
+        assert.equal(drawSlot(group,stage,'mild',offset,level,0,{}).status,id?'masked':'none');
+      }
+    }
+    assert.equal(offset,100);
+  }
+  assert.equal(drawSlot(groups[0],'early','heavyRain',68,0,0).id,'PHY.passage_blocked');
+  for(const season of ['spring','summer','autumn','winter']){
+    const s=start({season});
+    assert.equal(new Set(s.draws.map(d=>d.key)).size,16);
+    assert.deepEqual(s.draws,slots(2026,season).receipts);
+    for(const d of s.draws){
+      const events=s.calendar.filter(e=>e.cause===d.key);
+      assert.equal(events.length,d.status==='selected'?1:0);
+      if(!events.length)continue;
+      const [event]=events;
+      s.t=event.at;
+      activate(s,event);
+      const count=s.stats.incidents;
+      assert.equal(activate(s,event),null);
+      assert.equal(count,s.stats.incidents);
+    }
+  }
+});
+
+test('G15 early redistribution has a finite source and no supply during closure',()=>{
+  const s=at('G',6*1440-1);
+  const got=act(s,'wait:1');
+  for(const item of ['water','food']){
+    assert.equal(total(got,item),total(s,item));
+    assert.equal(got.depots.G[item]-s.depots.G[item],s.warehouse[item]-got.warehouse[item]);
+  }
+  activate(s,{id:'SVC.supply_interruption',target:'G'});
+  assert.deepEqual(act(s,'pass','wait:1').depots,s.depots);
+});

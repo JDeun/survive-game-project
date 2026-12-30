@@ -295,7 +295,7 @@ function supplies() {
   const stock = group('stock');
   const claimed = stock.filter(a => a.id.startsWith('claim_service'));
   const care=v.stockCare;
-  return heading('이곳에 둔 물건') + (care && (care.lost || v.cache.food>40) ? hint('7일마다 40팩을 넘는 비축 상자에서 방습을 하지 않으면 ¼을 잃습니다. 누적 손실 '+care.lost+'팩'+(care.until>v.t?' · 보호 '+duration(care.until-v.t):'')):'') + quality() + hint(stockList(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
+  return heading('이곳에 둔 물건') + (care && (care.lost || v.cache.food>40) ? hint('40팩을 넘는 비축분은 7일마다 습기로 ⅙을 잃을 수 있습니다. 방습 점검으로 막을 수 있습니다. 누적 손실 '+care.lost+'팩'+(care.until>v.t?' · 보호 '+duration(care.until-v.t):'')):'') + quality() + hint(stockList(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
     buttons(stock.filter(a => !claimed.includes(a))) +
     (['G', 'R'].includes(v.location) ? heading('배급' + (v.location === 'G' ? ' · 의원' : '')) +
       hint(v.location === 'G' ? '배급과 진료 09–17시' : '배급 09–19시') +
@@ -400,7 +400,7 @@ function play() {
         <div class="identity">${portrait('P')}<div><strong>${esc(v.start.name)}</strong>
           ${v.body.I ? glyph('injury') + '부상 ' + v.body.I + '단계' : '부상 없음'} · ${v.parka ? '방한 외투 착용' : v.worn ? '겉옷 착용' : '겉옷 미착용'}${v.installed ? ' · 담요 사용' : ''}</div></div>
         ${stats()}
-        ${v.notices.length ? hint(v.notices.map(e => glyph(e.key === 'block' ? 'blocked' : 'hazard') + (e.target ? places[e.target][0] + ' ' : '') + effects[e.key]).join(' · ')) : ''}
+        ${v.notices.length ? hint(v.notices.map(e => glyph(e.key === 'block' ? 'blocked' : 'hazard') + (e.target ? (places[e.target]?.[0]??e.target+' 채널') + ' ' : '') + effects[e.key]).join(' · ')) : ''}
         <div class="carry">${glyph('bag')} 생수 ${v.bag.water}병 · 건조식 ${v.bag.food}팩 · 처치품 ${v.bag.aid}개 <span>${kg(v.weightG)}</span></div>
         ${low.length ? '<p class="warning">' + glyph('danger') + low.join(' · ') + '</p>' : ''}
       </aside>

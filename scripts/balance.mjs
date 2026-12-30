@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const base = '5bb65ae';
+const base = 'd69a5ae';
 const dir = mkdtempSync(join(tmpdir(),'til-balance-'));
 execFileSync('tar',['-x','-C',dir], {input:execFileSync('git',['archive',base,'src/simulation'])});
 const baseline = (await import(join(dir,'src/simulation/campaign.mjs'))).campaign;
@@ -38,5 +38,5 @@ for(const season in seasons) for (const level in reserves) {
   }
   rows.push(row);
   console.log(season, reserve, row.before.survived,row.after.survived,row.planning.survived);
-  writeFileSync('docs/evidence/balance.json',JSON.stringify({base,seeds,columns:['outcome','minutes','claimed','turns','causes'],rows})+'\n');
+  writeFileSync('docs/evidence/balance-completion.json',JSON.stringify({base,seeds,columns:['outcome','minutes','claimed','turns','causes'],rows})+'\n');
 }

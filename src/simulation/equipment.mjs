@@ -17,10 +17,10 @@ export function equipment() {
   };
 }
 export function ageFood(s) {
-  const blackout = affected(s,'blackout');
+
   for (const lot of Object.values(s.lots)) {
     if (!lot.loc || lot.exposure >= lot.limit) continue;
-    if (['HP','R'].includes(lot.loc) && !blackout) {
+    if (['HP','R'].includes(lot.loc) && !affected(s,'blackout',lot.loc)) {
       lot.cold++;
       lot.exposure += .125;
     } else {
@@ -67,9 +67,9 @@ export function storageActions(s,add) {
       s.sortedUntil=s.t+14*DAY;
       return '상자를 바닥에서 띄우고 젖은 포장을 갈았다.';
     },{indoor:true});
-  if(s.inside && s.loc==='G' && !s.bridge && s.depots.R.food>=8 && s.depots.G.food<8 && !affected(s,'supply'))
+  if(s.inside && s.loc==='G' && !s.bridge && s.depots.R.food>=8 && s.depots.G.food<8 && !affected(s,'supply',s.loc))
     add('stock','claim_service:bridge','운반 돕기 · 대피소 건조식 8팩을 회관으로',120,'work',()=>{
-      if(affected(s,'supply')||s.depots.R.food<8) return '운반이 중단됐다.';
+      if(affected(s,'supply',s.loc)||s.depots.R.food<8) return '운반이 중단됐다.';
       s.depots.R.food-=8;
       s.depots.G.food+=8;
       s.bridge=true;

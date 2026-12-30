@@ -212,10 +212,10 @@ test('car rejects malformed drives, exact fuel, real breakdown and one repair, b
 });
 
 test('hoarding, bridge depletion, repeated searches, and no-intake deaths vs managed runs',()=>{
-  const stock=start({reserve:64});stock.t=7*DAY-1;
+  const stock=start({reserve:64,seed:1});stock.t=7*DAY-1;
   const loss=act(stock,'wait:1');
-  assert.equal(loss.spoilage,32);
-  assert.equal(total(stock,'food')-total(loss,'food'),32);
+  assert.equal(loss.spoilage,21);
+  assert.equal(total(stock,'food')-total(loss,'food'),21);
   const hall=at('G');hall.depots.G.food=7;
   const moved=act(hall,'claim_service:bridge');
   assert.equal(moved.depots.R.food,0);assert.equal(total(moved,'food'),total(hall,'food'));
@@ -232,6 +232,7 @@ test('hoarding, bridge depletion, repeated searches, and no-intake deaths vs man
       let id=nextChoice(v);
       if(!s.pending.length&&!s.transit){
         if(!manage)id=available('sleep:12')?'sleep:12':'wait:60';
+        else if(v.closed && !v.inside && v.location==='G' && available('walk:R'))id='walk:R';
         else if(available('sort_stock'))id='sort_stock';
         else if(available('claim_service:bridge'))id='claim_service:bridge';
       }

@@ -1,3 +1,4 @@
+import { slots, recipes } from './slots.mjs';
 import { DAY, day, places, random } from './district.mjs';
 
 // Keys match WORLD-EVENT-CATALOGUE. Context reports never cause physical damage.
@@ -69,17 +70,19 @@ const follow = {
 };
 
 // Local schedules use a separate stream so changing a route never rerolls history or relief.
-export function schedule(seed, season) {
+export function schedule(seed, season, classic=false) {
   const stream = { rng: seed };
   const events = [];
   const add = (at, id, target = null) => events.push({ at, id, target });
-  for (let week = 0; week < 8; week++) {
+  if(!classic)events.push(...slots(seed,season).events);
+  else for (let week = 0; week < 8; week++) {
     const pool = weather[season];
     add((week * 7 + 1 + random(stream, 5)) * DAY, 'ENV.' + pool[random(stream, pool.length)]);
   }
-  const pool = Object.keys(catalogue).filter(id => !id.startsWith('REC.') &&
+  const pool = Object.keys(catalogue).filter(id => (classic || !recipes[id]) && !id.startsWith('REC.') &&
     (!id.startsWith('ENV.') || id.endsWith('context')) && !Object.values(follow).includes(id));
-  for (let i = 0; i < 24; i++) {
+  const count=Math.min(24,pool.length);
+  for (let i = 0; i < count; i++) {
     const id = pool.splice(random(stream, pool.length), 1)[0];
     const type = catalogue[id][2];
     const target = ['close', 'fire', 'block', 'hazard', 'hold', 'restrict'].includes(type) ?
@@ -100,28 +103,59 @@ export function schedule(seed, season) {
 }
 
 export const affected = (s, type, loc) => {
-  const effect = s.effects[type];
-  return effect && effect.until > s.t && (!effect.target || effect.target === loc);
+  const matches=e=>e.until>s.t && (!e.target || e.target===loc);
+  if(!s.effects[type])return false;
+  return matches(s.effects[type]) || (s.effects[type].others??[]).some(matches);
 };
 
 export const closed = (s, loc) => ['close', 'fire', 'hold', 'restrict'].some(k => affected(s, k, loc)) ||
   (loc === 'R' && affected(s, 'shelterGate'));
 
+export function activeEffects(s) {
+  return Object.entries(s.effects).flatMap(([key,e])=>[e,...(e.others??[])].filter(x=>x.until>s.t)
+    .map(({id,target})=>({key,id,target})));
+}
+function setEffect(s,key,entries) {
+  if(!entries.length)delete s.effects[key];
+  else {
+    const [head,...others]=entries;
+    s.effects[key]={...head,others};
+  }
+}
+function causes(s,key) {
+  if(!s.effects[key])return [];
+  const {others=[],...head}=s.effects[key];
+  return [head,...others].filter(e=>e.until>s.t);
+}
+
 export function activate(s, event) {
   const { id, target } = event;
   const [title, body, type] = catalogue[id];
   const weatherEvent = id.startsWith('ENV.') && type !== 'record';
-  if (weatherEvent) s.weather = { id, until: s.t + DAY };
-  if (['fire', 'close', 'block', 'detour', 'blackout', 'signal', 'heating', 'sanitation',
-    'supply', 'clinic', 'hazard', 'admin', 'shelterGate', 'care'].includes(type)) {
-    s.effects[type] = { id, until: s.t + 720, target };
+  const stock=target==='C'?s.shop:target==='W'?s.warehouse:s.depots[target??'G'];
+  if(event.cause && event.status==='selected'){
+    const receipt=s.draws.find(d=>d.key===event.cause);
+    if(!receipt || receipt.status!=='selected')return null;
+    receipt.status=affected(s,type,target)?'suppressed':type==='spoil'&&!stock?.food?'ineligible':'applied';
+    if(receipt.status!=='applied')return null;
   }
-  if (['water', 'restrict', 'hold'].includes(type)) s.effects[type] = { id, until: s.t + DAY + 1, target };
-  if (type === 'restore') delete s.effects.water;
-  if (type === 'release') delete s.effects.restrict;
-  if (type === 'clear') delete s.effects.hold;
+  if (weatherEvent) s.weather = { id, until: s.t + (event.duration??DAY) };
+  const extended=['water','restrict','hold'].includes(type);
+  if (extended || ['fire','close','block','detour','blackout','signal','heating','sanitation',
+    'supply','clinic','hazard','admin','shelterGate','care'].includes(type)) {
+    const duration=event.duration===null?56*DAY:event.duration??(extended?DAY+1:720);
+    const effect={id,until:s.t+duration,target,cause:event.cause??id+'@'+s.t+'#'+s.stats.incidents};
+    setEffect(s,type,[effect,...(s.classic?[]:causes(s,type))]);
+  }
+  const end={restore:'water',release:'restrict',clear:'hold'}[type];
+  if(end){
+    const entries=causes(s,end);
+    const index=entries.findIndex(e=>(!target||e.target===target) && (!event.releases||e.cause===event.releases));
+    if(index>=0)entries.splice(index,1);
+    setEffect(s,end,entries);
+  }
   if (id === 'PHY.vehicle_damage') s.car.condition=Math.max(0,s.car.condition-30);
-  if (type === 'spoil') s.depots.G.food = Math.max(0, s.depots.G.food - 3);
+  if (type === 'spoil' && stock) stock.food = Math.max(0, stock.food - (event.ref?1:3));
   if (type === 'unload') s.shipments++;
   if (type === 'distribution' && s.shipments > 0) {
     s.shipments--;
@@ -136,12 +170,13 @@ export function activate(s, event) {
     neighbor.loc = away ? 'R' : neighbor.home;
     neighbor.busyUntil = s.t + (away ? DAY : 0);
   }
-  if (closed(s, s.loc)) {
+  // A new entry restriction does not evict occupants who are already inside.
+  if (closed(s, s.loc) && (s.classic || ['fire','close','hold','shelterGate'].includes(type))) {
     s.inside = false;
     s.installed = false;
     if (s.injury && s.journal.length >= s.priorTurns) { s.injury.stable = false; s.injury.warmed = false; }
   }
-  const heading = (target ? places[target][0] + ' · ' : '') + title;
+  const heading = (target ? (places[target]?.[0]??target+' 채널') + ' · ' : '') + title;
   s.pending.push({ id, at: s.t, target, heading, body, type });
   s.stats.incidents++;
   return heading;
@@ -152,7 +187,7 @@ export function weatherNow(s) {
 }
 
 export function broadcast(s, channel) {
-  if (channel !== 'C' && affected(s, 'signal')) return '잡음 뒤로 아무 소리도 들리지 않는다.';
+  if ((affected(s,'signal',channel) && (channel !== 'C' || !affected(s,'signal')))) return '잡음 뒤로 아무 소리도 들리지 않는다.';
   if (channel === 'B') return s.shipments ? '회관에서 구호 물품을 정리 중입니다.' :
     affected(s, 'supply') ? '오늘 배급이 중단됐습니다.' :
     '배급은 회관 09–17시, 대피소 09–19시입니다. 방문 전 재고는 보장하지 않습니다.';

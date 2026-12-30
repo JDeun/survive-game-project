@@ -441,8 +441,8 @@ function travel(s, add) {
 
 export function searchLight(s, minutes) {
   if (s.journal.length < s.priorTurns)
-    return (clock(s.t) >= 360 && clock(s.t) < 1140 && !affected(s, 'blackout')) || (s.lit && s.power.light >= minutes);
-  const daylight = clock(s.t) >= 360 && clock(s.t) + minutes <= 1140 && !affected(s, 'blackout');
+    return (clock(s.t) >= 360 && clock(s.t) < 1140 && !affected(s, 'blackout',s.loc)) || (s.lit && s.power.light >= minutes);
+  const daylight = clock(s.t) >= 360 && clock(s.t) + minutes <= 1140 && !affected(s, 'blackout',s.loc);
   return daylight || (s.bag.light && s.lit && s.power.light >= minutes);
 }
 
@@ -477,7 +477,7 @@ export function options(s) {
     add('body', 'rest', '잠깐 쉬기', 30, 'rest', () => { s.morale++; }, { indoor: true });
     add('body', 'plan', '휴식 두 번 이어서', 60, 'rest', () => { s.morale += 2; }, { indoor: true });
     if (s.loc !== 'C') for (const hours of [1, 4, 8, 12]) {
-      if (hours > 4 && (affected(s, 'sanitation') || affected(s, 'care'))) continue;
+      if (hours > 4 && (affected(s, 'sanitation',s.loc) || affected(s, 'care',s.loc))) continue;
       add('body', 'sleep:' + hours, '잠들기', hours * 60, 'rest', () => {
         if (hours >= 4) s.morale++;
       }, { indoor: true });
