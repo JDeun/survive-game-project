@@ -19,7 +19,7 @@ for(const [id,title,grade,note] of rows){
   assert.ok(Object.hasOwn(counts,grade)&&note.length>15,id);
   counts[grade]++;
 }
-for(const name of ['COMMERCIAL-AUDIT.md','IMPLEMENTATION-STATUS.md','docs/commercial-acceptance-20261230.md']){
+for(const name of ['COMMERCIAL-AUDIT.md','IMPLEMENTATION-STATUS.md','docs/commercial-acceptance-20261230.md','docs/completion-playtest-20261230.md']){
   for(const [,link] of readFileSync(name,'utf8').matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g))
     if(!link.includes('://'))assert.ok(existsSync(new URL('../'+name.split('/').slice(0,-1).concat(link).join('/'),import.meta.url)),link);
 }
@@ -28,6 +28,33 @@ assert.equal(report('traces').manifest,digest);
 assert.equal(report('suites').manifestSHA256,digest);
 assert.equal(report('mac-files').manifest,digest);
 assert.equal(report('mac-files').files['Contents/Resources/app.asar'],report('desktop').asarSHA256);
+const faults=report('desktop-faults');
+assert.equal(faults.asar,report('desktop').asarSHA256);
+assert.deepEqual(faults.output.map(f=>f.fault),['renderer','utility','main']);
+for(const row of faults.output){
+  assert.deepEqual(row.utilityRuntime,report('desktop').utilityRuntime);
+  assert.ok(row.paused && row.epochChanged && row.receipt.historical && !row.receipt.view);
+  assert.equal(row.receipt.receipt.revision,2);
+}
+assert.equal(report('desktop').utilityRuntime.electron,report('mac-files').runtimeNotices.electron);
+assert.equal(report('desktop').utilityRuntime.node,readFileSync('.nvmrc','utf8').trim());
+const balance=report('balance-completion');
+assert.equal(balance.base,'d69a5ae');
+assert.equal(new Set(balance.seeds).size,12);
+assert.equal(new Set(balance.rows.map(r=>r.season+'-'+r.reserve)).size,12);
+for(const k of ['before','after','planning'])for(const r of balance.rows){
+  assert.equal(r[k].runs.length,12);
+  assert.equal(r[k].survived,r[k].runs.filter(([o])=>o.startsWith('SURVIVED')).length);
+}
+const predictions=report('dialogue-frozen');
+assert.equal(new Set(predictions.map(p=>p.question)).size,597);
+for(const set of ['holdout','fresh']){
+  const test=predictions.filter(p=>p.set===set);
+  assert.equal(test.length,100);
+  for(const k of ['combined','fallback'])assert.ok(test.filter(p=>p[k]===p.expected).length>=90);
+}
+assert.equal(report('traces').traces.reduce((n,t)=>n+t.turns,0),report('performance').durableMs.n);
+assert.ok(audit.includes('PASS '+counts.PASS+' · FAIL '+counts.FAIL+' · BLOCKED-HUMAN '+counts['BLOCKED-HUMAN']));
 assert.equal(report('balance').rows.length,12);
 assert.equal(report('osm').diff.length,0);
 assert.equal(report('audio').rows.filter(x=>x.pass).length,17);
