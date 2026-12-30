@@ -164,8 +164,8 @@
     {
       "path": "desktop/storage.mjs",
       "category": "code",
-      "bytes": 7063,
-      "sha256": "20cc573f8609f48bed6c5163f50caac50a4ec7e6419cf742df0c629afcb494d8"
+      "bytes": 7074,
+      "sha256": "30944bc56981c1f8935824147fbe91c0b4ac80031b5d48ea637517a37099b673"
     },
     {
       "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
@@ -1946,8 +1946,8 @@
     {
       "path": "prototype/game.mjs",
       "category": "code",
-      "bytes": 38046,
-      "sha256": "1d165939ae43991fcfee8c256db5c377b60797d7af4eb220d22d57634751b51b"
+      "bytes": 38239,
+      "sha256": "b5547a8d956fa081f43dc9475ec8e8b333440185998d5c28fcc8f67372d91177"
     },
     {
       "path": "prototype/index.html",
@@ -2000,14 +2000,14 @@
     {
       "path": "src/simulation/actions.mjs",
       "category": "code",
-      "bytes": 24028,
-      "sha256": "7845906a7571f7892c7cb79a65d21718596f06f3d0dca7b3b1b8bf24db0e5541"
+      "bytes": 24138,
+      "sha256": "c97acca596f1c938115af16448dabb1e2e0accdc469e636b3a81286ee748641d"
     },
     {
       "path": "src/simulation/campaign.mjs",
       "category": "code",
-      "bytes": 14842,
-      "sha256": "1fb08d825f81fc3a585a7e3462834caba71f3f2a6f40bc7ad62ef0a72dfd6e61"
+      "bytes": 15146,
+      "sha256": "11d31dcca96414defc88e8abe819688ead11e5c5cf178345c9833e62ce9f96b7"
     },
     {
       "path": "src/simulation/contracts.mjs",
@@ -2036,8 +2036,8 @@
     {
       "path": "src/simulation/equipment.mjs",
       "category": "code",
-      "bytes": 4653,
-      "sha256": "f3fff263fa4a9d0218a3bdadd2be5739dd7f6d516bc59b40a26d24e1681f84f0"
+      "bytes": 7333,
+      "sha256": "40c869ce4bdae842b98c54f01a63e2ef70cbb3d55f191e6af7a066119e734db4"
     },
     {
       "path": "src/simulation/history.mjs",

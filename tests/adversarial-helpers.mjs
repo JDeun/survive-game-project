@@ -21,7 +21,7 @@ function finite(x){
 
 // Count sealed bottles plus transferred water. Include goods in transit and W's receipts.
 export function total(s,key){
-  const stocks=[s.bag,s.community,s.shop,s.warehouse,...Object.values(s.caches),...Object.values(s.finds),
+  const stocks=[...Object.values(s.vehicles).filter(v=>v.load).map(v=>v.load),s.bag,s.community,s.shop,s.warehouse,...Object.values(s.caches),...Object.values(s.finds),
     ...Object.values(s.stores),...Object.values(s.depots),...s.npcs.map(n=>n.bag)];
   const extra=key==='water'?s.warehouse.proceeds+(s.flask+s.foldedWater)/500:
     s.shop.consigned+s.npcs.filter(n=>n.hauling).length;

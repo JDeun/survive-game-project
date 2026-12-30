@@ -316,12 +316,13 @@ function packing(){
   }).join('');
 }
 function vehicle(){
-  const car=v.car;
-  if(!car)return '';
-  return heading(illustration(vehicleArtwork.car)+'승용차')+
-    hint('연료 '+car.fuel+' / 5 · 상태 '+car.condition+'%'+(car.condition<=9?' · 운행 불가':'')+(v.location==='HP'?' · 보관 연료 '+car.spare:''))+
-    hint('한 번에 연료 1칸과 상태 9%를 씁니다. 막힌 도로와 실내 통로는 운전할 수 없습니다. 고장 시 가위로 한 번 정비할 수 있습니다.')+
-    buttons(group('vehicle'))+buttons(group('move').filter(a=>a.drive));
+  return v.vehicles.map(van=>heading(illustration(vehicleArtwork[van.key])+van.name)+
+    hint('상태 '+van.condition+'% · 구간당 −'+van.wear+'%'+(van.condition<=van.wear?' · 운행 불가':'')+
+      (van.motor?' · 연료 '+van.fuel+' / 5'+(van.atBase?' · 보관 연료 '+van.spare:''):'')+
+      (van.load?' · 적재 생수 '+van.load.water+'병, 건조식 '+van.load.food+'팩':''))+
+    hint(van.detail+' · 상태 50% 이하에서 가위로 한 번 정비할 수 있습니다.')+
+    buttons(group('vehicle').filter(a=>a.vehicle===van.key))+buttons(group('move').filter(a=>a.vehicle===van.key))).join('')+
+    hint('주변을 수색하면 이곳에 세워 둔 탈것을 찾을 수 있습니다.');
 }
 function inventory() {
   return heading('배낭 <span>' + kg(v.weightG) + ' / ' + kg(capacity) + '</span>') +

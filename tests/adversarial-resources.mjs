@@ -188,7 +188,7 @@ test('all three perishable cutoffs, heat, powered cold, blackout and active cell
   invariant(t);assert.equal(t.bag.cell,0);reject(t,'replace_cell:radio','replace_cell:light');
 });
 
-test('only the car drives, exact fuel, real breakdown and one repair, blocked retreat and parking',()=>{
+test('car rejects malformed drives, exact fuel, real breakdown and one repair, blocked retreat and parking',()=>{
   const found=act(start(),'search');
   for(const key of Object.keys(vehicleArtwork))reject(found,'drive:'+key,'refuel:'+key,'repair:'+key);
   const fueled=act(found,'refuel','refuel','refuel');

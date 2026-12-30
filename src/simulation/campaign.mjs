@@ -3,7 +3,7 @@ import { createTerminationPolicy } from './termination.mjs';
 import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, reserves, seasons, weight } from './district.mjs';
 import { activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
 import { neighborsAt, population, runShift, admit, observeDepot, expireCommitments } from './neighbors.mjs';
-import { equipment, ageFood, reconcile } from './equipment.mjs';
+import { equipment, ageFood, reconcile, fleet, parked } from './equipment.mjs';
 import { options, searchLight, serviceOpen } from './actions.mjs';
 
 export const VERSION = 'WAR-KR-01/browser-5';
@@ -116,8 +116,9 @@ function apply(s, id) {
     }
   }
   if (action.drive) {
-    s.car.fuel--;
-    s.car.condition=Math.max(0,s.car.condition-9);
+    const spec=fleet[action.vehicle], v=action.vehicle==='car'?s.car:s.vehicles[action.vehicle];
+    v.fuel-=spec.fuel;
+    v.condition=Math.max(0,v.condition-spec.wear);
   }
   if (action.to) {
     s.transit = { from: s.loc, to: action.to, elapsed: 0, duration: action.minutes };
@@ -193,6 +194,8 @@ function view(s) {
     bag: s.bag, weightG: weight(s), flask: s.flask, foldedWater: s.foldedWater,
     lots:Object.fromEntries(Object.entries(s.lots).filter(([k])=>!s.legacy && (s.bag[k] || s.caches[s.loc][k]))),
     packed:s.packed, batteries:s.batteries, car:s.car.found && s.car.loc===s.loc ? s.car : null,
+    vehicles:parked(s).map(([key,v])=>({key,...v,...{name:fleet[key].name,detail:fleet[key].detail,
+      motor:!!fleet[key].fuel,wear:fleet[key].wear,atBase:s.loc===fleet[key].base}})),
     stockCare:s.loc==='HP' && !s.legacy ? {until:s.sortedUntil,lost:s.spoilage}:null,
     power: s.power, lit: s.lit, worn: s.worn, parka: s.parka, warehouseTip: s.warehouseTip,
     installed: s.installed, searched: s.searched.includes(s.loc), cache: s.caches[s.loc],

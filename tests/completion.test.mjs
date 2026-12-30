@@ -99,3 +99,35 @@ test('G10 personal consent, kept, withdrawn, expired promises, death and no resu
   assert.ok(!has(act(dead,'wait:60'),'contact:N01'));
   assert.equal(view(dead).deaths,undefined);
 });
+
+test('all five additional vehicles discovered from home, distinct access, fuel, parking, wear, failure and repair',()=>{
+  for(const [key,path,to] of [['bicycle',[],'G'],['bus',['G'],'R'],['motorcycle',['G','C'],'G'],['cart',['G','H1'],'G'],['relief-truck',['G','R'],'G']]){
+    let s=act(start(),'search','relocate_asset:scissors:1','switch_light',...path.map(k=>'walk:'+k));
+    if(path.length)s=act(s,'search');
+    const id='drive:'+key+':'+to;
+    const v=s.vehicles[key],motor=v.fuel>0;
+    assert.ok(has(s,id),key);
+    if(motor){
+      s=act(s,'refuel:'+key);
+      assert.equal(s.vehicles[key].spare,2);
+      const empty=structuredClone(s);empty.vehicles[key].fuel=0;reject(empty,id);
+    }else reject(s,'refuel:'+key);
+    if(v.load)s=act(s,'leave_asset:water:1','load:water:'+key);
+    assert.deepEqual(campaign.restore(campaign.save(s)),s);
+    const damaged=structuredClone(s);damaged.rng=0;damaged.vehicles[key].condition=16;
+    const broken=act(damaged,id);
+    assert.equal(broken.vehicles[key].condition,0);assert.equal(broken.loc,s.loc);
+    assert.equal(act(broken,'repair:'+key).vehicles[key].condition,45);
+    const moved=act(s,id);
+    assert.equal(moved.loc,to);assert.equal(moved.vehicles[key].loc,to);
+    assert.ok(moved.vehicles[key].condition<v.condition);
+    if(v.load)assert.equal(act(moved,'unload:water:'+key).caches[to].water,1);
+    assert.deepEqual(campaign.restore(campaign.save(moved)),moved);
+    const back=act(moved,'walk:'+s.loc);
+    reject(back,id);
+    assert.ok(!view(back).vehicles.some(x=>x.key===key));
+  }
+  const heavy=act(start(),'search','relocate_asset:water:5');
+  reject(heavy,'drive:bicycle:G');
+  reject(act(start(),'walk:G','search'),'drive:bus:H1');
+});

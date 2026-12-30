@@ -487,6 +487,7 @@ export function options(s) {
     add('place', 'search', '주변 수색', 5, 'work', () => {
       s.searched.push(s.loc);
       if(s.loc==='HP') s.car.found=true;
+      if(!s.classic)for(const vehicle of Object.values(s.vehicles))if(vehicle.loc===s.loc)vehicle.found=true;
       const finds = s.finds[s.loc];
       delete s.finds[s.loc];
       for (const [k, n] of Object.entries(finds)) s.caches[s.loc][k] = (s.caches[s.loc][k] ?? 0) + n;
