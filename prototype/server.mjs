@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {artwork} from './artwork.mjs';
+import {artwork, peopleArtwork, itemArtwork} from './artwork.mjs';
 const allowed=new Map([
  ['/prototype/index.html','text/html; charset=utf-8'],['/prototype/style.css','text/css; charset=utf-8'],['/prototype/app.mjs','text/javascript; charset=utf-8'],['/prototype/model.mjs','text/javascript; charset=utf-8'],
  ['/src/simulation/core.mjs','text/javascript; charset=utf-8'],['/src/simulation/contracts.mjs','text/javascript; charset=utf-8'],['/src/simulation/termination.mjs','text/javascript; charset=utf-8'],
@@ -13,7 +13,7 @@ for (const cue of ['accept', 'complete', 'receive', 'reject', 'review', 'select'
  allowed.set('/prototype/assets/audio/aud.ui.'+cue+'.base.v001.wav','audio/wav');
 allowed.set('/experiments/u151-review/assets/style-b.png','image/png');
 allowed.set('/prototype/artwork.mjs','text/javascript; charset=utf-8');
-for (const {src} of Object.values(artwork))
+for (const {src} of [artwork, peopleArtwork, itemArtwork].flatMap(Object.values))
  allowed.set(new URL(src,'http://localhost/prototype/').pathname,'image/png');
 allowed.set('/prototype/game.html','text/html; charset=utf-8');
 allowed.set('/prototype/game.mjs','text/javascript; charset=utf-8');

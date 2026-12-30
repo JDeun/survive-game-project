@@ -1,4 +1,9 @@
-const descriptions = {
+function artworkMap(folder, descriptions) {
+  return Object.fromEntries(Object.entries(descriptions).map(([id, alt]) =>
+    [id, { src: `./assets/${folder}/${id.replace('.', '_')}.png`, alt }]));
+}
+
+export const artwork = artworkMap('places', {
   HP: '그릇이 쌓인 싱크대 옆에 빈 페트병이 놓여 있다.',
   G: '빈 의자 너머로 종이가 빼곡히 붙은 회관 게시판이 보인다.',
   C: '텅 빈 진열대 한쪽에 물 한 병과 건조식 한 팩이 남아 있다.',
@@ -13,7 +18,47 @@ const descriptions = {
   Z3: '지하 창문 앞에 널어 둔 이불에서 물방울이 떨어진다.',
   Z4: '옥상 물탱크에서 난간까지 굵은 줄이 늘어져 있다.',
   title: '노을이 진 서울 주택가 골목 위로 전선이 얽혀 있고 멀리 아파트가 보인다.',
-};
+});
 
-export const artwork = Object.fromEntries(Object.entries(descriptions).map(([id, alt]) =>
-  [id, { src: './assets/places/' + id + '.png', alt }]));
+// Describe visible features so a portrait never gives away an unmet neighbor's name.
+export const peopleArtwork = artworkMap('people', {
+  N01: '남색 패딩을 목까지 잠근 이웃',
+  N02: '단발머리에 짙은 회색 목도리를 두른 이웃',
+  N03: '네모난 안경을 쓰고 갈색 재킷을 입은 이웃',
+  N04: '머리를 뒤로 묶고 자주색 카디건을 입은 이웃',
+  N05: '희끗한 곱슬머리에 갈색 외투를 입은 이웃',
+  N06: '긴 머리를 늘어뜨리고 베이지색 후드 점퍼를 입은 이웃',
+  N07: '짧은 곱슬머리에 청록색 스웨터를 입은 이웃',
+  N08: '검은 야구 모자를 쓰고 검은 점퍼를 입은 이웃',
+  N09: '주황색 카디건을 입고 양손으로 그릇을 든 이웃',
+  'B1.1': '헝클어진 검은 머리에 회색 후드티를 입은 이웃',
+  'B1.2': '머리를 낮게 묶고 겨자색 스웨터를 입은 이웃',
+  'B1.3': '턱수염을 짧게 기르고 청재킷을 입은 이웃',
+  'B1.4': '턱까지 오는 단발머리에 올리브색 코트를 입은 이웃',
+  'B2.1': '이마가 넓고 갈색 패딩 조끼를 입은 이웃',
+  'B2.2': '어깨까지 오는 웨이브 머리에 자주색 재킷을 입은 이웃',
+  'B2.3': '둥근 안경을 쓰고 검은 목폴라를 입은 이웃',
+  'B2.4': '머리를 올려 묶고 크림색 스웨터를 입은 이웃',
+  'B3.1': '짧게 깎은 흰머리에 남색 점퍼를 입은 이웃',
+  'B3.2': '긴 검은 머리를 한쪽 어깨로 넘기고 보라색 코트를 입은 이웃',
+  'B3.3': '짙은 눈썹에 황갈색 재킷을 입은 이웃',
+  'B3.4': '앞머리를 내린 단발에 짙은 녹색 스웨터를 입은 이웃',
+  'B4.1': '짧은 갈색 머리에 어두운 후드 점퍼를 입은 이웃',
+  'B4.2': '긴 곱슬머리에 적갈색 코트를 입은 이웃',
+  'B4.3': '짧은 단발머리에 연한 하늘색 후드티를 입은 이웃',
+  'B4.4': '콧수염을 기르고 짙은 자주색 패딩을 입은 이웃',
+});
+
+export const itemArtwork = artworkMap('items', {
+  water: '파란 뚜껑이 달린 생수병',
+  food: '갈색 봉투에 든 건조식',
+  aid: '흰 십자 표시가 있는 붉은 처치품 가방',
+  cell: '노란색 원통형 전지',
+  blanket: '겹겹이 접은 회색 담요',
+  dressing: '흰 포장지에 싸인 드레싱',
+  scissors: '검은 손잡이가 달린 가위',
+  coat: '주머니가 달린 긴 겨울 겉옷',
+  radio: '안테나를 뽑은 휴대용 라디오',
+  light: '검은 손전등',
+  flask: '뚜껑에 고리가 달린 녹색 물통',
+});

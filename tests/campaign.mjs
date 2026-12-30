@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { artwork } from '../prototype/artwork.mjs';
+import { artwork, peopleArtwork, itemArtwork } from '../prototype/artwork.mjs';
 import { campaign as game } from '../src/simulation/campaign.mjs';
-import { capacity, DAY, DEADLINE, history, places, routes, seasons, weight } from '../src/simulation/district.mjs';
+import { capacity, DAY, DEADLINE, history, items, places, routes, seasons, weight } from '../src/simulation/district.mjs';
 import { activate, catalogue, schedule } from '../src/simulation/incidents.mjs';
 import { injure } from '../src/simulation/actions.mjs';
 import { llmDialogue } from '../src/simulation/neighbors.mjs';
@@ -44,15 +44,40 @@ test('each district location and the title reference a distinct Korean-described
   }
 });
 
-test('ART-B scenes are distinct 256×144 PNGs', () => {
+function assertPngs(images, width, height) {
   const files = new Set();
-  for (const { src } of Object.values(artwork)) {
+  for (const { src } of Object.values(images)) {
     const png = readFileSync(new URL('../prototype/' + src, import.meta.url));
     assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a', src);
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [256, 144], src);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [width, height], src);
     files.add(png.toString('base64'));
   }
-  assert.equal(files.size, Object.keys(artwork).length);
+  assert.equal(files.size, Object.keys(images).length);
+}
+
+test('ART-B scenes are distinct 256×144 PNGs', () => assertPngs(artwork, 256, 144));
+
+test('all 25 neighbors have distinct 128×128 portraits without name spoilers', () => {
+  const { npcs } = prepare();
+  assert.deepEqual(new Set(Object.keys(peopleArtwork)), new Set(npcs.map(n => n.id)));
+  assert.equal(Object.keys(peopleArtwork).length, 25);
+  for (const { id, name } of npcs) {
+    const { src, alt } = peopleArtwork[id];
+    assert.equal(src, './assets/people/' + id.replace('.', '_') + '.png');
+    assert.match(alt, /[가-힣]/);
+    if (id.startsWith('B')) assert.ok(!alt.includes(name), id);
+  }
+  assertPngs(peopleArtwork, 128, 128);
+});
+
+test('all 11 items have distinct Korean-described 64×64 icons', () => {
+  assert.deepEqual(new Set(Object.keys(itemArtwork)), new Set(Object.keys(items)));
+  assert.equal(Object.keys(itemArtwork).length, 11);
+  for (const [id, { src, alt }] of Object.entries(itemArtwork)) {
+    assert.equal(src, './assets/items/' + id + '.png');
+    assert.match(alt, /[가-힣]/);
+  }
+  assertPngs(itemArtwork, 64, 64);
 });
 
 test('all 51 catalogue identities match and are schedulable', () => {

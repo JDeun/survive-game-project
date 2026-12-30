@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { browserSession } from './browser-session.mjs';
-import { artwork } from '../prototype/artwork.mjs';
-import { places } from '../src/simulation/district.mjs';
+import { artwork, peopleArtwork, itemArtwork } from '../prototype/artwork.mjs';
+import { defaultPrep, items, places } from '../src/simulation/district.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
 import { nextChoice } from './campaign-route.mjs';
 
@@ -18,24 +18,32 @@ try {
   const key = id => page.locator('[data-key="' + id + '"]');
   const click = id => key(id).click();
   const text = async selector => (await page.locator(selector).innerText()).trim();
-  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-  const showsArt = async id => {
-    const img = page.locator(id === 'title' ? '.cover img' : '.scene img');
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth &&
+    [...document.querySelectorAll('.contents')].every(el => el.scrollWidth <= el.clientWidth));
+  const showsImage = async (img, expected) => {
     return await img.isVisible() && await img.evaluate(async (image, { src, alt }) => {
       await image.decode();
       return image.getAttribute('src') === src && image.alt === alt && getComputedStyle(image).imageRendering === 'pixelated';
-    }, artwork[id]);
+    }, expected);
+  };
+  const showsArt = id => showsImage(page.locator(id === 'title' ? '.cover img' : '.scene img'), artwork[id]);
+  const checkItems = async (selector, ids) => {
+    for (const id of ids) {
+      const row = page.locator(selector).filter({ hasText: items[id].name });
+      assert.ok(await showsImage(row.locator('img'), itemArtwork[id]), selector + ' ' + id);
+    }
+    assert.ok(await fits(), selector);
   };
   const begin = async () => {
     await click('prepare');
+    await checkItems('.preparation .line', Object.keys(defaultPrep));
     await page.locator('[name=seed]').fill('2026');
     await page.locator('button[type=submit]').click();
   };
   await page.goto(url);
   check(await text('h1') === "'Til When?" && await fits(), 'mobile campaign title screen');
   check(await showsArt('title'), 'title panorama loads with Korean alt text');
-  const ids = [...Object.keys(places), 'title'];
-  const served = await page.evaluate(async paths => Promise.all(paths.map(async path => {
+  const inspectPngs = paths => page.evaluate(async paths => Promise.all(paths.map(async path => {
     const response = await fetch(path);
     const image = new Image();
     image.src = URL.createObjectURL(await response.blob());
@@ -50,24 +58,35 @@ try {
       if (pixels[i + 3]) colors.add((pixels[i] << 16) | (pixels[i + 1] << 8) | pixels[i + 2]);
     }
     return [response.status, response.headers.get('content-type'), width, height, colors.size];
-  })), ids.map(id => artwork[id].src));
-  for (const [i, id] of ids.entries()) {
-    const [status, type, width, height, colors] = served[i];
-    assert.deepEqual([status, type, width, height], [200, 'image/png', 256, 144], id);
-    assert.ok(colors > 0 && colors <= 64, id + ': ' + colors + ' colors');
+  })), paths);
+  for (const [label, images, width, height, limit] of [
+    ['scenes', artwork, 256, 144, 64],
+    ['portraits', peopleArtwork, 128, 128, 32],
+    ['item icons', itemArtwork, 64, 64, 16],
+  ]) {
+    const paths = Object.values(images).map(image => image.src);
+    const served = await inspectPngs(paths);
+    for (const [i, path] of paths.entries()) {
+      const [status, type, w, h, colors] = served[i];
+      assert.deepEqual([status, type, w, h], [200, 'image/png', width, height], path);
+      assert.ok(colors > 0 && colors <= limit, path + ': ' + colors + ' colors');
+    }
+    checks.push(`server returns ${paths.length} ${label} as ${width}×${height} PNGs with at most ${limit} colors each`);
   }
-  checks.push('server returns 13 places and title as 256×144 PNGs with at most 64 colors each');
   await click('guide');
   check((await text('h1')).includes('하루'), 'Korean play instructions');
   await click('home');
   await click('sound');
   await begin();
-  check(await fits() && (await text('.clock')).includes('18:00'), 'prepared at home at 18:00');
+  check(await fits() && (await text('.clock')).includes('18:00'), 'five preparation icons render before starting at 18:00');
   check(await showsArt('HP'), 'home kitchen illustration on mobile');
   await click('do:search');
   await click('do:relocate_asset:scissors:1');
+  await click('do:relocate_asset:dressing:1');
   await click('tab:bag');
   check((await text('.inventory')).includes('가위'), 'search and collect a finite item');
+  await checkItems('.inventory .item', Object.keys(items));
+  checks.push('all 11 inventory icons render alongside the matching items on mobile');
   await click('do:radio:A');
   await click('tab:log');
   check((await text('.contents')).includes('조직적인'), 'issued report in received records');
@@ -79,6 +98,7 @@ try {
   await click('tab:move');
   check(await page.locator('.contents .map').isVisible() && await showsArt('G'), 'route map available alongside non-home artwork');
   await click('tab:people');
+  check(await showsImage(page.locator('.contents h2 img'), peopleArtwork.N04) && await fits(), 'hall portrait renders on mobile');
   await click('do:contact:N04');
   check((await text('.result')).includes('한수진') && await fits(), 'neighbor template and mobile layout');
   const position = await text('.clock');
@@ -88,6 +108,16 @@ try {
   check((await text('.location')).includes('지원 회관') && position === await text('.clock'), 'reload preserves time and location');
   await page.getByText(artwork.G.alt, { exact: true }).waitFor();
   check(await fits() && await text('.scene') === artwork.G.alt, 'failed image leaves a readable Korean description');
+  await page.route('**/people/N04.png', route => route.abort(), { times: 1 });
+  await click('tab:people');
+  await page.locator('.contents h2 img').waitFor({ state: 'detached' });
+  check((await text('.contents h2')).includes('한수진') && await key('do:contact:N04').isEnabled() && await fits(),
+    'failed portrait leaves the neighbor name and conversation action intact');
+  await page.route('**/items/scissors.png', route => route.abort(), { times: 1 });
+  await click('tab:bag');
+  const scissors = page.locator('.inventory .item').filter({ hasText: '가위' });
+  await scissors.locator('img').waitFor({ state: 'detached' });
+  check((await scissors.innerText()).includes('가위 × 1') && await fits(), 'failed icon leaves item name and quantity intact');
   accept = false;
   await click('do:abandon');
   check(await text('.clock') === position, 'cancelling abandonment is inert');
@@ -118,6 +148,12 @@ try {
     }
     assert.equal(await text('.location h1'), places[id][0]);
     assert.ok(await showsArt(id) && await fits(), id);
+    if (id === 'Z1') {
+      await click('tab:people');
+      const neighbors = page.locator('.contents h2');
+      check(await neighbors.count() === 4 && await showsImage(neighbors.first().locator('img'), peopleArtwork['B1.1']) &&
+        !(await text('.contents')).includes('김민수') && await fits(), 'household portraits preserve anonymity on desktop');
+    }
     visited.add(id);
   }
   assert.deepEqual(visited, new Set(Object.keys(places)));

@@ -54,7 +54,12 @@ header, footer, .line, .pair, .location, .carry, .tools, .stepper { display: fle
   position: relative; isolation: isolate; background: #10171d;
   min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: 5vh 8vw 3vh;
 }
-.illustration { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated }
+.illustration { display: block; flex: none; image-rendering: pixelated }
+.cover .illustration, .scene .illustration { width: 100%; height: 100%; object-fit: cover }
+h2 .illustration { width: 64px; height: 64px }
+h2 .illustration ~ span { margin-left: auto }
+.item { display: flex; align-items: center; gap: .6rem }
+.item .illustration { width: 32px; height: 32px }
 .cover .illustration { position: absolute; inset: 0; z-index: -2; object-position: 63% center }
 .cover::before {
   content: ""; position: absolute; inset: 0; z-index: -1;

@@ -1,5 +1,5 @@
 import { createSession } from './model.mjs';
-import { artwork } from './artwork.mjs';
+import { artwork, peopleArtwork, itemArtwork } from './artwork.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
 import { capacity, clock, DAY, defaultPrep, items, places, price, reserves, routes, seasons } from '../src/simulation/district.mjs';
 
@@ -65,9 +65,13 @@ function soundControl() {
   return btn('sound', icon(sound ? 'sound' : 'mute') + (sound ? '소리 켜짐' : '소리 꺼짐'), 'plain');
 }
 
-function illustration(id) {
-  const { src, alt } = artwork[id];
+function illustration({ src, alt }) {
   return `<img class="illustration" src="${src}" alt="${alt}">`;
+}
+
+function itemLabel(id, suffix, detail) {
+  return `<div class="item">${illustration(itemArtwork[id])}
+    <div>${items[id].name}${suffix}<small>${detail}</small></div></div>`;
 }
 
 root.addEventListener('error', e => {
@@ -80,7 +84,7 @@ function home() {
   const current = session && !saved;
   const hasSave = current || stored();
   return `<section class="cover">
-    ${illustration('title')}
+    ${illustration(artwork.title)}
     <div class="coverMenu">
       <h1>${title}</h1>
       <p>수도꼭지에서 물이 나오지 않는다.<br>전쟁이 끝날 때까지, 이 동네에서 버텨야 한다.</p>
@@ -133,7 +137,7 @@ function preparation() {
       <div>
         <h2>준비 물품 <output id="price"></output></h2>
         ${Object.keys(defaultPrep).map(k => `<div class="line">
-          <div>${items[k].name} · ${items[k].p}P<small>${items[k].note}</small></div>
+          ${itemLabel(k, ' · ' + items[k].p + 'P', items[k].note)}
           <div class="stepper">${btn('less:' + k, '−<span class="sr">' + items[k].name + ' 빼기</span>')}
             <output id="qty-${k}"></output>${btn('more:' + k, '+<span class="sr">' + items[k].name + ' 추가</span>')}</div>
           </div>`).join('')}
@@ -226,8 +230,8 @@ function supplies() {
 function inventory() {
   return heading('배낭 <span>' + kg(v.weightG) + ' / ' + kg(capacity) + '</span>') +
     '<div class="inventory">' + Object.entries(v.bag).filter(([, n]) => n).map(([k, n]) =>
-      '<div>' + items[k].name + ' × ' + n + '<small>' + kg(items[k].g * n + (k === 'flask' ? v.flask : 0)) +
-      (k === 'flask' ? ' · ' + v.flask + ' mL' : '') + '</small></div>').join('') + '</div>' +
+      itemLabel(k, ' × ' + n, kg(items[k].g * n + (k === 'flask' ? v.flask : 0)) +
+        (k === 'flask' ? ' · ' + v.flask + '&nbsp;mL' : ''))).join('') + '</div>' +
     hint('손전등 ' + (v.lit ? '켜짐 ' : '꺼짐 ') + v.power.light + '분 · 라디오 ' + Math.floor(v.power.radio / 2) + '분 · 배낭 자체 0.65 kg') +
     buttons(group('bag').filter(a => !a.id.startsWith('leave'))) + heading('라디오') +
     (group('radio').length ? buttons(group('radio')) : hint('전지가 소진됐습니다. 새 전지를 교체하세요.')) +
@@ -240,7 +244,7 @@ function people() {
     buttons(group('trade')) + hint('제안 후 30분 안에 이행하세요. 매시 정각부터 3분 간격으로 교환할 수 있습니다.') :
     hint('상점 안에서 김현우와 교환합니다. 밀봉된 물이 필요합니다.'));
   if (!v.people.length) html += hint('말을 걸 수 있는 사람이 보이지 않습니다. 이웃들은 시간에 따라 자리를 옮깁니다.');
-  return html + v.people.map(n => heading(n.name + ' <span>' +
+  return html + v.people.map(n => heading(illustration(peopleArtwork[n.id]) + n.name + ' <span>' +
     (n.trust === null ? '첫 만남' : '신뢰 ' + n.trust + (n.hungry ? ' · 끼니를 거름' : '')) + '</span>') +
     buttons(group('people').filter(a => a.npc === n.id))).join('');
 }
@@ -283,7 +287,7 @@ function play() {
     </header>
     <div class="workspace">
       <aside>
-        <div class="scene ${v.inside ? 'inside' : ''}">${v.transit ? map() : illustration(v.location)}</div>
+        <div class="scene ${v.inside ? 'inside' : ''}">${v.transit ? map() : illustration(artwork[v.location])}</div>
         <div class="location"><h1>${v.transit ? '이동 중' : name}</h1><span>${v.transit ? places[v.transit.to][0] + ' 방향' : v.inside ? '실내' : '입구'}</span></div>
         <p class="description">${text}</p>
         <div class="identity"><strong>${esc(v.start.name)}</strong> · ${v.body.I ? '부상 ' + v.body.I + '단계' : '부상 없음'} · ${v.worn ? '겉옷 착용' : '겉옷 미착용'}${v.installed ? ' · 담요 사용' : ''}</div>
