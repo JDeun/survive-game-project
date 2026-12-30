@@ -1,0 +1,639 @@
+{
+  "buildCommit": "86ad9f6d9047e4eaaa8f72f96514a22114a26a92",
+  "electron": "45.6.1",
+  "manifestHash": "f4f998027dfbbd8e65339d102b6e4dc9fec53f3593858f0711d0c3bc6915887a",
+  "dmg": {
+    "bytes": 178757019,
+    "sha256": "9a61199851c83153b584ff7f0106275e64356bbc679c927fc89d173bd4e3adf6",
+    "payload": {
+      "asar": "b4b822ccdb46bb670b409c3d3df7902a58fe6d9f94f1de036d3323925c3b28f8",
+      "files": 332
+    },
+    "fuses": {
+      "0": 48,
+      "1": 48,
+      "2": 48,
+      "3": 48,
+      "4": 49,
+      "5": 49,
+      "6": 48,
+      "7": 49,
+      "8": 49,
+      "version": "1"
+    },
+    "native": [
+      {
+        "path": "MacOS/Til When",
+        "sha256": "bda4e1032367bda2968c13663d25f4dbcf6db9f9f52b1dc461381b37be350c23",
+        "libraries": [
+          "@rpath/Electron Framework.framework/Electron Framework",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Helpers/app_shim_loader",
+        "sha256": "82365520ce7a9769b29067e91ad43d4048dfb3969c97cf8e628d596eca3cafea",
+        "libraries": [
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler",
+        "sha256": "74916d9f0488e56a448a5c350ec4b05d241727260fae84930d8c51d0241dbca8",
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+          "/usr/lib/libbsm.0.dylib",
+          "/usr/lib/libpmenergy.dylib",
+          "/usr/lib/libpmsample.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Libraries/libffmpeg.dylib",
+        "sha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+        "libraries": [
+          "@loader_path/libffmpeg.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Libraries/libvk_swiftshader.dylib",
+        "sha256": "2dd1b7d10e6949416ff9fc549b168c956c155972dd0d3af16e14f3eecac4f84a",
+        "libraries": [
+          "@rpath/libvk_swiftshader.dylib",
+          "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "sha256": "d466079a5bb2b124218f38815e7c426509c8c9bac3d2f318f67e67e8dd7d45da",
+        "libraries": [
+          "@rpath/Electron Framework.framework/Electron Framework",
+          "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+          "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility",
+          "/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/AuthenticationServices",
+          "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+          "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio",
+          "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+          "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication",
+          "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+          "/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/Quartz.framework/Versions/A/Quartz",
+          "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "/System/Library/Frameworks/SecurityInterface.framework/Versions/A/SecurityInterface",
+          "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+          "/System/Library/Frameworks/StoreKit.framework/Versions/A/StoreKit",
+          "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+          "@rpath/Squirrel.framework/Squirrel",
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "@rpath/Mantle.framework/Mantle",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+          "/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit",
+          "/System/Library/Frameworks/Network.framework/Versions/A/Network",
+          "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+          "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+          "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight",
+          "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+          "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio",
+          "/System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit",
+          "/System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit",
+          "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/CoreMediaIO",
+          "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit",
+          "/System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth",
+          "/System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth",
+          "/System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI",
+          "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility",
+          "/System/Library/Frameworks/MediaPlayer.framework/Versions/A/MediaPlayer",
+          "/System/Library/Frameworks/CoreHaptics.framework/Versions/A/CoreHaptics",
+          "/System/Library/Frameworks/GameController.framework/Versions/A/GameController",
+          "/System/Library/Frameworks/ForceFeedback.framework/Versions/A/ForceFeedback",
+          "/System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN",
+          "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation",
+          "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+          "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+          "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration",
+          "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing",
+          "@rpath/libffmpeg.dylib",
+          "/usr/lib/libcups.2.dylib",
+          "/usr/lib/libbsm.0.dylib",
+          "/usr/lib/libpmenergy.dylib",
+          "/usr/lib/libpmsample.dylib",
+          "/usr/lib/libresolv.9.dylib",
+          "/usr/lib/libsandbox.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader",
+        "sha256": "82365520ce7a9769b29067e91ad43d4048dfb3969c97cf8e628d596eca3cafea",
+        "libraries": [
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+        "sha256": "74916d9f0488e56a448a5c350ec4b05d241727260fae84930d8c51d0241dbca8",
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+          "/usr/lib/libbsm.0.dylib",
+          "/usr/lib/libpmenergy.dylib",
+          "/usr/lib/libpmsample.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+        "sha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+        "libraries": [
+          "@loader_path/libffmpeg.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib",
+        "sha256": "2dd1b7d10e6949416ff9fc549b168c956c155972dd0d3af16e14f3eecac4f84a",
+        "libraries": [
+          "@rpath/libvk_swiftshader.dylib",
+          "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/Current/Electron Framework",
+        "sha256": "d466079a5bb2b124218f38815e7c426509c8c9bac3d2f318f67e67e8dd7d45da",
+        "libraries": [
+          "@rpath/Electron Framework.framework/Electron Framework",
+          "/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface",
+          "/System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility",
+          "/System/Library/Frameworks/AuthenticationServices.framework/Versions/A/AuthenticationServices",
+          "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation",
+          "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio",
+          "/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon",
+          "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication",
+          "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+          "/System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage",
+          "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+          "/System/Library/Frameworks/Quartz.framework/Versions/A/Quartz",
+          "/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "/System/Library/Frameworks/SecurityInterface.framework/Versions/A/SecurityInterface",
+          "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+          "/System/Library/Frameworks/StoreKit.framework/Versions/A/StoreKit",
+          "/System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications",
+          "@rpath/Squirrel.framework/Squirrel",
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "@rpath/Mantle.framework/Mantle",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+          "/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit",
+          "/System/Library/Frameworks/Network.framework/Versions/A/Network",
+          "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration",
+          "/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers",
+          "/System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia",
+          "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+          "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight",
+          "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox",
+          "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio",
+          "/System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit",
+          "/System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit",
+          "/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL",
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+          "/System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox",
+          "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/CoreMediaIO",
+          "/System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit",
+          "/System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth",
+          "/System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth",
+          "/System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI",
+          "/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility",
+          "/System/Library/Frameworks/MediaPlayer.framework/Versions/A/MediaPlayer",
+          "/System/Library/Frameworks/CoreHaptics.framework/Versions/A/CoreHaptics",
+          "/System/Library/Frameworks/GameController.framework/Versions/A/GameController",
+          "/System/Library/Frameworks/ForceFeedback.framework/Versions/A/ForceFeedback",
+          "/System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN",
+          "/System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation",
+          "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+          "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+          "/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration",
+          "/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing",
+          "@rpath/libffmpeg.dylib",
+          "/usr/lib/libcups.2.dylib",
+          "/usr/lib/libbsm.0.dylib",
+          "/usr/lib/libpmenergy.dylib",
+          "/usr/lib/libpmsample.dylib",
+          "/usr/lib/libresolv.9.dylib",
+          "/usr/lib/libsandbox.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/Current/Helpers/app_shim_loader",
+        "sha256": "82365520ce7a9769b29067e91ad43d4048dfb3969c97cf8e628d596eca3cafea",
+        "libraries": [
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler",
+        "sha256": "74916d9f0488e56a448a5c350ec4b05d241727260fae84930d8c51d0241dbca8",
+        "libraries": [
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory",
+          "/usr/lib/libbsm.0.dylib",
+          "/usr/lib/libpmenergy.dylib",
+          "/usr/lib/libpmsample.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/Current/Libraries/libffmpeg.dylib",
+        "sha256": "69293fe1de3c4dcb03790ca82646887298e5be803c8285a7863d4550b4884e18",
+        "libraries": [
+          "@loader_path/libffmpeg.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Electron Framework.framework/Versions/Current/Libraries/libvk_swiftshader.dylib",
+        "sha256": "2dd1b7d10e6949416ff9fc549b168c956c155972dd0d3af16e14f3eecac4f84a",
+        "libraries": [
+          "@rpath/libvk_swiftshader.dylib",
+          "/System/Library/Frameworks/Metal.framework/Versions/A/Metal",
+          "/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Mantle.framework/Versions/A/Mantle",
+        "sha256": "3e876d045e3442e2303128fa71af8c54186a5fa2f4dd65fd0b9041026717451c",
+        "libraries": [
+          "@rpath/Mantle.framework/Mantle",
+          "/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Mantle.framework/Versions/Current/Mantle",
+        "sha256": "3e876d045e3442e2303128fa71af8c54186a5fa2f4dd65fd0b9041026717451c",
+        "libraries": [
+          "@rpath/Mantle.framework/Mantle",
+          "/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC",
+        "sha256": "596d77099ee6f93ba67f6255bd712356f9e5167004130d3556568229f158d20f",
+        "libraries": [
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/ReactiveObjC.framework/Versions/Current/ReactiveObjC",
+        "sha256": "596d77099ee6f93ba67f6255bd712356f9e5167004130d3556568229f158d20f",
+        "libraries": [
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Squirrel.framework/Resources/ShipIt",
+        "sha256": "40f5c60f11e9c4814e78d73b4a622347e1edfc59ef7ef817978627fa28c4f8d6",
+        "libraries": [
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "@rpath/Mantle.framework/Mantle",
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt",
+        "sha256": "40f5c60f11e9c4814e78d73b4a622347e1edfc59ef7ef817978627fa28c4f8d6",
+        "libraries": [
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "@rpath/Mantle.framework/Mantle",
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Squirrel.framework/Versions/A/Squirrel",
+        "sha256": "42be034bb67f24a33e875536ea4d818a43685ef4a3338c938597e74247a47cb0",
+        "libraries": [
+          "@rpath/Squirrel.framework/Squirrel",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+          "@rpath/Mantle.framework/Mantle",
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "/usr/lib/libbz2.1.0.dylib",
+          "/usr/lib/libcompression.dylib",
+          "/usr/lib/libz.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Squirrel.framework/Versions/Current/Resources/ShipIt",
+        "sha256": "40f5c60f11e9c4814e78d73b4a622347e1edfc59ef7ef817978627fa28c4f8d6",
+        "libraries": [
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "@rpath/Mantle.framework/Mantle",
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Squirrel.framework/Versions/Current/Squirrel",
+        "sha256": "42be034bb67f24a33e875536ea4d818a43685ef4a3338c938597e74247a47cb0",
+        "libraries": [
+          "@rpath/Squirrel.framework/Squirrel",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices",
+          "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security",
+          "/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement",
+          "@rpath/Mantle.framework/Mantle",
+          "@rpath/ReactiveObjC.framework/ReactiveObjC",
+          "/usr/lib/libbz2.1.0.dylib",
+          "/usr/lib/libcompression.dylib",
+          "/usr/lib/libz.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Til When Helper (GPU).app/Contents/MacOS/Til When Helper (GPU)",
+        "sha256": "f656dcd82b7e98ce20e7046d0a80570db615f7b8bc935ca11a438ef89b82a0d9",
+        "libraries": [
+          "@rpath/Electron Framework.framework/Electron Framework",
+          "/usr/lib/libsandbox.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Til When Helper (Plugin).app/Contents/MacOS/Til When Helper (Plugin)",
+        "sha256": "fbcd4acbb5d1bb36a16456336eb5513b59deaf8a49edc27e47d553ebb7b29872",
+        "libraries": [
+          "@rpath/Electron Framework.framework/Electron Framework",
+          "/usr/lib/libsandbox.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Til When Helper (Renderer).app/Contents/MacOS/Til When Helper (Renderer)",
+        "sha256": "6badc84ae211d92f3a63dc393af6b82a14409bc097cca5d74940debb53b45a80",
+        "libraries": [
+          "@rpath/Electron Framework.framework/Electron Framework",
+          "/usr/lib/libsandbox.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Frameworks/Til When Helper.app/Contents/MacOS/Til When Helper",
+        "sha256": "08784620efc9acdea0dc07d8e2e00198f27972fd2f703b8b7b737503d9d3860c",
+        "libraries": [
+          "@rpath/Electron Framework.framework/Electron Framework",
+          "/usr/lib/libsandbox.1.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      }
+    ]
+  },
+  "windows": {
+    "bytes": 200702309,
+    "sha256": "fd163df500e0dff7b5b6554132bb74c197925073ae895a05c7d3b5e4ab74232e",
+    "upstream": {
+      "bytes": 158652403,
+      "sha256": "e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d"
+    },
+    "files": {
+      "LICENSE.electron.txt": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+      "LICENSES.chromium.html": "18dafa1588a758ede0cd0026f2878c8d613a88b99f05930816307b4ec340228e",
+      "chrome_100_percent.pak": "d3bd0c80348ef27db06e1166f3bc2da9a3ceb18eb43ec1ea4a23bfc0fc613ab5",
+      "chrome_200_percent.pak": "0627475518ecb15650c05a0c438ce27e84568739657f76ad6faf867b5d95ac4f",
+      "d3dcompiler_47.dll": "f5c95e919b4ffa1ac71049cd45b9f986d2965e6888395ca2806337985334fa56",
+      "dxcompiler.dll": "c1b8c03905d2921d91baf7ee84c44195b84b9fc09ee7d1391934dd19d34c1d5c",
+      "Til When.exe": "2c3b2300ece8ee14f54ba4b22c4821cf721d0b1d7c56c3a83186a7bd39163586",
+      "electron_wer.dll": "0d3c5c17829ae216d0646c66baf236b21502a4b96525405f1bf23b042b660baa",
+      "ffmpeg.dll": "cd214d64bfe65edeee5c6ea292779724f700ae278f21c6d327c117af87202385",
+      "icudtl.dat": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2",
+      "locales/af.pak": "10121e47f8fe41355dd8f4475907be7adea7f5b25459aa53c9f3ef07dafef05c",
+      "locales/am.pak": "5150bc6cfc63844816e305b9645cb8e15587ff826a2be1d8639f2087bfb0a5da",
+      "locales/ar.pak": "784a63dc8584af9537b12975f948ba6db3d654c2aae21d3b74623c52bbc64ef8",
+      "locales/bg.pak": "3f9d18988748118895dc026e4f56a442f078d3a5d564000d177a52ce934346b7",
+      "locales/bn.pak": "e2d4d1c81b0218849880b01c896d1d92c2a28347860cb4d5f37d4c777e4aa7cb",
+      "locales/ca.pak": "e56e26373d90651c6857820cb948e81c0f011f75203ddfebb4de98acde4e5a49",
+      "locales/cs.pak": "cdd8eb041d9e2231e737c5cacae51034d3e3935e2c33d31d216caa17e5d941ff",
+      "locales/da.pak": "cdf0ea6c9f400af2374c88e50e0cd0a33d9a1ee58db797ad15f7b1ad99890a96",
+      "locales/de.pak": "f2f8c9fdd2e4f964d639b9e1e981d0a2757cec382176f93b4fca451c4265cf93",
+      "locales/el.pak": "f8e4cc68aed45935d7311bd98627fce5934ffcc151d109093de689696c890ec0",
+      "locales/en-GB.pak": "e2cf3bd4d2ec7f900c710346362b03bdedf0a46285fd32d9cf6b8fab373b2f20",
+      "locales/en-US.pak": "de43db43fe0072543ab225f6d762cce3656a1639bf9e25f371fe0e80d9eabba7",
+      "locales/es-419.pak": "242b283632b0c06ac9fcfb94e729e66cb8c4d66018ce30a055da915cda439748",
+      "locales/es.pak": "76afec5b52d120fc66b54cadf3efff4f6614f5139df6672599b2471263813709",
+      "locales/et.pak": "f63dba8215ab3e719e8bc0e76e5113270c16a19799e042f5b31c0b6f96431fc1",
+      "locales/fa.pak": "4d70f9508c9afda53f7640a297380e3c9ea5f9826f7a07d5275b972f200660b7",
+      "locales/fi.pak": "a3e8bcb525568ba1e1908e8cc57b9e05b3ee3d9245cd74894d0fb485eb79a9a7",
+      "locales/fil.pak": "808d6f4620a9c4fee771dfcf39f382db42e83f1e66fe206f93797b86c22dea24",
+      "locales/fr.pak": "76e6326587d317805a05809128fdd40ab05acebd61e839933ace3c12fe18367d",
+      "locales/gu.pak": "71d29958f321c014b0d36625c9e7d5af7e42e5ab2d753ecd6bceaf02b64d652d",
+      "locales/he.pak": "16306c38e0f3915321e651b17b01f0ab8e58b92d3052c5b53ae54971cdef5358",
+      "locales/hi.pak": "e55d2c94104b5e4329c5f254cf670caa6414ca1137af260e86adeff986f4292f",
+      "locales/hr.pak": "96506f22e560e838ae740bfd72e07ad7a484d4af2d52816a64b9b35742dbf5b3",
+      "locales/hu.pak": "0d44b7669e37805786b3fe637f2291654c2698b8ec8b57ddec17c1cf4bea5857",
+      "locales/id.pak": "14a0598d1c2fd9118672bfcf23dbc0c867762021ce1cb6f8ac12add2969d5b4e",
+      "locales/it.pak": "6d32fa9449c74cbe000b912669c0979973f1d0aafe616d7edd7238285b735a03",
+      "locales/ja.pak": "49f5b026e85bf8c449caf1dd5f0b3c7b8390438ef641ffe9db1489e7b2886b59",
+      "locales/kn.pak": "cc9903cb7a98ac81c08b33d3f88e88f35b290eaf0f5eaa8fab67395b330d88f0",
+      "locales/ko.pak": "a59783123c869a2a8d901a05e108414573f689732e30e0809be68cc8286794ba",
+      "locales/lt.pak": "2fe1400fc3e0010f30955171124c9c8bf0fbab6aaddfce967b997bdc31fa2977",
+      "locales/lv.pak": "3ed091a6dbba7b8a5a4beff7191918f84ee0a7de23004d76f57826104094f02b",
+      "locales/ml.pak": "6e3480887885349cd3198c2f608da25bc7722dbad7c1fba695f95e0e6d564b36",
+      "locales/mr.pak": "7bb875ecd2f725eb037758e261dea1d53c2c6668ccbc6b10fedbb427d0947b8d",
+      "locales/ms.pak": "e0a46e0f40cf0c197c2a1fcb2adca421a93d2ade3d1333b99489f8b7d4a335d3",
+      "locales/nb.pak": "754820b5f3ec2a19f5a0177026541654bba2a9394a665cd3006e049edd71881d",
+      "locales/nl.pak": "122fc0b9596008b8556822555f8831628c6e10a1f337f03ad81aa1f85f633f02",
+      "locales/pl.pak": "364ac77a3f7f3aed3f42016b12a4c140dc7e89b0ff197cddfa968269a414cb62",
+      "locales/pt-BR.pak": "d6a3e591d5622059e75336f106ba2bed60745752cfd650d21c3e94ab8005771c",
+      "locales/pt-PT.pak": "d92f237b68afc48f2deb3b18fa9540ed5f1f234ea59a85b051d730263a5b8a57",
+      "locales/ro.pak": "b350fcbbffeb948a47dc113f5ae10eec2be1b9940609b7effe33d8cdb9cb0add",
+      "locales/ru.pak": "30e72ac33700097dbc4b6766792acdcc92b5803e1d6fc06dd4e037147c28a419",
+      "locales/sk.pak": "97ff061baeac4437c53a5d0c332f381dfd1abb212886c785ee92fa8444f6fb3f",
+      "locales/sl.pak": "4e9d2aa291c653c0b3a92c973e1d5d1ecd1b6c1cc64b569c0ae37a28b6d46bcd",
+      "locales/sr.pak": "847f575be1bb00072c1d8dad3365117b51de7ffa7ea70b09f3a76de44e804467",
+      "locales/sv.pak": "e0954024cca50468c5b8683372deaf51567b3cfdc775ee488c327c8f47bbb654",
+      "locales/sw.pak": "580c759a4004ae1b15145ef6310a31965e4a99ed599572b00d7dcb077b11bc59",
+      "locales/ta.pak": "6ef6497441c04f7dcc18caa552d961c5f22e8b369c97a6632bca6b57d6bd7876",
+      "locales/te.pak": "301a6b26e82540bc6079c1e210f575950b1dbd8c03437a7817d8446c06c755e7",
+      "locales/th.pak": "f8561245e20980e86ae56f05eed94769f8df92bd5def9716b2ce8bbddd271d27",
+      "locales/tr.pak": "86d1ee333441bb8ce2698e3df368823a1a42d54d5cf721396c60afb0ab7ae649",
+      "locales/uk.pak": "e9d26214e799ec895304952223dd3a5d13d3041e3984378c710fef5626d4d880",
+      "locales/ur.pak": "f4d5f15daf9f3dd422f52421b93f0b5f6791a9928facb0e1b6dfd894a3814281",
+      "locales/vi.pak": "22fa98720da7be5e4762f2ae635e4a484204a19255a44c4ade2f3848c56e7e8e",
+      "locales/zh-CN.pak": "fe9644a1142b457ab63322f08dbd849ee9e05cad7bd49f64296204e6ce2fdefd",
+      "locales/zh-TW.pak": "ae36c4d010e0b3ce784568f34e12adb6824b997f1a9634173843e4bd3172985d",
+      "resources.pak": "30e6e20c3d491aadf5500ccc42c95869c7fbe5ff8de790ce95ff7b8dcdbb2dab",
+      "snapshot_blob.bin": "41234e66b70c89201c40f041bd6776f89d55a9a322a7c3078c07b6f886197591",
+      "v8_context_snapshot.bin": "c25b3719f11bf02de70e3c4709c96c5f6ce0f8a7a9cee26af99109e798eab656",
+      "vk_swiftshader.dll": "416d8adba8d6b0eb7478c4e91ed92fa34d77e9e3ca380dddc515e61f615cc32a",
+      "vk_swiftshader_icd.json": "32d83ff113fef532a9f97e0d2831f8656628ab1c99e9060f0332b1532839afd9",
+      "vulkan-1.dll": "1d5c55c6870e7b293cefcd0105d0aff0b1bbe4a2e64cdc378340c54aa0f310ba"
+    },
+    "machine": "0x8664",
+    "authenticode": false,
+    "fuses": {
+      "0": 48,
+      "1": 48,
+      "2": 48,
+      "3": 48,
+      "4": 49,
+      "5": 49,
+      "6": 48,
+      "7": 49,
+      "8": 49,
+      "version": "1"
+    },
+    "payload": {
+      "asar": "b4b822ccdb46bb670b409c3d3df7902a58fe6d9f94f1de036d3323925c3b28f8",
+      "files": 332
+    },
+    "noticeOwner": {
+      "electron": "LICENSE.electron.txt",
+      "chromium": "LICENSES.chromium.html",
+      "dxcompiler.dll": "DirectX-Shader-Compiler",
+      "ffmpeg.dll": "ffmpeg",
+      "vk_swiftshader.dll": "SwiftShader",
+      "vulkan-1.dll": "Vulkan Loader Components",
+      "d3dcompiler_47.dll": "upstream Electron distribution; Microsoft redistribution review pending",
+      "icudtl.dat": "icu",
+      "electron_wer.dll": "Electron distribution"
+    }
+  }
+}

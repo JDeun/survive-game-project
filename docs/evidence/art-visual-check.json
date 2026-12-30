@@ -1,0 +1,38 @@
+{
+  "visualSample": "living.png, 1280px",
+  "browserLog": "release-final.log",
+  "captures": [
+    {
+      "name": "bag-mobile.png",
+      "sha256": "e24b3d2a4a4535b133a364a2b7faf20d8b0f1acf74d396fc78e66e55b53f4f01"
+    },
+    {
+      "name": "bag.png",
+      "sha256": "ca3c3d53a457f16dcda4c6676231fceb312486681dcfbcb2c67e0dd3b17574b8"
+    },
+    {
+      "name": "ending-mobile.png",
+      "sha256": "de3a34797a36a04358a2315f6be3d0e92da91e68800a72d8878b8e25d50377d6"
+    },
+    {
+      "name": "living.png",
+      "sha256": "ca6d2487878a73685050ed54cd78c37a5fd5ad16680cf781952a4208b3aabfbd"
+    },
+    {
+      "name": "move-mobile.png",
+      "sha256": "f52a8ca96930554dc7c12b7b48dc7385f2b215929c5b893abf2e1fe2fbc336f1"
+    },
+    {
+      "name": "preparation.png",
+      "sha256": "8a56a9360326898c1901164228a01904709bc449cf70c3f24c59d093001d587f"
+    },
+    {
+      "name": "title.png",
+      "sha256": "b176037309fe5bf0d8f5b1b40f9f5251419e322265edb45965fd51b7ea4ab1f2"
+    },
+    {
+      "name": "vehicle.png",
+      "sha256": "cd7b593af7c5c1baf13cbe624172ce8e816a26c72822f4be7b97a92878dace23"
+    }
+  ]
+}

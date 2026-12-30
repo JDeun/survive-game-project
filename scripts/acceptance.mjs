@@ -19,7 +19,7 @@ for(const [id,title,grade,note] of rows){
   assert.ok(Object.hasOwn(counts,grade)&&note.length>15,id);
   counts[grade]++;
 }
-for(const name of ['COMMERCIAL-AUDIT.md','IMPLEMENTATION-STATUS.md','docs/commercial-acceptance-20261230.md','docs/completion-playtest-20261230.md']){
+for(const name of ['COMMERCIAL-AUDIT.md','IMPLEMENTATION-STATUS.md','docs/commercial-acceptance-20261230.md','docs/completion-playtest-20261230.md','docs/completion-acceptance-20261230.md']){
   for(const [,link] of readFileSync(name,'utf8').matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g))
     if(!link.includes('://'))assert.ok(existsSync(new URL('../'+name.split('/').slice(0,-1).concat(link).join('/'),import.meta.url)),link);
 }
@@ -27,6 +27,25 @@ const digest=createHash('sha256').update(readFileSync('AssetManifest.json')).dig
 assert.equal(report('traces').manifest,digest);
 assert.equal(report('suites').manifestSHA256,digest);
 assert.equal(report('mac-files').manifest,digest);
+const packages=report('packages'),packaged=report('packaged');
+assert.equal(packages.manifestHash,digest);
+assert.equal(packaged.asar,report('desktop').asarSHA256);
+assert.equal(packaged.asar,packages.dmg.payload.asar);
+assert.equal(packages.windows.payload.asar,packaged.asar);
+assert.equal(packages.windows.authenticode,false);
+assert.equal(packages.windows.machine,'0x8664');
+assert.equal(new Set(packaged.cases.map(r=>r.name)).size,38);
+assert.equal(packaged.cases.filter(r=>r.scannedChromiumFiles>0).length,4);
+assert.equal(packaged.cases.find(r=>r.name==='full').run.systemError,'ENOSPC');
+assert.equal(packaged.cases.find(r=>r.name==='permission').run.systemError,'EACCES');
+assert.equal(packaged.cases.find(r=>r.name==='sync-error').run.errors[0].code,'EBADF');
+assert.equal(new Set(report('preparation-80').evidence.map(r=>JSON.stringify([r.season,r.reserve,r.prep]))).size,80);
+const release=report('suites').suites;
+assert.equal(release['test:release'].exit,0);
+assert.equal(release['test:hardening'].fail,0);
+assert.equal(release['test:adversarial'].fail,0);
+assert.match(readFileSync('docs/evidence/release-final.log','utf8'),/\nEXIT 0\s*$/);
+assert.match(readFileSync('docs/evidence/definitions-and-preparation.log','utf8'),/ℹ pass 139\b/);
 assert.equal(report('mac-files').files['Contents/Resources/app.asar'],report('desktop').asarSHA256);
 const faults=report('desktop-faults');
 assert.equal(faults.asar,report('desktop').asarSHA256);

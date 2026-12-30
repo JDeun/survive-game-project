@@ -782,13 +782,12 @@
     "Contents/Frameworks/Til When Helper.app/Contents/MacOS/Til When Helper": "08784620efc9acdea0dc07d8e2e00198f27972fd2f703b8b7b737503d9d3860c",
     "Contents/Frameworks/Til When Helper.app/Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
     "Contents/Frameworks/Til When Helper.app/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
-    "Contents/Info.plist": "fa46869faaf257f67374f7798ad08260cb8284569152e72b758adc50e8cbf4ca",
-    "Contents/MacOS/Til When": "3728079e34f7e050c3aca5935e0ad42b8cdebd99a1561e68d24fd5f06115fff6",
+    "Contents/Info.plist": "dfe1e088f2bb4b6fdc9289bc10cc3b377a4a5759db65f70a0d65e9e9c7639ff4",
+    "Contents/MacOS/Til When": "bda4e1032367bda2968c13663d25f4dbcf6db9f9f52b1dc461381b37be350c23",
     "Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
-    "Contents/Resources/app.asar": "11f4da9c51d6b8d3ab948b790906b8f130dcf6fd552245e86b2634a2892b7bdf",
-    "Contents/Resources/default_app.asar": "eac55d6cfcf4eab7e31a45356567f549ef7eb669e3699226b48a8492ad34f510",
-    "Contents/Resources/icon.icns": "0576e6d03496793892b1297e7b648acfec9982f47847e18109bf15f42ff77cb4",
-    "Contents/_CodeSignature/CodeResources": "edde7e96bbd52597536016146254176de9c65db580f1386eb6c569b87c3e98ef"
+    "Contents/Resources/app.asar": "b4b822ccdb46bb670b409c3d3df7902a58fe6d9f94f1de036d3323925c3b28f8",
+    "Contents/Resources/icon.icns": "96cfd31f3800663e9c5990279fb46cdda543973992bfebbe268d23294c377a80",
+    "Contents/_CodeSignature/CodeResources": "59300b6f5a5592d05cdfb3d82e1446d7097ec852c77876780c820a0ee5bc0add"
   },
   "runtimeNotices": {
     "electron": "45.6.1",
@@ -797,7 +796,7 @@
     "notices": {
       "Electron.txt": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
       "Chromium.html": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
-      "NOTICE.txt": "4b11a3c00a3e26122a4cc82bed29d0e7172bc5d4b7bd6e43bff672ba18c26e30"
+      "NOTICE.txt": "bf00ecbc587a177850227f2e0ebdec985f1303995d9cf32e19527eeaf5e5b20c"
     },
     "frameworks": [
       "Electron Framework.framework",
@@ -822,7 +821,7 @@
       ]
     }
   },
-  "asarPaths": 329,
+  "asarPaths": 332,
   "metadata": "e1fc014b65dbcaa579d94131d82ad4f90022deebe09c20faaf41119f5fee109b",
-  "manifest": "40226ac9b78c2dca994745edaf7ae4b7a5f3e51110907be4458705f5fcfb93cf"
+  "manifest": "f4f998027dfbbd8e65339d102b6e4dc9fec53f3593858f0711d0c3bc6915887a"
 }

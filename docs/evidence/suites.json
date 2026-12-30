@@ -2,7 +2,8 @@
   "runtime": "v24.23.0",
   "platform": "darwin",
   "arch": "arm64",
-  "manifestSHA256": "40226ac9b78c2dca994745edaf7ae4b7a5f3e51110907be4458705f5fcfb93cf",
+  "manifestSHA256": "f4f998027dfbbd8e65339d102b6e4dc9fec53f3593858f0711d0c3bc6915887a",
+  "buildCommit": "86ad9f6d9047e4eaaa8f72f96514a22114a26a92",
   "suites": {
     "test": {
       "version": "prototype-v0.1",
@@ -56,97 +57,6 @@
         "B_heat_loss"
       ]
     },
-    "test:hardening": [
-      "✔ G03 DRA05 three-minute shared opportunity, late response and immutable paused DB (142.691167ms)",
-      "✔ G17 P3 lethal cost preempts P4, lethal joint impact retains atomic handover (4.633084ms)",
-      "✔ G05 G10 G15 G16 proposal order, individual observation, stock contention, next P0 guards and no retries (14.271208ms)",
-      "✔ G10 personal consent, kept, withdrawn, expired promises, death and no resurrection (11.092ms)",
-      "✔ all five additional vehicles discovered from home, distinct access, fuel, parking, wear, failure and repair (87.326125ms)",
-      "✔ G08 overlapping causes, target guard, exact release and expiration preserve unrelated closures (0.834209ms)",
-      "✔ G09 every group, stage, percentile and tier agrees with Q1 weights, absence and tier masks retain none mass (24.114083ms)",
-      "✔ G15 early redistribution has a finite source and no supply during closure (1.650125ms)",
-      "✔ G11 G12 independent receivers, switch operator misses a minute, others hear previous channel (7.1645ms)",
-      "✔ G13 G14 partial reception, late listener, noise, actual correction only and no replay of a missed bulletin (10.659084ms)",
-      "✔ G06 every owner and source batch: mL split, gift, storage, charge and exact losses (14.387042ms)",
-      "✔ G06 full public run reconciles personal, household, warehouse and relief ledgers at every command (644.538ms)",
-      "✔ G15 a ration visible at admission cannot be claimed twice when an NPC takes it before handover (1.403208ms)",
-      "✔ damp checks reduce ordinary losses, severe damp can still reach the raised boxes (3.622334ms)",
-      "✔ G01 / G02 independent states, real idle and reads, terminal freeze (57.106125ms)",
-      "✔ G07 historical anchors and schedules independent of route (2.995583ms)",
-      "✔ G08/G09 all 51 runtime definitions, target and expiration boundaries (10.002667ms)",
-      "✔ G10 / G18 public view omits schedule, fresh run resets reports and learned routes (2.704ms)",
-      "✔ G06 G11 G13 device ledger, replacement and simultaneous illumination (13.334292ms)",
-      "✔ G15 public route consumes actual supplies over 56 days and records each decision (703.276ms)",
-      "✔ G17 death during drive retains fuel without awarding arrival (1.615375ms)",
-      "✔ vehicle key, refuel, time and risk, parking and deterministic recovery (8.83725ms)",
-      "✔ breakdown costs time, requires repair, no fuel duplication (6.785917ms)",
-      "✔ cold history continues before discovery, through blackout, carrying and spoilage (7.375375ms)",
-      "✔ two bag limits, shared weight, consumption and no loaded bag transfer (12.881625ms)",
-      "✔ SQLite migration from v1 journal to v2 snapshot, real pragma readback, stale revision (108.238291ms)",
-      "✔ DRA09/11 database corruption blocked, explicit verified backup restore preserves original (254.143667ms)",
-      "✔ DRA09/10 corrupt backup, missing primary and failed backup publication preserve prior state (160.845083ms)",
-      "✔ DRA09 payload digest mismatch, foreign DB and future schema fail closed (314.113792ms)",
-      "✔ DRA23 authority closed requests, malformed, stale, export/import, tampered command (183.207209ms)",
-      "✔ Ollama health, validated intent and schema rejection without model text exposure (22.661875ms)",
-      "✔ Ollama disabled, absent or timed out uses deterministic templates (17.457167ms)",
-      "✔ DRA08/24 process kill on either side of SQLite COMMIT retains only the durable state (265.797542ms)",
-      "✔ DRA10 injected SQL write failure publishes no time or revision (153.031875ms)",
-      "✔ G03 conflict stays pending across a boundary reload and cannot be rerolled with a read (93.349791ms)",
-      "✔ G04 / G05 duplicate start CAS and stale actor input do not create a second world (120.884916ms)",
-      "✔ G12/G14 reports are received only on request and persist after later broadcasts (3.730167ms)",
-      "✔ G16 no zero-time nonterminal cycle in the starting, transit and event menus (33.206125ms)",
-      "✔ G04 G18 accepted, rejected and deleted profile receipts are historical only (442.971584ms)",
-      "✔ DRA04 lower native revisions, obsolete windows, pause before busy and positive state only permits resume (0.398708ms)",
-      "before-commit [",
-      "  '343d1cf42bc2bc090073f8dcf25ada86203bb9b7d8d86d97b00960948f7ea09b',",
-      "  'd8d7f7daac4861e3a2584f6b717eb8cfeb8cbfa15764632e708a800606df1472'",
-      "] no receipt",
-      "after-commit [",
-      "  '30969fd18c30307668257af79fb4f744efcf178637fd12df0e1fbcbef4420fc8',",
-      "  'b906d8fd802bd1eb6b4abdc68d9f54b8962721d3315b43734588e8722fcf1471'",
-      "] receipt 2",
-      "profile-append [",
-      "  '9e8adbdba6caf0fb461f8d6513fc65f28839cf2939a2173ab5bc4e1f1ba8ade3',",
-      "  'c061e9448be78f128b6b2d729edb03f921cb3f470f71967da21ac829023b6d8f'",
-      "] receipt 2",
-      "profile-sync [",
-      "  '6856d28ae6b2e8afb1478d8554df4cd0af728c355db6b198be65661cf8ff6751',",
-      "  '86898897807eb3f9bcf68c8511099b335a14c4b0c9c57ca070baf25356ef5d87'",
-      "] receipt 2",
-      "global-append [",
-      "  '1651e7db0da9243a1143eb7deda5e9230006cb55b3fbe4c919c64b136699a1f6',",
-      "  '288040b94de1d42d5289643e38a744678a312d06a8bae6d37e37853ade9faa6f'",
-      "] receipt 2",
-      "global-sync [",
-      "  'f791c913704bccf3b7ed6890c9609d60e8d5ca334f773b2e75b053b30e417037',",
-      "  '13c55043fbbfde7b72293fd90e8309e1f9b59aad2aca492dc0119a19841be85d'",
-      "] receipt 2",
-      "anchor [",
-      "  '8c726e4af846500c0cfaf785ae37d038c6ec105d083c5131de0c13d605a50f5a',",
-      "  'e38ae15a28b48ef36370c2d4f7e5272081d5c4895618ff55d0f7dacd2bc5659a'",
-      "] receipt 2",
-      "before-ack [",
-      "  'dc7f34169ab1c32c06bb4b72c81aef07340c67419025d9b1f266d4d0a6fd64a6',",
-      "  '2e2cccce5f4a8fb5e9eb9979d4dc923a3a9a7a22df22d50c8d0ae0d63109efc6'",
-      "] receipt 2",
-      "after-ack [",
-      "  'c332dcb84ade57c72d0de3cf3a97d180ba212d4cb41add8d1b853153ca9f8c76',",
-      "  'bf0cde52fda66c3cfbd21e236006269a12566ca5d22d8d27d53ad8e2793e0b2c'",
-      "] receipt 2",
-      "✔ DRA06 DRA11 DRA23 restart and restore replace sessions, reject stale input and retain minimal receipt (338.453ms)",
-      "✔ DRA08 process interruption before/after COMMIT, both log append/sync, anchor and ACK (2085.886792ms)",
-      "✔ DRA09 partial tails, wrong anchors, middle corruption and missing published names preserve all bytes (803.127459ms)",
-      "✔ DRA10 injected log and publication errors never ACK, preservation on failed restore rename (952.054042ms)",
-      "✔ DRA12 durable retirement survives every cleanup interruption and sanitizes both copies (1793.584041ms)",
-      "ℹ tests 45",
-      "ℹ suites 0",
-      "ℹ pass 45",
-      "ℹ fail 0",
-      "ℹ cancelled 0",
-      "ℹ skipped 0",
-      "ℹ todo 0",
-      "ℹ duration_ms 6541.799417"
-    ],
     "test:browser": {
       "version": "prototype-browser-v0.1",
       "checkCount": 15,
@@ -248,6 +158,12 @@
       ],
       "turns": 473
     },
+    "test:hardening": {
+      "tests": 188,
+      "pass": 188,
+      "fail": 0,
+      "skipped": 0
+    },
     "test:access": {
       "checks": [
         "security headers",
@@ -271,11 +187,11 @@
         "axe WCAG tags and horizontal fit"
       ],
       "loads": [
-        228,
-        185,
-        171,
-        174,
-        179
+        91,
+        73,
+        62,
+        61,
+        62
       ],
       "screens": [
         {
@@ -358,8 +274,8 @@
     },
     "verify": [
       "412 identities, 13 bindings and 12 routes checked",
-      "Lineage 334 repository copies, 267 unverified upstream records",
-      "{ assets: 334, runtime: 327, served: 320, bytes: 68856923 }"
+      "Lineage 337 repository copies, 0 unverified upstream records",
+      "{ assets: 337, runtime: 330, served: 322, bytes: 66190129 }"
     ],
     "audio": {
       "ffmpeg": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",
@@ -459,36 +375,36 @@
         {
           "role": "footsteps",
           "seconds": 2.4,
-          "lufs": -29.4,
-          "tp": -10,
-          "sp": -10,
+          "lufs": -28.4,
+          "tp": -7.3,
+          "sp": -7.28,
           "seam": null,
           "pass": true
         },
         {
           "role": "eat",
           "seconds": 2.2,
-          "lufs": -31.5,
-          "tp": -12,
-          "sp": -12,
+          "lufs": -29.1,
+          "tp": -10.5,
+          "sp": -12.99,
           "seam": null,
           "pass": true
         },
         {
           "role": "drink",
           "seconds": 1.6,
-          "lufs": -22.6,
-          "tp": -12,
-          "sp": -12,
+          "lufs": -28.4,
+          "tp": -9.3,
+          "sp": -9.82,
           "seam": null,
           "pass": true
         },
         {
           "role": "wearing",
           "seconds": 2,
-          "lufs": -21.7,
-          "tp": -9.9,
-          "sp": -10,
+          "lufs": -24.1,
+          "tp": -8.9,
+          "sp": -10.9,
           "seam": null,
           "pass": true
         },
@@ -520,6 +436,30 @@
           "pass": true
         }
       ]
+    },
+    "test:adversarial": {
+      "tests": 27,
+      "pass": 27,
+      "fail": 0,
+      "skipped": 0,
+      "chromium": {
+        "screens": 10,
+        "widths": [
+          320,
+          375,
+          540,
+          768,
+          960,
+          1280,
+          1440,
+          1920
+        ],
+        "variantImages": 130,
+        "decodedImages": 161
+      }
+    },
+    "test:release": {
+      "exit": 0
     }
   }
 }

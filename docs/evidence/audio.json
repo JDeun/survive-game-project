@@ -96,36 +96,36 @@
     {
       "role": "footsteps",
       "seconds": 2.4,
-      "lufs": -29.4,
-      "tp": -10,
-      "sp": -10,
+      "lufs": -28.4,
+      "tp": -7.3,
+      "sp": -7.28,
       "seam": null,
       "pass": true
     },
     {
       "role": "eat",
       "seconds": 2.2,
-      "lufs": -31.5,
-      "tp": -12,
-      "sp": -12,
+      "lufs": -29.1,
+      "tp": -10.5,
+      "sp": -12.99,
       "seam": null,
       "pass": true
     },
     {
       "role": "drink",
       "seconds": 1.6,
-      "lufs": -22.6,
-      "tp": -12,
-      "sp": -12,
+      "lufs": -28.4,
+      "tp": -9.3,
+      "sp": -9.82,
       "seam": null,
       "pass": true
     },
     {
       "role": "wearing",
       "seconds": 2,
-      "lufs": -21.7,
-      "tp": -9.9,
-      "sp": -10,
+      "lufs": -24.1,
+      "tp": -8.9,
+      "sp": -10.9,
       "seam": null,
       "pass": true
     },
