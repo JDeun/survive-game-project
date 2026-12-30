@@ -23,7 +23,7 @@ try {
     const img = page.locator(id === 'title' ? '.cover img' : '.scene img');
     return await img.isVisible() && await img.evaluate(async (image, { src, alt }) => {
       await image.decode();
-      return image.getAttribute('src') === src && image.alt === alt && image.naturalWidth > 0;
+      return image.getAttribute('src') === src && image.alt === alt && getComputedStyle(image).imageRendering === 'pixelated';
     }, artwork[id]);
   };
   const begin = async () => {
@@ -41,12 +41,22 @@ try {
     image.src = URL.createObjectURL(await response.blob());
     try { await image.decode(); }
     finally { URL.revokeObjectURL(image.src); }
-    return [response.status, response.headers.get('content-type'), image.naturalWidth];
+    const { naturalWidth: width, naturalHeight: height } = image;
+    const ctx = new OffscreenCanvas(width, height).getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    const pixels = ctx.getImageData(0, 0, width, height).data;
+    const colors = new Set();
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i + 3]) colors.add((pixels[i] << 16) | (pixels[i + 1] << 8) | pixels[i + 2]);
+    }
+    return [response.status, response.headers.get('content-type'), width, height, colors.size];
   })), ids.map(id => artwork[id].src));
   for (const [i, id] of ids.entries()) {
-    assert.deepEqual(served[i], [200, 'image/svg+xml', id === 'title' ? 1440 : 800], id);
+    const [status, type, width, height, colors] = served[i];
+    assert.deepEqual([status, type, width, height], [200, 'image/png', 256, 144], id);
+    assert.ok(colors > 0 && colors <= 64, id + ': ' + colors + ' colors');
   }
-  checks.push('server returns decodable SVGs for 13 places and title with HTTP 200 and image/svg+xml');
+  checks.push('server returns 13 places and title as 256×144 PNGs with at most 64 colors each');
   await click('guide');
   check((await text('h1')).includes('하루'), 'Korean play instructions');
   await click('home');
@@ -73,7 +83,7 @@ try {
   check((await text('.result')).includes('한수진') && await fits(), 'neighbor template and mobile layout');
   const position = await text('.clock');
   await page.reload();
-  await page.route('**/places/G.svg', route => route.abort(), { times: 1 });
+  await page.route('**/places/G.png', route => route.abort(), { times: 1 });
   await click('continue');
   check((await text('.location')).includes('지원 회관') && position === await text('.clock'), 'reload preserves time and location');
   await page.getByText(artwork.G.alt, { exact: true }).waitFor();

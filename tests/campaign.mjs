@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { artwork } from '../prototype/artwork.mjs';
-import { drawings } from '../prototype/assets/places/generate.mjs';
 import { campaign as game } from '../src/simulation/campaign.mjs';
 import { capacity, DAY, DEADLINE, history, places, routes, seasons, weight } from '../src/simulation/district.mjs';
 import { activate, catalogue, schedule } from '../src/simulation/incidents.mjs';
@@ -38,24 +37,22 @@ test('13 connected places, 12 published route lengths and 25 distinct NPCs', () 
 test('each district location and the title reference a distinct Korean-described illustration', () => {
   const ids = [...Object.keys(places), 'title'];
   assert.deepEqual(new Set(Object.keys(artwork)), new Set(ids));
-  assert.deepEqual(new Set(Object.keys(drawings)), new Set(ids));
-  const files = new Set();
   for (const id of ids) {
     const { src, alt } = artwork[id];
-    assert.equal(src, './assets/places/' + id + '.svg');
+    assert.equal(src, './assets/places/' + id + '.png');
     assert.match(alt, /[가-힣]/);
-    const svg = readFileSync(new URL('../prototype/' + src, import.meta.url), 'utf8');
-    assert.doesNotMatch(svg, /<(text|image|script|foreignObject)\b/i);
-    files.add(svg);
   }
-  assert.equal(files.size, ids.length);
 });
 
-test('committed illustrations match the reproducible SVG generator', () => {
-  for (const [id, draw] of Object.entries(drawings)) {
-    const svg = readFileSync(new URL('../prototype/' + artwork[id].src, import.meta.url), 'utf8');
-    assert.ok(svg === draw(), 'Regenerate ' + id + '.svg with node prototype/assets/places/generate.mjs');
+test('ART-B scenes are distinct 256×144 PNGs', () => {
+  const files = new Set();
+  for (const { src } of Object.values(artwork)) {
+    const png = readFileSync(new URL('../prototype/' + src, import.meta.url));
+    assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a', src);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [256, 144], src);
+    files.add(png.toString('base64'));
   }
+  assert.equal(files.size, Object.keys(artwork).length);
 });
 
 test('all 51 catalogue identities match and are schedulable', () => {

@@ -14,7 +14,7 @@ for (const cue of ['accept', 'complete', 'receive', 'reject', 'review', 'select'
 allowed.set('/experiments/u151-review/assets/style-b.png','image/png');
 allowed.set('/prototype/artwork.mjs','text/javascript; charset=utf-8');
 for (const {src} of Object.values(artwork))
- allowed.set(new URL(src,'http://localhost/prototype/').pathname,'image/svg+xml');
+ allowed.set(new URL(src,'http://localhost/prototype/').pathname,'image/png');
 allowed.set('/prototype/game.html','text/html; charset=utf-8');
 allowed.set('/prototype/game.mjs','text/javascript; charset=utf-8');
 allowed.set('/prototype/game.css','text/css; charset=utf-8');
