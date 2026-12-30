@@ -47,7 +47,7 @@ export async function run(op,fields={}){
     const result=await request(op,fields);
     slots.revision=result.revision;
     slots.hasSave=true;
-    return {view:result.view};
+    return {view:result.view,paused:!result.historical&&result.paused};
   }
   if(op==='load'){
     if(!slots.unsaved)state=campaign.restore(base);

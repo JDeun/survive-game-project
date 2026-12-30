@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {readFile,writeFile,mkdtemp,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {allowed,security} from '../prototype/server.mjs';
-import {once} from 'node:events';
+import {once,EventEmitter} from 'node:events';
 import {validateRequest} from './authority.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url));
@@ -54,7 +54,7 @@ async function start(){
   web.on('will-navigate',e=>e.preventDefault());
   web.on('will-attach-webview',e=>e.preventDefault());
   let seq=0,stopping=false;
-  const pending=new Map();
+  const pending=new Map(),labEvents=new EventEmitter();
   if(process.argv.includes('--local-dialogue'))process.env.TIL_OLLAMA='1';
   const labRoot=lab&&join(scenario==='full'?'/Volumes/TilFaultLab':tmpdir(),'til-lab-'+lab);
   const db=lab?join(labRoot,'world.sqlite'):join(app.getPath('userData'),smoke?'campaign.sqlite':'storage/v1/world.sqlite3');
@@ -64,10 +64,22 @@ async function start(){
   const fault=smoke && process.argv.find(arg=>arg.startsWith('--til-fault='))?.split('=')[1];
   function launch(){
   worker=utilityProcess.fork(join(here,'authority.mjs'),[db,...(lab?[scenario]:[])]);
-  worker.on('message',({id,error,result,runtime})=>{
+  worker.on('message',({id,error,result,runtime,resumeTurn,intakeBoundary})=>{
     if(id===0){utilityRuntime=runtime;return;}
     const p=pending.get(id);
     if(!p)return;
+    if(intakeBoundary){
+      const release=()=>worker.postMessage({id,control:{kind:'intake',
+        allowed:gate.state().binding===p.token&&!gate.state().paused}});
+      if(scenario==='npc-intake'&&intakeBoundary.elapsed===1&&p.op==='act')labEvents.emit('intake',intakeBoundary,release);
+      else release();
+      return;
+    }
+    if(resumeTurn){
+      p.opened=p.op==='load'&&gate.resume(p.token,p.nativeRevision);
+      worker.postMessage({id,control:{kind:'resume',allowed:p.opened}});
+      return;
+    }
     pending.delete(id);
     if(!error&&p.requestId==='lab-attempt'&&['kill-main','kill-renderer','kill-utility'].includes(scenario)){
       console.log('LAB_KILL '+scenario);
@@ -83,7 +95,7 @@ async function start(){
       if(fault==='renderer')web.forcefullyCrashRenderer();
       return;
     }
-    if(error)p.reject(Error(error)); else p.resolve(result);
+    if(error)p.reject(Error(error)); else p.resolve({result,opened:p.opened});
   });
   worker.on('exit',()=>{
     for(const p of pending.values())p.reject(Error('저장 프로세스 종료'));
@@ -131,14 +143,15 @@ async function start(){
     validateRequest(r);
     gate.check(token,r.op,pending.size>=4 || (r.op==='act' && [...pending.values()].some(p=>p.op!=='geometry')));
     const rev=gate.state().nativeRevision;
-    const result=await new Promise((resolve,reject)=>{
+    const {result,opened}=await new Promise((resolve,reject)=>{
       const id=++seq;
-      pending.set(id,{resolve,reject,op:r.op,requestId:r.requestId});
+      pending.set(id,{resolve,reject,op:r.op,requestId:r.requestId,token,nativeRevision:rev});
       worker.postMessage({id,request:r,admission:gate.state()});
     });
-    if(!result.historical && ['load','start','import'].includes(r.op) && !gate.resume(token,rev))
+    if(!opened&&!result.historical && ['load','start','import'].includes(r.op) && !gate.resume(token,rev))
       throw Error('정지 상태입니다. 다시 이어 주세요.');
     if(r.op==='recover'||r.op==='delete'){gate.signal(false);gate.signal(win.isFocused()||smoke);}
+    if(['act','load'].includes(r.op)&&!result.historical&&gate.state().paused)return {...result,paused:true};
     return result;
 
   });
@@ -156,7 +169,7 @@ async function start(){
   await win.loadURL(home);
   if(lab){
     const {exercise}=await import('./exercise.mjs');
-    await exercise({app,win,gate,scenario,db,worker:()=>worker,pending});
+    await exercise({app,win,gate,scenario,db,worker:()=>worker,pending,labEvents});
     return;
   }
   if(smoke){

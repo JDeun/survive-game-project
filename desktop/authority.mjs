@@ -27,7 +27,7 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
   const session=()=>({engineEpoch,sessionEpoch,paused});
   const reset=()=>{sessionEpoch=randomUUID();paused=true;};
   let geometry;
-  async function execute(r) {
+  async function execute(r,controls) {
     validateRequest(r);
     const {op,slot,revision}=r;
     if(op==='status'){
@@ -35,14 +35,14 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
       const {blocked,backup,failure}=store.status();
       const row=blocked?null:store.read(slot);
       if(blocked&&process.parentPort&&process.argv[3])console.log('LAB_BLOCKED '+JSON.stringify(failure?.split(',')[0].slice(0,65)));
-      return {...session(),blocked,backup,revision:row?.revision??0,hasSave:!!row?.state,unlocked:!blocked&&store.unlocked(slot),available:llmDialogue.available};
+      return {...session(),paused:paused||!!row?.turn,blocked,backup,inProgress:!!row?.turn,revision:row?.revision??0,hasSave:!!row?.state,unlocked:!blocked&&store.unlocked(slot),available:llmDialogue.available};
     }
     if((strict||r.engineEpoch!==undefined) && r.engineEpoch!==engineEpoch)throw Error('이전 실행입니다.');
     if((strict||r.sessionEpoch!==undefined) && r.sessionEpoch!==sessionEpoch)throw Error('닫힌 화면입니다.');
     if(op==='recover'){await store.recover();reset();return session();}
     if(op==='health')return {available:await llmDialogue.health()};
     const tracked=['load','start','act','import','delete'].includes(op);
-    if(strict && tracked && !r.requestId)throw Error('요청 번호 없음');
+    if((strict && tracked || controls && op==='act') && !r.requestId)throw Error('요청 번호 없음');
     const {engineEpoch:engine,sessionEpoch:screen,...body}=r;
     const fingerprint=hash(JSON.stringify(canonical(body)));
     const request=tracked && r.requestId?{requestId:r.requestId,slot,op,fingerprint,status:'accepted',revision}:undefined;
@@ -70,17 +70,29 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
       geometry??=sourceFiles.map(path=>JSON.parse(readFileSync(new URL('..'+path,import.meta.url))));
       return {svg:geography(campaign.view(row.state),...geometry)};
     }
-    if(op==='export')return {raw:campaign.save(row.state)};
+    if(op==='export'){
+      if(row.turn)throw Error('진행 중인 행동을 마친 뒤 기록을 내보내세요. 지금은 백업할 수 있습니다.');
+      return {raw:campaign.save(row.state)};
+    }
     if(op==='ask'){
       if(row.state.outcome || !campaign.view(row.state).people.some(n=>n.id===r.npc && n.trust!==null))throw Error('대화할 수 없습니다.');
       return llmDialogue.reply(r.question);
     }
+    if(row.turn&&op==='load'){
+      if(!controls?.resume||!await controls.resume())throw Error('정지 상태입니다. 다시 이어 주세요.');
+      paused=false;
+      const result=await advance(row.turn.action,row.turn.request,row.turn);
+      if(request)store.remember({...request,revision:result.revision});
+      return result;
+    }
+    if(row.turn)throw Error('진행 중인 행동을 먼저 이어 주세요.');
     if(op==='load'){
       if(!row.state)return reject(Error('빈 저장 칸입니다.'));
       if(request)store.remember(request);
       paused=false;
       return {...session(),view:campaign.view(row.state),revision};
     }
+    if(op==='act' && controls)return advance(r.id,request);
     let state;
     try{state=op==='start'?campaign.prepare(r.start,{unlocked:store.unlocked(slot)}):op==='import'?campaign.restore(r.raw):campaign.dispatch(row.state,r.id).state;}
     catch(e){return reject(e);}
@@ -89,6 +101,41 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
     const next=store.write(slot,revision,state,request);
     if(op!=='act'){sessionEpoch=randomUUID();paused=false;}
     return {...session(),revision:next,view};
+
+    async function advance(action,original,saved){
+      const {state,steps}=campaign.beginTurn(row.state,action);
+      // Rehydrate the private iterator from the exact accepted input. Rebuild in memory
+      // only, and check the durable boundary before allowing another simulation step.
+      let elapsed=0;
+      if(saved){
+        for(;elapsed<saved.elapsed;elapsed++){
+          if(steps.next().done)throw Error('진행 중인 행동의 분 경계 오류');
+        }
+        if(hash(JSON.stringify(state))!==saved.proof)throw Error('진행 중인 행동의 저장 무결성 오류');
+      }
+      while(true){
+        if(!await controls.beforeMinute(state,elapsed)){
+          paused=true;
+          if(!elapsed)throw Error('정지 상태');
+          const view={...campaign.view(state),actions:[]};
+          if(saved?.elapsed===elapsed)
+            return {...session(),revision,view,pendingRequestId:original.requestId};
+          const pendingRequest={...original,revision:revision+1,status:'pending'};
+          const turn={action,elapsed,proof:hash(JSON.stringify(state)),request:pendingRequest};
+          const next=store.write(slot,revision,row.state,pendingRequest,turn);
+          return {...session(),revision:next,view,pendingRequestId:original.requestId};
+        }
+        let step;
+        try{step=steps.next();}
+        catch(error){if(saved)throw error;return reject(error);}
+        if(step.done){
+          const finalRequest={...original,revision:revision+1,status:'accepted'};
+          const next=store.write(slot,revision,state,finalRequest);
+          return {...session(),revision:next,view:campaign.view(state),completedRequestId:original.requestId};
+        }
+        elapsed++;
+      }
+    }
   }
   return Object.assign(execute,{reset});
 }
@@ -107,8 +154,12 @@ if(process.parentPort){
     }
   }});
   process.parentPort.postMessage({id:0,runtime:{node:process.versions.node,electron:process.versions.electron,arch:process.arch}});
-  let pending=Promise.resolve(),native;
-  process.parentPort.on('message',({data:{id,request,rotate,snapshot,admission}})=>{
+  let pending=Promise.resolve(),native,callback;
+  process.parentPort.on('message',({data:{id,request,rotate,snapshot,admission,control}})=>{
+    if(control){
+      if(callback?.id===id&&callback.kind===control.kind)callback.resolve(control.allowed);
+      return;
+    }
     if(snapshot){
       if(!native||snapshot.nativeRevision>native.nativeRevision)native=snapshot;
       return;
@@ -117,12 +168,36 @@ if(process.parentPort){
       if(rotate){run.reset();return;}
       armed=request.requestId==='lab-attempt';
       try {
-        if(request.op==='act'){
-          await new Promise(resolve=>setImmediate(resolve));
-          if(!native||native.paused||native.binding!==admission.binding||
-              native.nativeRevision!==admission.nativeRevision)throw Error('정지 상태');
+        let revision=admission?.nativeRevision;
+        async function fromMain(kind,data){
+          const allowed=await new Promise(resolve=>{
+            callback={id,kind,resolve};
+            process.parentPort.postMessage({id,...data});
+          });
+          callback=null;
+          return allowed;
         }
-        process.parentPort.postMessage({id,result:await run(request)});
+        const result=await run(request,{
+          async resume(){
+            const allowed=await fromMain('resume',{resumeTurn:true});
+            revision=native?.nativeRevision;
+            return allowed;
+          },
+          async beforeMinute(state,elapsed){
+            // Native snapshots arrive outside the normal command queue.
+            await new Promise(resolve=>setImmediate(resolve));
+            // Round-trip before NPC intake so a latch already issued by main cannot
+            // be overtaken by this P0, even if the utility had a full message queue.
+            if(state.hasProposals){
+              const allowed=await fromMain('intake',{intakeBoundary:{
+                ...(fault==='npc-intake'&&request.op==='act'?{t:state.t,claims:state.npcClaims.food,seq:state.nextSeq,elapsed}:{})
+              }});
+              if(!allowed)return false;
+            }
+            return !!native&&!native.paused&&native.binding===admission.binding&&native.nativeRevision>=revision;
+          },
+        });
+        process.parentPort.postMessage({id,result});
       }
       catch (error){
         if(fault)console.log('LAB_ERROR '+JSON.stringify({code:error.code,sqlite:error.errcode,stage:fault}));process.parentPort.postMessage({id,error:'저장 또는 실행에 실패했습니다. 저장본과 여유 공간을 확인하세요.'});}

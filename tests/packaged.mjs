@@ -32,7 +32,7 @@ const snapshot=file=>{
 function launch(uuid,name,path){
   return new Promise((resolve,reject)=>{
     const args=['--til-smoke','--til-lab='+uuid,'--til-case='+name];
-    const gui=name==='window',out=path+'.stdout',err=path+'.stderr';
+    const gui=name==='window'||name==='npc-intake',out=path+'.stdout',err=path+'.stderr';
     const child=spawn(gui?'open':app+'/Contents/MacOS/Til When',gui?['-n','-W','--stdout',out,'--stderr',err,app,'--args',...args]:args,
       {stdio:['ignore','pipe','pipe'],timeout:32000});
     let text='',armed=false,systemError;
@@ -71,7 +71,7 @@ const corrupt=['partial','middle','anchor-mismatch','missing','global','profile-
 const deletion=['retired','delete-db','delete-profile','delete-copies'];
 const cuts=['before-commit','after-commit','profile-append','profile-sync','global-append','global-sync','anchor','before-ack','after-ack','kill-renderer','kill-utility','kill-main'];
 const swaps=['backup-publish','backup-renamed','backup-indexed','restore-rename','restore-swapped'];
-const others=['window','negative','loop-renderer','loop-utility','race','backup-error','restore-error','sync-error','permission','full'];
+const others=['window','npc-intake','negative','loop-renderer','loop-utility','race','backup-error','restore-error','sync-error','permission','full'];
 const token='삭제검사별무리';
 for(const name of [...others,...cuts,...corrupt,...swaps,...deletion]){
   if(only.length&&!only.includes(name))continue;
@@ -89,6 +89,12 @@ for(const name of [...others,...cuts,...corrupt,...swaps,...deletion]){
     const act=id=>{s=campaign.dispatch(s,id).state;};
     act('radio:A');
     if(deletion.includes(name))act('abandon');
+    if(name==='npc-intake'){
+      s.t=959;s.loc='G';s.calendar=[];s.depots.G.food=1;s.nextSeq=1;
+      const n=s.npcs[6];n.morning=n.loc='G';n.hunger=1;n.bag.food=0;
+      // Start with a single pre-existing ration and initialize the ledger at the action.
+      s.ledger=null;
+    }
     if(name==='window'){activate(s,{id:'SOC.coercion_loss'});act('wait:joint');}
     const store=storage(path);
     store.write(1,0,s,{slot:1,op:'start',requestId:'acknowledged',revision:1,status:'accepted'});
@@ -117,6 +123,19 @@ for(const name of [...others,...cuts,...corrupt,...swaps,...deletion]){
     const result={name,before,start,run};
     if(corrupt.includes(name)){
       assert.ok(last.blocked&&last.paused);assert.deepEqual(scan(dir),before);
+    }else if(name==='npc-intake'){
+      assert.equal(run.code,0);
+      assert.deepEqual(last.t,[959,960,1019]);assert.deepEqual(last.receipt,['pending','accepted']);
+      const store=storage(path);
+      const after=store.read(1);
+      assert.equal(after.turn,undefined);
+      const continuous=campaign.dispatch(s,'wait:60').state;
+      assert.deepEqual(after.state,continuous);
+      assert.equal(after.state.npcClaims.food,1);
+      assert.equal(store.receipt(last.requestId).revision,3);
+      result.finalStateSha256=hash(JSON.stringify(after.state));
+      result.uninterruptedStateSha256=hash(JSON.stringify(continuous));
+      store.close();
     }else if(name==='window'){
       assert.equal(run.code,0);assert.deepEqual(last.t,[11,11,12]);
       const after=snapshot(path).states[0],prior=start.states[0];

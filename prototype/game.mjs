@@ -530,9 +530,10 @@ root.addEventListener('change',e=>{
     render();notify('기록을 가져왔습니다.');
   });
 });
-function show(result,reset){
+function show(result,reset,resuming=false){
   if(result.warning)notify(result.warning);
-  if(page==='pause' && busy && result.view.t!==v.t){v=result.view;return;}
+  if(result.paused){v=result.view;page='pause';render(true);return;}
+  if(!resuming && page==='pause' && busy && result.view.t!==v.t){v=result.view;return;}
   playView(result.view,reset);
 }
 root.addEventListener('submit', e=>{
@@ -554,7 +555,13 @@ root.addEventListener('submit', e=>{
   });
 });
 
-root.addEventListener('click',e=>e.target.closest('[data-key]') && exclusive(async()=>{
+root.addEventListener('click',e=>{
+  if(busy&&desktop&&e.target.closest('[data-key=pause]')){
+    window.til.pause().then(pause,error=>notify(error.message));
+    return;
+  }
+  if(!e.target.closest('[data-key]'))return;
+  return exclusive(async()=>{
   const key=e.target.closest('button')?.dataset.key;
   if(!key)return;
   notice.textContent='';
@@ -590,12 +597,12 @@ root.addEventListener('click',e=>e.target.closest('[data-key]') && exclusive(asy
     const moved=!!action.to||!!v.transit;
     if(moved||id==='access_or_return')tab='body';
     if(id==='search')tab='stock';
-    actionCue(action,result.view);
+    if(!result.paused)actionCue(action,result.view);
     show(result,moved||id==='search'||!!result.view.event||!!v.event);return;
   }
   if(key==='continue'){
     if(page!=='pause')tab='body';
-    try{show(await run('load'),true);}
+    try{show(await run('load'),true,true);}
     catch{notify('저장 기록을 읽지 못했습니다. 원본은 그대로 남아 있습니다.');}
     return;
   }
@@ -612,7 +619,8 @@ root.addEventListener('click',e=>e.target.closest('[data-key]') && exclusive(asy
   cue(command==='tab'?'select':'review');
   render(!['tab','save'].includes(command));
   if(command==='tab')document.querySelector('.contents').scrollTop=0;
-}));
+  });
+});
 function pause(){
   if(page==='play'){page='pause';render(true);}
 }

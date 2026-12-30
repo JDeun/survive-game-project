@@ -60,7 +60,10 @@ function decode(row){
   const {slot,revision,payload,checksum}=row;
   validateSlot(slot);
   if (!Number.isSafeInteger(revision) || revision < 1 || digest(slot,revision,payload)!==checksum) throw Error('저장 무결성 오류');
-  const state=JSON.parse(payload);
+  const {turn,...state}=JSON.parse(payload);
+  if(turn && (typeof turn.action!=='string'||turn.action.length>120||!Number.isSafeInteger(turn.elapsed)||turn.elapsed<1||
+    turn.elapsed>=DEADLINE-state.t||!/^[a-f0-9]{64}$/.test(turn.proof)||turn.request?.slot!==slot||turn.request.op!=='act'))
+    throw Error('진행 중인 행동의 저장 형식 오류');
   state.region??=null;
   if (!Object.hasOwn(state,'priorTurns')) state.priorTurns=state.journal.length;
   if(!Object.hasOwn(state,'classic')){
@@ -72,7 +75,7 @@ function decode(row){
     state.npcs=state.npcs.map(n=>({...initial.npcs.find(other=>other.id===n.id),...n}));
   }
   validateSnapshot(state);
-  return {revision,state};
+  return {revision,state,...(turn?{turn}:{})};
 }
 function sync(path){
   const fd=openSync(path,'r');
@@ -149,10 +152,10 @@ export function storage(path,{checkpoint=()=>{}}={}) {
     if (!db) throw Error('저장소를 열 수 없습니다. 원본은 보존했습니다.');
     return decode(db.prepare('SELECT * FROM saves WHERE slot=?').get(slot));
   }
-  function write(slot,expected,state,request){
+  function write(slot,expected,state,request,turn){
     validateSlot(slot);validateSnapshot(state);
     db.exec('BEGIN IMMEDIATE');
-    const revision=expected+1,payload=JSON.stringify(state),proof=digest(slot,revision,payload);
+    const revision=expected+1,payload=JSON.stringify(turn?{...state,turn}:state),proof=digest(slot,revision,payload);
     try{
       if(read(slot).revision!==expected) throw Error('저장본이 바뀌었습니다. 다시 여세요.');
       db.prepare('INSERT OR REPLACE INTO saves(slot,revision,payload,checksum) VALUES(?,?,?,?)')
@@ -213,7 +216,9 @@ export function storage(path,{checkpoint=()=>{}}={}) {
         const rows=frames(control);
         if(anchor.pending||rows[anchor.generation-1]?.head!==anchor.head)throw Error('백업 기준점 불일치');
         for(const row of source.prepare('SELECT * FROM saves').all()){
-          const saved=decode(row).state;
+          const {state:saved,turn}=decode(row);
+          if(turn&&rows.slice(anchor.generation).some(r=>r.payload.request?.requestId===turn.request.requestId))
+            throw Error('더 최근에 확정된 행동을 이전 상태로 복원할 수 없습니다.');
           if(!saved.outcome&&rows.slice(anchor.generation).some(r=>r.payload.slot===row.slot&&r.payload.terminal))
             throw Error('종료된 회차는 복구할 수 없습니다.');
         }

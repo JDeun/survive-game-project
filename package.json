@@ -16,7 +16,7 @@
     "test:packaged": "node tests/packaged.mjs",
     "package:windows": "electron-builder --config scripts/windows.cjs --win zip --x64 --publish never",
     "test:desktop": "node tests/desktop-smoke.mjs",
-    "test:hardening": "node --test tests/hardening.test.mjs tests/completion.test.mjs tests/recovery.test.mjs tests/incidents.test.mjs tests/preparation.test.mjs tests/authority.test.mjs",
+    "test:hardening": "node --test tests/hardening.test.mjs tests/completion.test.mjs tests/recovery.test.mjs tests/incidents.test.mjs tests/preparation.test.mjs tests/authority.test.mjs tests/pause.test.mjs",
     "test:adversarial": "node --test tests/adversarial-dialogue.mjs tests/adversarial-fuzz.mjs tests/adversarial-resources.mjs tests/adversarial-saves.mjs tests/adversarial-world.mjs && node tests/adversarial-browser.mjs",
     "test:adversarial-ollama": "node tests/adversarial-ollama.mjs",
     "test:access": "node tests/access.mjs",

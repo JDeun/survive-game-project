@@ -132,7 +132,7 @@ function tick(s, action, grams, first) {
 
 // Choices are derived again against the private state, including for a replay.
 // No UI-provided cost, RNG result, item count or effect is ever applied.
-function apply(s, id) {
+function* minutes(s, id) {
   const action = authorize(s,s,{actor:'P',loc:s.loc,at:s.t,expires:s.t+1,id},options(s));
   check(action, '지금은 실행할 수 없는 행동입니다.');
   const start = s.t, grams = weight(s), startLoc=s.loc, helper=action.helper;
@@ -170,6 +170,8 @@ function apply(s, id) {
   }
   let interrupted = false;
   for (let i = 0; i < action.minutes && s.t < DEADLINE; i++) {
+    // The preceding minute is complete. No NPC has entered the next P0 yet.
+    if(i)yield;
     if (id === 'search' && s.journal.length >= s.priorTurns && !searchLight(s, 1)) { interrupted = true; break; }
     if(i && s.hasProposals)admit(s,false);
     tick(s, action, grams, i===0);
@@ -236,6 +238,17 @@ function apply(s, id) {
   s.log.length = Math.min(120, s.log.length);
   check(weight(s) <= capacity && Object.values(s.bag).every(x => integer(x, 0, 10000)), '소지품 정산 오류');
   return message;
+}
+
+function finish(iterator){
+  let step;
+  do{step=iterator.next();}while(!step.done);
+  return step.value;
+}
+
+function beginTurn(state,id){
+  const next=structuredClone(state);
+  return {state:next,steps:minutes(next,id)};
 }
 
 function receipt(s) {
@@ -319,17 +332,16 @@ function restore(raw) {
   s.priorTurns = data.priorTurns ?? data.journal.length;
   for (const id of data.journal) {
     check(typeof id==='string' && id.length<=128,'행동 형식 오류');
-    apply(s, id);
+    finish(minutes(s,id));
   }
   check(s.t === data.t && s.outcome === data.outcome, '저장 기록을 재현할 수 없습니다.');
   return s;
 }
 
 export const campaign = {
-  prepare, view, save, restore,
+  prepare, view, save, restore, beginTurn,
   dispatch(state, id) {
-    const next = structuredClone(state);
-    const message = apply(next, id);
-    return { state: next, result: message };
+    const turn=beginTurn(state,id);
+    return {state:turn.state,result:finish(turn.steps)};
   },
 };

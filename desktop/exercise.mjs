@@ -3,8 +3,9 @@ import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 import {existsSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
+import {DatabaseSync} from 'node:sqlite';
 
-export async function exercise({app,win,scenario,gate,worker,db,pending}){
+export async function exercise({app,win,scenario,gate,worker,db,pending,labEvents}){
   const web=win.webContents;
   const js=source=>web.executeJavaScript(source);
   const call=(op,revision=0,extra={})=>js('til.request('+JSON.stringify({op,revision,slot:1,...extra})+')');
@@ -23,7 +24,69 @@ export async function exercise({app,win,scenario,gate,worker,db,pending}){
     report({...info,receipt,ack,t:view?.t,job:view?.job,hasSave:initial.hasSave});
     app.quit();return;
   }
-  if(scenario==='window'){
+  if(scenario==='npc-intake'){
+    app.focus({steal:true});win.show();win.focus();
+    for(let i=0;i<80&&!win.isFocused();i++)await delay(25);
+    web.focus();
+    const start=await call('load',revision),old=gate.state();
+    assert.equal(start.view.t,959);
+    const wait=expr=>js(`(async()=>{
+      for(let i=0;i<200;i++){
+        if(${expr})return true;
+        await new Promise(resolve=>setTimeout(resolve,20));
+      }
+      throw Error('시험 화면 대기 초과');
+    })()`);
+    const click=key=>js('document.querySelector('+JSON.stringify('[data-key="'+key+'"]')+').click()');
+    await wait("document.querySelector('[data-key=continue]')");
+    await click('continue');
+    await wait("document.querySelector('[data-key=\"do:wait:60\"]')&&!document.querySelector('[aria-busy=true]')");
+    const boundary=once(labEvents,'intake');
+    await click('do:wait:60');
+    const [stage,release]=await boundary;
+    assert.deepEqual(stage,{t:960,claims:0,seq:2,elapsed:1});
+    await assert.rejects(call('act',revision,{id:'wait:1'}),/처리 중/);
+    const input=once(web,'before-input-event');
+    web.sendInputEvent({type:'keyDown',keyCode:'Escape'});
+    web.sendInputEvent({type:'keyUp',keyCode:'Escape'});
+    assert.equal((await input)[1].key,'Escape');
+    const minimized=once(win,'minimize');
+    win.minimize();await minimized;
+    const stopped=gate.state();
+    assert.ok(stopped.paused&&stopped.nativeRevision>old.nativeRevision);
+    assert.equal(gate.update(old.binding,old.nativeRevision,true),false);
+    assert.equal(gate.update('old-binding',stopped.nativeRevision+1,true),false);
+    // Deliver the earlier live snapshot late over the actual main-to-utility channel.
+    worker().postMessage({snapshot:old});release();
+    await wait("document.querySelector('h1')?.textContent==='잠시 멈춤'&&!document.querySelector('[aria-busy=true]')");
+    const parked=await call('status');
+    assert.ok(parked.paused&&parked.inProgress);assert.equal(parked.revision,revision+1);
+    const reader=new DatabaseSync(db,{readOnly:true});
+    let t;
+    try{
+      const payload=JSON.parse(reader.prepare('SELECT payload FROM saves WHERE slot=1').get().payload);
+      t=payload.t+payload.turn.elapsed;
+      assert.equal(t,960);
+    }finally{reader.close();}
+    const requestId=await js("localStorage.getItem('til:last-request:1')");
+    const pendingReceipt=(await call('receipt',0,{requestId})).receipt;
+    assert.equal(pendingReceipt.status,'pending');
+    win.restore();
+    await js('til.pause()');
+    const positive=gate.state();
+    assert.ok(positive.paused&&positive.canResume);
+    await assert.rejects(call('act',parked.revision,{id:'wait:1',requestId}),/정지 상태/);
+    await click('continue');
+    await wait("document.querySelector('.clock strong')?.textContent==='10:59'&&!document.querySelector('[aria-busy=true]')");
+    const finalReceipt=(await call('receipt',0,{requestId})).receipt;
+    const done=await call('load',finalReceipt.revision);
+    assert.equal(done.view.t,1019);assert.equal(done.view.depot.food,start.view.depot.food-1);
+    assert.equal(finalReceipt.status,'accepted');assert.equal(finalReceipt.revision,revision+2);
+    report({stage,native:'minimize',key:'Escape',nativeRevisions:[old.nativeRevision,stopped.nativeRevision,positive.nativeRevision],
+      staleFocusRejected:true,staleBindingRejected:true,normalBusyRejected:true,positiveStayedPaused:true,
+      t:[start.view.t,t,done.view.t],requestId,revisions:[revision,parked.revision,done.revision],
+      receipt:[pendingReceipt.status,finalReceipt.status]});
+  }else if(scenario==='window'){
     app.focus({steal:true});win.show();win.focus();
     for(let i=0;i<80&&!win.isFocused();i++)await delay(25);
     const focused=win.isFocused();web.focus();

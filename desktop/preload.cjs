@@ -10,7 +10,8 @@ contextBridge.exposeInMainWorld('til', {
     if(r.op!=='status')Object.assign(r,session);
     if(['load','start','act','import','delete'].includes(r.op))r.requestId??=crypto.randomUUID();
     const key='til:last-request:'+r.slot;
-    if(r.requestId && r.op!=='receipt')localStorage.setItem(key,r.requestId);
+    const before=localStorage.getItem(key);
+    if(r.requestId && r.op!=='receipt' && (r.op!=='load'||!before))localStorage.setItem(key,r.requestId);
     const result=await ipcRenderer.invoke('game',token,r);
     if(r.op==='status' && !result.blocked && localStorage.getItem(key)){
       try{
@@ -19,7 +20,9 @@ contextBridge.exposeInMainWorld('til', {
         result.lastReceipt=previous.receipt.status;
       }catch{result.lastReceipt='unknown';}
     }
-    if(r.requestId && r.op!=='receipt' && localStorage.getItem(key)===r.requestId)localStorage.removeItem(key);
+    if(result.pendingRequestId)localStorage.setItem(key,result.pendingRequestId);
+    else if(r.requestId && r.op!=='receipt' &&
+      [r.requestId,...(r.op==='load'&&!result.historical?[before]:[])].includes(localStorage.getItem(key)))localStorage.removeItem(key);
     if(result.engineEpoch)session={engineEpoch:result.engineEpoch,sessionEpoch:result.sessionEpoch};
     return result;
   },
