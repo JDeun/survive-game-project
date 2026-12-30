@@ -6522,8 +6522,8 @@
     {
       "path": "src/simulation/campaign.mjs",
       "category": "code",
-      "bytes": 19230,
-      "sha256": "f98a324505d1886c95906ee6c561c7c20778bc156acf152ca8c3e4dc730de249"
+      "bytes": 19830,
+      "sha256": "9fb2e6221d760a093bb0cd3a7befed513b14382106b72191605707b8f97d466a"
     },
     {
       "path": "src/simulation/commands.mjs",
@@ -6600,8 +6600,8 @@
     {
       "path": "src/simulation/selected.mjs",
       "category": "code",
-      "bytes": 14211,
-      "sha256": "5e4300cbd87c80a3c35dad98dc598579ac4774f62dade31bc7ae75fea64da6fb"
+      "bytes": 14654,
+      "sha256": "7ff6aaae535b77cb7ef9ddced193a6cc69ba35be8960cc1cdc3219c48257207d"
     },
     {
       "path": "src/simulation/slots.mjs",
