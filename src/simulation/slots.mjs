@@ -20,14 +20,14 @@ export const recipes = {
   'SVC.supply_interruption':{"refs":["svc.G.distribution","svc.R.distribution"],"minutes":[360,1440,4320]},
   'GOV.local_admin_change':{"refs":["svc.G.information"],"minutes":[720,2880,7200]},
 };
-const weather = {
+export const weather = {
   spring:[[[4,"mild"],[2,"cool"],[2,"rain"],[4,"mild"],[2,"wind"]],[[3,"cool"],[3,"rain"],[2,"wind"],[4,"mild"],[2,"cool"]]],
   summer:[[[4,"warm"],[3,"rain"],[3,"mild"],[2,"hot"],[2,"warm"]],[[3,"warm"],[1,"heavyRain"],[3,"rain"],[1,"mild"],[4,"hot"],[2,"warm"]]],
   autumn:[[[5,"mild"],[2,"rain"],[3,"cool"],[2,"mild"],[2,"wind"]],[[3,"mild"],[3,"cool"],[2,"rain"],[4,"cool"],[2,"wind"]]],
   winter:[[[4,"cold"],[2,"snow"],[3,"cold"],[2,"mild"],[3,"veryCold"]],[[4,"veryCold"],[3,"snow"],[4,"cold"],[1,"mild"],[2,"veryCold"]]],
 };
 
-function stream(seed,domain) {
+export function stream(seed,domain) {
   let rng=seed;
   for (const c of domain) rng=Math.imul(rng^c.charCodeAt(0),16777619)>>>0;
   return {rng};

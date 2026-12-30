@@ -61,6 +61,7 @@ function decode(row){
   validateSlot(slot);
   if (!Number.isSafeInteger(revision) || revision < 1 || digest(slot,revision,payload)!==checksum) throw Error('저장 무결성 오류');
   const state=JSON.parse(payload);
+  state.region??=null;
   if (!Object.hasOwn(state,'priorTurns')) state.priorTurns=state.journal.length;
   if(!Object.hasOwn(state,'classic')){
     // Old snapshots keep their schedule and rules, including in portable exports.

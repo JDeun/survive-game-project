@@ -1,3 +1,4 @@
+import {firstRegion,reviewAtBoundary,transition} from './selected.mjs';
 import {beginLedger,moveLot,transfer} from './resources.mjs';
 import {radioState,radioMinute} from './radio.mjs';
 import { advanceBody, clamp } from './physiology.mjs';
@@ -16,17 +17,19 @@ const termination = createTerminationPolicy({ horizon: DEADLINE });
 const check = (valid, message) => { if (!valid) throw Error(message); };
 const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
 
+const selectedProfiles=['reference.HP','reserve.low','reserve.medium','reserve.long'];
 function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14, prep = defaultPrep } = {}) {
   check(typeof name === 'string' && name.trim() && [...name].length <= 16 && !/[\p{C}]/u.test(name), '이름을 1~16자로 입력하세요.');
   check(integer(seed, 0, 4294967295), '회차 번호는 0~4294967295 사이의 정수입니다.');
-  check(typeof season === 'string' && Object.hasOwn(seasons, season) && [3, 14, 64].includes(reserve), '시작 조건을 확인하세요.');
+  const selected=selectedProfiles.includes(reserve);
+  check(typeof season === 'string' && Object.hasOwn(seasons, season) && (selected||[3, 14, 64].includes(reserve)), '시작 조건을 확인하세요.');
   check(prep && Object.getPrototypeOf(prep) === Object.prototype &&
     Object.entries(prep).every(([k, n]) => Object.hasOwn(defaultPrep, k) && integer(n, 0, 20)) &&
     price(prep) <= 100, '준비 물품이나 예산을 확인하세요.');
   const bag = Object.fromEntries(Object.keys(items).map(k => [k, 0]));
   Object.assign(bag, { light: 1, coat: 1, radio: 1, flask: 1, daypack: 1 }, prep);
   const caches = Object.fromEntries(Object.keys(places).map(k => [k, {}]));
-  Object.assign(caches.HP, reserves[reserve]);
+  Object.assign(caches.HP, reserves[selected?3:reserve]);
   const s = {
     start: { name: name.trim().normalize('NFC'), seed, season, reserve, prep: { ...prep } },
     t: 0, rng: seed, outcome: null, cause: [], loc: 'HP', inside: true, visited: ['HP'],
@@ -37,8 +40,8 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     shop: { water: 48, food: 24, consigned: 0 }, warehouse: { food: 48, water: 96, proceeds: 0 },
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
     clinic: { aid: 4, dressing: 2 }, shipments: 0, community: { water: 0, food: 0 },
-    weather: null, effects: {}, pending: [], calendar: schedule(seed, season), draws: slots(seed,season).receipts, cursor: 0,
-    ledger:null, ...radioState(), reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
+    region:null, weather: null, effects: {}, pending: [], calendar: schedule(seed, season), draws: slots(seed,season).receipts, cursor: 0,
+    ledger:null, ...radioState(), reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + caches.HP.water + '병이다.' }],
     stats: { eaten: 0, drunk: 0, given: 0, lost: 0, claimed: 0, traded: 0, incidents: 0, injuries: 0 },
   };
   check(weight(s) <= capacity, '배낭이 너무 무겁습니다.');
@@ -53,6 +56,10 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     H2: 'refrigerated-food', H3: 'duffle-bag', H4: 'hiking-backpack', Z1: 'pouch',
     Z2: 'winter-parka', Z3: 'snack', Z4: 'canned-food',
   })) s.finds[place][item] = 1;
+  if(selected){
+    Object.assign(s,firstRegion(seed,season));
+    while(s.calendar[s.cursor]?.at===0)activate(s,s.calendar[s.cursor++]);
+  }
   return s;
 }
 
@@ -72,7 +79,7 @@ function tick(s, action, grams, first) {
     (winter || cold ? -18 : -5) + (s.worn ? 5 : 0);
   if (s.body.H <= 50) s.cause = damageCauses(s, moving);
   advanceBody(s.body, action.activity, grams, thermal + (s.parka ? 3 : 0));
-  if (weather === 'ENV.heat' || weather === 'ENV.dry_period') s.body.W = clamp(s.body.W - 1);
+  if (!s.region && (weather === 'ENV.heat' || weather === 'ENV.dry_period')) s.body.W = clamp(s.body.W - 1);
   if (!s.legacy) ageFood(s);
   if(s.lit)moveLot(s,'cell','light','light',1,'spent');
   if (s.lit) s.batteries.findLast(b=>b.device==='light').spent++;
@@ -109,6 +116,7 @@ function tick(s, action, grams, first) {
     const title = transfer(s,event.id,()=>activate(s,event));
     if(title)s.log.unshift({ at: s.t, text: title });
   }
+  if(s.region)reviewAtBoundary(s);
   if(!s.classic) {
     if(s.commitments.length)expireCommitments(s);
     if(s.t%1440===960) observeDepot(s,(loc,item)=>serviceOpen(s,loc,item));
@@ -162,7 +170,7 @@ function apply(s, id) {
       interrupted = true;
       break;
     }
-    if ((action.indoor && !s.inside) || (id === 'plan' && s.pending.length)) {
+    if ((action.indoor && (!s.inside||s.region&&closed(s,s.loc))) || (id === 'plan' && s.pending.length)) {
       interrupted = true;
       break;
     }
@@ -181,6 +189,19 @@ function apply(s, id) {
   else if (action.joint && s.job.elapsed<3) message='가방 끈이 팽팽하다. '+(3-s.job.elapsed)+'분 남았다.';
   else if (action.npc && !neighborsAt(s).some(n => n.id === action.npc)) message = '상대가 먼저 자리를 떴다.';
   else message = (action.finish ? transfer(s,id,action.finish) : null) ?? action.label;
+  if(s.region && !interrupted && !s.outcome){
+    const action=id.split(':')[0],at=s.t,loc=s.loc;
+    function project(event,ref,extra={}){
+      transition(s,{id:event,cause:event+'@'+at,ref,at,
+        receipt:{event,ref,committed:true,actor:'P',action,at,loc,...extra}});
+    }
+    if(action==='claim_service'&&s.depots[loc]){
+      const item=id.split(':')[1],quantity=s.bag[item]-previous[item];
+      if(quantity>0)project('REC.aid_distribution','svc.'+loc+'.distribution',{quantity,item});
+    }
+    if(action==='handover'&&previous[id.split(':')[1]]>s.bag[id.split(':')[1]])project('SOC.cooperation','actor.P',{other:id.split(':').at(-1)});
+    if(action==='nonconsensual_transfer'&&s.bag.food>previous.food)project('SOC.coercion_loss','actor.P');
+  }
   if(s.job && (s.job.elapsed===3 || s.outcome))s.job=null;
   reconcile(s,previous);
   s.morale = Math.min(100, Math.max(0, s.morale));

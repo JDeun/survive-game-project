@@ -2,6 +2,7 @@ import {radioActions,heardSummary} from './radio.mjs';
 import { history } from './history.mjs';
 import { capacity, clock, day, items, places, random, routes, weight } from './district.mjs';
 import { clamp, walkMinutes } from './physiology.mjs';
+import {regionService,capacityAt,useCapacity} from './selected.mjs';
 import { affected, broadcast, closed, weatherNow } from './incidents.mjs';
 import { load, spoiled, storageActions, vehicleActions, drive } from './equipment.mjs';
 import { canTrade, greet, neighborsAt, settleCommitment } from './neighbors.mjs';
@@ -270,7 +271,15 @@ function people(s, add) {
   for (const n of neighborsAt(s)) {
     const talk = (id, label, minutes, activity, effect, meta = {}) =>
       add('people', id + ':' + n.id, label, minutes, activity, effect, { npc: n.id, ...meta });
-    talk('contact', n.met ? '안부 묻기' : '말 걸기', 1, 'wait', () => greet(s, n));
+    const desk=s.region&&n.id==='N04'&&s.loc==='G';
+    if(!desk||capacityAt(s,'svc.G.information'))
+      talk('contact', n.met ? '안부 묻기' : '말 걸기', 1, 'wait', () => {
+        if(desk){
+          if(!capacityAt(s,'svc.G.information'))return '안내 창구가 닫혔다.';
+          useCapacity(s,'svc.G.information');
+        }
+        return greet(s,n);
+      });
     if (!n.met) continue;
     if(!s.classic && s.loc==='G' && s.inside && n.trust>0){
       for(const [receiver,label] of [['radio','휴대 라디오'],['hall','회관 수신기'],[null,'청취 중단']]){
@@ -371,9 +380,10 @@ function people(s, add) {
   }
   add('trade', 'barter:' + a.id, '합의 이행 · ' + a.offer + ' ↔ ' + a.qty + '팩', 3, 'work', () => {
     const shop = s.shop;
-    if (!canTrade(s) || s.t > a.expires || shop.food + (a.pay === 'water' ? shop.consigned : 0) < a.qty)
+    if (s.region&&!capacityAt(s,'svc.C.exchange') || !canTrade(s) || s.t > a.expires || shop.food + (a.pay === 'water' ? shop.consigned : 0) < a.qty)
       return '교환이 성립하지 않았다. 양쪽 모두 그대로다.';
     const own = Math.min(a.qty, shop.food), fromW = a.qty - own;
+    if(s.region)useCapacity(s,'svc.C.exchange');
     shop.food -= own;
     shop.consigned -= fromW;
     shop[a.pay] = (shop[a.pay] ?? 0) + own;
@@ -388,8 +398,8 @@ function people(s, add) {
 
 export function serviceOpen(s, loc, item) {
   return !!s.depots[loc] && clock(s.t)>=540 && clock(s.t)<(loc==='R'?1140:1020) &&
-    !closed(s,loc) && !affected(s,'supply',loc) && !(loc==='G' && affected(s,'admin',loc)) &&
-    !(item==='water' && affected(s,'water',loc));
+    (s.region?regionService(s,loc,item):!closed(s,loc) && !affected(s,'supply',loc) && !(loc==='G' && affected(s,'admin',loc)) &&
+    !(item==='water' && affected(s,'water',loc)));
 }
 
 function services(s, add) {
@@ -397,11 +407,12 @@ function services(s, add) {
   const depot = s.depots[s.loc];
   const open = () => serviceOpen(s,s.loc,'food');
   if (depot && open()) for (const k of ['water', 'food']) {
-    if (k === 'water' && affected(s, 'water',s.loc)) continue;
+    if (!serviceOpen(s,s.loc,k)) continue;
     for (const qty of [1, 5, 10]) {
       if (depot[k] < qty || weight(s) + items[k].g * qty > capacity) continue;
       add('stock', 'claim_service:' + k + ':' + qty, items[k].name + ' ' + qty + '개 배급받기', qty, 'wait', () => {
-        if (!open() || depot[k] < qty || (k === 'water' && affected(s, 'water',s.loc))) return '배급이 멈췄다. 받은 것은 없다.';
+        if (!serviceOpen(s,s.loc,k) || depot[k] < qty) return '배급이 멈췄다. 받은 것은 없다.';
+        if(s.region)useCapacity(s,'svc.'+s.loc+'.distribution');
         depot[k] -= qty;
         s.bag[k] += qty;
         s.stats.claimed += qty;
@@ -429,9 +440,11 @@ function travel(s, add) {
   for (const edge of routes.filter(e => [e.a, e.b].includes(s.loc))) {
     const to = edge.a === s.loc ? edge.b : edge.a;
     if (affected(s, 'block', to)) continue;
-    const storm = ['ENV.heavy_rain', 'ENV.snow', 'ENV.strong_wind'].includes(weather);
+    const storm = !s.region && ['ENV.heavy_rain', 'ENV.snow', 'ENV.strong_wind'].includes(weather);
     const delay = (storm ? 8 : 0) + (affected(s, 'detour') ? 10 : 0) + (s.morale < 25 ? 5 : 0);
-    const minutes = walkMinutes(edge.minutes + delay, weight(s), s.body);
+    const ground=s.region?.ground['edge.'+edge.id];
+    const minutes = Math.max(walkMinutes(edge.minutes + delay, weight(s), s.body),
+      ground?.snow||ground?.windUntil>s.t?Math.ceil(edge.minutes*4/3):0);
     const risk = edge.risk + (storm ? 6 : 0) + (dark && (!s.lit || s.power.light < minutes) ? 5 : 0) + (affected(s, 'hazard', to) ? 10 : 0);
     drive(s,add,to,edge,risk,delay,injure);
     for (const escort of companion ? [null, companion] : [null]) {
@@ -480,20 +493,24 @@ export function options(s) {
     respond(s, add);
     return out;
   }
-  if (!s.inside && !closed(s, s.loc) && s.loc !== 'W') {
+  if (!s.inside && !closed(s, s.loc) && s.loc !== 'W' && (!s.region||s.loc!=='R'||capacityAt(s,'svc.R.admission'))) {
     const privateHome = s.loc !== 'HP' && /^[HZ]/.test(s.loc);
     if (!privateHome || neighborsAt(s).some(n => n.home === s.loc && n.trust >= 2))
       add('place', 'access_or_return', '안으로 들어가기', 1, 'wait', () => {
         if (closed(s, s.loc)) return '입구가 닫혔다.';
+        if(s.region&&s.loc==='R'){
+          if(!capacityAt(s,'svc.R.admission'))return '입구가 닫혔다.';
+          useCapacity(s,'svc.R.admission');
+        }
         s.inside = true;
       });
   }
   for (const minutes of [1, 15, 60]) add('place', 'wait:' + minutes, '기다리기', minutes, 'wait');
-  if (s.inside) {
+  if (s.inside && (!s.region||!closed(s,s.loc)&& (s.loc!=='R'||capacityAt(s,'svc.R.rest')))) {
     add('body', 'rest', '잠깐 쉬기', 30, 'rest', () => { s.morale++; }, { indoor: true });
     add('body', 'plan', '휴식 두 번 이어서', 60, 'rest', () => { s.morale += 2; }, { indoor: true });
     if (s.loc !== 'C') for (const hours of [1, 4, 8, 12]) {
-      if (hours > 4 && (affected(s, 'sanitation',s.loc) || affected(s, 'care',s.loc))) continue;
+      if (!s.region && hours > 4 && (affected(s, 'sanitation',s.loc) || affected(s, 'care',s.loc))) continue;
       add('body', 'sleep:' + hours, '잠들기', hours * 60, 'rest', () => {
         if (hours >= 4) s.morale++;
       }, { indoor: true });

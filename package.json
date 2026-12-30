@@ -14,7 +14,7 @@
     "desktop:install": "install-electron",
     "package:mac": "electron-builder --mac dir --arm64 --publish never",
     "test:desktop": "node tests/desktop-smoke.mjs",
-    "test:hardening": "node --test tests/hardening.test.mjs tests/completion.test.mjs tests/recovery.test.mjs",
+    "test:hardening": "node --test tests/hardening.test.mjs tests/completion.test.mjs tests/recovery.test.mjs tests/incidents.test.mjs",
     "test:adversarial": "node --test tests/adversarial-dialogue.mjs tests/adversarial-fuzz.mjs tests/adversarial-resources.mjs tests/adversarial-saves.mjs tests/adversarial-world.mjs && node tests/adversarial-browser.mjs",
     "test:adversarial-ollama": "node tests/adversarial-ollama.mjs",
     "test:access": "node tests/access.mjs",

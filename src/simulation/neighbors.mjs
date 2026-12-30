@@ -1,3 +1,4 @@
+import {capacityAt,useCapacity} from './selected.mjs';
 import {moveLot,units} from './resources.mjs';
 import { clock, day, random } from './district.mjs';
 
@@ -95,7 +96,8 @@ export function runShift(s) {
       if (time === 900 && n.id.startsWith('B') && random(s, 4) === 0) n.loc = 'R';
     }
     if (n.id === 'N03' && n.loc === 'C' && time >= 540 && time < 1056 &&
-        !s.shop.food && !s.shop.consigned && s.warehouse.food && !n.hauling) {
+        (!s.region||capacityAt(s,'svc.W.storage')) && !s.shop.food && !s.shop.consigned && s.warehouse.food && !n.hauling) {
+      if(s.region)useCapacity(s,'svc.W.storage');
       moveLot(s,'food','warehouse','hauling',1000);
       s.warehouse.food--;
       n.hauling = true;

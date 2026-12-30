@@ -1,3 +1,4 @@
+import {blocked,restrictions,transition} from './selected.mjs';
 import { slots, recipes } from './slots.mjs';
 import { DAY, day, places, random } from './district.mjs';
 
@@ -103,12 +104,14 @@ export function schedule(seed, season, classic=false) {
 }
 
 export const affected = (s, type, loc) => {
+  if(s.region)return restrictions(s,loc).some(e=>e.kind===type&&
+    (e.tier>1||type==='signal'&&s.t%2===1));
   const matches=e=>e.until>s.t && (!e.target || e.target===loc);
   if(!s.effects[type])return false;
   return matches(s.effects[type]) || (s.effects[type].others??[]).some(matches);
 };
 
-export const closed = (s, loc) => ['close', 'fire', 'hold', 'restrict'].some(k => affected(s, k, loc)) ||
+export const closed = (s, loc) => s.region?blocked(s,loc):['close', 'fire', 'hold', 'restrict'].some(k => affected(s, k, loc)) ||
   (loc === 'R' && affected(s, 'shelterGate'));
 
 export function activeEffects(s) {
@@ -129,6 +132,11 @@ function causes(s,key) {
 }
 
 export function activate(s, event) {
+  if(s.region){
+    if(!transition(s,event))return null;
+    s.stats.incidents++;
+    return event.target===s.loc&&event.id!=='SVC.communication_interruption'?catalogue[event.id][0]:null;
+  }
   const { id, target } = event;
   const [title, body, type] = catalogue[id];
   const weatherEvent = id.startsWith('ENV.') && type !== 'record';
