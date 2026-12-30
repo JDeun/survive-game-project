@@ -1,0 +1,108 @@
+{
+  "checks": [
+    "security headers",
+    "first tab opens preparation",
+    "heading receives focus",
+    "synthetic composition Enter does not submit",
+    "NFC name",
+    "100% and 200% text desktop fits",
+    "six computed text contrasts",
+    "explicit resume without progress",
+    "drive from search",
+    "offline template",
+    "stale tab cannot overwrite newer record",
+    "export includes vehicle",
+    "corrupt import refused",
+    "import and slot separation",
+    "large text / reduced motion",
+    "settings survive reload",
+    "no page exceptions",
+    "local title and font under 4 s",
+    "axe WCAG tags and horizontal fit"
+  ],
+  "loads": [
+    263,
+    219,
+    229,
+    180,
+    174
+  ],
+  "screens": [
+    {
+      "name": "title",
+      "width": 1280,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "preparation",
+      "width": 1280,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "living",
+      "width": 1280,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "vehicle",
+      "width": 1280,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "bag",
+      "width": 1280,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "settings-mobile",
+      "width": 320,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "move-mobile",
+      "width": 320,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "bag-mobile",
+      "width": 320,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "ending-mobile",
+      "width": 320,
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,28 @@
+{
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "pragmas": {
+    "journal_mode": "delete",
+    "synchronous": 3,
+    "foreign_keys": 1,
+    "secure_delete": 1,
+    "trusted_schema": 0,
+    "fullfsync": 1,
+    "user_version": 2,
+    "application_id": 1398163249
+  },
+  "fixture": "SQLite snapshot write incl. BEGIN IMMEDIATE, stale revision check and COMMIT; paired simulations separately timed",
+  "durableMs": {
+    "n": 888,
+    "median": 13.809,
+    "p95": 24.126,
+    "max": 227.303
+  },
+  "longTurnMs": {
+    "n": 203,
+    "median": 0.517,
+    "p95": 1.148,
+    "max": 2.54
+  }
+}

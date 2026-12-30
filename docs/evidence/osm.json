@@ -1,0 +1,17 @@
+{
+  "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.972,37.5615,126.984,37.5715",
+  "bytes": 6972312,
+  "sha256": "dc14567fa1abfc2a0567119818d421787cb31b28105c34966b6397ba2b6cec80",
+  "sameXml": false,
+  "counts": {
+    "node": {
+      "total": 18273,
+      "matched": 344
+    },
+    "way": {
+      "total": 2819,
+      "matched": 68
+    }
+  },
+  "diff": []
+}

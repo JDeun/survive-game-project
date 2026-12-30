@@ -1,0 +1,160 @@
+{
+  "ffmpeg": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",
+  "shortCue": "pad silence to 400 ms",
+  "seam": "max abs(first-last) PCM16",
+  "rows": [
+    {
+      "role": "accept",
+      "seconds": 0.12,
+      "lufs": -18.1,
+      "tp": -9,
+      "sp": -9,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "complete",
+      "seconds": 0.32,
+      "lufs": -13.6,
+      "tp": -9,
+      "sp": -9,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "receive",
+      "seconds": 0.4,
+      "lufs": -12,
+      "tp": -9,
+      "sp": -9,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "reject",
+      "seconds": 0.24,
+      "lufs": -15.4,
+      "tp": -9,
+      "sp": -9,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "review",
+      "seconds": 0.16,
+      "lufs": -16.8,
+      "tp": -9,
+      "sp": -9,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "select",
+      "seconds": 0.08,
+      "lufs": -19.8,
+      "tp": -9,
+      "sp": -9,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "indoor",
+      "seconds": 30,
+      "lufs": -30.1,
+      "tp": -16,
+      "sp": -16.08,
+      "seam": 93,
+      "pass": true
+    },
+    {
+      "role": "outdoor",
+      "seconds": 30,
+      "lufs": -30,
+      "tp": -15.6,
+      "sp": -15.71,
+      "seam": 185,
+      "pass": true
+    },
+    {
+      "role": "rain-loop",
+      "seconds": 8,
+      "lufs": -30,
+      "tp": -21.6,
+      "sp": -21.71,
+      "seam": 458,
+      "pass": true
+    },
+    {
+      "role": "wind-gust",
+      "seconds": 4.5,
+      "lufs": -30,
+      "tp": -17.3,
+      "sp": -17.3,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "footsteps",
+      "seconds": 2.4,
+      "lufs": -29.4,
+      "tp": -10,
+      "sp": -10,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "eat",
+      "seconds": 2.2,
+      "lufs": -31.5,
+      "tp": -12,
+      "sp": -12,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "drink",
+      "seconds": 1.6,
+      "lufs": -22.6,
+      "tp": -12,
+      "sp": -12,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "wearing",
+      "seconds": 2,
+      "lufs": -21.7,
+      "tp": -9.9,
+      "sp": -10,
+      "seam": null,
+      "pass": true
+    },
+    {
+      "role": "neutral",
+      "seconds": 53.333,
+      "lufs": -23.9,
+      "tp": -11.4,
+      "sp": -11.37,
+      "seam": 2,
+      "pass": true
+    },
+    {
+      "role": "tension",
+      "seconds": 53.333,
+      "lufs": -23,
+      "tp": -10.4,
+      "sp": -10.44,
+      "seam": 3,
+      "pass": true
+    },
+    {
+      "role": "recovery",
+      "seconds": 53.333,
+      "lufs": -23.7,
+      "tp": -10.6,
+      "sp": -10.57,
+      "seam": 1,
+      "pass": true
+    }
+  ]
+}

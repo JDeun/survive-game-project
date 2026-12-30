@@ -1,0 +1,467 @@
+{
+  "runtime": "v24.23.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "manifestSHA256": "7a9ff91450a6141ffa5f8a7b24199257731fe791a33f95305e09c03b97eda0a2",
+  "suites": {
+    "test": {
+      "version": "prototype-v0.1",
+      "runtime": "v24.23.0",
+      "totalChecks": 314,
+      "suites": [
+        {
+          "name": "mechanics-reference",
+          "checkCount": 26
+        },
+        {
+          "name": "core-regression",
+          "checkCount": 38
+        },
+        {
+          "name": "action-and-knowledge",
+          "checkCount": 50
+        },
+        {
+          "name": "save-and-config",
+          "checkCount": 43
+        },
+        {
+          "name": "termination-policy",
+          "checkCount": 44
+        },
+        {
+          "name": "optional-ending-demo",
+          "checkCount": 4
+        },
+        {
+          "name": "sensitivity-method",
+          "checkCount": 11
+        },
+        {
+          "name": "prototype",
+          "checkCount": 33
+        },
+        {
+          "name": "WAR-KR-01",
+          "checkCount": 65
+        }
+      ],
+      "referenceRuns": [
+        "A_home",
+        "B_support",
+        "C_replan",
+        "D_interrupted",
+        "E_minimal",
+        "F_unprepared",
+        "B_heat_loss"
+      ]
+    },
+    "test:hardening": [
+      "✔ G01 / G02 independent states, real idle and reads, terminal freeze (42.400916ms)",
+      "✔ G07 historical anchors and schedules independent of route (1.801833ms)",
+      "✔ G08/G09 all 51 runtime definitions, target and expiration boundaries (4.234875ms)",
+      "✔ G10 / G18 public view omits schedule, fresh run resets reports and learned routes (1.269583ms)",
+      "✔ G06 G11 G13 device ledger, replacement and simultaneous illumination (4.018834ms)",
+      "✔ G15 public route consumes actual supplies over 56 days and records each decision (275.410083ms)",
+      "✔ G17 death during drive retains fuel without awarding arrival (0.758666ms)",
+      "✔ vehicle key, refuel, time and risk, parking and deterministic recovery (2.529833ms)",
+      "✔ breakdown costs time, requires repair, no fuel duplication (1.459208ms)",
+      "✔ cold history continues before discovery, through blackout, carrying and spoilage (1.65225ms)",
+      "✔ two bag limits, shared weight, consumption and no loaded bag transfer (2.653ms)",
+      "✔ SQLite migration from v1 journal to v2 snapshot, real pragma readback, stale revision (55.605167ms)",
+      "✔ DRA09/11 database corruption blocked, explicit verified backup restore preserves original (47.348167ms)",
+      "✔ DRA09/10 corrupt backup, missing primary and failed backup publication preserve prior state (30.031875ms)",
+      "✔ DRA09 payload digest mismatch, foreign DB and future schema fail closed (88.259417ms)",
+      "✔ DRA23 authority closed requests, malformed, stale, export/import, tampered command (47.621041ms)",
+      "✔ Ollama health, validated intent and schema rejection without model text exposure (19.635875ms)",
+      "✔ Ollama disabled, absent or timed out uses deterministic templates (20.236541ms)",
+      "✔ DRA08/24 process kill on either side of SQLite COMMIT retains only the durable state (174.641208ms)",
+      "✔ DRA10 injected SQL write failure publishes no time or revision (33.460667ms)",
+      "✔ G03 conflict stays pending across a boundary reload and cannot be rerolled with a read (27.508ms)",
+      "✔ G04 / G05 duplicate start CAS and stale actor input do not create a second world (24.165125ms)",
+      "✔ G12/G14 reports are received only on request and persist after later broadcasts (2.119167ms)",
+      "✔ G16 no zero-time nonterminal cycle in the starting, transit and event menus (19.431625ms)",
+      "ℹ tests 24",
+      "ℹ suites 0",
+      "ℹ pass 24",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1030.100125"
+    ],
+    "test:browser": {
+      "version": "prototype-browser-v0.1",
+      "checkCount": 15,
+      "checks": [
+        "mat and gloves use the demo item IDs in preparation and packing",
+        "browser preset satisfies packing",
+        "no purchase after start",
+        "map and reports do not advance the clock",
+        "search results show the observed mat",
+        "unplaced new item cannot commit",
+        "manual rearrangement permits mat",
+        "acquired mat icon remains in the bag",
+        "committed field acquisition advances five minutes and adds weight",
+        "browser reload restores committed run",
+        "optional evacuation through actual browser controls",
+        "mid-route interruption exposes retreat",
+        "interrupted run restored and retreat costs time",
+        "no uncaught browser errors",
+        "mobile viewport without horizontal overflow"
+      ]
+    },
+    "test:campaign-browser": {
+      "checkCount": 74,
+      "checks": [
+        "mobile campaign title screen",
+        "title panorama loads with Korean alt text",
+        "bundled Noto Sans KR loads for Korean text",
+        "server returns 14 scenes as 256×144 PNGs with at most 64 colors each",
+        "server returns 25 portraits as 128×128 PNGs with at most 32 colors each",
+        "server returns 9 2x portraits as 256×256 PNGs with at most 48 colors each",
+        "server returns 9 3x portraits as 384×384 PNGs with at most 48 colors each",
+        "server returns 4 player and anonymous portraits as 128×128 PNGs with at most 48 colors each",
+        "server returns 25 item icons as 64×64 PNGs with at most 16 colors each",
+        "server returns 6 vehicles as 128×64 PNGs with at most 32 colors each",
+        "server returns 31 glyphs as 32×32 PNGs with at most 8 colors each",
+        "server returns 5 markers as 64×64 PNGs with at most 8 colors each",
+        "server returns 4 endings as 256×144 PNGs with at most 64 colors each",
+        "server returns 130 place variants as 256×144 PNGs with at most 64 colors each",
+        "all nine portraits match nearest-neighbor pixels at 256",
+        "all nine portraits match nearest-neighbor pixels at 384",
+        "all 17 WAVs, TTF and OFL are served with correct MIME and nonempty bodies",
+        "asset policy denies traversal, scripts and unlisted files",
+        "Korean play instructions",
+        "five preparation icons render before starting at 18:00",
+        "home kitchen illustration on mobile",
+        "player portrait and decorative glyphs preserve tab names",
+        "native portrait size and 2x/3x density sources",
+        "no sound before explicit opt-in",
+        "initial map hides undiscovered locations and paths",
+        "storage and finite search results have matching icons",
+        "search and collect a finite item",
+        "starting equipment and collected items render alongside matching icons on mobile",
+        "issued report in received records",
+        "tabs and inventory actions do not restart ambience",
+        "the note reveals the warehouse as hearsay",
+        "hall illustration replaces home on arrival",
+        "walk plays footsteps, loops switch with entry and mute pauses all audio",
+        "hall interior uses closer framing",
+        "route map available alongside non-home artwork",
+        "only known or reported facilities receive markers",
+        "selected OSM geometry and download links for known area",
+        "unmet hall neighbor uses a silhouette on mobile",
+        "hall portrait renders after first contact",
+        "neighbor template and mobile layout",
+        "reload preserves time and location",
+        "failed image leaves a readable Korean description",
+        "failed portrait falls back without losing name or conversation",
+        "failed icon leaves item name and quantity intact",
+        "cancelling abandonment is inert",
+        "terminal abandonment receipt and scene",
+        "night variant begins at 19:00",
+        "title and daylight reuse the decoded neutral loop across a night transition",
+        "daytime returns to the base scene",
+        "night tension and indoor wet surface without falling rain",
+        "heavy rain overrides night art and outdoor ambience",
+        "entering the hall removes rain streaks",
+        "eat, drink and clothing cues play when enabled and stop when muted",
+        "strong wind plays one gust",
+        "leaving play stops ambience",
+        "death stops music, ambience and effects",
+        "no food or water ends the run with the death scene",
+        "accepted offer and atomic trade at the shop",
+        "shop artwork on desktop",
+        "daylight search traces and filled container are visible in play",
+        "a half serving remains in the foldable water container",
+        "household portraits preserve anonymity on desktop",
+        "contact reveals only the neighbor who was met",
+        "walking through all 13 locations updates the illustration and Korean alt text",
+        "all 13 markers can be discovered on foot",
+        "desktop resume midway through the campaign",
+        "all six vehicles match their campaign incidents",
+        "a public distribution notice triggers recovery music",
+        "56-day campaign via browser actions and survival scene",
+        "elapsed time on the survival receipt",
+        "closed receipt survives reload",
+        "survived on the road before reaching H4 with the in-transit scene",
+        "in-transit receipt does not imply arrival",
+        "no page or asset errors"
+      ],
+      "turns": 466
+    },
+    "test:access": {
+      "checks": [
+        "security headers",
+        "first tab opens preparation",
+        "heading receives focus",
+        "synthetic composition Enter does not submit",
+        "NFC name",
+        "100% and 200% text desktop fits",
+        "six computed text contrasts",
+        "explicit resume without progress",
+        "drive from search",
+        "offline template",
+        "stale tab cannot overwrite newer record",
+        "export includes vehicle",
+        "corrupt import refused",
+        "import and slot separation",
+        "large text / reduced motion",
+        "settings survive reload",
+        "no page exceptions",
+        "local title and font under 4 s",
+        "axe WCAG tags and horizontal fit"
+      ],
+      "loads": [
+        263,
+        219,
+        229,
+        180,
+        174
+      ],
+      "screens": [
+        {
+          "name": "title",
+          "width": 1280,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "preparation",
+          "width": 1280,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "living",
+          "width": 1280,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "vehicle",
+          "width": 1280,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "bag",
+          "width": 1280,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "settings-mobile",
+          "width": 320,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "move-mobile",
+          "width": 320,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "bag-mobile",
+          "width": 320,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "ending-mobile",
+          "width": 320,
+          "overflow": 0,
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "verify": [
+      "412 identities, 13 bindings and 12 routes checked",
+      "{ assets: 329, runtime: 322, served: 317, bytes: 68797689 }"
+    ],
+    "audio": {
+      "ffmpeg": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",
+      "shortCue": "pad silence to 400 ms",
+      "seam": "max abs(first-last) PCM16",
+      "rows": [
+        {
+          "role": "accept",
+          "seconds": 0.12,
+          "lufs": -18.1,
+          "tp": -9,
+          "sp": -9,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "complete",
+          "seconds": 0.32,
+          "lufs": -13.6,
+          "tp": -9,
+          "sp": -9,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "receive",
+          "seconds": 0.4,
+          "lufs": -12,
+          "tp": -9,
+          "sp": -9,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "reject",
+          "seconds": 0.24,
+          "lufs": -15.4,
+          "tp": -9,
+          "sp": -9,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "review",
+          "seconds": 0.16,
+          "lufs": -16.8,
+          "tp": -9,
+          "sp": -9,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "select",
+          "seconds": 0.08,
+          "lufs": -19.8,
+          "tp": -9,
+          "sp": -9,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "indoor",
+          "seconds": 30,
+          "lufs": -30.1,
+          "tp": -16,
+          "sp": -16.08,
+          "seam": 93,
+          "pass": true
+        },
+        {
+          "role": "outdoor",
+          "seconds": 30,
+          "lufs": -30,
+          "tp": -15.6,
+          "sp": -15.71,
+          "seam": 185,
+          "pass": true
+        },
+        {
+          "role": "rain-loop",
+          "seconds": 8,
+          "lufs": -30,
+          "tp": -21.6,
+          "sp": -21.71,
+          "seam": 458,
+          "pass": true
+        },
+        {
+          "role": "wind-gust",
+          "seconds": 4.5,
+          "lufs": -30,
+          "tp": -17.3,
+          "sp": -17.3,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "footsteps",
+          "seconds": 2.4,
+          "lufs": -29.4,
+          "tp": -10,
+          "sp": -10,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "eat",
+          "seconds": 2.2,
+          "lufs": -31.5,
+          "tp": -12,
+          "sp": -12,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "drink",
+          "seconds": 1.6,
+          "lufs": -22.6,
+          "tp": -12,
+          "sp": -12,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "wearing",
+          "seconds": 2,
+          "lufs": -21.7,
+          "tp": -9.9,
+          "sp": -10,
+          "seam": null,
+          "pass": true
+        },
+        {
+          "role": "neutral",
+          "seconds": 53.333,
+          "lufs": -23.9,
+          "tp": -11.4,
+          "sp": -11.37,
+          "seam": 2,
+          "pass": true
+        },
+        {
+          "role": "tension",
+          "seconds": 53.333,
+          "lufs": -23,
+          "tp": -10.4,
+          "sp": -10.44,
+          "seam": 3,
+          "pass": true
+        },
+        {
+          "role": "recovery",
+          "seconds": 53.333,
+          "lufs": -23.7,
+          "tp": -10.6,
+          "sp": -10.57,
+          "seam": 1,
+          "pass": true
+        }
+      ]
+    }
+  }
+}

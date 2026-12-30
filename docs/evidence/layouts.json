@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1280,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1280,
+    "scale": 2,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1440,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1440,
+    "scale": 2,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1920,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": []
+  },
+  {
+    "width": 1920,
+    "scale": 2,
+    "overflow": 0,
+    "clipped": []
+  }
+]

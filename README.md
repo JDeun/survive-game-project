@@ -12,6 +12,41 @@ npm run play
 
 [브라우저 구현 현황과 검증 결과](IMPLEMENTATION-STATUS.md)에 WAR-KR-01의 지원 범위, 사건별 간소화, 남은 인수 과제를 기록했다.
 
+## 시험판 0.3.0
+
+**상용 출시 보류** · [실행 결과와 남은 조건](COMMERCIAL-AUDIT.md) · [인수 62건](docs/commercial-acceptance-20261230.md) · [변경 기록](CHANGELOG.md)
+
+- 첫 회차는 가을·14일분·2026을 권한다. 집에서 배낭에 물과 건조식을 넣고 겉옷을 입는다. 어두울 때는 손전등을 켠다. 집을 수색하면 차 열쇠가 나온다. **이동**에서 도보와 운전의 시간·위험을 비교한다.
+- 추가 가방은 비워야 두거나 교환할 수 있다. 정전과 상온 노출이 길어지면 음식이 변질된다. 회관의 건조식이 부족하면 대피소에서 물자를 옮기는 일을 돕는다. 집에 40팩 넘게 보관할 때는 **물자 → 비축 상자 방습 점검**을 확인한다.
+- **정지** 또는 Esc로 멈추고 **계속하기**로 돌아온다. **처음으로 → 저장과 설정**에서 음량·큰 글자·움직임 줄이기와 저장 칸 1~3을 고른다. 소리는 처음에 꺼져 있다. 행동마다 자동 저장한다.
+- **기록 내보내기**로 JSON을 보관하고 다른 칸이나 앱에서 **기록 가져오기**로 옮긴다. 파일에는 이름과 선택 기록이 있다. 두 탭이 같은 칸을 열었다면 저장 실패를 표시한 탭을 닫기 전에 내보낸다. 앱은 SQLite 전체를, 브라우저는 한 칸을 백업한다. 복원하면 백업 이후 변경이 사라진다.
+
+### macOS arm64
+
+Node.js 24에서 아래 명령을 실행한다. 로컬 브라우저 플레이에는 설치 과정이 필요 없다.
+
+```sh
+npm ci
+npm run desktop:install
+npm run desktop
+```
+
+`npm run package:mac`은 서명을 건너뛴 디렉터리 빌드를 만든다. `npm run package:smoke`는 이를 다시 빌드해 Apple Silicon 시험용 ad hoc 서명을 적용한다. 결과는 `dist/mac-arm64/Til When.app`이다. `npm run test:desktop`은 임시 프로필에서 시험한다. 공개 배포용 서명·공증은 없다. 실제 저장 경로는 `~/Library/Application Support/survive-game/storage/v1/world.sqlite3`이다.
+
+선택형 대화는 이미 실행 중인 로컬 Ollama와 qwen3:0.6b가 있을 때 `npm run desktop -- --local-dialogue`로 켠다. **저장과 설정 → 로컬 연결 확인**을 누른 뒤 이웃과 첫 대화를 마치고 짧은 질문을 입력한다. 입력한 질문을 로컬 서버에 보낸다. 세 의도만 구분하며 연결·응답 검사에 실패하면 기본 문장으로 돌아간다.
+
+### 검증
+
+```sh
+npx playwright install chromium --only-shell
+npm run test:release
+npm run audio
+node scripts/trace.mjs
+npm run balance
+```
+
+`node scripts/checks.mjs`는 자동 검사 출력을 갱신한다. 균형 실험은 기준 커밋 `5bb65ae`를 로컬 Git에서 읽는다. `node scripts/region.mjs`는 고정 자료를 검사한다. 같은 경계로 수집한 OSM XML 경로를 .osm 인수로 넘기면 독립 대조를 다시 수행한다. 앱을 만든 뒤 `node scripts/verify.mjs --package --record`로 해당 빌드의 파일 장부를 만들고 `--record` 없이 재검사한다. 새 빌드의 장부를 기록하기 전에 기존 결과와 변경 범위를 확인한다. `node scripts/acceptance.mjs`는 62개 원문 제목과 판정표, 시험 자료와 패키지 해시의 대응을 검사한다.
+
 ## 구현 이전 조사 기록
 
 **남은 항목의 자료 조사·실증 기준 구체화 — REMAINING-RESEARCH-2026-12-09.** [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md)에 게임/UX·두 OS·국내 출시·에셋/지도/표시명 조사와 미실행 검증 사례62개를 연결했다. 구현 인계 기준은 PRODUCT-DESIGN-READINESS-2026-12-09이며 [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)를 따른다. 자료 조사 결과를 실제 제품/OS/권리/판매 인수 통과로 취급하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다. 2026-12-15에는 구현을 제외한 남은 항목 중 B01 무로그인 공개 경로 추가 시도([307](docs/307-b01-official-source-public-route-update-2026-12-15.md), 결정 1-A로 건물·도로 기하 주 원천 OSM 확정·NGII 신청 미채택, B01은 여전히 OPEN), 대화 B 루브릭 동결안([308](docs/308-dialogue-b-rubric-freeze-proposal-2026-12-15.md), 2026-12-15 결정 2-A로 채택, 모델 실행·채점은 아직 아님), Q6 표본·62개 인수 사례 정적 대조([309](docs/309-q6-sampling-and-acceptance-cases-static-check-2026-12-15.md), 실행 검증 아님)를 기록했다. 같은 날 결정 3-A로 CI workflow dispatch와 WAV 6개 푸시는 귀국 후 gh 로그인하고 진행하기로 기록만 남겼다.

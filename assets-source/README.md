@@ -1,6 +1,6 @@
 # 'Til When? 자산 원본과 재생성
 
-[AssetManifest.json](../AssetManifest.json)은 브라우저용 파일 281개, 오디오 마스터 7개, 스타일 참고 그림 1개, 선정 지역 JSON 2개의 경로·바이트·SHA-256을 담는다. 각 파일의 `category`로 `categories`에서 출처, 가공 방법, 권리 상태를 찾는다. 기존 그림의 전체 생성 기록이나 외부 배포 허가를 입증하는 자료는 아니다.
+[AssetManifest.json](../AssetManifest.json)은 실행 파일 322개와 오디오 마스터 7개의 경로·바이트·SHA-256을 담는다. 각 파일의 `category`로 `categories`에서 출처, 가공 방법, 권리 상태를 찾는다. 기존 그림의 전체 생성 기록이나 외부 배포 허가를 입증하는 자료는 아니다.
 
 ## 재생성
 
@@ -23,18 +23,18 @@ npm test
 | 역할 | 길이 | 프레임 | 합성본 RMS / 샘플 피크(dBFS) |
 |---|---:|---:|---:|
 | 중립 N | 53⅓초 | 2,560,000 | −24.73 / −11.37 |
-| 긴장 T | 53⅓초 | 2,560,000 | −24.73 / −11.64 |
+| 긴장 T | 53⅓초 | 2,560,000 | −23.53 / −10.44 |
 | 회복 R | 53⅓초 | 2,560,000 | −24.73 / −10.57 |
 | 실내·실외 각각 | 30초 | 1,440,000 | 기존 스테이징 C와 대조 |
 | 호우 | 8초 | 384,000 | 기존 스테이징 C와 대조 |
 | 돌풍 | 4.5초 | 216,000 | 단발 효과음 |
 
-[환경음](ambience.py)은 작업 공간의 스테이징 C 합성 코드에서 환경음 네 역할만 정리했다. 원래 시드와 FFT 필터, 실내·실외 게인, 물방울 합성을 유지했다. 돌풍의 대역 필터는 NumPy로 계산한다. 네 파일 모두 부동소수점에서 16비트로 렌더한 전체 PCM을 기존 WAV와 대조한 후 같은 신호에서 24비트 마스터를 쓴다. 기존 두 마스터와 아래 SHA-256이 일치했다.
+[환경음](ambience.py)은 작업 공간의 스테이징 C 합성 코드에서 환경음 네 역할만 정리했다. 원래 시드와 FFT 필터, 실내·실외 게인, 물방울 합성을 유지했다. 돌풍의 대역 필터는 NumPy로 계산한다. 반복음 세 개는 16비트 렌더를 기존 WAV와 대조한다. 돌풍은 8.3 dB 낮춰 마스터와 실행 파일을 함께 갱신한다. 기존 두 마스터와 아래 SHA-256이 일치했다.
 
 - 실내 `576db750b844580b6983a1aa6f30ca7362471ee1c45116e97a3805d64faf25ec`
 - 실외 `b94138749091de1d70fdd1e2ce370040c3b9321c055a3f61d3785b6e65b530db`
 
-[마스터](audio)와 [런타임](../prototype/assets/audio)은 각각 48 kHz 스테레오 PCM24와 PCM16 WAV다. 기존 UI·행동 효과음은 모노 PCM16으로 유지했다. 음악은 Web Audio로 소리 동의 후 필요한 구간만 디코딩한다. 구간 사이 1.5초 전환을 사용하고, 음소거와 사망 시 디코딩 중인 요청도 무효화한다. 측정한 샘플 피크와 RMS만으로 통합 음량·트루 피크·청취 품질을 판정하지 않았다.
+[마스터](audio)와 [런타임](../prototype/assets/audio)은 각각 48 kHz 스테레오 PCM24와 PCM16 WAV다. 기존 UI·행동 효과음은 모노 PCM16으로 유지했다. 음악은 Web Audio로 소리 동의 후 필요한 구간만 디코딩한다. 구간 사이 1.5초 전환을 사용하고, 음소거와 사망 시 디코딩 중인 요청도 무효화한다. 긴장 구간은 1.2 dB 높였다. [17개 실측값](../docs/evidence/audio.json)을 기록했다. 반복 청취 검수는 남았다.
 
 ## 도트 그림
 
@@ -42,6 +42,6 @@ npm test
 
 ## 선정 지리 자료
 
-[선정 OSM 데이터](../docs/research-data/selected-region-osm-source-evidence-2026-12-08.json)와 [경로 대응표](../docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json)의 지리 자료는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)이다. 원천 식별자와 변경 방법은 각 파일의 `publication`과 [원천 장부](../docs/research-data/selected-region-osm-source-evidence-2026-12-08.json.manifest.json)에 있다. 두 JSON은 로컬 게임의 **이동 → 알고 있는 길의 원자료 보기**에서도 그대로 내려받을 수 있다.
+[선정 OSM 데이터](../docs/research-data/selected-region-osm-source-evidence-2026-12-08.json)와 [경로 대응표](../docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json)의 지리 자료는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)이다. 원천 식별자와 변경 방법은 각 파일의 `publication`과 [원천 장부](../docs/research-data/selected-region-osm-source-evidence-2026-12-08.json.manifest.json)에 있다. **이동 → 알고 있는 길의 원자료 보기**에서 가상 배정을 제외한 두 파생 데이터 파일을 내려받는다.
 
-2026-12-08 선정본의 노드 344개와 웨이 68개 중 플레이어가 아는 경로의 노드열과 해당 건물 윤곽만 [지도 모듈](../prototype/map.mjs)에서 그린다. 경도에는 선정 범위 중심 위도의 코사인을 적용한다. 건물 9개에 배정한 13개 역할, 가상 접근로, 건물 내부 연결 4개, 분 단위 이동 시간과 현재 통행 상태는 게임 설정이다. 도로와 건물 사이에 추정 출입구를 그리지 않는다. 실제 통행 안내, 전체 지역 데이터, 원본 XML의 독립 검증 및 배포용 RegionPackage 인수는 범위 밖이다. [B01 기록](../docs/307-b01-official-source-public-route-update-2026-12-15.md)의 배포 검토가 남아 있다.
+2026-12-08 선정본의 노드 344개와 웨이 68개 중 플레이어가 아는 경로의 노드열과 해당 건물 윤곽만 [지도 모듈](../prototype/map.mjs)에서 그린다. 경도에는 선정 범위 중심 위도의 코사인을 적용한다. 건물 9개에 배정한 13개 역할, 가상 접근로, 건물 내부 연결 4개, 분 단위 이동 시간과 현재 통행 상태는 게임 설정이다. 도로와 건물 사이에 추정 출입구를 그리지 않는다. 새 공식 XML과 선정 개체의 대조 결과는 [독립 검사](../docs/evidence/osm.json)에 있다. 전체 지역 데이터나 현장 통행 안내는 제공하지 않는다. [B01 기록](../docs/307-b01-official-source-public-route-update-2026-12-15.md)의 배포 검토가 남아 있다.
