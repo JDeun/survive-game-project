@@ -79,26 +79,26 @@
   },
   {
     "path": "desktop/authority.mjs",
-    "sha256": "92e7f4008052a83f89aeb38ae1ff1fc9e8cbfeb64ba05f19fdfe9f1dcc2b3225",
+    "sha256": "ac22acaea5de89574ae1321934a940feae60fb870c1231c44cdba09bd6e766e9",
     "category": "code",
-    "gitBlob": "a54c852b3c2d3eb9613362f5578d430f480b7bf1",
-    "commit": "b5cc2e52bb96697ef143f2b97298ccd24b255e22",
+    "gitBlob": "273f52308fc6f9f69365f842f5f82f33a4cf6f26",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
     "path": "desktop/exercise.mjs",
-    "sha256": "6c4dd2ee623e99e2dbbae97e15806df54bf1a4c4cc6627ad8d6046344534ca77",
+    "sha256": "7958d4d875309c3a8ccd33975cef1a9d9e238a205572fb784c9b12ec58e98bd9",
     "category": "code",
-    "gitBlob": "86043b3e71c9b20d893753590cf9c982fab66526",
-    "commit": "92d1943b29b7515c07881b83274f6ceea3fd1f30",
+    "gitBlob": "39e6b618d3704cb689853b595a280f1eab79626c",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
     "path": "desktop/main.mjs",
-    "sha256": "e3cbc277da8c19697347c6e804ab2b48d1683ae8969a4db5186a06d8279702df",
+    "sha256": "8daf40722c955ea850d62e7fbc98157e8f25f11070b0f8d59cc225ef061ab708",
     "category": "code",
-    "gitBlob": "f6c367ec4da0335a9c508155f86a3fef66baaa98",
-    "commit": "92d1943b29b7515c07881b83274f6ceea3fd1f30",
+    "gitBlob": "29e3a3b67f6edc454a09c18fbd9f59c156f83870",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
@@ -111,10 +111,10 @@
   },
   {
     "path": "desktop/preload.cjs",
-    "sha256": "7e48406b3dcda3d3326399adc79404ca1965ce9d9b622294dea263cd01442d43",
+    "sha256": "97ec1ea3c5fa2fd9362e11060b663f5963308de6cf4cba165734324b1100acde",
     "category": "code",
-    "gitBlob": "290ae4b5d4f8e8a8af72908c5355be79ef7c34d0",
-    "commit": "97e12bd8b072a52f5a4408871096216e41a89c91",
+    "gitBlob": "68146974ebb889a3bf2af98af7edfa88042af0c5",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
@@ -127,10 +127,10 @@
   },
   {
     "path": "desktop/storage.mjs",
-    "sha256": "e4801d82ee6081528ee8d7c6853d24a65d320a484021b490234a5299a0e8bbfb",
+    "sha256": "137994948965395cebabefb70e79a859c1e481f82f47cfbefaf062f53190acd6",
     "category": "code",
-    "gitBlob": "2e8a6b55fbd89689588fd5933ac9f5a8b0661d6f",
-    "commit": "b5cc2e52bb96697ef143f2b97298ccd24b255e22",
+    "gitBlob": "fb749d5e97f6bb5e913f796331c33aad82d7aa78",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
@@ -7393,10 +7393,10 @@
   },
   {
     "path": "prototype/game.mjs",
-    "sha256": "a23b32a1e79bfeccec94f4a9bbc7193006c888aef58c5209336c25ad8cdc56be",
+    "sha256": "36571ac3e7eef50a61a58f8b253190d692872995e56f831ce1df1f3fc5339960",
     "category": "code",
-    "gitBlob": "853e9d83086f8c3ad49f172af38a79310ddadad8",
-    "commit": "03d51f775b88427ed136cfd859373291cddc0cf7",
+    "gitBlob": "117f0433d1c1ad613f4e8fb1641a420b1d2df09b",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
@@ -7425,10 +7425,10 @@
   },
   {
     "path": "prototype/saves.mjs",
-    "sha256": "a42bd1f0d4e305c0a674f4e4861f29edda5b49c07d03ea1a30ebe90c6a090577",
+    "sha256": "ad61cd78b5ddf2f86278b7d9c606b398e72205be17c9b57546e62147cf7417fa",
     "category": "code",
-    "gitBlob": "eb51bc47a6cfa298e81ad099b6e08dc254128f3a",
-    "commit": "1cfefb5c2bd28177a00674b190f5e75990b3c47a",
+    "gitBlob": "04f34cb073b30142badf5deb8bef428a61e1d23b",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
@@ -7473,10 +7473,10 @@
   },
   {
     "path": "src/simulation/campaign.mjs",
-    "sha256": "9fb2e6221d760a093bb0cd3a7befed513b14382106b72191605707b8f97d466a",
+    "sha256": "d6dd31ba706eb206ad76eea0b73d2d325d360babf9a20cd8e9c3905e59000c36",
     "category": "code",
-    "gitBlob": "5dcc87aaed1dcda52f9dd034f1672b1ccac1c015",
-    "commit": "4b0b1d181d0bd67a8529909db6efa24868c4420c",
+    "gitBlob": "26d3126a93d40dac58ad69d7d390bad54f5bece0",
+    "commit": "c5cb4205bd0b5de5be23de3a6873a7b31e585b30",
     "clearedForRelease": false
   },
   {
