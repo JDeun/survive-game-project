@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
@@ -126,4 +127,23 @@ test('kill while COMMIT is blocked acquiring EXCLUSIVE, not just before or after
   assert.equal(JSON.stringify(reopened.read(1).state),JSON.stringify(trace));
   reopened.write(1,1,act(trace,'wait:1'));
   reopened.close();
+});
+
+test('d69a5ae browser-4 and SQLite v2 retain the same active trip and next turn',()=>{
+  const {portable,snapshot}=JSON.parse(readFileSync('tests/save-d69a5ae.json'));
+  const browser=campaign.restore(portable);
+  assert.equal(campaign.save(browser),portable);
+  const path=temp(),db=new DatabaseSync(path);
+  db.exec('PRAGMA application_id=0x53564731; PRAGMA user_version=2; CREATE TABLE saves(slot INTEGER PRIMARY KEY, revision INTEGER, payload TEXT, checksum TEXT)');
+  const payload=JSON.stringify(snapshot);
+  db.prepare('INSERT INTO saves VALUES(1,8,?,?)').run(payload,createHash('sha256').update(JSON.stringify([1,8,payload])).digest('hex'));
+  db.close();
+  const disk=storage(path);
+  assert.equal(disk.status().blocked,false);
+  const {state}=disk.read(1);
+  assert.equal(state.classic,true);
+  assert.equal(campaign.save(state),portable);
+  assert.deepEqual(act(state,'wait:15'),act(browser,'wait:15'));
+  assert.equal(disk.write(1,8,state),9);
+  disk.close();
 });

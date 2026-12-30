@@ -146,14 +146,14 @@
     {
       "path": "desktop/authority.mjs",
       "category": "code",
-      "bytes": 5643,
-      "sha256": "a4f9fb3d38f1457890e4a60ec2ed88ef4af94421f6aa4a728edf121d9de72150"
+      "bytes": 5775,
+      "sha256": "4d4aa7bf920ee7008368beedcb554469be6ee06381371b60a8aa064200e1a465"
     },
     {
       "path": "desktop/main.mjs",
       "category": "code",
-      "bytes": 8887,
-      "sha256": "aadcba28b874c0b1d4380657c6a5909be6e962c123cbdfee864b8a5a973d2d42"
+      "bytes": 9646,
+      "sha256": "7e4911cff940cdc0808e3f5b71a372a8bf71411e7a40f97e4e9f5f61dd21e136"
     },
     {
       "path": "desktop/native.mjs",
@@ -164,8 +164,8 @@
     {
       "path": "desktop/preload.cjs",
       "category": "code",
-      "bytes": 1418,
-      "sha256": "e94dd2c7e49975b48d1118813cf2dd5290a89365dcc92124708ae273fd8a16c0"
+      "bytes": 1547,
+      "sha256": "7e48406b3dcda3d3326399adc79404ca1965ce9d9b622294dea263cd01442d43"
     },
     {
       "path": "desktop/recovery.mjs",
@@ -2018,8 +2018,8 @@
     {
       "path": "src/simulation/campaign.mjs",
       "category": "code",
-      "bytes": 16695,
-      "sha256": "6568f512aefb7eb9d87824619249ba8c5fbbfd03efefdf8fbc0c51e2e03b8424"
+      "bytes": 16710,
+      "sha256": "30539440e40000f53438179d550f20c29086a88d24684a09733cae91fc5c4b54"
     },
     {
       "path": "src/simulation/contracts.mjs",
@@ -2048,8 +2048,8 @@
     {
       "path": "src/simulation/equipment.mjs",
       "category": "code",
-      "bytes": 7325,
-      "sha256": "edaead5956922c1ff3b7b715550aa616cecc99a269bc880cd232ecf82035bc0c"
+      "bytes": 7357,
+      "sha256": "a83f3f981471408ecfc531388a78fb1a9b9267deebfea607bd14bbff7175ab08"
     },
     {
       "path": "src/simulation/history.mjs",

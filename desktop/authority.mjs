@@ -92,6 +92,7 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
 
 if(process.parentPort){
   const run=createAuthority(process.argv[2],{strict:true});
+  process.parentPort.postMessage({id:0,runtime:{node:process.versions.node,electron:process.versions.electron,arch:process.arch}});
   let pending=Promise.resolve();
   process.parentPort.on('message',({data:{id,request}})=>{
     pending=pending.then(async()=>{

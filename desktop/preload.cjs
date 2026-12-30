@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('til', {
   request: async request => {
     const token=await binding;
     if(request.op!=='status' && !session)throw Error('저장 칸을 다시 여세요.');
+    if('sessionEpoch' in request || 'engineEpoch' in request)throw Error('실행 정보는 직접 지정할 수 없습니다.');
     const r={...request};
     if(r.op!=='status')Object.assign(r,session);
     if(['load','start','act','import','delete'].includes(r.op))r.requestId??=crypto.randomUUID();

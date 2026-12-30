@@ -124,7 +124,7 @@ function apply(s, id) {
   if(!s.classic)beginLedger(s);
   const previous={...s.bag};
   const open=(loc,item)=>serviceOpen(s,loc,item);
-  const seq=admit(s,!s.job && id!=='abandon',open);
+  const seq=s.classic?null:admit(s,!s.job && id!=='abandon',open);
   if(action.joint) {
     const e=s.pending[0];
     s.job??={accepted_seq:seq,opportunity:e.id+'@'+e.at,participants:['P',e.actor??'상대'],

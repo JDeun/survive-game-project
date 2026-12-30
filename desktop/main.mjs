@@ -1,5 +1,6 @@
 import {nativeGate} from './native.mjs';
 import {app,BrowserWindow,ipcMain,protocol,session,utilityProcess,powerMonitor,dialog} from 'electron';
+import {writeFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readFile,writeFile,mkdtemp,mkdir} from 'node:fs/promises';
@@ -51,10 +52,20 @@ async function start(){
   const pending=new Map();
   if(process.argv.includes('--local-dialogue'))process.env.TIL_OLLAMA='1';
   const worker=utilityProcess.fork(join(here,'authority.mjs'),[join(app.getPath('userData'),smoke?'campaign.sqlite':'storage/v1/world.sqlite3')]);
-  worker.on('message',({id,error,result})=>{
+  let utilityRuntime;
+  const fault=smoke && process.argv.find(arg=>arg.startsWith('--til-fault='))?.split('=')[1];
+  worker.on('message',({id,error,result,runtime})=>{
+    if(id===0){utilityRuntime=runtime;return;}
     const p=pending.get(id);
     if(!p)return;
     pending.delete(id);
+    if(!error && p.requestId==='smoke-turn' && ['main','utility','renderer'].includes(fault)){
+      writeFileSync(join(app.getPath('userData'),'fault.json'),JSON.stringify({fault,utilityRuntime,engineEpoch:result.engineEpoch,revision:result.revision}));
+      if(fault==='main')process.kill(process.pid,'SIGKILL');
+      if(fault==='utility')worker.kill();
+      if(fault==='renderer')web.forcefullyCrashRenderer();
+      return;
+    }
     if(error)p.reject(Error(error)); else p.resolve(result);
   });
   worker.on('exit',()=>{
@@ -91,7 +102,7 @@ async function start(){
     const rev=gate.state().nativeRevision;
     const result=await new Promise((resolve,reject)=>{
       const id=++seq;
-      pending.set(id,{resolve,reject,op:r.op});
+      pending.set(id,{resolve,reject,op:r.op,requestId:r.requestId});
       worker.postMessage({id,request:r});
     });
     if(!result.historical && ['load','start','import'].includes(r.op) && !gate.resume(token,rev))
@@ -101,7 +112,9 @@ async function start(){
 
   });
   let crashes=0;
-  web.on('render-process-gone',()=>{gate.bind();if(!stopping && crashes++<2)win.loadURL(home);else app.quit();});
+  web.on('render-process-gone',()=>{gate.bind();
+    if(fault==='renderer'){app.quit();return;}
+    if(!stopping && crashes++<2)win.loadURL(home);else app.quit();});
   app.on('before-quit',()=>{stopping=true;worker.kill();});
   win.on('closed',()=>app.quit());
   await win.loadURL(home);
@@ -136,7 +149,7 @@ async function start(){
         const start={name:'정민재',seed:2026,season:'autumn',reserve:14,prep:{}};
         const deniedPaths=await Promise.all(['/src/simulation/campaign.mjs','/desktop/storage.mjs','/src/simulation/history.mjs','/docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json'].map(async path=>(await fetch(path)).status));
         await call('start',0,{start});
-        await call('act',1,{id:'wait:15'});
+        await call('act',1,{id:'wait:15',requestId:'smoke-turn'});
         const {svg}=await call('geometry',2);
         if(!svg.includes('선정 도로 3개')||svg.includes('창고'))throw Error('지도 관측 오류');
         await call('backup',2);
@@ -161,7 +174,7 @@ async function start(){
           await new Promise(r=>setTimeout(r,20));
         }
       })()`);
-      await writeFile(join(app.getPath('userData'),'result.json'),JSON.stringify({result,probes,versions:process.versions,arch:process.arch}));
+      await writeFile(join(app.getPath('userData'),'result.json'),JSON.stringify({result,probes,versions:process.versions,utilityRuntime,arch:process.arch}));
       console.log('TIL_SMOKE',JSON.stringify(result));
       app.quit();
 

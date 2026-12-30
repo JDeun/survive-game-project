@@ -131,7 +131,7 @@ export function drive(s,add,to,edge,risk,delay,injure) {
           injure(s,1,'trauma',edge.id);
           return places[to][0]+' 앞에서 미끄러졌다. 부상 '+s.body.I+'단계.';
         }
-        return places[to][0]+' 앞에 '+spec.name+' 운행을 마치고 세웠다.';
+        return places[to][0]+' 앞에 '+(s.classic?'차를 세웠다.':spec.name+' 운행을 마치고 세웠다.');
       },{to,chance,drive:true,vehicle:key});
   }
 }
