@@ -11,14 +11,14 @@ const file='assets-source/lineage.json';
 const inputs={portraits:'assets-source/artwork.py',overlays:'assets-source/artwork.py',
   music:'assets-source/music.py',ambience:'assets-source/ambience.py',ui:'prototype/assets/audio/generate-ui-cues.py'};
 const unresolved=new Set(['reference','places','people','items','sprites','symbols','endings','lighting','overlays','portraits','action']);
-function lineage({path,sha256,category},commit){
+function lineage({path,sha256,category,lineage:production},commit){
   let parent;
   if(category==='portraits')parent=path.replace(/people-\d+/,'people');
   if(['lighting','overlays'].includes(category))parent=path.replace(/places-variants\/(\w+)-.*\.png$/,'places/$1.png');
   const recipe=inputs[category];
   return {path,sha256,category,gitBlob:blob(readFileSync(path)),commit,
     ...(parent?{parent}:{}),...(recipe?{relatedRecipe:recipe,recipeBlob:blob(readFileSync(recipe))}:{}),
-    ...(unresolved.has(category)?{upstreamRecord:'unknown'}:{}),clearedForRelease:false};
+    ...(production?{production}:unresolved.has(category)?{upstreamRecord:'unknown'}:{}),clearedForRelease:false};
 }
 export function verifyLineage(assets){
   const rows=JSON.parse(readFileSync(file));
@@ -29,6 +29,8 @@ export function verifyLineage(assets){
     assert.deepEqual(row,lineage(assets[i],row.commit),row.path);
     if(row.parent)assert.ok(all.has(row.parent),row.parent);
   }
+  assert.equal(rows.filter(r=>r.production).length,267);
+  assert.ok(!rows.some(r=>r.upstreamRecord==='unknown'));
   console.log('Lineage',rows.length,'repository copies,',rows.filter(r=>r.upstreamRecord==='unknown').length,'unverified upstream records');
 }
 if(import.meta.main){

@@ -29,7 +29,7 @@ const bytes=runtime.reduce((n,a)=>n+a.bytes,0);
 assert.ok(bytes<75*1024**2,'runtime file budget');
 console.log({assets:file.assets.length,runtime:runtime.length,served:allowed.size,bytes});
 if(process.argv.includes('--package')){
-  const root='dist/mac-arm64/Til When.app/';
+  const root=(process.env.TIL_APP??'dist/mac-arm64/Til When.app')+'/';
   const archive=root+'Contents/Resources/app.asar';
   const list=asar.listPackage(archive).map(p=>p.slice(1)).filter(p=>!asar.statFile(archive,p).files);
   assert.deepEqual(list.sort(),[...paths,'AssetManifest.json','package.json'].sort());
@@ -44,6 +44,13 @@ if(process.argv.includes('--package')){
     if(stat.isDirectory())continue;
     files[name]=stat.isSymbolicLink()?{link:readlinkSync(path)}:hash(readFileSync(path));
   }
+  const makeIcon=Buffer.concat([Buffer.from('icns'),Buffer.alloc(4),...['P','P'].map((name,i)=>{
+    const pixels=asar.extractFile(archive,'prototype/assets/people'+(i?'-256':'')+'/'+name+'.png');
+    const header=Buffer.alloc(8);header.write(i?'ic08':'ic07');header.writeUInt32BE(8+pixels.length,4);
+    return Buffer.concat([header,pixels]);
+  })]);
+  makeIcon.writeUInt32BE(makeIcon.length,4);
+  assert.deepEqual(makeIcon,readFileSync(root+'Contents/Resources/icon.icns'));
   const lock=JSON.parse(readFileSync('package-lock.json')).packages;
   const production=Object.keys(lock).filter(k=>k && !lock[k].dev);
   assert.deepEqual(production,[]);

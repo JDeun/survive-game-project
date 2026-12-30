@@ -3,19 +3,19 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { allowed } from '../prototype/server.mjs';
 
-const review = 'Project artwork. Original generation records and commercial clearance remain unverified.';
+const review = 'Production lineage is attached to each file. Commercial release review remains pending.';
 const synth = 'Original project synthesis. No external samples or recordings. Release review pending.';
 const categories = {
-  reference: ['experiments/u151-review/assets/style-b.png', 'Existing style review reference, unchanged', review],
-  places: ['04abacb', 'Existing ART-B scene PNGs, 256x144, up to 64 colors. Earlier working files unavailable here.', review],
-  people: ['8d4ba5a', 'Existing 128px neighbor portraits. Earlier working files unavailable here.', review],
-  items: ['8d4ba5a', 'Existing 64px campaign item icons. Earlier working files unavailable here.', review],
-  sprites: ['Staging A, c9f459d', 'Generated sheets sliced, downsampled and palette reduced. Player, silhouettes, extra items and vehicles.', review],
-  symbols: ['Staging B, c9f459d', 'Indexed pixel glyphs and transparent facility markers. Original drawing recipe unavailable here.', review],
-  endings: ['Staging B, c9f459d', 'Generated scene sheets downsampled and quantized to 64 colors', review],
-  lighting: ['prototype/assets/places, staging B at c9f459d', 'Palette shifts and rain streak overlay for dusk, night and rain', review],
+  reference: ['experiments/u151-review/assets-generation.json', 'Recorded ImageGen edit of style-a.png, with byte identity and dated prompts', review],
+  places: ['51428b9 and assets-source/scenes.mjs', 'Historical project scene drawings rasterized to 256x144 ART-B dot art, up to 64 colors', review],
+  people: ['assets-source/rebuild.py', 'Original keyed 128px neighbor portraits', review],
+  items: ['assets-source/rebuild.py', 'Original 64px pixel item icons', review],
+  sprites: ['assets-source/rebuild.py', 'Original player, silhouette, item and vehicle drawings', review],
+  symbols: ['assets-source/rebuild.py', 'Original transparent pixel glyphs and facility markers', review],
+  endings: ['assets-source/rebuild.py and scenes.mjs', 'Original scene-based compositions, up to 64 colors', review],
+  lighting: ['prototype/assets/places and assets-source/rebuild.py', 'Palette shifts and seeded rain streaks', review],
   overlays: ['prototype/assets/places', 'assets-source/artwork.py, per-place overlays and palette transforms, 64 colors', review],
-  portraits: ['prototype/assets/people', 'assets-source/artwork.py, nearest-neighbor 2x and 3x', review],
+  portraits: ['prototype/assets/people', 'assets-source/rebuild.py, nearest-neighbor 2x and 3x', review],
   code: ['Project source', 'Unbundled ES modules, HTML, CSS, desktop entry points and scenarios', 'Project code, release review pending'],
   licenses: ['Electron 45.6.1 distribution, ODC, project notices', 'Offline license bundle', 'See licenses/NOTICE.txt'],
   font: ['notofonts/noto-cjk@523d033d6cb47f4a80c58a35753646f5c3608a78', 'Unmodified Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf and LICENSE',
@@ -24,7 +24,7 @@ const categories = {
     '© OpenStreetMap contributors, ODbL 1.0 for derived geography. https://opendatacommons.org/licenses/odbl/1-0/'],
   music: ['assets-source/music.py', 'Original score, additive oscillators, circular tails, stereo PCM 48 kHz 24-bit master and 16-bit runtime', synth],
   ambience: ['Staging C, c9f459d and assets-source/ambience.py', 'Seeded filtered noise and droplets, floating-point render checked against staged PCM16, PCM24 masters', synth],
-  action: ['Staging C, c9f459d', 'Seeded filtered noise and oscillators, mono PCM16', synth],
+  action: ['assets-source/rebuild.py', 'Seeded filtered noise and envelopes, mono PCM16', synth],
   ui: ['prototype/assets/audio/generate-ui-cues.py', 'Sinusoidal tones and envelopes, mono PCM16', synth],
 };
 
@@ -46,6 +46,12 @@ function category(path) {
   return folder;
 }
 
+const sha=data=>createHash('sha256').update(data).digest('hex');
+const rebuilt=new Map(JSON.parse(readFileSync(new URL('./rebuild-record.json',import.meta.url)))
+  .map(({path,...row})=>[path,row]));
+const generator='assets-source/rebuild.py';
+const historicalArtCommit='51428b9';
+
 export function manifest() {
   const paths=[...allowed.keys()].map(path=>path.slice(1));
   paths.push('prototype/server.mjs',...readdirSync('desktop').map(f=>'desktop/'+f),
@@ -54,9 +60,19 @@ export function manifest() {
     const data = readFileSync(path);
     const key = category(path);
     if (!categories[key]) throw Error('Unclassified asset ' + path);
-    return { path, category: key, bytes: data.length, sha256: createHash('sha256').update(data).digest('hex') };
+    const sha256=sha(data),record=rebuilt.get(path);
+    if(record?.sha256!==undefined && record.sha256!==sha256)throw Error('Regenerate or verify '+path);
+    const lineage=record && {
+      method:record.method, seed:record.seed,
+      toolchain:record.method==='recorded-imagegen-edit'?'ImageGen, model revision not exposed':'Python 3.13.13, Pillow 12.3.0, NumPy 2.4.4, Playwright 1.66.0',
+      inputs:[...(record.method==='recorded-imagegen-edit'?[]:[generator]),...record.inputs]
+        .map(path=>({path,sha256:sha(readFileSync(path)),...(path==='assets-source/scenes.mjs'?{derivedFromGit:historicalArtCommit}:{})})),
+      rightsBasis:record.method==='recorded-imagegen-edit'?'Tool and input recorded. Terms and distribution rights require review.':
+        'Generated from versioned project code and inputs. Distribution approval pending.',
+    };
+    return {path,category:key,bytes:data.length,sha256,...(lineage?{lineage}:{})};
   });
-  return { version: 2, packEligibility:false, scope: 'Served resources, desktop code and offline masters. ASAR packaging metadata and self hash covered separately.',
+  return { version: 3, packEligibility:false, scope: 'Served resources, desktop code and offline masters. ASAR packaging metadata and self hash covered separately.',
     categories: Object.fromEntries(Object.entries(categories).map(([key, [source, method, rights]]) =>
       [key, { source, method, rights }])), assets };
 }

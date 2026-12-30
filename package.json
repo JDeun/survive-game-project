@@ -48,6 +48,7 @@
     "appId": "kr.tilwhen.game",
     "productName": "Til When",
     "asar": true,
+    "afterPack": "scripts/pack-clean.cjs",
     "files": [
       "desktop/**/*",
       "prototype/**/*",

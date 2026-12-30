@@ -15,8 +15,10 @@ Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf 및 루트 LICENSE, 무수정.
 Electron 및 Chromium 배포 고지는 Electron.txt, Chromium.html에 있다.
 Ollama와 모델 가중치는 포함하지 않는다.
 그림과 소리의 입력 출처 및 가공 기록은 AssetManifest.json에 있다.
-기존 생성 그림의 입력·도구 판본·이용 조건과 원본 작업 기록은 일부 미확보다.
-이 묶음은 해당 그림의 상업적 사용 허가를 증명하지 않는다.
+배포용 픽셀 그림과 행동음의 생성 코드와 입력 해시를 기록했다.
+연구 비교용 ImageGen 편집본은 원 입력과 제작 기록을 보존했다. 적용 약관 및 배포 권리 검토는 보류 상태다.
+macOS Chromium 고지는 동봉한 Chromium.html에 있다. Windows에서는 실행 파일 옆의
+LICENSES.chromium.html과 LICENSE.electron.txt를 동봉하며 앱에서 Windows용 고지를 연다.
 
 Electron 45.6.1 / macOS frameworks
 https://github.com/electron/electron/blob/v45.6.1/DEPS

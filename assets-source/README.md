@@ -1,8 +1,8 @@
 # 'Til When? 자산 원본과 재생성
 
-[AssetManifest.json](../AssetManifest.json)은 실행 파일 327개와 오디오 마스터 7개의 경로·바이트·SHA-256을 담는다. 각 파일의 `category`로 `categories`에서 출처, 가공 방법, 권리 상태를 찾는다. 기존 그림의 전체 생성 기록이나 외부 배포 허가를 입증하는 자료는 아니다.
+[AssetManifest.json](../AssetManifest.json)은 실행 파일과 오디오 마스터의 경로, 바이트, SHA-256과 제작 근거를 담는다. [파일별 계보 장부](lineage.json)의 Git 객체와 커밋은 일치하는 저장소 사본을 지목한다.
 
-[파일별 계보 장부](lineage.json)는 실행 파일과 마스터 334개를 같은 경로와 바이트가 실제로 존재한 Git 커밋에 연결한다. `gitBlob`은 저장소에서 대조한 객체이고 `commit`은 이 사본이 확인된 이력이다. `parent`는 입력 그림의 장부 경로다. `relatedRecipe`는 보관 중인 생성 코드이며, 과거 실행 환경이나 약관을 증명하지 않는다. 입력 그리기·생성 기록이 없거나 원 작업 파일을 확인할 수 없는 그림과 행동음 267개에는 `upstreamRecord: unknown`을 남겼다. 전 항목의 배포 승인은 보류했다.
+기존 계보 미확인 267개 중 266개가 현재 [재생성 코드](rebuild.py)의 출력이다. 장소 14개는 `51428b9`에 기록된 프로젝트 SVG 원본을 재사용하며, ART-B 격자와 팔레트로 래스터화한다. 초상·아이템·차량·아이콘·종료 화면을 코드로 그린다. 변형과 확대본은 기본 이미지에서 만들고, 행동음 4개는 샘플 없이 합성한다. 나머지 1개는 [U151 ImageGen 비교 이미지의 제작 기록](../experiments/u151-review/assets-generation.json)과 원 입력 이미지 및 양쪽 SHA-256을 확인한 기존 편집본이다. ImageGen 모델의 정확한 판본은 제작 당시 공개되지 않았다. 상업적 사용과 배포 승인 전까지 `packEligibility=false`를 유지한다.
 
 실행 파일을 바꾸면 장부를 갱신하고 해당 변경을 로컬 Git에 기록한 다음 전체 이력이 있는 체크아웃에서 `node assets-source/lineage.mjs`를 실행한다. `npm run verify`는 기록한 경로·SHA-256·Git 객체·부모 경로·관련 생성 코드가 현재 파일과 일치하는지 확인한다. 새 이력으로 상업적 허가를 추정하지 않는다.
 
@@ -13,12 +13,14 @@
 ```sh
 python3 -B assets-source/ambience.py
 python3 -B assets-source/music.py
-python3 -B assets-source/artwork.py
+python3 -B assets-source/rebuild.py
+python3 -B assets-source/rebuild.py --verify
+node scripts/icon.mjs
 node assets-source/manifest.mjs
 npm test
 ```
 
-기존 런타임 환경음과 그림이 입력 또는 대조 대상으로 필요하다. 다시 생성한 바이너리는 커밋된 장부와 먼저 비교한다. 의도한 변경일 때만 장부도 갱신한다. 플랫폼의 부동소수점 연산과 PNG 인코더가 달라지면 해시가 다를 수 있다. 마스터와 생성기는 게임 서버의 허용 목록에 없다.
+환경음은 기존 검증 입력과 대조한다. 그림은 저장소의 벡터 원본과 생성 코드에서 다시 그린다. `--verify`는 재실행한 266개 파일의 바이트와 ImageGen 입력·출력 해시, 초상의 피부색 단계와 강건 대비를 검사한다. 의도한 변경일 때만 장부도 갱신한다. 플랫폼의 부동소수점 연산과 PNG 인코더가 달라지면 해시가 다를 수 있다. 마스터와 생성기는 게임 서버의 허용 목록에 없다.
 
 ## 오디오
 
