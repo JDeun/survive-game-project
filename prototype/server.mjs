@@ -1,7 +1,9 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {artwork, peopleArtwork, itemArtwork} from './artwork.mjs';
+import {artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork, glyphArtwork,
+ markerArtwork, endingArtwork, placeVariants} from './artwork.mjs';
+import {audioFiles} from './audio.mjs';
 const allowed=new Map([
  ['/prototype/index.html','text/html; charset=utf-8'],['/prototype/style.css','text/css; charset=utf-8'],['/prototype/app.mjs','text/javascript; charset=utf-8'],['/prototype/model.mjs','text/javascript; charset=utf-8'],
  ['/src/simulation/core.mjs','text/javascript; charset=utf-8'],['/src/simulation/contracts.mjs','text/javascript; charset=utf-8'],['/src/simulation/termination.mjs','text/javascript; charset=utf-8'],
@@ -9,17 +11,22 @@ const allowed=new Map([
 ]);
 for (const name of ['physiology', 'district', 'neighbors', 'incidents', 'actions', 'campaign'])
  allowed.set('/src/simulation/'+name+'.mjs','text/javascript; charset=utf-8');
-for (const cue of ['accept', 'complete', 'receive', 'reject', 'review', 'select'])
- allowed.set('/prototype/assets/audio/aud.ui.'+cue+'.base.v001.wav','audio/wav');
+for (const src of Object.values(audioFiles))
+ allowed.set(new URL(src,'http://localhost/prototype/').pathname,'audio/wav');
+allowed.set('/prototype/audio.mjs','text/javascript; charset=utf-8');
+allowed.set('/prototype/font.css','text/css; charset=utf-8');
+allowed.set('/prototype/assets/font/NotoSansKR-subset.woff2','font/woff2');
+allowed.set('/prototype/assets/font/OFL.txt','text/plain; charset=utf-8');
 allowed.set('/experiments/u151-review/assets/style-b.png','image/png');
 allowed.set('/prototype/artwork.mjs','text/javascript; charset=utf-8');
-for (const {src} of [artwork, peopleArtwork, itemArtwork].flatMap(Object.values))
+for (const {src} of [artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork,
+ glyphArtwork, markerArtwork, endingArtwork, placeVariants].flatMap(Object.values))
  allowed.set(new URL(src,'http://localhost/prototype/').pathname,'image/png');
 allowed.set('/prototype/game.html','text/html; charset=utf-8');
 allowed.set('/prototype/game.mjs','text/javascript; charset=utf-8');
 allowed.set('/prototype/game.css','text/css; charset=utf-8');
 export const server=createServer(async(req,res)=>{
- const path=new URL(req.url,'http://localhost').pathname;
+ const path=req.url.split('?', 1)[0];
  if(path==='/'){res.writeHead(302,{Location:'/prototype/game.html'});res.end();return}
  if(!['GET','HEAD'].includes(req.method)||!allowed.has(path)){res.writeHead(404);res.end('Not found');return}
  try{const data=await readFile(new URL('..'+path,import.meta.url));res.writeHead(200,{'Content-Type':allowed.get(path),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data)}catch{res.writeHead(500);res.end('Unable to read prototype file')}

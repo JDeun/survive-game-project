@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { artwork, peopleArtwork, itemArtwork } from '../prototype/artwork.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { artwork, peopleArtwork, portraitArtwork, itemArtwork, vehicleArtwork, glyphArtwork,
+  markerArtwork, facility, endingArtwork, placeVariants, placeImage } from '../prototype/artwork.mjs';
+import { audioFiles } from '../prototype/audio.mjs';
 import { campaign as game } from '../src/simulation/campaign.mjs';
 import { capacity, DAY, DEADLINE, history, items, places, routes, seasons, weight } from '../src/simulation/district.mjs';
 import { activate, catalogue, schedule } from '../src/simulation/incidents.mjs';
@@ -70,14 +72,83 @@ test('all 25 neighbors have distinct 128×128 portraits without name spoilers', 
   assertPngs(peopleArtwork, 128, 128);
 });
 
-test('all 11 items have distinct Korean-described 64×64 icons', () => {
-  assert.deepEqual(new Set(Object.keys(itemArtwork)), new Set(Object.keys(items)));
-  assert.equal(Object.keys(itemArtwork).length, 11);
+const assets = new URL('../prototype/assets/', import.meta.url);
+const files = folder => readdirSync(new URL(folder + '/', assets)).sort();
+
+test('all 11 campaign items and 14 additions have distinct Korean-described 64×64 icons', () => {
+  const additions = ['gloves', 'mat', 'daypack', 'canned-food', 'foldable-water-container', 'duffle-bag',
+    'paper-record', 'produce', 'cooked-food', 'pouch', 'snack', 'hiking-backpack', 'winter-parka', 'refrigerated-food'];
+  assert.equal(Object.keys(items).length, 11);
+  assert.deepEqual(new Set(Object.keys(itemArtwork)), new Set([...Object.keys(items), ...additions]));
+  assert.equal(Object.keys(itemArtwork).length, 25);
+  assert.deepEqual(files('items'), Object.keys(itemArtwork).map(id => id + '.png').sort());
   for (const [id, { src, alt }] of Object.entries(itemArtwork)) {
     assert.equal(src, './assets/items/' + id + '.png');
     assert.match(alt, /[가-힣]/);
   }
   assertPngs(itemArtwork, 64, 64);
+});
+
+for (const [folder, images, count, width, height] of [
+  ['vehicles', vehicleArtwork, 6, 128, 64],
+  ['people', { ...peopleArtwork, ...portraitArtwork }, 29, 128, 128],
+  ['glyphs', glyphArtwork, 31, 32, 32],
+  ['markers', markerArtwork, 5, 64, 64],
+  ['endings', endingArtwork, 4, 256, 144],
+  ['places-variants', placeVariants, 39, 256, 144],
+]) test(`${folder}: ${count} distinct ${width}×${height} PNGs match the catalog`, () => {
+  assert.equal(Object.keys(images).length, count);
+  assert.deepEqual(files(folder).map(file => './assets/' + folder + '/' + file), Object.values(images).map(i => i.src).sort());
+  for (const { alt } of Object.values(images)) {
+    if (folder === 'glyphs') assert.equal(alt, '');
+    else assert.match(alt, /[가-힣]/);
+  }
+  assertPngs(images, width, height);
+});
+
+test('player and three silhouettes, six vehicles and all four ending IDs are mapped', () => {
+  assert.deepEqual(Object.keys(portraitArtwork).sort(), ['P', 'anon-1', 'anon-2', 'anon-3']);
+  assert.deepEqual(Object.keys(vehicleArtwork).sort(), ['bicycle', 'bus', 'car', 'cart', 'motorcycle', 'relief-truck']);
+  for (const id of ['ABANDONED', 'DEAD', 'SURVIVED', 'SURVIVED_IN_TRANSIT'])
+    assert.equal(endingArtwork[id].src, './assets/endings/ending-' + id.toLowerCase().replaceAll('_', '-') + '.png');
+});
+
+test('all 13 facilities have a marker and three variants, with rain overriding clock boundaries', () => {
+  assert.deepEqual(new Set(Object.keys(facility)), new Set(Object.keys(places)));
+  assert.deepEqual(new Set(Object.values(facility)), new Set(Object.keys(markerArtwork)));
+  for (const id of Object.keys(places)) {
+    for (const [minute, variant] of [[0, 'night'], [359, 'night'], [360, 'dusk'], [419, 'dusk'], [420, ''],
+      [1079, ''], [1080, 'dusk'], [1139, 'dusk'], [1140, 'night'], [1439, 'night']]) {
+      assert.equal(placeImage(id, minute, false).src, variant ? `./assets/places-variants/${id}-${variant}.png` : artwork[id].src);
+      assert.equal(placeImage(id, minute, true).src, `./assets/places-variants/${id}-rain.png`);
+    }
+  }
+});
+
+test('six existing UI cues plus eight 48 kHz PCM16 runtime WAVs, two 30-second stereo beds', () => {
+  const wavs = files('audio').filter(file => file.endsWith('.wav'));
+  assert.deepEqual(wavs.map(file => './assets/audio/' + file), Object.values(audioFiles).sort());
+  assert.equal(wavs.filter(file => file.startsWith('aud.ui.')).length, 6);
+  const runtime = wavs.filter(file => !file.startsWith('aud.ui.'));
+  assert.equal(runtime.length, 8);
+  for (const file of runtime) {
+    const wav = readFileSync(new URL('audio/' + file, assets));
+    assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(wav.toString('ascii', 8, 16), 'WAVEfmt ');
+    assert.equal(wav.readUInt16LE(20), 1);
+    assert.equal(wav.readUInt16LE(22), file.startsWith('aud.action.') ? 1 : 2);
+    assert.equal(wav.readUInt32LE(24), 48000);
+    assert.equal(wav.readUInt16LE(34), 16);
+    assert.equal(wav.readUInt32LE(40), wav.length - 44);
+  }
+  for (const role of ['indoor', 'outdoor'])
+    assert.equal(readFileSync(new URL('../prototype/' + audioFiles[role], import.meta.url)).length, 44 + 1440000 * 4);
+});
+
+test('only the Korean WOFF2 subset and OFL notice are bundled', () => {
+  assert.deepEqual(files('font'), ['NotoSansKR-subset.woff2', 'OFL.txt']);
+  assert.equal(readFileSync(new URL('font/NotoSansKR-subset.woff2', assets)).toString('ascii', 0, 4), 'wOF2');
+  assert.match(readFileSync(new URL('font/OFL.txt', assets), 'utf8'), /SIL OPEN FONT LICENSE Version 1.1/);
 });
 
 test('all 51 catalogue identities match and are schedulable', () => {

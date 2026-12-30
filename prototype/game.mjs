@@ -1,6 +1,9 @@
 import { createSession } from './model.mjs';
-import { artwork, peopleArtwork, itemArtwork } from './artwork.mjs';
+import { artwork, peopleArtwork, portraitArtwork, itemArtwork, placeImage, facility, markerArtwork,
+  glyphArtwork, incidentVehicles, vehicleArtwork, endingArtwork } from './artwork.mjs';
+import { ambience, cue, silence, sound, toggleSound } from './audio.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
+import { catalogue } from '../src/simulation/incidents.mjs';
 import { capacity, clock, DAY, defaultPrep, items, places, price, reserves, routes, seasons } from '../src/simulation/district.mjs';
 
 const root = document.querySelector('#game');
@@ -8,26 +11,29 @@ const notice = document.querySelector('#notice');
 const saveKey = 'survive:WAR-KR-01:v1';
 const title = "'Til When?";
 const tabs = { body: '생활', stock: '물자', bag: '배낭', move: '이동', people: '이웃', log: '기록' };
+const tabGlyphs = { body: 'health', stock: 'search', bag: 'bag', move: 'move', people: 'talk', log: 'save' };
+const actionGlyphs = {
+  search: 'search', sleep: 'sleep', eat: 'eat', meal: 'eat', drink: 'drink', contact: 'talk',
+  barter: 'trade', offer: 'trade', replace_cell: 'repair', wait: 'wait', withdraw: 'hide',
+  treat: 'injury', resist: 'danger', access_or_return: 'move', claim_service: 'support',
+};
+const actionSounds = { eat: 'eat', meal: 'eat', drink: 'drink', wear_or_remove: 'wearing' };
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const kg = grams => (grams / 1000).toFixed(2) + ' kg';
 const pad = n => String(n).padStart(2, '0');
 const hour = t => pad(Math.floor(clock(t) / 60)) + ':' + pad(clock(t) % 60);
 const date = t => Math.floor((t + 1080) / DAY) + 1 + '일째';
 const duration = m => [m >= 60 ? Math.floor(m / 60) + '시간' : '', m % 60 ? m % 60 + '분' : ''].filter(Boolean).join(' ');
-let session, v, page = 'home', tab = 'body', sound = true, prep, saved = false, storageError = false, timer;
+let session, v, page = 'home', tab = 'body', prep, saved = false, storageError = false, timer;
 const paths = {
   sound: '<path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/>',
   mute: '<path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6"/>',
   arrow: '<path d="M3 12h17m-6-6 6 6-6 6"/>',
   back: '<path d="M21 12H4m6-6-6 6 6 6"/>',
-  body: '<path d="M2 12h5l3-8 4 16 3-8h5"/>',
-  stock: '<path d="m3 7 9-4 9 4v11l-9 4-9-4z M3 7l9 4 9-4m-9 4v11M8 5l9 4"/>',
-  bag: '<rect x="5" y="5" width="14" height="16" rx="4"/><path d="M9 5V3h6v2M8 21v-8h8v8M8 16h8"/>',
-  move: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
-  people: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5a4 4 0 0 1 0 7m2 2q4 1 4 7"/>',
   log: '<path d="M5 3h15v18H5zM3 7h4m-4 5h4m-4 5h4M10 8h6m-6 4h6"/>',
 };
 const icon = name => '<svg viewBox="0 0 24 24" class="icon" aria-hidden="true">' + paths[name] + '</svg>';
+const glyph = name => name ? `<img class="glyph" src="${glyphArtwork[name].src}" alt="" aria-hidden="true">` : '';
 const btn = (key, html, cls = '', disabled = false) =>
   '<button type="button" data-key="' + key + '" class="' + cls + '"' + (disabled ? ' disabled' : '') + '>' + html + '</button>';
 
@@ -37,11 +43,21 @@ function notify(text) {
   timer = setTimeout(() => { notice.textContent = ''; }, 4200);
 }
 
-function cue(name) {
-  if (!sound) return;
-  const audio = new Audio('./assets/audio/aud.ui.' + name + '.base.v001.wav');
-  audio.volume = 0.24;
-  audio.play().catch(() => {});
+const raining = () => v.weather === catalogue['ENV.heavy_rain'][0];
+function syncAmbience() {
+  ambience(page !== 'play' ? null : v.inside ? 'indoor' : raining() ? 'rain-loop' : 'outdoor');
+}
+
+function actionCue(action, next) {
+  if (next.outcome) {
+    silence();
+    if (next.outcome !== 'DEAD') cue('complete');
+    return;
+  }
+  cue(next.event ? 'receive' : 'accept');
+  const effect = action.activity === 'move' ? 'footsteps' : actionSounds[action.id.split(':')[0]];
+  if (effect) cue(effect);
+  if (next.event?.id === 'ENV.strong_wind') cue('wind-gust');
 }
 
 function stored() {
@@ -65,8 +81,14 @@ function soundControl() {
   return btn('sound', icon(sound ? 'sound' : 'mute') + (sound ? '소리 켜짐' : '소리 꺼짐'), 'plain');
 }
 
-function illustration({ src, alt }) {
-  return `<img class="illustration" src="${src}" alt="${alt}">`;
+function illustration({ src, alt }, fallback) {
+  return `<img class="illustration" src="${src}" alt="${alt}"${fallback ? ' data-fallback="' + fallback + '"' : ''}>`;
+}
+
+function portrait(id, met = true) {
+  const fallback = 'anon-' + (1 + id.charCodeAt(id.length - 1) % 3);
+  const image = id === 'P' ? portraitArtwork.P : met && peopleArtwork[id];
+  return image ? illustration(image, fallback) : illustration(portraitArtwork[fallback]);
 }
 
 function itemLabel(id, suffix, detail) {
@@ -75,9 +97,15 @@ function itemLabel(id, suffix, detail) {
 }
 
 root.addEventListener('error', e => {
-  if (!e.target.matches('img.illustration')) return;
-  if (e.target.closest('.scene')) e.target.replaceWith(e.target.alt);
-  else e.target.remove();
+  const img = e.target;
+  if (!img.matches('img')) return;
+  const fallback = portraitArtwork[img.dataset.fallback];
+  if (fallback) {
+    delete img.dataset.fallback;
+    img.alt = fallback.alt;
+    img.src = fallback.src;
+  } else if (img.closest('.scene')) img.replaceWith(img.alt);
+  else img.remove();
 }, true);
 
 function home() {
@@ -167,28 +195,33 @@ function map() {
   return `<svg class="map" viewBox="0 0 420 184" role="img" aria-label="생활권 연결도. 현재 위치 ${places[v.location][0]}">
     ${routes.map(({ a, b }) => `<line x1="${points[a][0]}" y1="${points[a][1]}" x2="${points[b][0]}" y2="${points[b][1]}" class="${[a, b].includes(v.location) ? 'near' : ''}"/>`).join('')}
     ${Object.entries(points).map(([k, [x, y]]) => `<g transform="translate(${x} ${y})" class="${v.location === k ? 'here' : ''}">
-      <circle r="4"/><text y="17">${places[k][0].replace(' 주택', '').replace(' 가구', '').replace('임시 ', '')}</text></g>`).join('')}
+      <circle r="4"/><image href="${markerArtwork[facility[k]].src}" x="-14" y="-26" width="28" height="28"/>
+      <text y="17">${places[k][0].replace(' 주택', '').replace(' 가구', '').replace('임시 ', '')}</text></g>`).join('')}
   </svg>`;
 }
 
 function stats() {
-  const bars = { H: '건강', W: '수분', N: '영양', S: '체력', T: '온열', M: '사기' };
-  return `<div class="stats">${Object.entries(bars).map(([k, label]) => {
+  const bars = { H: ['건강', 'health'], W: ['수분', 'thirst'], N: ['영양', 'hunger'],
+    S: ['체력', 'fatigue'], T: ['온열', 'cold'], M: ['사기', 'morale'] };
+  return `<div class="stats">${Object.entries(bars).map(([k, [label, symbol]]) => {
     const n = k === 'M' ? v.morale : Math.ceil(v.body[k] / 60);
-    return `<div class="stat ${n <= 25 ? 'critical' : ''}"><span>${label}</span><strong>${n}</strong>
+    return `<div class="stat ${n <= 25 ? 'critical' : ''}"><span>${glyph(symbol)}${label}</span><strong>${n}</strong>
       <meter min="0" max="100" value="${n}" aria-label="${label}"></meter></div>`;
   }).join('')}</div>`;
 }
 
 function buttons(actions) {
+  const destination = { residential: 'home', commercial: 'shop', public: 'public', support: 'support', transport: 'transport' };
   return '<div class="choices">' + actions.map(a => btn('do:' + a.id,
+    glyph(a.to ? destination[facility[a.to]] : actionGlyphs[a.id.split(':')[0]]) +
     '<span>' + a.label + (a.to ? '<small>부상 위험 ' + a.chance + '%</small>' : '') +
     '</span><span class="time">' + duration(a.minutes) + '</span>', a.confirm ? 'danger' : '')).join('') + '</div>';
 }
 const group = k => v.actions.filter(a => a.group === k);
 const heading = s => '<h2>' + s + '</h2>';
 const hint = s => '<p class="hint">' + s + '</p>';
-const stockText = bag => Object.entries(bag).filter(([, n]) => n).map(([k, n]) => items[k].name + ' ' + n).join(' · ');
+const stockList = bag => Object.entries(bag).filter(([, n]) => n).map(([k, n]) =>
+  `<span class="stockItem">${illustration(itemArtwork[k])}${items[k].name} ${n}</span>`).join(' · ');
 
 function living() {
   const injury = v.injury;
@@ -198,7 +231,7 @@ function living() {
   const basics = group('body').filter(a => !care.includes(a) && !sleep.includes(a));
   let html = '';
   if (injury) {
-    html += '<p class="warning">부상 ' + v.body.I + '단계 · ' + (injury.stable ? '안정화됨. 떠나면 다시 안정화해야 합니다.' :
+    html += '<p class="warning">' + glyph('injury') + '부상 ' + v.body.I + '단계 · ' + (injury.stable ? '안정화됨. 떠나면 다시 안정화해야 합니다.' :
       '건강이 매시간 ' + (3 * v.body.I) + '씩 줄어듭니다.') + '</p>' + buttons(care);
     if (!care.length) html += hint('집이나 대피소 안, 또는 회관 의원 운영 중에 처치품이 필요합니다. 경상·안정화·본처치 각 1개, 응급 안정화 3개(도움이 있으면 2개).');
   }
@@ -210,7 +243,7 @@ function living() {
   if (sleep.length) html += heading('잠들기') + buttons(sleep);
   html += heading('주변 살피기') + buttons(group('place').filter(a => !goIn.includes(a)));
   if (!v.searched && !group('place').some(a => a.id === 'search') && v.location !== 'W')
-    html += hint('어두운 곳은 배낭에서 손전등을 켠 뒤 수색합니다.');
+    html += hint(glyph('fog') + '어두운 곳은 배낭에서 손전등을 켠 뒤 수색합니다.');
   if (v.searched) html += hint('주변을 수색했습니다. 발견한 물건은 물자에서 챙길 수 있습니다.');
   return html;
 }
@@ -218,11 +251,11 @@ function living() {
 function supplies() {
   const stock = group('stock');
   const claimed = stock.filter(a => a.id.startsWith('claim_service'));
-  return heading('이곳에 둔 물건') + hint(stockText(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
+  return heading('이곳에 둔 물건') + hint(stockList(v.cache) || '챙길 물건이 없습니다. 주변을 수색하거나 다른 곳으로 이동하세요.') +
     buttons(stock.filter(a => !claimed.includes(a))) +
     (['G', 'R'].includes(v.location) ? heading('배급' + (v.location === 'G' ? ' · 의원' : '')) +
       hint(v.location === 'G' ? '배급과 진료 09–17시' : '배급 09–19시') +
-      hint(v.depot ? '남은 배급분 · ' + (stockText(v.depot) || '소진') : '입구에서 안으로 들어가세요.') +
+      hint(v.depot ? '남은 배급분 · ' + (stockList(v.depot) || '소진') : '입구에서 안으로 들어가세요.') +
       buttons(claimed) : '') + (v.location === 'C' ? hint('이웃에서 김현우에게 교환을 제안할 수 있습니다.') : '') +
     hint('가방이 무거우면 한 번에 챙길 수 있는 양이 줄어듭니다.');
 }
@@ -244,8 +277,8 @@ function people() {
     buttons(group('trade')) + hint('제안 후 30분 안에 이행하세요. 매시 정각부터 3분 간격으로 교환할 수 있습니다.') :
     hint('상점 안에서 김현우와 교환합니다. 밀봉된 물이 필요합니다.'));
   if (!v.people.length) html += hint('말을 걸 수 있는 사람이 보이지 않습니다. 이웃들은 시간에 따라 자리를 옮깁니다.');
-  return html + v.people.map(n => heading(illustration(peopleArtwork[n.id]) + n.name + ' <span>' +
-    (n.trust === null ? '첫 만남' : '신뢰 ' + n.trust + (n.hungry ? ' · 끼니를 거름' : '')) + '</span>') +
+  return html + v.people.map(n => heading(portrait(n.id, n.trust !== null) + n.name + ' <span>' +
+    (n.trust === null ? glyph('unknown') + '첫 만남' : '신뢰 ' + n.trust + (n.hungry ? ' · 끼니를 거름' : '')) + '</span>') +
     buttons(group('people').filter(a => a.npc === n.id))).join('');
 }
 
@@ -254,13 +287,18 @@ function entries(rows) {
 }
 
 function panel() {
-  if (v.transit) return heading('이동 중 · 진입로 차단') + buttons(group('body'));
-  if (v.event) return '<div class="incident"><h2>' + v.event.heading + '</h2><p>' + v.event.body + '</p>' +
-    buttons(group('event')) + '</div>';
+  if (v.transit) return heading(glyph('blocked') + '이동 중 · 진입로 차단') + buttons(group('body'));
+  if (v.event) {
+    const { id, heading: title, body } = v.event;
+    const vehicle = vehicleArtwork[incidentVehicles[id]];
+    const symbol = id === 'HLT.illness_context' ? 'illness' : id.startsWith('CON.') ? 'unknown' : null;
+    return '<div class="incident">' + heading(glyph(symbol) + title) + (vehicle ? illustration(vehicle) : '') +
+      '<p>' + body + '</p>' + buttons(group('event')) + '</div>';
+  }
   if (tab === 'stock') return supplies();
   if (tab === 'bag') return inventory();
   if (tab === 'people') return people();
-  if (tab === 'move') return heading('걸어서 갈 수 있는 곳') + (group('move').length ? buttons(group('move')) : hint('현재 통행할 수 있는 길이 없습니다. 생활에서 시간을 보내고 다시 확인하세요.')) +
+  if (tab === 'move') return heading(glyph('route') + '걸어서 갈 수 있는 곳') + (group('move').length ? buttons(group('move')) : hint(glyph('blocked') + '현재 통행할 수 있는 길이 없습니다. 생활에서 시간을 보내고 다시 확인하세요.')) +
     hint('시간은 짐과 날씨, 몸 상태에 따라 달라집니다. 이동하면 펴 둔 담요를 접습니다.') +
     map() + hint('가상 연결도 · 거리와 방향은 실제 지도가 아닙니다.') +
     '<small>© OpenStreetMap contributors · ODbL 1.0</small>';
@@ -283,22 +321,23 @@ function play() {
   return `<div class="play">
     <header class="bar"><b>${title}</b>
       <div class="clock">${date(v.t)} <strong>${hour(v.t)}</strong> · ${seasons[v.start.season]} · ${v.weather}</div>
-      <div class="tools">${soundControl()}${btn('save', storageError ? '저장 재시도' : '저장', 'plain')}${btn('home', '처음으로', 'plain')}</div>
+      <div class="tools">${soundControl()}${btn('save', glyph('save') + (storageError ? '저장 재시도' : '저장'), 'plain')}${btn('home', '처음으로', 'plain')}</div>
     </header>
     <div class="workspace">
       <aside>
-        <div class="scene ${v.inside ? 'inside' : ''}">${v.transit ? map() : illustration(artwork[v.location])}</div>
-        <div class="location"><h1>${v.transit ? '이동 중' : name}</h1><span>${v.transit ? places[v.transit.to][0] + ' 방향' : v.inside ? '실내' : '입구'}</span></div>
+        <div class="scene ${v.inside ? 'inside' : ''}">${v.transit ? map() : illustration(placeImage(v.location, clock(v.t), raining()))}</div>
+        <div class="location">${v.transit ? glyph('route') : illustration(markerArtwork[facility[v.location]])}<h1>${v.transit ? '이동 중' : name}</h1><span>${v.transit ? places[v.transit.to][0] + ' 방향' : v.inside ? '실내' : '입구'}</span></div>
         <p class="description">${text}</p>
-        <div class="identity"><strong>${esc(v.start.name)}</strong> · ${v.body.I ? '부상 ' + v.body.I + '단계' : '부상 없음'} · ${v.worn ? '겉옷 착용' : '겉옷 미착용'}${v.installed ? ' · 담요 사용' : ''}</div>
+        <div class="identity">${portrait('P')}<div><strong>${esc(v.start.name)}</strong>
+          ${v.body.I ? glyph('injury') + '부상 ' + v.body.I + '단계' : '부상 없음'} · ${v.worn ? '겉옷 착용' : '겉옷 미착용'}${v.installed ? ' · 담요 사용' : ''}</div></div>
         ${stats()}
-        ${v.notices.length ? hint(v.notices.map(e => (e.target ? places[e.target][0] + ' ' : '') + effects[e.key]).join(' · ')) : ''}
-        <div class="carry">${icon('bag')} 생수 ${v.bag.water}병 · 건조식 ${v.bag.food}팩 · 처치품 ${v.bag.aid}개 <span>${kg(v.weightG)}</span></div>
-        ${low.length ? '<p class="warning">' + low.join(' · ') + '</p>' : ''}
+        ${v.notices.length ? hint(v.notices.map(e => glyph(e.key === 'block' ? 'blocked' : 'hazard') + (e.target ? places[e.target][0] + ' ' : '') + effects[e.key]).join(' · ')) : ''}
+        <div class="carry">${glyph('bag')} 생수 ${v.bag.water}병 · 건조식 ${v.bag.food}팩 · 처치품 ${v.bag.aid}개 <span>${kg(v.weightG)}</span></div>
+        ${low.length ? '<p class="warning">' + glyph('danger') + low.join(' · ') + '</p>' : ''}
       </aside>
       <section class="panel">
         <nav aria-label="행동">${Object.entries(tabs).map(([k, label]) =>
-          btn('tab:' + k, icon(k) + label, k === tab && !v.event ? 'active' : '', !!v.event || !!v.transit)).join('')}</nav>
+          btn('tab:' + k, glyph(tabGlyphs[k]) + label, k === tab && !v.event ? 'active' : '', !!v.event || !!v.transit)).join('')}</nav>
         <div class="result" role="status"><time>${hour(v.t)}</time><span>${esc(v.log[0].text)}</span></div>
         <div class="contents">${panel()}</div>
       </section>
@@ -324,14 +363,15 @@ function ending() {
   const lost = losses.length ? '잃은 것 · ' + losses.join(' · ') : '';
   const lines = r.outcome.startsWith('SURVIVED') ? [kept, lost] : [lost, kept];
   return `<section class="sheet ending">
-    <h1>${name} <small>${r.outcome}</small></h1>
+    <div class="endingScene">${illustration(endingArtwork[r.outcome])}
+      <h1>${name} <small>${r.outcome}</small></h1></div>
     <p class="prose">${text}</p>
     ${lines.filter(Boolean).map(line => '<p>' + line + '</p>').join('')}
     ${r.causes.length ? hint('마지막 건강 손실 · ' + r.causes.join(', ')) : ''}
     <details><summary>회차 기록</summary>
       <p>${esc(v.start.name)} · ${seasons[v.start.season]} · 회차 ${v.start.seed} · ${r.turns}번의 선택</p>
       <p>${Math.floor(r.at / DAY)}일 ${duration(r.at % DAY)} 경과 · ${r.transit ? places[r.transit.from][0] + '에서 ' + places[r.transit.to][0] + ' 방향으로 이동 중' : places[r.location][0]} · 방문 ${r.visited}곳</p>
-      <p>준비 ${r.spent}P · 휴대량 ${kg(r.grams)} · ${stockText(r.inventory)}</p>
+      <p>준비 ${r.spent}P · 휴대량 ${kg(r.grams)} · ${stockList(r.inventory)}</p>
       <p>배급 ${st.claimed}개 · 교환 ${st.traded}팩 · 나눈 물품 ${st.given}개 · 부상 ${st.injuries}회 · 사건 ${st.incidents}건</p>
     </details>
     <details><summary>선택 돌아보기</summary>
@@ -346,6 +386,7 @@ function render(reset = false) {
   const focus = document.activeElement?.dataset.key;
   const scroll = document.querySelector('.contents')?.scrollTop;
   root.innerHTML = ({ home, guide, preparation, play, ending })[page]();
+  syncAmbience();
   if (page === 'preparation') updatePrep();
   if (reset) window.scrollTo(0, 0);
   else {
@@ -397,7 +438,7 @@ root.addEventListener('click', e => {
       if (moved || id === 'access_or_return') tab = 'body';
       if (id === 'search') tab = 'stock';
       persist();
-      if (result.view.outcome !== 'DEAD') cue(result.view.outcome ? 'complete' : result.view.event ? 'receive' : 'accept');
+      actionCue(action, result.view);
       playView(result.view, moved || id === 'search' || !!result.view.event || !!v.event);
       return;
     }
@@ -419,7 +460,8 @@ root.addEventListener('click', e => {
       prep = { ...defaultPrep };
       page = 'preparation';
     } else if (key === 'sound') {
-      sound = !sound;
+      toggleSound();
+      syncAmbience();
       e.target.closest('button').outerHTML = soundControl();
       root.querySelector('[data-key=sound]').focus({ preventScroll: true });
       cue('select');

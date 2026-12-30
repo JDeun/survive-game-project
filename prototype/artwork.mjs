@@ -1,6 +1,6 @@
-function artworkMap(folder, descriptions) {
+function artworkMap(folder, descriptions, filename = id => id.replace('.', '_')) {
   return Object.fromEntries(Object.entries(descriptions).map(([id, alt]) =>
-    [id, { src: `./assets/${folder}/${id.replace('.', '_')}.png`, alt }]));
+    [id, { src: `./assets/${folder}/${filename(id)}.png`, alt }]));
 }
 
 export const artwork = artworkMap('places', {
@@ -18,6 +18,56 @@ export const artwork = artworkMap('places', {
   Z3: '지하 창문 앞에 널어 둔 이불에서 물방울이 떨어진다.',
   Z4: '옥상 물탱크에서 난간까지 굵은 줄이 늘어져 있다.',
   title: '노을이 진 서울 주택가 골목 위로 전선이 얽혀 있고 멀리 아파트가 보인다.',
+});
+
+export const placeVariants = artworkMap('places-variants', Object.fromEntries(
+  Object.entries(artwork).filter(([id]) => id !== 'title').flatMap(([id, { alt }]) =>
+    ['night', 'dusk', 'rain'].map(variant => [id + '-' + variant, alt]))));
+
+export function placeImage(id, minute, raining) {
+  if (raining) return placeVariants[id + '-rain'];
+  if (minute < 360 || minute >= 1140) return placeVariants[id + '-night'];
+  if (minute < 420 || minute >= 1080) return placeVariants[id + '-dusk'];
+  return artwork[id];
+}
+
+export const markerArtwork = artworkMap('markers', {
+  residential: '주거 시설', commercial: '상업 시설', public: '공공 시설', support: '지원 시설', transport: '운송 시설',
+}, id => 'marker-' + id);
+
+export const facility = {
+  HP: 'residential', G: 'public', C: 'commercial', R: 'support', W: 'transport',
+  H1: 'residential', H2: 'residential', H3: 'residential', H4: 'residential',
+  Z1: 'residential', Z2: 'residential', Z3: 'residential', Z4: 'residential',
+};
+
+// Staging B numbers glyphs in this order. Each is paired with visible UI text.
+export const glyphArtwork = Object.fromEntries([
+  'move', 'search', 'sleep', 'eat', 'drink', 'talk', 'trade', 'bag', 'repair', 'wait', 'hide',
+  'health', 'hunger', 'thirst', 'fatigue', 'cold', 'injury', 'illness', 'morale', 'danger', 'unknown',
+  'home', 'shop', 'public', 'transport', 'support', 'hazard', 'blocked', 'route', 'fog', 'save',
+].map((id, i) => [id, { src: `./assets/glyphs/glyph-${String(i + 1).padStart(2, '0')}-${id}.png`, alt: '' }]));
+
+export const vehicleArtwork = artworkMap('vehicles', {
+  bus: '회색 버스', 'relief-truck': '흰색 구호 물자 트럭', car: '회색 승용차',
+  bicycle: '검은 자전거', motorcycle: '짐칸이 달린 오토바이', cart: '상자를 실은 짐수레',
+});
+
+export const incidentVehicles = {
+  'PHY.vehicle_damage': 'bus', 'SVC.transport_interruption': 'cart',
+  'REC.aid_arrival': 'relief-truck', 'REC.support_cancellation': 'relief-truck',
+};
+
+export const endingArtwork = artworkMap('endings', {
+  DEAD: '어두운 방에 빈 요와 접힌 이불만 남았다.',
+  ABANDONED: '해 질 녘 골목에 배낭 하나가 놓여 있다.',
+  SURVIVED: '아침 햇살이 부엌 창문을 지나 식탁에 비친다.',
+  SURVIVED_IN_TRANSIT: '해 뜰 무렵 젖은 길 위로 버스 한 대가 멀어진다.',
+}, id => 'ending-' + id.toLowerCase().replaceAll('_', '-'));
+
+export const portraitArtwork = artworkMap('people', {
+  P: '짧은 검은 머리에 갈색 옷을 입은 주인공',
+  'anon-1': '짧은 머리의 인물 윤곽', 'anon-2': '단발머리의 인물 윤곽', 'anon-3': '후드를 쓴 인물 윤곽',
 });
 
 // Describe visible features so a portrait never gives away an unmet neighbor's name.
@@ -61,4 +111,18 @@ export const itemArtwork = artworkMap('items', {
   radio: '안테나를 뽑은 휴대용 라디오',
   light: '검은 손전등',
   flask: '뚜껑에 고리가 달린 녹색 물통',
+  gloves: '붉은 작업장갑 한 켤레',
+  mat: '둘둘 말아 묶은 단열 매트',
+  daypack: '작은 회색 배낭',
+  'canned-food': '금속 통조림',
+  'foldable-water-container': '접이식 물통',
+  'duffle-bag': '손잡이가 달린 남색 여행 가방',
+  'paper-record': '종이 수첩과 연필',
+  produce: '양배추와 당근',
+  'cooked-food': '김이 나는 한 끼 식사',
+  pouch: '지퍼가 달린 노란 파우치',
+  snack: '포장을 뜯은 간식',
+  'hiking-backpack': '붉은 등산 배낭',
+  'winter-parka': '털이 달린 초록색 방한 외투',
+  'refrigerated-food': '반찬통과 우유 팩',
 });

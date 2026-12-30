@@ -1,4 +1,5 @@
 import {createEngine} from '../src/simulation/core.mjs';
+import {itemArtwork, endingArtwork} from './artwork.mjs';
 import * as api from './model.mjs';
 function mountPrototype(root, scenarios, createEngine, api, storage) {
   const {publicScenario,packingStatus,placeDraft,nextAcquisitionId,createSession,actionOptions,gameClock}=api;
@@ -11,6 +12,13 @@ function mountPrototype(root, scenarios, createEngine, api, storage) {
   const endings={SURVIVED:['첫 고비를 넘겼습니다','아직 모든 것이 돌아온 것은 아닙니다. 남은 물품과 선택을 기록합니다.'],SURVIVED_IN_TRANSIT:['이동 중 첫 고비를 넘겼습니다','목적지에 도착한 것은 아닙니다.'],EVACUATED:['대피를 마쳤습니다','남은 사람들과 돌아갈 곳에 대한 불확실성은 여전합니다.'],DEAD:['더 이상 이어갈 수 없습니다','이번 회차의 상태와 판단 기록을 확인할 수 있습니다.'],ABANDONED:['회차를 종료했습니다','사망 결과와는 구분됩니다.']};
   function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=String(text);if(cls)n.className=cls;return n}
   function add(parent,...children){for(const child of children)if(child)parent.append(child);return parent}
+  function picture(art,cls='item-icon'){
+    if(!art)return null;
+    const img=el('img',null,cls);
+    img.alt=art.alt;img.src=art.src;
+    img.addEventListener('error',()=>img.remove());
+    return img;
+  }
   function button(text,fn,disabled=false,cls=''){const b=el('button',text,cls);b.type='button';b.disabled=disabled;b.addEventListener('click',fn);return b}
   function card(title){const s=el('section',null,'card');s.append(el('h2',title));return s}
   function storageKey(){return 'survive-prototype-v1:'+spec.id}
@@ -35,7 +43,7 @@ function mountPrototype(root, scenarios, createEngine, api, storage) {
     add(parent,el('p',(preparation?'구매 '+status.cost+' / '+spec.budget+'P · ':'')+kg(status.grams)+' / '+kg(spec.bag.maxG)+' · '+status.area+' / '+(spec.bag.w*spec.bag.h)+'칸','meta'),g);
     if(canEdit)add(parent,el('p','물품을 선택한 다음 놓을 칸을 누르세요. 필요하면 편집 중 잠시 들어둘 수 있지만 중량과 구매액은 그대로입니다.','muted'));
     const listEl=el('div',null,'items');
-    for(const r of list){const line=el('div',null,'item-row');const d=spec.items[r.kind];add(line,el('span',d.name+' · '+r.id+' · '+d.w+'×'+d.h+' · '+kg(d.g)+(d.charges?' · '+r.charges+'회':'')+(r.x===null?' · 배치 대기':'')));
+    for(const r of list){const line=el('div',null,'item-row');const d=spec.items[r.kind];add(line,picture(itemArtwork[r.kind]),el('span',d.name+' · '+r.id+' · '+d.w+'×'+d.h+' · '+kg(d.g)+(d.charges?' · '+r.charges+'회':'')+(r.x===null?' · 배치 대기':'')));
       if(canEdit){add(line,button(selected===r.id?'선택됨':'선택',()=>{selected=r.id;render()},false,selected===r.id?'active':''),button('들어두기',()=>{const updated=list.map(v=>v.id===r.id?{...v,x:null,y:null}:v);if(preparation)rows=updated;else editing.rows=updated;selected=r.id;render()}));if(preparation)add(line,button('빼기',()=>{rows=rows.filter(v=>v.id!==r.id);if(selected===r.id)selected=null;render()}))}
       listEl.append(line)
     }
@@ -51,7 +59,7 @@ function mountPrototype(root, scenarios, createEngine, api, storage) {
     add(s,button('예시 가방 불러오기',preset),button('가방 비우기',()=>{rows=[];selected=null;render()}));
     root.append(s);
     const shop=card('준비 물품');const catalog=el('div',null,'catalog');
-    for(const [kind,d] of Object.entries(spec.items)){const item=el('article',null,'product');add(item,el('strong',d.name),el('small',d.p+'P · '+kg(d.g)+' · '+d.w+'×'+d.h),el('small',d.description),button('담기',()=>{const id='p-'+serial++;rows.push({id,kind,x:null,y:null,charges:d.charges});selected=id;render()}));catalog.append(item)}shop.append(catalog);root.append(shop);
+    for(const [kind,d] of Object.entries(spec.items)){const item=el('article',null,'product');add(item,picture(itemArtwork[kind]),el('strong',d.name),el('small',d.p+'P · '+kg(d.g)+' · '+d.w+'×'+d.h),el('small',d.description),button('담기',()=>{const id='p-'+serial++;rows.push({id,kind,x:null,y:null,charges:d.charges});selected=id;render()}));catalog.append(item)}shop.append(catalog);root.append(shop);
     const bag=card('생존가방'),status=grid(bag,rows,true,true);
     add(bag,button('이 구성으로 시작',()=>{if(stored()&&!window.confirm('저장된 회차를 새 회차로 교체하시겠습니까?'))return;try{session.start(rows);mode='play';tab='place';selected=null;last='준비를 확정했습니다. 이후 구매는 할 수 없습니다.';persist();render()}catch(e){notice='시작할 수 없습니다. '+e.message;render()}},!status.ok,'primary'));root.append(bag)
   }
@@ -63,7 +71,14 @@ function mountPrototype(root, scenarios, createEngine, api, storage) {
     const obs=node?.observation;
     if(!obs){add(parent,el('p','아직 현장 상태를 확인하지 않았습니다.','muted'));return}
     add(parent,el('p','마지막 상태 확인 '+gameClock(obs.at)+' · '+(obs.open?'운영 가능':'운영 중단')+' · '+(obs.access?'접근 가능':'접근 제한')+(obs.heat===null?'':obs.heat?' · 난방 작동':' · 난방 중단'),'meta'));
-    if(obs.stock){const stock=Object.entries(obs.stock).filter(([,n])=>n>0).map(([k,n])=>itemName(k)+' '+n+'개').join(' · ');add(parent,el('p','재고 관측 '+gameClock(obs.stockAt)+' · '+(stock||'확인한 물품 없음')+' (현재 상태 보장 아님)','muted'))}
+    if(obs.stock){
+      const stock=Object.entries(obs.stock).filter(([,n])=>n>0);
+      const line=el('p','재고 관측 '+gameClock(obs.stockAt)+' · ','muted');
+      if(!stock.length)line.append('확인한 물품 없음');
+      for(const [k,n] of stock)add(line,picture(itemArtwork[k]),itemName(k)+' '+n+'개 ');
+      line.append(' (현재 상태 보장 아님)');
+      parent.append(line);
+    }
   }
   function renderPlace(v){
     const s=card('현재 상황');
@@ -103,7 +118,7 @@ function mountPrototype(root, scenarios, createEngine, api, storage) {
   }
   function renderHistory(v){const s=card('행동 기록');if(!v.history.length)add(s,el('p','아직 실행한 행동이 없습니다.','muted'));for(const h of [...v.history].reverse()){add(s,el('p',gameClock(h.start)+' → '+gameClock(h.end)+' · '+(labels[h.type]??h.type)+' · '+(results[h.result]??h.result)+(h.reason?' · '+(reasons[h.reason]??h.reason):''),'history-row'))}root.append(s)}
   function renderPlay(){const v=session.view();renderStats(v);if(last)add(root,el('p',last,'notice'));
-    if(v.phase==='TERMINAL'){const s=card(endings[v.outcome]?.[0]??'회차 종료');add(s,el('p',endings[v.outcome]?.[1]??''),el('p','경과 '+v.t+'분 · '+placeName(v.location)+' · 남은 물품 '+v.bag.length+'개','meta'),button('새 회차 준비',()=>reset(selectedScenario),false,'primary'));root.append(s);renderBag(v);renderReports(v);renderHistory(v);return}
+    if(v.phase==='TERMINAL'){const s=card(endings[v.outcome]?.[0]??'회차 종료');add(s,picture(endingArtwork[v.outcome],'ending-scene'),el('p',endings[v.outcome]?.[1]??''),el('p','경과 '+v.t+'분 · '+placeName(v.location)+' · 남은 물품 '+v.bag.length+'개','meta'),button('새 회차 준비',()=>reset(selectedScenario),false,'primary'));root.append(s);renderBag(v);renderReports(v);renderHistory(v);return}
     const nav=el('nav',null,'tabs');for(const [id,name] of [['place','장소·행동'],['map','지도'],['bag','가방'],['reports','정보'],['history','기록']])add(nav,button(name,()=>{tab=id;render()},Boolean(editing)&&id!=='bag',tab===id?'active':''));root.append(nav);
     if(tab==='place')renderPlace(v);if(tab==='map')renderMap(v);if(tab==='bag')renderBag(v);if(tab==='reports')renderReports(v);if(tab==='history')renderHistory(v);
     if(!editing)add(root,button('회차 포기',()=>{if(window.confirm('현재 회차를 포기하시겠습니까?'))act({type:'abandon'},'회차 포기')},false,'quiet'))

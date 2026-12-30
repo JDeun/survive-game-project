@@ -8,10 +8,16 @@ try {
   const page=await context.newPage();
   const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('dialog',dialog=>dialog.accept());
   const click=async name=>page.getByRole('button',{name}).click();
+  const hasIcon=(row,id)=>page.locator(row+' img[src$="/'+id+'.png"]').first().evaluate(async img=>{
+    await img.decode();
+    return img.naturalWidth===64&&img.naturalHeight===64&&/[가-힣]/.test(img.alt);
+  });
   const text=async value=>{await page.getByText(value,{exact:false}).first().waitFor()};
   const setTime=async n=>page.getByRole('spinbutton',{name:'대기·휴식 시간(분)'}).fill(String(n));
   const stay=async n=>{await setTime(n);await click('대기 · '+n+'분 예상')};
   await page.goto(url);await click('예시 가방 불러오기');await text('구매 100 / 100P');
+  check(await hasIcon('.product','mat')&&await hasIcon('.product','gloves')&&await hasIcon('.item-row','gloves'),
+    'mat and gloves use the demo item IDs in preparation and packing');
   check(await page.getByRole('button',{name:'이 구성으로 시작'}).isEnabled(),'browser preset satisfies packing');
   await click('이 구성으로 시작');await text('집 · D1 18:00');
   check(await page.getByRole('button',{name:'담기',exact:true}).count()===0,'no purchase after start');
@@ -20,6 +26,7 @@ try {
   check(true,'map and reports do not advance the clock');
   await click('장소·행동');await click(/^관리실 방향으로 이동/);await text('관리실 · D1 18:15');
   await stay(60);await click(/^물자 탐색/);await text('단열 매트 1개');
+  check(await hasIcon('.muted','mat'),'search results show the observed mat');
   await click('단열 매트 수납 검토');
   check(await page.getByRole('button',{name:'배치 확정 · 5분'}).isDisabled(),'unplaced new item cannot commit');
   const row=id=>page.locator('.item-row').filter({hasText:' · '+id+' · '});
@@ -33,6 +40,7 @@ try {
   await page.getByRole('button',{name:/^5열 1행 /}).click();
   check(await page.getByRole('button',{name:'배치 확정 · 5분'}).isEnabled(),'manual rearrangement permits mat');
   await click('배치 확정 · 5분');await text('4.30 kg');await text('관리실 · D1 19:30');
+  check(await hasIcon('.item-row','mat'),'acquired mat icon remains in the bag');
   check(true,'committed field acquisition advances five minutes and adds weight');
   await page.reload();await click('저장된 회차 이어하기');await text('관리실 · D1 19:30');await text('4.30 kg');
   check(true,'browser reload restores committed run');
