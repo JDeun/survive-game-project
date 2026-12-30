@@ -2,7 +2,19 @@
 
 한국의 현대 생활권을 배경으로 하는 싱글플레이 턴제 생존 시뮬레이션. 불변 거시 역사 속에서 시작 지역·계절 및 유한 자원과 인물 상태에 따라 개인 생존 이야기가 달라진다.
 
-**현재 단계: 남은 항목의 자료 조사·실증 기준 구체화 — REMAINING-RESEARCH-2026-12-09.** [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md)에 게임/UX·두 OS·국내 출시·에셋/지도/표시명 조사와 미실행 검증 사례62개를 연결했다. 구현 인계 기준은 PRODUCT-DESIGN-READINESS-2026-12-09이며 [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)를 따른다. 자료 조사 결과를 실제 제품/OS/권리/판매 인수 통과로 취급하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다. 2026-12-15에는 구현을 제외한 남은 항목 중 B01 무로그인 공개 경로 추가 시도([307](docs/307-b01-official-source-public-route-update-2026-12-15.md), 결정 1-A로 건물·도로 기하 주 원천 OSM 확정·NGII 신청 미채택, B01은 여전히 OPEN), 대화 B 루브릭 동결안([308](docs/308-dialogue-b-rubric-freeze-proposal-2026-12-15.md), 2026-12-15 결정 2-A로 채택, 모델 실행·채점은 아직 아님), Q6 표본·62개 인수 사례 정적 대조([309](docs/309-q6-sampling-and-acceptance-cases-static-check-2026-12-15.md), 실행 검증 아님)를 기록했다. 같은 날 결정 3-A로 CI workflow dispatch와 WAV 6개 푸시는 귀국 후 gh 로그인하고 진행하기로 기록만 남겼다.
+## 로컬 게임 실행
+
+```sh
+npm run play
+```
+
+브라우저에서 [게임 열기](http://127.0.0.1:4173/)를 선택한다. Node.js만으로 실행할 수 있고, 저장은 이 브라우저의 이 주소에 남는다. **새로 시작**에서 이름·회차 번호·계절·집의 비축분과 준비 물품을 고른다. **물자**에서 집의 비축분을 챙기고 **생활**에서 먹거나 마신다. 원래 24시간 연구 시제품은 [별도 주소](http://127.0.0.1:4173/prototype/index.html)에 보존했다.
+
+[브라우저 구현 현황과 검증 결과](IMPLEMENTATION-STATUS.md)에 WAR-KR-01의 지원 범위, 사건별 간소화, 남은 인수 과제를 기록했다.
+
+## 구현 이전 조사 기록
+
+**남은 항목의 자료 조사·실증 기준 구체화 — REMAINING-RESEARCH-2026-12-09.** [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md)에 게임/UX·두 OS·국내 출시·에셋/지도/표시명 조사와 미실행 검증 사례62개를 연결했다. 구현 인계 기준은 PRODUCT-DESIGN-READINESS-2026-12-09이며 [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)를 따른다. 자료 조사 결과를 실제 제품/OS/권리/판매 인수 통과로 취급하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다. 2026-12-15에는 구현을 제외한 남은 항목 중 B01 무로그인 공개 경로 추가 시도([307](docs/307-b01-official-source-public-route-update-2026-12-15.md), 결정 1-A로 건물·도로 기하 주 원천 OSM 확정·NGII 신청 미채택, B01은 여전히 OPEN), 대화 B 루브릭 동결안([308](docs/308-dialogue-b-rubric-freeze-proposal-2026-12-15.md), 2026-12-15 결정 2-A로 채택, 모델 실행·채점은 아직 아님), Q6 표본·62개 인수 사례 정적 대조([309](docs/309-q6-sampling-and-acceptance-cases-static-check-2026-12-15.md), 실행 검증 아님)를 기록했다. 같은 날 결정 3-A로 CI workflow dispatch와 WAV 6개 푸시는 귀국 후 gh 로그인하고 진행하기로 기록만 남겼다.
 
 ## 프로젝트 기준
 
@@ -22,7 +34,7 @@
 
 ## 완료한 설계와 다음 단계
 
-현재 선정은 단일 WAR-KR-01의 56일·4계절, 실제 원천을 연결한 13장소/12경로, 처음부터 개별인 25명, 추가 준비구매 0 기준 1,960몸체와 HP 배타 비축이다. 기존 51사건은 사용28/후속15/대상부재8로 처분했고, 26행동·36지원/10보류 구성·A/B/C 방송과 기기·장애·정보 공개를 결속했다. 51주제와 14조건부 주제의 첫 출시/후속 범위를 모두 기록했다.
+현재 선정은 단일 WAR-KR-01의 56일·4계절, 실제 원천을 연결한 13장소/12경로, 처음부터 개별인 25명, 추가 준비구매 0 기준 1,960몸체와 HP 배타 비축이다. 기존 51사건의 사용28/후속15/대상부재8 구분은 이후 [개발 착수 가이드](DEV-KICKOFF.md) Q1의 51건 전체 선정으로 대체됐고, 26행동·36지원/10보류 구성·A/B/C 방송과 기기·장애·정보 공개를 결속했다. 51주제와 14조건부 주제의 첫 출시/후속 범위를 모두 기록했다.
 
 [완료 장부](docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision.validation과 [선정 자료 감사](experiments/selected-release-design-integrity-audit.py)에 실제 자료·원본 보존·참조·격자/수량·native SQLite 재적재/FK 검증을 기록한다. 실행: `python experiments/selected-release-design-integrity-audit.py`. 제품 엔진이나 전체 기간 플레이를 수행하는 명령이 아니다.
 
@@ -32,13 +44,13 @@
 
 남은 실증은 **실제 제품 구현·자산 제작 이후의 통합 플레이·사용성·OS·권리 인수와 외부 판매 조건 확인**이다. 이번 자료 조사는 그 증거와 사례를 구체화했으며, 기존 U21/S3 단계의 변경이나 구현·제작 착수를 뜻하지 않는다. 공개 판매는 한국 거주·게임 관련 사업 등록이 없는 개인의 실제 등록/등급·판매 계정과 Apple 유료 멤버십 부재/선납0원 조건 때문에 현재 보류다. 다른 업종의 사업자등록 상태까지 추정하지 않는다. 판매 후 매출에서 스토어/결제 수수료를 공제하는 것은 사용자 확인 조건으로 허용한다. 제품명·판본·배포 경로·원본 규격의 선정과 실제 권리/계정/서명/판매 인수는 구별한다. [#19](https://github.com/JDeun/survive-game-project/issues/19)가 후속 단계와 명세를 연결한다.
 
-## 기존 시제품 실행 (연구용)
+## 검증과 기존 시제품 실험
 
 ```sh
 npm test
-npm run play
 npm run test:prototype
 npm run test:browser
+npm run test:campaign-browser
 npm run demo:ending
 npm run experiment:sensitivity
 ```
