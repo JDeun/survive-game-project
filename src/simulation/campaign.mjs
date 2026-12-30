@@ -1,3 +1,4 @@
+import {radioState,radioMinute} from './radio.mjs';
 import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
 import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, reserves, seasons, weight } from './district.mjs';
@@ -36,7 +37,7 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
     clinic: { aid: 4, dressing: 2 }, shipments: 0, community: { water: 0, food: 0 },
     weather: null, effects: {}, pending: [], calendar: schedule(seed, season), draws: slots(seed,season).receipts, cursor: 0,
-    reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
+    ...radioState(), reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
     stats: { eaten: 0, drunk: 0, given: 0, lost: 0, claimed: 0, traded: 0, incidents: 0, injuries: 0 },
   };
   check(weight(s) <= capacity, '배낭이 너무 무겁습니다.');
@@ -59,7 +60,7 @@ function damageCauses(s, moving) {
   return [!W && '탈수', !N && '굶주림', T < 1200 && '추위', moving && !S && '탈진', I && '부상'].filter(Boolean);
 }
 
-function tick(s, action, grams) {
+function tick(s, action, grams, first) {
   const weather = weatherNow(s);
   const moving = action.activity === 'move' || action.drive;
   const cold = weather === 'ENV.cold' || weather === 'ENV.snow';
@@ -73,9 +74,10 @@ function tick(s, action, grams) {
   if (weather === 'ENV.heat' || weather === 'ENV.dry_period') s.body.W = clamp(s.body.W - 1);
   if (!s.legacy) ageFood(s);
   if (s.lit) s.batteries.findLast(b=>b.device==='light').spent++;
-  if (action.id.startsWith('radio:')) s.batteries.findLast(b=>b.device==='radio').spent+=2;
+  if (s.classic && action.id.startsWith('radio:')) s.batteries.findLast(b=>b.device==='radio').spent+=2;
   if (s.lit && --s.power.light === 0) s.lit = false;
-  if (action.id.startsWith('radio:')) s.power.radio -= 2;
+  if (s.classic && action.id.startsWith('radio:')) s.power.radio -= 2;
+  if(!s.classic && (action.receiver || s.hallUntil>s.t))radioMinute(s,action,first);
   s.t++;
   if(!s.classic && s.t===6*DAY && !affected(s,'supply','G')) {
     for(const [item,quota] of [['food',18],['water',24]]){
@@ -142,7 +144,7 @@ function apply(s, id) {
   for (let i = 0; i < action.minutes && s.t < DEADLINE; i++) {
     if (id === 'search' && s.journal.length >= s.priorTurns && !searchLight(s, 1)) { interrupted = true; break; }
     if(i && s.hasProposals)admit(s,false,open);
-    tick(s, action, grams);
+    tick(s, action, grams, i===0);
     if(action.joint)s.job.elapsed++;
     if (s.outcome) break;
     if (action.emergency && action.helper && !neighborsAt(s).some(n => n.id === action.helper) && i + 1 < action.minutes) {
@@ -204,10 +206,12 @@ function view(s) {
     notices: activeEffects(s),
     bag: s.bag, weightG: weight(s), flask: s.flask, foldedWater: s.foldedWater,
     lots:Object.fromEntries(Object.entries(s.lots).filter(([k])=>!s.legacy && (s.bag[k] || s.caches[s.loc][k]))),
-    packed:s.packed, batteries:s.batteries, car:s.car.found && s.car.loc===s.loc ? s.car : null,
+    packed:s.packed, batteries:s.batteries.filter(b=>b.device!=='hall'||(s.loc==='G'&&s.inside)), car:s.car.found && s.car.loc===s.loc ? s.car : null,
     vehicles:parked(s).map(([key,v])=>({key,...v,...{name:fleet[key].name,detail:fleet[key].detail,
       motor:!!fleet[key].fuel,wear:fleet[key].wear,atBase:s.loc===fleet[key].base}})),
     stockCare:s.loc==='HP' && !s.legacy ? {until:s.sortedUntil,lost:s.spoilage}:null,
+    corrections:s.received.filter(r=>r.correctedAt).map(r=>r.minute),
+    receiver:s.classic?null:{channel:s.channels.radio,...(s.loc==='G'&&s.inside?{hall:s.channels.hall,hallQ:s.hallQ}: {})},
     power: s.power, lit: s.lit, worn: s.worn, parka: s.parka, warehouseTip: s.warehouseTip,
     installed: s.installed, searched: s.searched.includes(s.loc), cache: s.caches[s.loc],
     depot: s.inside ? s.depots[s.loc] : null, event: s.transit ? null : s.pending[0], reports: s.reports, log: s.log,

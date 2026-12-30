@@ -193,7 +193,7 @@ export function broadcast(s, channel) {
     '배급은 회관 09–17시, 대피소 09–19시입니다. 방문 전 재고는 보장하지 않습니다.';
   if (channel === 'C') {
     const report = day(s.t) % 3;
-    if (report === 1) s.warehouseTip = true;
+    if (report === 1 && s.classic) s.warehouseTip = true;
     return ['“가게 주인은 아홉 시쯤에 와요. 저녁 여섯 시면 갑니다.”',
     '“골목 상점 뒤로 창고까지 갔는데 문이 잠겨 있어요.”',
     '“다들 마시는 물부터 세요. 먹을 게 먼저 떨어질 수도 있는데.”'][report];

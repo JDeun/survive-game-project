@@ -336,6 +336,7 @@ function inventory() {
     quality()+packing()+hint('나머지는 기본 배낭에 둡니다. 모든 가방의 합계는 10 kg 이내입니다.')+
     hint('전지 '+v.batteries.length+'개 장착 이력 · 누적 소모 '+v.batteries.reduce((a,b)=>a+b.spent,0)+'q · 조명 1q, 라디오 2q / 분')+
     buttons(group('bag').filter(a => !a.id.startsWith('leave'))) + heading('라디오') +
+    (v.receiver?hint('휴대 '+v.receiver.channel+(v.receiver.hall?' · 회관 '+v.receiver.hall+' 남은 전력 '+v.receiver.hallQ+'q':'')+' · 매시 00·30분 공식, 15·45분 지역 방송. 주민 방송과 겹칩니다.'):'')+
     (group('radio').length ? buttons(group('radio')) : hint('전지가 소진됐습니다. 새 전지를 교체하세요.')) +
     heading('이곳에 두기') + buttons(group('bag').filter(a => a.id.startsWith('leave')));
 }
@@ -353,7 +354,7 @@ function people() {
 }
 
 function entries(rows) {
-  return rows.map(e => '<div class="entry"><time>' + date(e.at) + ' ' + hour(e.at) + '</time><span>' + esc(e.text) + (e.cost ? '<small>' + duration(e.cost) + '</small>' : '') + '</span></div>').join('');
+  return rows.map(e => '<div class="entry"><time>' + date(e.at) + ' ' + hour(e.at) + '</time><span>' + esc(e.text) + (e.receivedAt?'<small>발행 '+(e.issuedAt==null?'미상':hour(e.issuedAt))+' · 수신 '+hour(e.receivedAt)+(e.fragments?.some(m=>v.corrections.includes(m))?' · 뒤에 정정됨':'')+(v.t-e.receivedAt>=1440?' · 하루 이상 지난 소식':'')+'</small>':'') + (e.cost ? '<small>' + duration(e.cost) + '</small>' : '') + '</span></div>').join('');
 }
 
 function panel() {

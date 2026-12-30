@@ -41,7 +41,7 @@ export function population() {
     return {
       id, name, home, morning, afternoon, line:line??null, bag, trust: 0, met: false,
       loc: ['N03', 'N04', 'N05'].includes(id) ? morning : home,
-      deadAt:null, consent:{}, observation:null, proposal:null, received:[],
+      deadAt:null, attention:null, consent:{}, observation:null, proposal:null, received:[],
       hunger: 0, talked: 0, aided: 0, busyUntil: 0, shift: i % 4,
     };
   });

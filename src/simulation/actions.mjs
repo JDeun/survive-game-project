@@ -1,3 +1,4 @@
+import {radioActions,heardSummary} from './radio.mjs';
 import { history } from './history.mjs';
 import { capacity, clock, day, items, places, random, routes, weight } from './district.mjs';
 import { clamp, walkMinutes } from './physiology.mjs';
@@ -152,7 +153,13 @@ function respond(s, add) {
     });
   }
   if (type === 'signal' && s.bag.radio && s.power.radio >= 20) {
-    choice('radio:backup', '주민 방송에 맞춘다', 10, () => record(s, broadcast(s, 'C')));
+    if(s.classic)choice('radio:backup', '주민 방송에 맞춘다', 10, () => record(s, broadcast(s, 'C')));
+    else {
+      const from=s.received.length;
+      add('event','radio:backup','주민 방송에 맞춘다',10,'wait',()=>{
+        s.pending.shift();return heardSummary(s,from,'C');
+      },{receiver:'radio',channel:'C'});
+    }
   }
   if (['detour', 'close', 'block', 'restrict', 'hold', 'hazard', 'shelterGate'].includes(type)) {
     choice('wait:watch', '한 시간 동안 변화를 살핀다', 60, () =>
@@ -265,6 +272,15 @@ function people(s, add) {
       add('people', id + ':' + n.id, label, minutes, activity, effect, { npc: n.id, ...meta });
     talk('contact', n.met ? '안부 묻기' : '말 걸기', 1, 'wait', () => greet(s, n));
     if (!n.met) continue;
+    if(!s.classic && s.loc==='G' && s.inside && n.trust>0){
+      for(const [receiver,label] of [['radio','휴대 라디오'],['hall','회관 수신기'],[null,'청취 중단']]){
+        if(n.attention===receiver || (receiver==='hall'&&!s.hallQ))continue;
+        talk('radio:attention:'+(receiver??'off'),label+(receiver?' 함께 듣기 제안':''),1,'wait',()=>{
+          n.attention=receiver;
+          return receiver?'“옆에서 같이 들을게요.”':'“저는 먼저 일어날게요.”';
+        });
+      }
+    }
     const promise=s.commitments.find(p=>p.npc===n.id && p.status==='open');
     if (!s.classic && !promise && n.trust>0 && !s.commitments.some(p=>p.npc===n.id && day(p.at)===day(s.t))) {
       talk('promise','물 한 병 건네기로 약속 · 12시간',1,'wait',()=>{
@@ -496,7 +512,8 @@ export function options(s) {
     });
   add('place', 'read_record', '게시물 읽기', 2, 'wait', () =>
     record(s, '게시판 · ' + history.findLast(row => row[0] <= s.t)[2] + ' / 회관 배급 09–17시 · 대피소 09–19시 · 상점 교환 09–18시'));
-  if (s.bag.radio && s.power.radio >= 20) for (const [key, name] of Object.entries({ A: '공식', B: '지역', C: '주민' })) {
+  if(!s.classic)radioActions(s,add);
+  else if (s.bag.radio && s.power.radio >= 20) for (const [key, name] of Object.entries({ A: '공식', B: '지역', C: '주민' })) {
     add('radio', 'radio:' + key, key + ' · ' + name + ' 방송', 10, 'wait', () => {
       const report = history.findLast(row => row[0] <= s.t);
       return record(s, key + ' 채널 · ' + (broadcast(s, key) ?? report[2] + ' — ' + report[3]));

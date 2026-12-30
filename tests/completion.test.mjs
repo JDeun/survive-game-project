@@ -196,3 +196,51 @@ test('G15 early redistribution has a finite source and no supply during closure'
   activate(s,{id:'SVC.supply_interruption',target:'G'});
   assert.deepEqual(act(s,'pass','wait:1').depots,s.depots);
 });
+
+test('G11 G12 independent receivers, switch operator misses a minute, others hear previous channel',()=>{
+  const s=at('G',0),n=s.npcs[3];n.met=true;n.trust=2;
+  assert.equal(s.hallQ,0);
+  reject(s,'radio:hall:A');
+  const setup=act(s,'replace_cell:hall','radio:attention:radio:N04','radio:relay');
+  const shared=act(setup,'radio:minute:radio:A');
+  assert.equal(shared.power.radio,118);assert.equal(shared.hallQ,118);
+  assert.equal(shared.npcs[3].received.length,1);
+  assert.equal(shared.npcs[3].received[0].claim,shared.received[0].claim);
+  const switched=act(shared,'radio:minute:radio:C');
+  assert.equal(switched.t,shared.t+1);
+  assert.equal(switched.received.length,1);
+  assert.equal(switched.npcs[3].received.at(-1).channel,'A');
+  assert.equal(switched.channels.radio,'C');
+  const separate=act(switched,'radio:attention:hall:N04','radio:minute:radio:C');
+  assert.equal(separate.npcs[3].received.at(-1).channel,'A');
+  assert.equal(separate.received.at(-1).channel,'C');
+  assert.equal(separate.npcs[3].received.at(-1).minute,separate.received.at(-1).minute);
+  assert.equal(separate.hallQ,112);assert.equal(separate.power.radio,114);
+  assert.ok(!separate.warehouseTip);
+  const offline=act({...separate,hallQ:1},'wait:1');
+  assert.deepEqual(offline.npcs[3].received,separate.npcs[3].received);
+});
+
+test('G13 G14 partial reception, late listener, noise, actual correction only and no replay of a missed bulletin',()=>{
+  const s=at('G',4);
+  const n=s.npcs[3];n.attention='radio';n.busyUntil=8;
+  s.calendar=[{id:'SVC.communication_interruption',target:'C',at:9,duration:2}];
+  const heard=act(s,'radio:C');
+  assert.equal(heard.power.radio,100);
+  assert.equal(heard.received[0].minute,5);
+  assert.equal(heard.npcs[3].received[0].minute,8);
+  assert.deepEqual(heard.received.filter(r=>r.status==='noise').map(r=>r.minute),[9,10]);
+  const claim=heard.npcs[3].received[0];
+  assert.equal(claim.claim,'queue-0');assert.equal(claim.receivedAt,9);assert.equal(claim.issuedAt,5);
+  heard.npcs[3].attention=null;
+  const updated=act(heard,'pass','radio:B');
+  assert.ok(updated.received.some(r=>r.corrects===claim.claim && r.contentAt===5 && r.issuedAt===15));
+  assert.equal(updated.received[0].correctedAt,16);
+  assert.equal(updated.npcs[3].received[0].correctedAt,undefined);
+  updated.npcs[3].attention='radio';
+  const late=act(updated,'radio:minute:radio:B');
+  assert.ok(!late.npcs[3].received.some(r=>r.corrects));
+  assert.ok(!view(late).received);
+  const copy=act(start(),'radio:C','wait:1','radio:B');
+  assert.deepEqual(campaign.restore(campaign.save(copy)),copy);
+});

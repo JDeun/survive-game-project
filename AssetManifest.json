@@ -164,8 +164,8 @@
     {
       "path": "desktop/storage.mjs",
       "category": "code",
-      "bytes": 7094,
-      "sha256": "13106fcc37221c62ea128550bf392406792cd8356fd5a964e76a4a64e4f602dd"
+      "bytes": 7136,
+      "sha256": "03592e93f6e7f60223b7bac68b78bcf0a9d6119165a118ca8137b0304f6afa79"
     },
     {
       "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
@@ -1946,8 +1946,8 @@
     {
       "path": "prototype/game.mjs",
       "category": "code",
-      "bytes": 38296,
-      "sha256": "212eb05fb00b71019aca363f17169b1bacaba47ad179d457370553bbb0b0fb98"
+      "bytes": 38793,
+      "sha256": "d6aa1ac9fd1c95dbb5191148b180c155360121cc5fde1397d8ed74dee9506cdb"
     },
     {
       "path": "prototype/index.html",
@@ -1976,8 +1976,8 @@
     {
       "path": "prototype/server.mjs",
       "category": "code",
-      "bytes": 4129,
-      "sha256": "167bf56031fd0de9d05861d5d6d0564d5b3967b4fb93ece741eb256f424687e3"
+      "bytes": 4137,
+      "sha256": "dc727b82108f5bb099031a5e0c2f7e3f2b45b4efbe539ef3e0d840e716058273"
     },
     {
       "path": "prototype/style.css",
@@ -2000,14 +2000,14 @@
     {
       "path": "src/simulation/actions.mjs",
       "category": "code",
-      "bytes": 24162,
-      "sha256": "cec3090d9a56c0dac7809341a4b3a7e68c185f67522e333a5612c941a36d3001"
+      "bytes": 25032,
+      "sha256": "9fadd0ce451bfb49583ad9402faefde6ff32a47192aa5d3ee01d7c6c8d32b797"
     },
     {
       "path": "src/simulation/campaign.mjs",
       "category": "code",
-      "bytes": 15862,
-      "sha256": "8e28e77dae5ce3a33e63b37643a71f256c3017b2ad967cbfc5156e929272bdd8"
+      "bytes": 16304,
+      "sha256": "1da509edfece2560079a5204116c5dad8634bc6245c7c29789d2aa119af8682a"
     },
     {
       "path": "src/simulation/contracts.mjs",
@@ -2048,20 +2048,26 @@
     {
       "path": "src/simulation/incidents.mjs",
       "category": "code",
-      "bytes": 14002,
-      "sha256": "dad8f26187ec563a5bc773a24c232670f8356d7669092718ebf5853f233f4990"
+      "bytes": 14015,
+      "sha256": "dfc62c8efb70964e7d91e721850cf3d83f68aa1b651b5c81d98c8760b443aa44"
     },
     {
       "path": "src/simulation/neighbors.mjs",
       "category": "code",
-      "bytes": 9207,
-      "sha256": "6df32e327d5fb787865d184809dcb593c8414bf3bb987fc4dfb51e21f06951ad"
+      "bytes": 9223,
+      "sha256": "173c246c981b06173314eb3dc3d9aaf20a52b4a7f83dd95b99fff451f4daa99b"
     },
     {
       "path": "src/simulation/physiology.mjs",
       "category": "code",
       "bytes": 977,
       "sha256": "ecf46ccb7785679669117d41d0ba04bae5eaf81c7a8a38e9815ce0d86ed6fb50"
+    },
+    {
+      "path": "src/simulation/radio.mjs",
+      "category": "code",
+      "bytes": 4780,
+      "sha256": "7ded6b15c8e79c48a2bdf19edabc7fe397f2462b24f7cb93c0e1688a1b3c7833"
     },
     {
       "path": "src/simulation/slots.mjs",
