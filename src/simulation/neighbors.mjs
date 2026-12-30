@@ -1,3 +1,4 @@
+import {authorize,handover} from './commands.mjs';
 import {capacityAt,useCapacity} from './selected.mjs';
 import {moveLot,units} from './resources.mjs';
 import { clock, day, random } from './district.mjs';
@@ -189,26 +190,19 @@ export function observeDepot(s, open) {
 
 // P0. Validate the frozen batch against current authority, never a UI-supplied
 // cost or an NPC's prior estimate. Earlier jobs keep their sequence.
-export function admit(s, player, open) {
+export function admit(s, player) {
   let playerSeq;
   if(player) playerSeq=s.nextSeq++;
   if(!s.hasProposals) return playerSeq;
   s.hasProposals=false;
   const pending=s.npcs.filter(n=>n.proposal).sort((a,b)=>actorUniverse.indexOf(a.id)-actorUniverse.indexOf(b.id));
   for(const n of pending) {
-    const p=n.proposal, item=p.id.split(':')[1];
+    const p=n.proposal,command=authorize(s,n,p);
+    const eligible=!!command&&handover(s,n,command.item,command.qty);
     n.proposal=null;
-    n.lastAttempt=p.at;
-    const eligible=p.actor===n.id && p.id==='claim_service:'+item+':1' && ['water','food'].includes(item) &&
-      n.deadAt==null && n.loc===p.loc && n.busyUntil<=s.t && n.hunger && !n.bag[item] &&
-      p.at===s.t && p.expires>s.t && n.observation?.at===p.at && n.observation[item]>0 &&
-      open(n.loc,item) && s.depots[n.loc]?.[item]>0;
-    n.lastReceipt={...p,accepted_seq:eligible?s.nextSeq++:null,status:eligible?'accepted':'rejected'};
-    if(!eligible)continue;
-    moveLot(s,item,'depots.'+n.loc,n.id,units[item]);
-    s.depots[n.loc][item]--;
-    n.bag[item]++;
-    s.npcClaims[item]++;
+    n.lastAttempt=s.t;
+    n.lastReceipt={actor:n.id,id:command?.id??null,loc:n.loc,at:s.t,expires:s.t+1,
+      accepted_seq:eligible?s.nextSeq++:null,status:eligible?'accepted':'rejected'};
   }
   return playerSeq;
 }

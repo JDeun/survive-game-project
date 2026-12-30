@@ -1,8 +1,10 @@
+import {handover,serviceOpen} from './commands.mjs';
+export {serviceOpen};
 import {radioActions,heardSummary} from './radio.mjs';
 import { history } from './history.mjs';
 import { capacity, clock, day, items, places, random, routes, weight } from './district.mjs';
 import { clamp, walkMinutes } from './physiology.mjs';
-import {regionService,capacityAt,useCapacity} from './selected.mjs';
+import {capacityAt,useCapacity} from './selected.mjs';
 import { affected, broadcast, closed, weatherNow } from './incidents.mjs';
 import { load, spoiled, storageActions, vehicleActions, drive } from './equipment.mjs';
 import { canTrade, greet, neighborsAt, settleCommitment } from './neighbors.mjs';
@@ -417,12 +419,6 @@ function people(s, add) {
   });
 }
 
-export function serviceOpen(s, loc, item) {
-  return !!s.depots[loc] && clock(s.t)>=540 && clock(s.t)<(loc==='R'?1140:1020) &&
-    (s.region?regionService(s,loc,item):!closed(s,loc) && !affected(s,'supply',loc) && !(loc==='G' && affected(s,'admin',loc)) &&
-    !(item==='water' && affected(s,'water',loc)));
-}
-
 function services(s, add) {
   if (!s.inside) return;
   const depot = s.depots[s.loc];
@@ -432,11 +428,7 @@ function services(s, add) {
     for (const qty of [1, 5, 10]) {
       if (depot[k] < qty || weight(s) + items[k].g * qty > capacity) continue;
       add('stock', 'claim_service:' + k + ':' + qty, items[k].name + ' ' + qty + '개 배급받기', qty, 'wait', () => {
-        if (!serviceOpen(s,s.loc,k) || depot[k] < qty) return '배급이 멈췄다. 받은 것은 없다.';
-        if(s.region)useCapacity(s,'svc.'+s.loc+'.distribution');
-        depot[k] -= qty;
-        s.bag[k] += qty;
-        s.stats.claimed += qty;
+        if(!handover(s,s,k,qty))return '배급이 멈췄다. 받은 것은 없다.';
       }, { indoor: true });
     }
   }

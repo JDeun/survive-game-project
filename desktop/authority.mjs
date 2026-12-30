@@ -8,7 +8,7 @@ import { llmDialogue } from '../src/simulation/dialogue.mjs';
 
 export function validateRequest(r) {
   const keys={delete:[],receipt:[],geometry:[],status:[],load:[],backup:[],recover:[],health:[],export:[],import:['raw'],act:['id'],start:['start'],ask:['question','npc']};
-  if(!r || typeof r.op!=='string' || !Object.hasOwn(keys,r.op) || ![1,2,3].includes(r.slot) ||
+  if(!r || Object.getPrototypeOf(r)!==Object.prototype || typeof r.op!=='string' || !Object.hasOwn(keys,r.op) || ![1,2,3].includes(r.slot) ||
     !Number.isSafeInteger(r.revision) || r.revision<0 ||
     JSON.stringify(Object.keys(r).sort())!==JSON.stringify(['op','slot','revision',...keys[r.op],...['requestId','engineEpoch','sessionEpoch'].filter(k=>Object.hasOwn(r,k))].sort())) throw Error('요청 형식 오류');
   for(const key of ['engineEpoch','sessionEpoch','requestId'])
@@ -31,6 +31,7 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
     validateRequest(r);
     const {op,slot,revision}=r;
     if(op==='status'){
+      if(r.engineEpoch!==undefined||r.sessionEpoch!==undefined||r.requestId!==undefined)throw Error('상태 요청 형식 오류');
       const {blocked,backup}=store.status();
       const row=blocked?null:store.read(slot);
       return {...session(),blocked,backup,revision:row?.revision??0,hasSave:!!row?.state,unlocked:!!row?.state?.outcome?.startsWith('SURVIVED'),available:llmDialogue.available};

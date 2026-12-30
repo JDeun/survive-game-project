@@ -1,3 +1,4 @@
+import {authorize} from './commands.mjs';
 import {firstRegion,reviewAtBoundary,transition} from './selected.mjs';
 import {beginLedger,moveLot,transfer} from './resources.mjs';
 import {radioState,radioMinute} from './radio.mjs';
@@ -132,13 +133,12 @@ function tick(s, action, grams, first) {
 // Choices are derived again against the private state, including for a replay.
 // No UI-provided cost, RNG result, item count or effect is ever applied.
 function apply(s, id) {
-  const action = options(s).find(x => x.id === id);
+  const action = authorize(s,s,{actor:'P',loc:s.loc,at:s.t,expires:s.t+1,id},options(s));
   check(action, '지금은 실행할 수 없는 행동입니다.');
   const start = s.t, grams = weight(s);
   if(!s.classic)beginLedger(s);
   const previous={...s.bag};
-  const open=(loc,item)=>serviceOpen(s,loc,item);
-  const seq=s.classic?null:admit(s,!s.job && id!=='abandon',open);
+  const seq=s.classic?null:admit(s,!s.job && id!=='abandon');
   if(action.joint) {
     const e=s.pending[0];
     s.job??={accepted_seq:seq,opportunity:e.id+'@'+e.at,participants:['P',e.actor??'상대'],
@@ -163,7 +163,7 @@ function apply(s, id) {
   let interrupted = false;
   for (let i = 0; i < action.minutes && s.t < DEADLINE; i++) {
     if (id === 'search' && s.journal.length >= s.priorTurns && !searchLight(s, 1)) { interrupted = true; break; }
-    if(i && s.hasProposals)admit(s,false,open);
+    if(i && s.hasProposals)admit(s,false);
     tick(s, action, grams, i===0);
     if(action.joint)s.job.elapsed++;
     if (s.outcome) break;
