@@ -1,3 +1,4 @@
+import {auditResources} from '../src/simulation/resources.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {campaign} from '../src/simulation/campaign.mjs';
@@ -29,7 +30,7 @@ for(const season of Object.keys(seasons))test('paired random walks · '+season,(
         const next=act(s,id);
         copy=act(copy,id);
         assert.deepEqual(next,copy);
-        invariant(next,s);
+        invariant(next,s);auditResources(next);
         families.add(id.split(':')[0]);
         minutes+=next.t-s.t;s=next;
       }catch(error){throw Error(JSON.stringify({season,seed,step,id,t:s.t,loc:s.loc}),{cause:error});}

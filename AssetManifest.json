@@ -164,8 +164,8 @@
     {
       "path": "desktop/storage.mjs",
       "category": "code",
-      "bytes": 7136,
-      "sha256": "03592e93f6e7f60223b7bac68b78bcf0a9d6119165a118ca8137b0304f6afa79"
+      "bytes": 7145,
+      "sha256": "abd13c4d741bfaf6d24e3638142502b11a64ff842dd9056da0df63bbdf995d85"
     },
     {
       "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
@@ -1976,8 +1976,8 @@
     {
       "path": "prototype/server.mjs",
       "category": "code",
-      "bytes": 4137,
-      "sha256": "dc727b82108f5bb099031a5e0c2f7e3f2b45b4efbe539ef3e0d840e716058273"
+      "bytes": 4149,
+      "sha256": "6eaa7d6a2e99962940860eb88c58f9490c49c0de45928359b9d826b43a556187"
     },
     {
       "path": "prototype/style.css",
@@ -2006,8 +2006,8 @@
     {
       "path": "src/simulation/campaign.mjs",
       "category": "code",
-      "bytes": 16304,
-      "sha256": "1da509edfece2560079a5204116c5dad8634bc6245c7c29789d2aa119af8682a"
+      "bytes": 16695,
+      "sha256": "6568f512aefb7eb9d87824619249ba8c5fbbfd03efefdf8fbc0c51e2e03b8424"
     },
     {
       "path": "src/simulation/contracts.mjs",
@@ -2054,8 +2054,8 @@
     {
       "path": "src/simulation/neighbors.mjs",
       "category": "code",
-      "bytes": 9223,
-      "sha256": "173c246c981b06173314eb3dc3d9aaf20a52b4a7f83dd95b99fff451f4daa99b"
+      "bytes": 9682,
+      "sha256": "62a7bc4ecc3093c07cf866cee1cee378f8d04da98853c342638787ade5841a23"
     },
     {
       "path": "src/simulation/physiology.mjs",
@@ -2066,8 +2066,14 @@
     {
       "path": "src/simulation/radio.mjs",
       "category": "code",
-      "bytes": 4780,
-      "sha256": "7ded6b15c8e79c48a2bdf19edabc7fe397f2462b24f7cb93c0e1688a1b3c7833"
+      "bytes": 4866,
+      "sha256": "cca0fa2f6443c576339c6a4d3c25231bd9e5d727b54f82bc69453e15a8a8f561"
+    },
+    {
+      "path": "src/simulation/resources.mjs",
+      "category": "code",
+      "bytes": 4383,
+      "sha256": "341fa43b86ee23c37388519b6d342f809d5eb0fe9073f28cfcc44bc14ad44b55"
     },
     {
       "path": "src/simulation/slots.mjs",

@@ -1,3 +1,4 @@
+import {moveLot,units} from './resources.mjs';
 import { clock, day, random } from './district.mjs';
 
 // N01–N08 retain their authored schedules. The sixteen B residents share a
@@ -65,6 +66,7 @@ export function runShift(s) {
     if (n.id === 'N03' && n.hauling) {
       n.hauling = false;
       n.loc = 'C';
+      moveLot(s,'food','hauling','shop.consigned',1000);
       s.shop.consigned++;
     }
     if (time % 60 === 0) {
@@ -74,9 +76,16 @@ export function runShift(s) {
         let missed = false;
         for (const k of ['water', 'food']) {
           const source = n.bag[k] ? n.bag : pantry[k] ? pantry : s.community;
-          if (source[k]) source[k]--;
+          if (source[k]) {
+            const owner=source===n.bag?n.id:source===pantry?'stores.'+n.home:'community';
+            moveLot(s,k,owner,n.id,units[k],'spent');
+            source[k]--;
+          }
           else missed = true;
-          if (!n.bag[k] && pantry[k]) { pantry[k]--; n.bag[k]++; }
+          if (!n.bag[k] && pantry[k]) {
+            moveLot(s,k,'stores.'+n.home,n.id,units[k]);
+            pantry[k]--; n.bag[k]++;
+          }
         }
         n.hunger = Math.max(0, n.hunger + (missed ? 1 : -1));
         if (missed && n.hunger === 2) n.trust--;
@@ -87,6 +96,7 @@ export function runShift(s) {
     }
     if (n.id === 'N03' && n.loc === 'C' && time >= 540 && time < 1056 &&
         !s.shop.food && !s.shop.consigned && s.warehouse.food && !n.hauling) {
+      moveLot(s,'food','warehouse','hauling',1000);
       s.warehouse.food--;
       n.hauling = true;
       n.busyUntil = s.t + 22;
@@ -193,6 +203,7 @@ export function admit(s, player, open) {
       open(n.loc,item) && s.depots[n.loc]?.[item]>0;
     n.lastReceipt={...p,accepted_seq:eligible?s.nextSeq++:null,status:eligible?'accepted':'rejected'};
     if(!eligible)continue;
+    moveLot(s,item,'depots.'+n.loc,n.id,units[item]);
     s.depots[n.loc][item]--;
     n.bag[item]++;
     s.npcClaims[item]++;

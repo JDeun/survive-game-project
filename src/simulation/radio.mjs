@@ -1,3 +1,4 @@
+import {moveLot} from './resources.mjs';
 import {history} from './history.mjs';
 import {affected,broadcast} from './incidents.mjs';
 import {day} from './district.mjs';
@@ -30,6 +31,7 @@ export function reception(s, device, listeners, switching=false) {
   const channel=s.channels[device];
   const charge=device==='radio'?s.power.radio:s.hallQ;
   if(charge<2)return;
+  moveLot(s,'cell',device,device,2,'spent');
   if(device==='radio')s.power.radio-=2;
   else s.hallQ-=2;
   s.batteries.findLast(b=>b.device===device).spent+=2;

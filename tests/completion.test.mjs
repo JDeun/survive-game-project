@@ -244,3 +244,29 @@ test('G13 G14 partial reception, late listener, noise, actual correction only an
   const copy=act(start(),'radio:C','wait:1','radio:B');
   assert.deepEqual(campaign.restore(campaign.save(copy)),copy);
 });
+
+import {auditResources} from '../src/simulation/resources.mjs';
+import {nextChoice} from './campaign-route.mjs';
+test('G06 every owner and source batch: mL split, gift, storage, charge and exact losses',()=>{
+  const s=act(start(),'pour','drink:flask','switch_light','radio:A','leave_asset:food:1','relocate_asset:food:1',
+    'walk:G','contact:N04','handover:water:N04','request:water:N04','access_or_return','replace_cell:hall','radio:hall:C');
+  const summary=auditResources(s);
+  assert.equal(summary.mL.spent,250);
+  assert.equal(summary.q.spent,s.batteries.reduce((n,b)=>n+b.spent,0));
+  assert.equal(s.ledger.water.find(l=>l.origin==='P').held.flask,250);
+  assert.deepEqual(auditResources(campaign.restore(campaign.save(s))),summary);
+  const t=start({reserve:64,seed:1});t.t=10079;t.calendar=[];
+  t.calendar.push({id:'PHY.stock_quality_loss',target:'G',at:10080});
+  assert.equal(auditResources(act(t,'wait:1')).gameKcal.lost,24000);
+  s.stores.Z1.water++;assert.throws(()=>auditResources(s));
+});
+test('G06 full public run reconciles personal, household, warehouse and relief ledgers at every command',()=>{
+  let s=start();
+  while(!s.outcome){
+    s=act(s,nextChoice(view(s)));
+    auditResources(s);
+  }
+  assert.equal(s.outcome,'SURVIVED');
+  assert.equal(s.ledger.water.filter(l=>l.origin==='depots.G').length,5);
+  for(const row of Object.values(auditResources(s)))assert.equal(row.issued,row.spent+row.remaining+row.lost);
+});

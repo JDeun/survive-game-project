@@ -76,10 +76,11 @@ try {
     }
     assert.ok(await fits(), selector);
   };
-  const begin = async (seed = '2026') => {
+  const begin = async (seed = '2026',season='autumn') => {
     await click('prepare');
     await checkItems('.preparation .line', Object.keys(defaultPrep));
     await page.locator('[name=seed]').fill(seed);
+    await page.locator('[name=season][value='+season+'] + span').click();
     await page.locator('button[type=submit]').click();
     await settled(page);
   };
@@ -263,7 +264,7 @@ try {
   await click('home');
   await click('sound');
   await hearMusic('neutral');
-  await begin('1976');
+  await begin('2','summer');
   await click('do:sleep:1');
   await hearMusic('tension');
   check(await showsArt('HP') && (await text('.clock')).includes('19:00'), 'night variant begins at 19:00');
@@ -273,9 +274,11 @@ try {
     const [a, b, c] = window.tracks.slice(-3);
     return a.buffer === c.buffer && a.buffer !== b.buffer && a.context === c.context;
   }), 'title and daylight reuse the decoded neutral loop across a night transition');
-  check(await showsArt('HP') && (await text('.clock')).includes('07:00'), 'daytime returns to the base scene');
-  await click('do:sleep:12');
-  await click('do:pass');
+  check(await showsImage(page.locator('.scene img'), placeVariants['HP-summer']) && (await text('.clock')).includes('07:00'), 'daytime returns to the summer scene');
+  await click('tab:stock');
+  await click('do:relocate_asset:food:1');await click('do:relocate_asset:water:1');await click('tab:body');
+  for(const id of ['meal','sleep:12','meal','sleep:12','sleep:12','pass','sleep:8','pass'])
+    await click('do:'+id);
   await hearLoop('indoor');
   await hearMusic('tension');
   check(await showsImage(page.locator('.scene img'), placeVariants['HP-wet']), 'night tension and indoor wet surface without falling rain');
@@ -299,10 +302,15 @@ try {
   check(await page.evaluate(n => window.played.length === n && window.played.every(a => a.paused), played),
     'eat, drink and clothing cues play when enabled and stop when muted');
   await click('home');
-  await begin('1974');
+  await begin('3','spring');
   await click('sound');
-  await click('do:sleep:12');
-  await click('do:sleep:12');
+  let windy=campaign.prepare({seed:3,season:'spring'});
+  while(windy.pending[0]?.id!=='ENV.strong_wind'){
+    const v=campaign.view(windy),id=nextChoice(v);
+    if(!await key('do:'+id).count())await click('tab:'+(v.actions.find(a=>a.id===id).group==='stock'?'stock':id==='wear_or_remove'?'bag':'body'));
+    await click('do:'+id);
+    windy=campaign.dispatch(windy,id).state;
+  }
   await heardCue('wind-gust');
   check((await text('.incident h2')).includes('강풍') && await page.evaluate(() =>
     window.played.filter(a => a.src.includes('wind-gust')).length === 1), 'strong wind plays one gust');
@@ -367,8 +375,8 @@ try {
     'all 13 markers can be discovered on foot');
   await click('tab:body');
   await click('home');
-  await begin();
-  let state = campaign.prepare({ seed: 2026 });
+  await begin('2');
+  let state = campaign.prepare({ seed: 2 });
   const expectedVehicles = { 'PHY.passage_blocked': 'car', 'SOC.departure': 'bicycle', 'SOC.arrival': 'motorcycle', 'PHY.vehicle_damage': 'bus', 'SVC.transport_interruption': 'cart', 'REC.aid_arrival': 'relief-truck' };
   const seenVehicles = new Set();
   let road, recovery = false;
@@ -413,7 +421,7 @@ try {
   await page.reload();
   await click('continue');
   check((await text('h1')).includes('SURVIVED'), 'closed receipt survives reload');
-  for (const key of ['do:sleep:8', 'do:wait:15', 'tab:move', 'do:walk:H4'])
+  for (const key of ['do:sleep:4', 'do:wait:60', 'do:wait:60', 'do:wait:60', 'do:wait:15', 'do:wait:15', 'do:wait:15', 'tab:move', 'do:walk:H4'])
     { await road.locator('[data-key="' + key + '"]').click(); await settled(road); }
   check((await road.locator('h1').innerText()).includes('SURVIVED_IN_TRANSIT') && await showsEnding('SURVIVED_IN_TRANSIT', road),
     'survived on the road before reaching H4 with the in-transit scene');

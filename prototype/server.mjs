@@ -15,7 +15,7 @@ export const allowed=new Map([
  ['/src/simulation/core.mjs','text/javascript; charset=utf-8'],['/src/simulation/contracts.mjs','text/javascript; charset=utf-8'],['/src/simulation/termination.mjs','text/javascript; charset=utf-8'],
  ['/scenarios/winter-evacuation-demo.json','application/json; charset=utf-8'],['/scenarios/winter-disruption-demo.json','application/json; charset=utf-8']
 ]);
-for (const name of ['physiology', 'district', 'neighbors', 'incidents', 'actions', 'campaign','equipment','dialogue','history','slots','radio'])
+for (const name of ['physiology', 'district', 'neighbors', 'incidents', 'actions', 'campaign','equipment','dialogue','history','slots','radio','resources'])
  allowed.set('/src/simulation/'+name+'.mjs','text/javascript; charset=utf-8');
 for (const src of Object.values(audioFiles))
  allowed.set(new URL(src,'http://localhost/prototype/').pathname,'audio/wav');

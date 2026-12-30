@@ -1,3 +1,4 @@
+import {beginLedger,moveLot,transfer} from './resources.mjs';
 import {radioState,radioMinute} from './radio.mjs';
 import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
@@ -37,7 +38,7 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
     clinic: { aid: 4, dressing: 2 }, shipments: 0, community: { water: 0, food: 0 },
     weather: null, effects: {}, pending: [], calendar: schedule(seed, season), draws: slots(seed,season).receipts, cursor: 0,
-    ...radioState(), reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
+    ledger:null, ...radioState(), reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
     stats: { eaten: 0, drunk: 0, given: 0, lost: 0, claimed: 0, traded: 0, incidents: 0, injuries: 0 },
   };
   check(weight(s) <= capacity, '배낭이 너무 무겁습니다.');
@@ -73,6 +74,7 @@ function tick(s, action, grams, first) {
   advanceBody(s.body, action.activity, grams, thermal + (s.parka ? 3 : 0));
   if (weather === 'ENV.heat' || weather === 'ENV.dry_period') s.body.W = clamp(s.body.W - 1);
   if (!s.legacy) ageFood(s);
+  if(s.lit)moveLot(s,'cell','light','light',1,'spent');
   if (s.lit) s.batteries.findLast(b=>b.device==='light').spent++;
   if (s.classic && action.id.startsWith('radio:')) s.batteries.findLast(b=>b.device==='radio').spent+=2;
   if (s.lit && --s.power.light === 0) s.lit = false;
@@ -82,6 +84,7 @@ function tick(s, action, grams, first) {
   if(!s.classic && s.t===6*DAY && !affected(s,'supply','G')) {
     for(const [item,quota] of [['food',18],['water',24]]){
       const count=Math.min(s.warehouse[item],quota);
+      moveLot(s,item,'warehouse','depots.G',count*(item==='water'?500:1000));
       s.warehouse[item]-=count;
       s.depots.G[item]+=count;
     }
@@ -92,6 +95,7 @@ function tick(s, action, grams, first) {
     const risk={rng:(s.start.seed ^ Math.imul(s.t/(7*DAY),0x9e3779b1))>>>0};
     const lost=s.classic ? Math.floor(s.caches.HP.food/4) :
       random(risk,100)<55 ? Math.floor(s.caches.HP.food/6) : 0;
+    if(lost)moveLot(s,'food','caches.HP','damp',lost*1000,'lost');
     s.caches.HP.food-=lost;
     s.spoilage+=lost;
     if(lost && s.loc==='HP') s.log.unshift({at:s.t,text:'바닥에 둔 건조식 '+lost+'팩이 젖었다.'});
@@ -100,7 +104,8 @@ function tick(s, action, grams, first) {
   if (s.t % DAY === 0) s.morale -= s.body.W < 1200 || s.body.N < 1200 ? 10 : 5;
   if (s.t % 60 === 0 || s.npcs.some(n => n.hauling && n.busyUntil === s.t)) runShift(s);
   while (s.calendar[s.cursor]?.at === s.t) {
-    const title = activate(s, s.calendar[s.cursor++]);
+    const event=s.calendar[s.cursor++];
+    const title = transfer(s,event.id,()=>activate(s,event));
     if(title)s.log.unshift({ at: s.t, text: title });
   }
   if(!s.classic) {
@@ -116,6 +121,7 @@ function apply(s, id) {
   const action = options(s).find(x => x.id === id);
   check(action, '지금은 실행할 수 없는 행동입니다.');
   const start = s.t, grams = weight(s);
+  if(!s.classic)beginLedger(s);
   const previous={...s.bag};
   const open=(loc,item)=>serviceOpen(s,loc,item);
   const seq=admit(s,!s.job && id!=='abandon',open);
@@ -173,7 +179,7 @@ function apply(s, id) {
   else if (interrupted || s.t - start < action.minutes || (id.startsWith('barter:') && s.t === DEADLINE)) message = action.label + ' 도중 멈췄다.';
   else if (action.joint && s.job.elapsed<3) message='가방 끈이 팽팽하다. '+(3-s.job.elapsed)+'분 남았다.';
   else if (action.npc && !neighborsAt(s).some(n => n.id === action.npc)) message = '상대가 먼저 자리를 떴다.';
-  else message = action.finish?.() ?? action.label;
+  else message = (action.finish ? transfer(s,id,action.finish) : null) ?? action.label;
   if(s.job && (s.job.elapsed===3 || s.outcome))s.job=null;
   reconcile(s,previous);
   s.morale = Math.min(100, Math.max(0, s.morale));
