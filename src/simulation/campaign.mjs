@@ -4,7 +4,7 @@ import {beginLedger,foodAvailable,moveLot,transfer} from './resources.mjs';
 import {radioState,radioMinute} from './radio.mjs';
 import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
-import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, profiles, reserves, seasons, weight } from './district.mjs';
+import { DAY, DEADLINE, capacity, defaultPrep, items, places, routes, price, random, profiles, reserves, seasons, weight } from './district.mjs';
 import { slots } from './slots.mjs';
 import { activeEffects, activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
 import { neighborsAt, population, runShift, admit, observeDepot, expireCommitments } from './neighbors.mjs';
@@ -154,11 +154,19 @@ function apply(s, id) {
     v.fuel-=spec.fuel;
     v.condition=Math.max(0,v.condition-spec.wear);
   }
+  const edge=action.to&&routes.find(e=>e.a===s.loc&&e.b===action.to||e.b===s.loc&&e.a===action.to);
+  function movementEvent(event,extra){
+    if(!s.region||!edge)return;
+    const ref='edge.'+edge.id,at=s.t;
+    transition(s,{id:event,ref,at,cause:event+'/'+ref+'/'+at,
+      receipt:{event,ref,at,committed:true,actor:'P',from:startLoc,to:action.to,...extra}});
+  }
   if (action.to) {
     s.transit = { from: s.loc, to: action.to, elapsed: 0, duration: action.minutes };
     s.inside = false;
     s.installed = false;
     if (s.injury) { s.injury.stable = false; s.injury.warmed = false; }
+    if(action.minutes>0)movementEvent('SOC.departure',{permitted:true});
   }
   let interrupted = false;
   for (let i = 0; i < action.minutes && s.t < DEADLINE; i++) {
@@ -195,12 +203,14 @@ function apply(s, id) {
   else if (action.npc && !neighborsAt(s).some(n => n.id === action.npc)) message = '상대가 먼저 자리를 떴다.';
   else message = (action.finish ? transfer(s,id,action.finish) : null) ?? action.label;
   if(s.region && !interrupted && !s.outcome){
-    const action=id.split(':')[0],at=s.t,loc=s.loc;
+    if(action.to===s.loc&&s.loc!==startLoc&&!s.transit)
+      movementEvent('SOC.arrival',{completed:true,capacity:1});
+    const actionName=id.split(':')[0],at=s.t,loc=s.loc;
     function project(event,ref,extra={}){
       transition(s,{id:event,cause:event+'@'+at,ref,at,
-        receipt:{event,ref,committed:true,actor:'P',action,at,loc,...extra}});
+        receipt:{event,ref,committed:true,actor:'P',action:actionName,at,loc,...extra}});
     }
-    if(action==='claim_service'&&s.depots[loc]){
+    if(actionName==='claim_service'&&s.depots[loc]){
       const item=id.split(':')[1],quantity=s.bag[item]-previous[item];
       if(quantity>0){
         const source=s.ledger[item]?.some(lot=>lot.origin.startsWith('aid.')&&lot.held.P);
@@ -208,12 +218,12 @@ function apply(s, id) {
         project('SOC.cooperation','actor.P',{quantity,item});
       }
     }
-    if(action==='handover'&&previous[id.split(':')[1]]>s.bag[id.split(':')[1]])project('SOC.cooperation','actor.P',{other:id.split(':').at(-1)});
-    if(action==='nonconsensual_transfer'&&s.bag.food>previous.food){
+    if(actionName==='handover'&&previous[id.split(':')[1]]>s.bag[id.split(':')[1]])project('SOC.cooperation','actor.P',{other:id.split(':').at(-1)});
+    if(actionName==='nonconsensual_transfer'&&s.bag.food>previous.food){
       project('SOC.coercion_loss','actor.P');
       project('SOC.group_conflict','actor.P');
     }
-    if(action==='travel_together'&&loc!==startLoc&&s.npcs.some(n=>n.id===helper&&n.loc===loc))
+    if(actionName==='travel_together'&&loc!==startLoc&&s.npcs.some(n=>n.id===helper&&n.loc===loc))
       project('SOC.cooperation','actor.P',{other:helper});
   }
   if(s.job && (s.job.elapsed===3 || s.outcome))s.job=null;

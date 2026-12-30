@@ -235,3 +235,18 @@ test('G08 ordinary review uses five actual operator minutes and a later P2 relea
   assert.ok(closed(s,'G'));wait();assert.ok(!closed(s,'G'));
   assert.ok(s.region.records.some(r=>r.id==='REC.assessment_clearance'));
 });
+
+test('G08 movement receipts belong to the actual trip, and one weather interval has one cause',()=>{
+  const s=setup();s.t=720;s.calendar=[];s.cursor=0;
+  const end=campaign.dispatch(s,'walk:G').state;
+  const travel=end.region.records.filter(r=>r.id==='SOC.departure'||r.id==='SOC.arrival');
+  assert.deepEqual(travel.map(r=>[r.id,r.at,r.ref]),[['SOC.departure',s.t,'edge.HP-G'],['SOC.arrival',end.t,'edge.HP-G']]);
+  assert.equal(end.loc,'G');assert.equal(end.transit,null);
+  for(const season of ['spring','summer','autumn','winter'])for(let seed=0;seed<40;seed++){
+    const weather=firstRegion(seed,season).calendar.filter(e=>Object.values(sky).includes(e.sky)&&!['thaw','ENV.dry_period'].includes(e.id));
+    for(const [i,event] of weather.entries()){
+      if(weather[i+1]?.id===event.id)assert.ok(weather[i+1].at>event.until);
+      assert.ok(event.until>event.at);
+    }
+  }
+});

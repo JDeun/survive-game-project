@@ -44,15 +44,24 @@ export function firstRegion(seed,season){
     const sky=days[i],at=Math.max(0,i*DAY-1080),end=(i+1)*DAY-1080;
     if(!conditions.includes(sky))dry=0;
     if(['snow','cool','cold','veryCold'].includes(sky))thaw=0;
-    const add=(id,time)=>calendar.push({id,at:time,sky,until:end,ref:edges[0],cause:id+'@'+time,dry,thaw});
-    if(weatherIds[sky])add('ENV.'+weatherIds[sky],at);
+    const add=(id,time,until=end)=>calendar.push({id,at:time,sky,until,ref:edges[0],cause:id+'@'+time,dry,thaw});
+    if(weatherIds[sky]&&sky!==days[i-1]){
+      let last=i+1;
+      while(days[last]===sky)last++;
+      add('ENV.'+weatherIds[sky],at,last*DAY-1080);
+    }
     if(!['snow','cool','cold','veryCold'].includes(sky)){
       if(thaw<2880 && thaw+end-at>=2880){add('thaw',at+2880-thaw);calendar.at(-1).thaw=2880;}
       thaw+=end-at;
     }
     if(conditions.includes(sky)){
+      const previous=dry;
       dry+=end-at;
-      if(dry>=2880)add('ENV.dry_period',Math.max(at,end-dry+2880));
+      if(previous<2880&&dry>=2880){
+        let last=i+1;
+        while(conditions.includes(days[last]))last++;
+        add('ENV.dry_period',end-dry+2880,last*DAY-1080);
+      }
     }
   }
   return {calendar:calendar.filter((e,i)=>calendar.findLastIndex(x=>x.cause===e.cause)===i).sort((a,b)=>a.at-b.at),draws:receipts,
@@ -62,7 +71,7 @@ const place=ref=>ref.startsWith('lot.')?ref.split('.')[3]:ref.startsWith('svc.ra
 const operator=(s,site)=>s.npcs.find(n=>n.id===operators[site] && n.deadAt==null && n.loc===site && n.busyUntil<=s.t);
 const current=(s,e)=>e.until==null || e.until>s.t;
 export const restrictions=(s,site)=>s.region.active.filter(e=>current(s,e)&&e.site===site);
-export const blocked=(s,site)=>restrictions(s,site).some(e=>e.kind==='hold'||e.kind==='entry'||e.kind==='structure'&&e.tier>1);
+export const blocked=(s,site)=>restrictions(s,site).some(e=>e.kind==='hold'||e.kind==='entry'||e.kind==='hygiene'||e.kind==='structure'&&e.tier>1);
 export function capacityAt(s,ref,item){
   const site=place(ref),rest=ref==='svc.R.rest';
   let cap=rest?4:2;
@@ -207,7 +216,8 @@ export function transition(s,e){
       if(id==='ENV.dry_period'&&g.wet&&!g.ingress&&at-g.wetted>=2880)g.wet=false;
       if(id==='ENV.strong_wind')g.windUntil=e.until;
     }
-    if(id!=='thaw'&&id!=='ENV.dry_period')s.weather={id,until:e.until};
+    if(id==='ENV.dry_period')q.dryUntil=e.until;
+    else if(id!=='thaw')s.weather={id,until:e.until};
   }else if(releases.includes(id)){
     if(!resolve(s,e))return false;
   }else if(['REC.aid_plan','REC.aid_arrival','REC.support_cancellation'].includes(id)){
@@ -232,6 +242,9 @@ export function transition(s,e){
 
 export function reviewAtBoundary(s){
   const q=s.region;
+  if(s.t<q.dryUntil){
+    for(const ground of Object.values(q.ground))if(ground.wet&&!ground.ingress&&s.t-ground.wetted>=2880)ground.wet=false;
+  }
   for(const a of [...q.active]){
     if(!a.reviewAt||a.reviewAt>s.t||a.kind==='hygiene')continue;
     if(a.kind==='entry'||a.kind==='hold'){
