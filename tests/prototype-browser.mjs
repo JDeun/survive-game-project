@@ -1,22 +1,11 @@
-import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { browserSession } from './browser-session.mjs';
 import assert from 'node:assert/strict';
 
-const port=4178,url='http://127.0.0.1:'+port+'/prototype/index.html';
-const server=spawn(process.execPath,[fileURLToPath(new URL('../prototype/server.mjs',import.meta.url))],{env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','pipe']});
-let browser;
+const {context,close,url}=await browserSession(4178,{width:390,height:844},'/prototype/index.html');
 const checks=[];
 const check=(condition,name)=>{assert.ok(condition,name);checks.push(name)};
 try {
-  let ready=false;
-  for(let i=0;i<100;i++){
-    try{ready=(await fetch(url)).ok;if(ready)break}catch{}
-    await new Promise(resolve=>setTimeout(resolve,100));
-  }
-  assert.ok(ready,'local prototype server');
-  browser=await chromium.launch({headless:true});
-  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const page=await context.newPage();
   const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('dialog',dialog=>dialog.accept());
   const click=async name=>page.getByRole('button',{name}).click();
   const text=async value=>{await page.getByText(value,{exact:false}).first().waitFor()};
@@ -59,4 +48,4 @@ try {
   check(errors.length===0,'no uncaught browser errors');
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile viewport without horizontal overflow');
   console.log(JSON.stringify({version:'prototype-browser-v0.1',checkCount:checks.length,checks},null,2));
-}finally{if(browser)await browser.close();server.kill()}
+}finally{await close()}

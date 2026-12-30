@@ -1,4 +1,5 @@
 import { createSession } from './model.mjs';
+import { artwork } from './artwork.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
 import { capacity, clock, DAY, defaultPrep, items, places, price, reserves, routes, seasons } from '../src/simulation/district.mjs';
 
@@ -64,10 +65,22 @@ function soundControl() {
   return btn('sound', icon(sound ? 'sound' : 'mute') + (sound ? '소리 켜짐' : '소리 꺼짐'), 'plain');
 }
 
+function illustration(id) {
+  const { src, alt } = artwork[id];
+  return `<img class="illustration" src="${src}" alt="${alt}">`;
+}
+
+root.addEventListener('error', e => {
+  if (!e.target.matches('img.illustration')) return;
+  if (e.target.closest('.scene')) e.target.replaceWith(e.target.alt);
+  else e.target.remove();
+}, true);
+
 function home() {
   const current = session && !saved;
   const hasSave = current || stored();
   return `<section class="cover">
+    ${illustration('title')}
     <div class="coverMenu">
       <h1>${title}</h1>
       <p>수도꼭지에서 물이 나오지 않는다.<br>전쟁이 끝날 때까지, 이 동네에서 버텨야 한다.</p>
@@ -245,7 +258,7 @@ function panel() {
   if (tab === 'people') return people();
   if (tab === 'move') return heading('걸어서 갈 수 있는 곳') + (group('move').length ? buttons(group('move')) : hint('현재 통행할 수 있는 길이 없습니다. 생활에서 시간을 보내고 다시 확인하세요.')) +
     hint('시간은 짐과 날씨, 몸 상태에 따라 달라집니다. 이동하면 펴 둔 담요를 접습니다.') +
-    (v.location === 'HP' ? map() : '') + hint('가상 연결도 · 거리와 방향은 실제 지도가 아닙니다.') +
+    map() + hint('가상 연결도 · 거리와 방향은 실제 지도가 아닙니다.') +
     '<small>© OpenStreetMap contributors · ODbL 1.0</small>';
   if (tab === 'log') return heading('받은 소식') + (entries(v.reports) || hint('방송을 듣거나 게시물을 확인하세요.')) +
     heading('최근 행동') + entries(v.log);
@@ -270,7 +283,7 @@ function play() {
     </header>
     <div class="workspace">
       <aside>
-        <div class="scene ${v.location === 'HP' ? 'room' : ''}">${v.location === 'HP' ? '' : map()}</div>
+        <div class="scene ${v.inside ? 'inside' : ''}">${v.transit ? map() : illustration(v.location)}</div>
         <div class="location"><h1>${v.transit ? '이동 중' : name}</h1><span>${v.transit ? places[v.transit.to][0] + ' 방향' : v.inside ? '실내' : '입구'}</span></div>
         <p class="description">${text}</p>
         <div class="identity"><strong>${esc(v.start.name)}</strong> · ${v.body.I ? '부상 ' + v.body.I + '단계' : '부상 없음'} · ${v.worn ? '겉옷 착용' : '겉옷 미착용'}${v.installed ? ' · 담요 사용' : ''}</div>

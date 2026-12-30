@@ -1,22 +1,14 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
-import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { browserSession } from './browser-session.mjs';
+import { artwork } from '../prototype/artwork.mjs';
+import { places } from '../src/simulation/district.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
 import { nextChoice } from './campaign-route.mjs';
 
-const port = 4189;
-const url = 'http://127.0.0.1:' + port + '/';
-const server = spawn(process.execPath, [fileURLToPath(new URL('../prototype/server.mjs', import.meta.url))],
-  { env: { ...process.env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'inherit'] });
+const { context, close, url } = await browserSession(4189, { width: 390, height: 844 });
 const checks = [], errors = [];
 function check(condition, name) { assert.ok(condition, name); checks.push(name); }
-let browser;
 try {
-  await Promise.race([once(server.stdout, 'data'), once(server, 'exit').then(() => { throw Error('Local server failed'); })]);
-  browser = await chromium.launch();
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   page.setDefaultTimeout(4000);
   page.on('pageerror', error => errors.push(error.message));
@@ -27,6 +19,13 @@ try {
   const click = id => key(id).click();
   const text = async selector => (await page.locator(selector).innerText()).trim();
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  const showsArt = async id => {
+    const img = page.locator(id === 'title' ? '.cover img' : '.scene img');
+    return await img.isVisible() && await img.evaluate(async (image, { src, alt }) => {
+      await image.decode();
+      return image.getAttribute('src') === src && image.alt === alt && image.naturalWidth > 0;
+    }, artwork[id]);
+  };
   const begin = async () => {
     await click('prepare');
     await page.locator('[name=seed]').fill('2026');
@@ -34,12 +33,27 @@ try {
   };
   await page.goto(url);
   check(await text('h1') === "'Til When?" && await fits(), 'mobile campaign title screen');
+  check(await showsArt('title'), 'title panorama loads with Korean alt text');
+  const ids = [...Object.keys(places), 'title'];
+  const served = await page.evaluate(async paths => Promise.all(paths.map(async path => {
+    const response = await fetch(path);
+    const image = new Image();
+    image.src = URL.createObjectURL(await response.blob());
+    try { await image.decode(); }
+    finally { URL.revokeObjectURL(image.src); }
+    return [response.status, response.headers.get('content-type'), image.naturalWidth];
+  })), ids.map(id => artwork[id].src));
+  for (const [i, id] of ids.entries()) {
+    assert.deepEqual(served[i], [200, 'image/svg+xml', id === 'title' ? 1440 : 800], id);
+  }
+  checks.push('server returns decodable SVGs for 13 places and title with HTTP 200 and image/svg+xml');
   await click('guide');
   check((await text('h1')).includes('하루'), 'Korean play instructions');
   await click('home');
   await click('sound');
   await begin();
   check(await fits() && (await text('.clock')).includes('18:00'), 'prepared at home at 18:00');
+  check(await showsArt('HP'), 'home kitchen illustration on mobile');
   await click('do:search');
   await click('do:relocate_asset:scissors:1');
   await click('tab:bag');
@@ -49,14 +63,21 @@ try {
   check((await text('.contents')).includes('조직적인'), 'issued report in received records');
   await click('tab:move');
   await click('do:walk:G');
+  check(await showsArt('G') && await fits(), 'hall illustration replaces home on arrival');
   await click('do:access_or_return');
+  check(await showsArt('G') && await page.locator('.scene.inside').isVisible(), 'hall interior uses closer framing');
+  await click('tab:move');
+  check(await page.locator('.contents .map').isVisible() && await showsArt('G'), 'route map available alongside non-home artwork');
   await click('tab:people');
   await click('do:contact:N04');
   check((await text('.result')).includes('한수진') && await fits(), 'neighbor template and mobile layout');
   const position = await text('.clock');
   await page.reload();
+  await page.route('**/places/G.svg', route => route.abort(), { times: 1 });
   await click('continue');
   check((await text('.location')).includes('지원 회관') && position === await text('.clock'), 'reload preserves time and location');
+  await page.getByText(artwork.G.alt, { exact: true }).waitFor();
+  check(await fits() && await text('.scene') === artwork.G.alt, 'failed image leaves a readable Korean description');
   accept = false;
   await click('do:abandon');
   check(await text('.clock') === position, 'cancelling abandonment is inert');
@@ -76,6 +97,21 @@ try {
     await click(key);
   check((await text('.carry')).includes('생수 1병 · 건조식 3팩'), 'accepted offer and atomic trade at the shop');
   await page.setViewportSize({ width: 1280, height: 820 });
+  check(await showsArt('C') && await fits(), 'shop artwork on desktop');
+  await click('home');
+  await begin();
+  const visited = new Set();
+  for (const id of 'HP G H1 Z1 H1 G H4 Z4 H4 G C W C H2 Z2 H2 C G R H3 Z3'.split(' ')) {
+    if (id !== 'HP') {
+      await click('tab:move');
+      await click('do:walk:' + id);
+    }
+    assert.equal(await text('.location h1'), places[id][0]);
+    assert.ok(await showsArt(id) && await fits(), id);
+    visited.add(id);
+  }
+  assert.deepEqual(visited, new Set(Object.keys(places)));
+  checks.push('walking through all 13 locations updates the illustration and Korean alt text');
   await click('home');
   await begin();
   let state = campaign.prepare({ seed: 2026 });
@@ -118,6 +154,5 @@ try {
   checks.push('no page or asset errors');
   console.log(JSON.stringify({ checkCount: checks.length, checks, turns: state.journal.length }, null, 2));
 } finally {
-  if (browser) await browser.close();
-  server.kill();
+  await close();
 }
