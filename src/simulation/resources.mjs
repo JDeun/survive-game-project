@@ -36,6 +36,12 @@ function issue(s,item,owner,amount) {
   (s.ledger[item]??=[]).push({origin:owner,at:s.t,amount,held:{[owner]:amount},spent:{},lost:{}});
 }
 
+const foodSite={shop:'C','depots.G':'G','depots.R':'R',warehouse:'W'};
+const edible=(s,lot)=>!lot.ref||s.region?.quality[lot.ref]!==0;
+export function foodAvailable(s,owner,count){
+  if(!s.region||!s.ledger)return count;
+  return Math.min(count,(s.ledger.food??[]).reduce((n,l)=>n+(edible(s,l)?l.held[owner]??0:0),0)/1000);
+}
 export function beginLedger(s){
   if(s.ledger)return;
   s.ledger={};
@@ -43,6 +49,10 @@ export function beginLedger(s){
     for(const [owner,n] of Object.entries(owners)){
       if(s.region&&item==='water'&&owner==='P'){
         for(let i=0;i<n/500;i++){issue(s,item,owner,500);s.ledger.water.at(-1).origin=i?'PREP.W'+i:'HP.water.1';}
+      }else if(s.region&&item==='food'&&Object.hasOwn(foodSite,owner)){
+        issue(s,item,owner,1000);
+        s.ledger.food.at(-1).ref='lot.stock.reference.'+foodSite[owner]+'.dry.1';
+        if(n>1000)issue(s,item,owner,n-1000);
       }else issue(s,item,owner,n);
     }
 }
@@ -50,6 +60,7 @@ export function beginLedger(s){
 export function moveLot(s,item,from,to,count,reason){
   if(!s.ledger)return;
   for(const lot of s.ledger[item]??[]){
+    if(!edible(s,lot)&&reason!=='lost')continue;
     const take=Math.min(count,lot.held[from]??0);
     if(!take)continue;
     lot.held[from]-=take;

@@ -56,7 +56,7 @@ export function firstRegion(seed,season){
     }
   }
   return {calendar:calendar.filter((e,i)=>calendar.findLastIndex(x=>x.cause===e.cause)===i).sort((a,b)=>a.at-b.at),draws:receipts,
-    region:{seen:{},active:[],ground:{},floor:{},quality:{},records:[],plans:{},usage:{},policy:{},occupancy:0}};
+    region:{seen:{},active:[],ground:{},floor:{},quality:{},records:[],plans:{},usage:{},policy:{},inspections:{},occupancy:0}};
 }
 const place=ref=>ref.startsWith('lot.')?ref.split('.')[3]:ref.startsWith('svc.radio.')?ref.at(-1):ref.split('.')[1];
 const operator=(s,site)=>s.npcs.find(n=>n.id===operators[site] && n.deadAt==null && n.loc===site && n.busyUntil<=s.t);
@@ -176,8 +176,8 @@ export function transition(s,e){
     const entry='entry.'+site;
     if(id==='PHY.stock_quality_loss'){
       const owner={C:'shop',W:'warehouse',G:'depots.G',R:'depots.R'}[site];
-      const lot=s.ledger?.food?.find(l=>l.origin===owner);
-      if(!lot||lot.held[owner]!==lot.amount){d.status='ineligible';return false;}
+      const lot=s.ledger?.food?.find(l=>l.ref===ref);
+      if(!lot||lot.held[owner]!==lot.amount||q.quality[ref]===0){d.status='ineligible';return false;}
       q.quality[ref]=Math.max(0,(q.quality[ref]??1000)-[100,250,500][tier-1]);
     }else if(id==='PHY.fire'||id==='PHY.inundation'){
       add('episode',ref,end);
@@ -233,7 +233,25 @@ export function transition(s,e){
 export function reviewAtBoundary(s){
   const q=s.region;
   for(const a of [...q.active]){
-    if(!a.reviewAt||a.reviewAt>s.t||['entry','hold','hygiene'].includes(a.kind))continue;
+    if(!a.reviewAt||a.reviewAt>s.t||a.kind==='hygiene')continue;
+    if(a.kind==='entry'||a.kind==='hold'){
+      const {ref,site,cause,revision}=a, person=operator(s,site), job=q.inspections[cause];
+      const safe=!restrictions(s,site).some(e=>e.kind==='structure'&&e.tier>1||e.kind==='episode');
+      if(job){
+        const custodian=s.npcs.find(n=>n.id===job.actor);
+        if(!safe||custodian?.loc!==site||custodian.deadAt!=null)delete q.inspections[cause];
+        else if(s.t>job.started+5){
+          transition(s,{id:releases[a.kind==='hold'?1:2],at:s.t,ref,cause:'review/'+cause,releases:cause,revision,
+            receipt:{actor:job.actor,started:job.started,ref,cause,revision,at:job.started+5,
+              action:'search',authorized:true,committed:true,visible:true}});
+          delete q.inspections[cause];
+        }
+      }else if(safe&&person){
+        person.busyUntil=s.t+5;
+        q.inspections[cause]={actor:person.id,started:s.t};
+      }
+      continue;
+    }
     if(a.reviewAt!==s.t&&s.t%60!==0)continue;
     const {ref,site,cause,revision}=a;
     const actor=a.kind==='signal'?'authority.radio.'+site:operators[site];

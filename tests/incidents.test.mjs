@@ -192,3 +192,32 @@ test('G08 P1 cost kept, P2 zone restriction preempts P4 handover without moving 
   assert.ok(t.body.W<s.body.W&&t.inside&&closed(t,'G'));
   assert.deepEqual(t.bag,s.bag);assert.deepEqual(t.depots,s.depots);
 });
+
+test('G08 Q0 keeps the same lot in storage and disallows using it as a ration',()=>{
+  let s=setup();s.loc='G';s.t=900;s.npcs.find(n=>n.id==='N04').loc='G';
+  const ref='lot.stock.reference.G.dry.1';
+  for(let i=0;i<2;i++){
+    s.t++;
+    assert.ok(transition(s,physical(s,'PHY.stock_quality_loss',ref,3)));
+  }
+  assert.equal(s.region.quality[ref],0);
+  const first=s.ledger.food.find(l=>l.ref===ref);
+  assert.equal(first.held['depots.G'],1000);
+  const next=campaign.dispatch(s,'claim_service:food:1').state;
+  assert.equal(next.ledger.food.find(l=>l.ref===ref).held['depots.G'],1000);
+  assert.equal(next.bag.food,s.bag.food+1);
+});
+
+test('G08 ordinary review uses five actual operator minutes and a later P2 release',()=>{
+  let s=setup();s.loc='G';s.t=912;s.npcs.find(n=>n.id==='N04').loc='G';
+  const e=physical(s,'PHY.fire','zone.G.interior',1);
+  assert.ok(transition(s,e));
+  s.calendar=[];s.cursor=0;
+  s.t+=e.duration-1;
+  const wait=()=>{s=campaign.dispatch(s,'wait:1').state;};
+  wait();
+  assert.equal(s.region.inspections[e.cause].started,s.t);
+  for(let i=0;i<5;i++){assert.ok(closed(s,'G'));wait();}
+  assert.ok(closed(s,'G'));wait();assert.ok(!closed(s,'G'));
+  assert.ok(s.region.records.some(r=>r.id==='REC.assessment_clearance'));
+});

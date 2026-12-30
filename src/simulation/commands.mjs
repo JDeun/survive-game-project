@@ -1,7 +1,7 @@
 import {clock,capacity,items,weight} from './district.mjs';
 import {affected,closed} from './incidents.mjs';
 import {regionService,useCapacity} from './selected.mjs';
-import {moveLot,units} from './resources.mjs';
+import {foodAvailable,moveLot,units} from './resources.mjs';
 
 export function serviceOpen(s,loc,item){
   return !!s.depots[loc] && clock(s.t)>=540 && clock(s.t)<(loc==='R'?1140:1020) &&
@@ -15,7 +15,8 @@ function ration(s,who,item,qty){
     (player?who.inside&&!who.transit&&weight(s)+items[item].g*qty<=capacity:
       qty===1&&who.hunger>0&&!who.bag[item]&&who.observation?.open&&
       who.observation.loc===who.loc&&who.observation.at===s.t&&who.observation[item]>0)&&
-    serviceOpen(s,who.loc,item)&&s.depots[who.loc][item]>=qty;
+    serviceOpen(s,who.loc,item)&&
+    (item==='food'?foodAvailable(s,'depots.'+who.loc,s.depots[who.loc].food):s.depots[who.loc].water)>=qty;
 }
 
 // Identity comes from the caller's bound participant, never from the command.

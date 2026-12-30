@@ -1,6 +1,6 @@
 import {authorize} from './commands.mjs';
 import {firstRegion,reviewAtBoundary,transition} from './selected.mjs';
-import {beginLedger,moveLot,transfer} from './resources.mjs';
+import {beginLedger,foodAvailable,moveLot,transfer} from './resources.mjs';
 import {radioState,radioMinute} from './radio.mjs';
 import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
@@ -96,7 +96,7 @@ function tick(s, action, grams, first) {
   s.t++;
   if(!s.classic && s.t===6*DAY && !affected(s,'supply','G')) {
     for(const [item,quota] of [['food',18],['water',24]]){
-      const count=Math.min(s.warehouse[item],quota);
+      const count=Math.min(item==='food'?foodAvailable(s,'warehouse',s.warehouse.food):s.warehouse[item],quota);
       moveLot(s,item,'warehouse','depots.G',count*(item==='water'?500:1000));
       s.warehouse[item]-=count;
       s.depots.G[item]+=count;
@@ -135,7 +135,7 @@ function tick(s, action, grams, first) {
 function apply(s, id) {
   const action = authorize(s,s,{actor:'P',loc:s.loc,at:s.t,expires:s.t+1,id},options(s));
   check(action, '지금은 실행할 수 없는 행동입니다.');
-  const start = s.t, grams = weight(s);
+  const start = s.t, grams = weight(s), startLoc=s.loc, helper=action.helper;
   if(!s.classic)beginLedger(s);
   const previous={...s.bag};
   const seq=s.classic?null:admit(s,!s.job && id!=='abandon');
@@ -202,10 +202,19 @@ function apply(s, id) {
     }
     if(action==='claim_service'&&s.depots[loc]){
       const item=id.split(':')[1],quantity=s.bag[item]-previous[item];
-      if(quantity>0)project('REC.aid_distribution','svc.'+loc+'.distribution',{quantity,item});
+      if(quantity>0){
+        const source=s.ledger[item]?.some(lot=>lot.origin.startsWith('aid.')&&lot.held.P);
+        if(source)project('REC.aid_distribution','svc.'+loc+'.distribution',{quantity,item});
+        project('SOC.cooperation','actor.P',{quantity,item});
+      }
     }
     if(action==='handover'&&previous[id.split(':')[1]]>s.bag[id.split(':')[1]])project('SOC.cooperation','actor.P',{other:id.split(':').at(-1)});
-    if(action==='nonconsensual_transfer'&&s.bag.food>previous.food)project('SOC.coercion_loss','actor.P');
+    if(action==='nonconsensual_transfer'&&s.bag.food>previous.food){
+      project('SOC.coercion_loss','actor.P');
+      project('SOC.group_conflict','actor.P');
+    }
+    if(action==='travel_together'&&loc!==startLoc&&s.npcs.some(n=>n.id===helper&&n.loc===loc))
+      project('SOC.cooperation','actor.P',{other:helper});
   }
   if(s.job && (s.job.elapsed===3 || s.outcome))s.job=null;
   reconcile(s,previous);

@@ -115,6 +115,8 @@ export const closed = (s, loc) => s.region?blocked(s,loc):['close', 'fire', 'hol
   (loc === 'R' && affected(s, 'shelterGate'));
 
 export function activeEffects(s) {
+  if(s.region)return restrictions(s,s.loc).filter(e=>e.kind!=='episode'||e.id==='PHY.fire'||e.id==='PHY.inundation')
+    .map(({kind:key,id,site:target})=>({key,id,target}));
   return Object.entries(s.effects).flatMap(([key,e])=>[e,...(e.others??[])].filter(x=>x.until>s.t)
     .map(({id,target})=>({key,id,target})));
 }

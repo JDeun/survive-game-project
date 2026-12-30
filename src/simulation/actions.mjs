@@ -1,3 +1,4 @@
+import {foodAvailable} from './resources.mjs';
 import {handover,serviceOpen} from './commands.mjs';
 export {serviceOpen};
 import {radioActions,heardSummary} from './radio.mjs';
@@ -403,9 +404,9 @@ function people(s, add) {
   }
   add('trade', 'barter:' + a.id, '합의 이행 · ' + a.offer + ' ↔ ' + a.qty + '팩', 3, 'work', () => {
     const shop = s.shop;
-    if (s.region&&!capacityAt(s,'svc.C.exchange') || !canTrade(s) || s.t > a.expires || shop.food + (a.pay === 'water' ? shop.consigned : 0) < a.qty)
+    if (s.region&&!capacityAt(s,'svc.C.exchange') || !canTrade(s) || s.t > a.expires || foodAvailable(s,'shop',shop.food) + (a.pay === 'water' ? shop.consigned : 0) < a.qty)
       return '교환이 성립하지 않았다. 양쪽 모두 그대로다.';
-    const own = Math.min(a.qty, shop.food), fromW = a.qty - own;
+    const own = Math.min(a.qty, foodAvailable(s,'shop',shop.food)), fromW = a.qty - own;
     if(s.region)useCapacity(s,'svc.C.exchange');
     shop.food -= own;
     shop.consigned -= fromW;
@@ -422,11 +423,11 @@ function people(s, add) {
 function services(s, add) {
   if (!s.inside) return;
   const depot = s.depots[s.loc];
-  const open = () => serviceOpen(s,s.loc,'food');
+  const open = () => serviceOpen(s,s.loc,'food')||serviceOpen(s,s.loc,'water');
   if (depot && open()) for (const k of ['water', 'food']) {
     if (!serviceOpen(s,s.loc,k)) continue;
     for (const qty of [1, 5, 10]) {
-      if (depot[k] < qty || weight(s) + items[k].g * qty > capacity) continue;
+      if ((k==='food'?foodAvailable(s,'depots.'+s.loc,depot.food):depot[k]) < qty || weight(s) + items[k].g * qty > capacity) continue;
       add('stock', 'claim_service:' + k + ':' + qty, items[k].name + ' ' + qty + '개 배급받기', qty, 'wait', () => {
         if(!handover(s,s,k,qty))return '배급이 멈췄다. 받은 것은 없다.';
       }, { indoor: true });
