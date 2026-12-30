@@ -35,7 +35,7 @@ allowed.set('/prototype/game.mjs','text/javascript; charset=utf-8');
 allowed.set('/prototype/game.css','text/css; charset=utf-8');
 allowed.set('/prototype/saves.mjs','text/javascript; charset=utf-8');
 for(const name of ['ODbL-1.0.txt','Electron.txt','NOTICE.txt','Chromium.html'])allowed.set('/licenses/'+name,'text/plain; charset=utf-8');
-allowed.set('/RegionPackage.json','application/json; charset=utf-8');
+for(const name of ['/RegionPackage.json','/licenses/osm-objects.json','/licenses/osm-paths.json'])allowed.set(name,'application/json; charset=utf-8');
 export const server=createServer(async(req,res)=>{
  for(const [key,value] of Object.entries(security))res.setHeader(key,value);
  const path=req.url.split('?', 1)[0];

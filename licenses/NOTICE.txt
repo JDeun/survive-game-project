@@ -4,7 +4,7 @@
 https://www.openstreetmap.org/copyright
 선정한 지리 자료와 파생 도형은 ODbL 1.0으로 제공한다. 동봉한 ODbL-1.0.txt와
 RegionPackage.json에 원본 출처와 제공 파일의 SHA-256을 기록했다. 이동 화면의
-원자료에서 데이터와 경로 대응표를 저장할 수 있다. 인물과 내부 설정은 허구다.
+원자료에서 노드·웨이와 도로 노드열를 저장할 수 있다. 인물과 내부 설정은 허구다.
 
 Noto Sans KR Variable 2.004
 © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.

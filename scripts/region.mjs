@@ -31,8 +31,21 @@ for(const r of map.routes){
   for(let i=1;i<path.length;i++) assert.ok(segments.has([path[i],path[i-1]].sort().join(',')),r.id);
 }
 assert.deepEqual([...map.routes,...map.backgroundInternalConnectors].map(r=>r.id).sort(),routes.map(r=>'edge.'+r.id).sort());
+// Publish the geographic derivative without fictional identities, roles or gameplay permissions.
+const publicFiles=['/licenses/osm-objects.json','/licenses/osm-paths.json'];
+const attribution='© OpenStreetMap contributors';
+const derivative=[
+  {attribution,license:'ODbL 1.0',objects:geo.objects},
+  {attribution,license:'ODbL 1.0',bbox:map.bboxWgs84,paths:map.routes.map(r=>r.sourcePathNodeRefs)},
+];
+for(const [i,path] of publicFiles.entries()){
+  if(process.argv.includes('--build'))writeFileSync('.'+path,JSON.stringify(derivative[i])+'\n');
+  const output=readFileSync('.'+path);
+  assert.deepEqual(JSON.parse(output),derivative[i]);
+  assert.doesNotMatch(output.toString(),/place\.|actor\.|journal|authoredRole|private_home|profile_epoch/);
+}
 const pkg={schema:'RegionPackage/1',id:geo.actualRegionPackageId,attribution:'© OpenStreetMap contributors',
-  license:'ODbL 1.0',source:geo.sourceFingerprint,files:[...sourceFiles,'/licenses/ODbL-1.0.txt'].map(path=>({path,sha256:hash(readFileSync('.'+path))})),
+  license:'ODbL 1.0',source:geo.sourceFingerprint,files:[...publicFiles,'/licenses/ODbL-1.0.txt'].map(path=>({path,sha256:hash(readFileSync('.'+path))})),
   nodes:344,ways:68,roadPaths:map.routes.length,fictionalInteriors:map.backgroundInternalConnectors.length,
   limitations:'선정 부분집합. 시설 역할, 출입구, 실내 연결과 통행 시간은 허구다. 실제 안내에 사용할 수 없다.'};
 if(process.argv.includes('--build')) writeFileSync('RegionPackage.json',JSON.stringify(pkg,null,2)+'\n');

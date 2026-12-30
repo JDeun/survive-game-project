@@ -231,6 +231,11 @@ root.addEventListener('toggle', async e => {
   const container = details.querySelector('.geometry');
   if (container.querySelector('svg')) return;
   try {
+    if(desktop){
+      const {svg}=await window.til.request({op:'geometry',slot:slots.slot,revision:slots.revision});
+      if(details.isConnected)container.innerHTML=svg;
+      return;
+    }
     const data = await Promise.all(sourceFiles.map(async url => (await fetch(url)).json()));
     if (details.isConnected) container.innerHTML = geography(v, ...data);
   } catch {

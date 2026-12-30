@@ -20,7 +20,7 @@ const categories = {
   licenses: ['Electron 45.8.3 distribution, ODC, project notices', 'Offline license bundle', 'See licenses/NOTICE.txt'],
   font: ['notofonts/noto-cjk@523d033d6cb47f4a80c58a35753646f5c3608a78', 'Unmodified Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf and LICENSE',
     'Copyright 2014-2021 Adobe. SIL OFL 1.1, see prototype/assets/font/OFL.txt. Reserved name Source.'],
-  geography: ['OSM-SEOUL-CITYHALL-20261208', 'Existing selected evidence and fictional bindings served unchanged. See publication fields.',
+  geography: ['OSM-SEOUL-CITYHALL-20261208', 'Selected evidence, internal game bindings, separate ODbL object and path extracts. See scripts/region.mjs.',
     '© OpenStreetMap contributors, ODbL 1.0 for derived geography. https://opendatacommons.org/licenses/odbl/1-0/'],
   music: ['assets-source/music.py', 'Original score, additive oscillators, circular tails, stereo PCM 48 kHz 24-bit master and 16-bit runtime', synth],
   ambience: ['Staging C, c9f459d and assets-source/ambience.py', 'Seeded filtered noise and droplets, floating-point render checked against staged PCM16, PCM24 masters', synth],
@@ -30,6 +30,7 @@ const categories = {
 
 const originalItems = ['water', 'food', 'aid', 'cell', 'blanket', 'dressing', 'scissors', 'coat', 'radio', 'light', 'flask'];
 function category(path) {
+  if (path.startsWith('licenses/osm-'))return 'geography';
   if (path.startsWith('licenses/')) return 'licenses';
   if (path==='RegionPackage.json' || path.startsWith('docs/')) return 'geography';
   if (path.startsWith('experiments/')) return 'reference';

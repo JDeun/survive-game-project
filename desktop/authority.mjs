@@ -1,9 +1,11 @@
+import {readFileSync} from 'node:fs';
+import {geography,sourceFiles} from '../prototype/map.mjs';
 import { storage } from './storage.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
 import { llmDialogue } from '../src/simulation/dialogue.mjs';
 
 export function validateRequest(r) {
-  const keys={status:[],load:[],backup:[],recover:[],health:[],export:[],import:['raw'],act:['id'],start:['start'],ask:['question','npc']};
+  const keys={geometry:[],status:[],load:[],backup:[],recover:[],health:[],export:[],import:['raw'],act:['id'],start:['start'],ask:['question','npc']};
   if(!r || typeof r.op!=='string' || !Object.hasOwn(keys,r.op) || ![1,2,3].includes(r.slot) ||
     !Number.isSafeInteger(r.revision) || r.revision<0 ||
     JSON.stringify(Object.keys(r).sort())!==JSON.stringify(['op','slot','revision',...keys[r.op]].sort())) throw Error('요청 형식 오류');
@@ -12,6 +14,7 @@ export function validateRequest(r) {
 }
 export function createAuthority(path) {
   const store=storage(path);
+  let geometry;
   return async function execute(r) {
     validateRequest(r);
     const {op,slot,revision}=r;
@@ -25,6 +28,10 @@ export function createAuthority(path) {
     const row=store.read(slot);
     if(row.revision!==revision) throw Error('저장본이 바뀌었습니다.');
     if(op==='backup'){await store.backup();return {};}
+    if(op==='geometry'){
+      geometry??=sourceFiles.map(path=>JSON.parse(readFileSync(new URL('..'+path,import.meta.url))));
+      return {svg:geography(campaign.view(row.state),...geometry)};
+    }
     if(op==='export')return {raw:campaign.save(row.state)};
     if(op==='ask'){
       if(row.state.outcome || !campaign.view(row.state).people.some(n=>n.id===r.npc && n.trust!==null))throw Error('대화할 수 없습니다.');

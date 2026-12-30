@@ -17,7 +17,7 @@ const files=readdirSync(tmpdir()).filter(s=>s.startsWith('til-smoke-')).map(s=>j
   .filter(p=>existsSync(p)&&statSync(p).mtimeMs>=start).sort((a,b)=>statSync(b).mtimeMs-statSync(a).mtimeMs);
 assert.ok(files.length,'No smoke result for this package');
 const {probes,...data}=JSON.parse(readFileSync(files[0]));
-assert.deepEqual(data.result,{uiClock:'18:05',resume:'18:05',notices:[200,200,200,200,200,200],deniedPaths:[404,404,404],name:'정민재',t:15,denied:true,title:"'Til When?",isolated:true,font:true});
+assert.deepEqual(data.result,{uiClock:'18:05',resume:'18:05',notices:[200,200,200,200,200,200,200,200],deniedPaths:[404,404,404,404],name:'정민재',t:15,denied:true,title:"'Til When?",isolated:true,font:true});
 const dbPath=join(files[0],'..','campaign.sqlite');
 assert.equal(readFileSync(dbPath).subarray(0,15).toString(),'SQLite format 3');
 const db=new DatabaseSync(dbPath,{readOnly:true});

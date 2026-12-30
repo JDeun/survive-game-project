@@ -226,3 +226,75 @@ test('Ollama disabled, absent or timed out uses deterministic templates',async t
   assert.equal(await off.health(),false);
   assert.deepEqual(await model.reply('길'),await off.reply('길'));
 });
+
+test('DRA08/24 process kill on either side of SQLite COMMIT retains only the durable state',async()=>{
+  const {spawnSync}=await import('node:child_process');
+  const path=temp(),db=storage(path);
+  db.write(1,0,prepare());db.close();
+  for (const phase of ['before','after']) {
+    const child=spawnSync(process.execPath,['--input-type=module','-e',`
+      import {DatabaseSync} from 'node:sqlite';
+      import {storage} from './desktop/storage.mjs';
+      import {campaign} from './src/simulation/campaign.mjs';
+      const path=process.argv[1];
+      if(process.argv[2]==='before'){
+        const raw=new DatabaseSync(path);
+        raw.exec("BEGIN IMMEDIATE; UPDATE saves SET payload='incomplete'");
+      }else{
+        const db=storage(path);
+        db.write(1,1,campaign.dispatch(db.read(1).state,'wait:15').state);
+      }
+      process.kill(process.pid,'SIGKILL');
+    `,path,phase]);
+    assert.equal(child.signal,'SIGKILL',String(child.stderr));
+    const reopened=storage(path);
+    assert.equal(reopened.read(1).state.t,phase==='before'?0:15);
+    reopened.close();
+  }
+});
+test('DRA10 injected SQL write failure publishes no time or revision',async()=>{
+  const path=temp(),authority=createAuthority(path);
+  await authority({op:'start',slot:1,revision:0,start});
+  const raw=new DatabaseSync(path);
+  raw.exec("CREATE TRIGGER deny BEFORE INSERT ON saves BEGIN SELECT RAISE(ABORT,'disk full fixture'); END;");
+  raw.close();
+  await assert.rejects(authority({op:'act',slot:1,revision:1,id:'wait:15'}),/disk full/);
+  const {view}=await authority({op:'load',slot:1,revision:1});
+  assert.equal(view.t,0);
+});
+test('G03 conflict stays pending across a boundary reload and cannot be rerolled with a read',()=>{
+  const s=prepare();activate(s,{id:'SOC.group_conflict'});
+  const path=temp(),db=storage(path);db.write(1,0,s);db.close();
+  const reopened=storage(path),copy=reopened.read(1).state;
+  game.view(copy);game.view(copy);
+  assert.equal(JSON.stringify(act(copy,'resist')),JSON.stringify(act(s,'resist')));
+  reopened.close();
+});
+test('G04 / G05 duplicate start CAS and stale actor input do not create a second world',async()=>{
+  const run=createAuthority(temp());
+  const req={op:'start',slot:1,revision:0,start};
+  await run(req);
+  await assert.rejects(run(req));await assert.rejects(run({...req,start:{...start,name:'다른 이름'}}));
+  await assert.rejects(run({op:'act',id:'contact:N01',slot:1,revision:1}));
+  assert.equal((await run({op:'load',slot:1,revision:1})).view.start.name,start.name);
+});
+test('G12/G14 reports are received only on request and persist after later broadcasts',()=>{
+  const a=act(prepare(),'radio:A');
+  const b=act(a,'radio:B','radio:C','sleep:8');
+  assert.equal(b.reports.length,3);
+  assert.deepEqual(a.reports[0],b.reports.at(-1));
+  assert.equal(b.power.radio,60);
+  assert.deepEqual(b.reports.map(r=>r.at),[30,20,10]);
+});
+test('G16 no zero-time nonterminal cycle in the starting, transit and event menus',()=>{
+  const sample=prepare();
+  for(const id of Object.keys(catalogue)){
+    const s=structuredClone(sample);
+    activate(s,{id,target:'G'});
+    for(const action of game.view(s).actions.filter(a=>!a.minutes && a.id!=='abandon')){
+      const next=act(s,action.id);
+      assert.ok(next.pending.length<s.pending.length);
+      assert.ok(game.view(next).actions.every(a=>a.id==='abandon'||a.minutes>0));
+    }
+  }
+});

@@ -32,6 +32,7 @@ async function start(){
   await app.whenReady();
   protocol.handle('til',async req=>{
     const url=new URL(req.url),mime=allowed.get(url.pathname);
+    if(url.pathname.startsWith('/docs/'))return new Response(null,{status:404});
     if(url.pathname.startsWith('/src/') && url.pathname!=='/src/simulation/district.mjs')return new Response(null,{status:404});
     if(url.host!=='game'||!mime||req.method!=='GET')return new Response(null,{status:404});
     return new Response(await readFile(join(here,'..',url.pathname)),{headers:{...security,'Content-Type':mime}});
@@ -112,12 +113,14 @@ async function start(){
         (await wait('[data-key="do:search"]')).click();
         await wait('[data-key="do:relocate_asset:scissors:1"]');
         const uiClock=document.querySelector('.clock strong').textContent;
-        const notices=await Promise.all(['/licenses/NOTICE.txt','/licenses/ODbL-1.0.txt','/prototype/assets/font/OFL.txt','/licenses/Electron.txt','/licenses/Chromium.html','/RegionPackage.json'].map(async url=>(await fetch(url)).status));
+        const notices=await Promise.all(['/licenses/NOTICE.txt','/licenses/ODbL-1.0.txt','/prototype/assets/font/OFL.txt','/licenses/Electron.txt','/licenses/Chromium.html','/RegionPackage.json','/licenses/osm-objects.json','/licenses/osm-paths.json'].map(async url=>(await fetch(url)).status));
         const call=(op,revision=0,extra={})=>til.request({op,revision,slot:3,...extra});
         const start={name:'정민재',seed:2026,season:'autumn',reserve:14,prep:{}};
-        const deniedPaths=await Promise.all(['/src/simulation/campaign.mjs','/desktop/storage.mjs','/src/simulation/history.mjs'].map(async path=>(await fetch(path)).status));
+        const deniedPaths=await Promise.all(['/src/simulation/campaign.mjs','/desktop/storage.mjs','/src/simulation/history.mjs','/docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json'].map(async path=>(await fetch(path)).status));
         await call('start',0,{start});
         await call('act',1,{id:'wait:15'});
+        const {svg}=await call('geometry',2);
+        if(!svg.includes('선정 도로 3개')||svg.includes('창고'))throw Error('지도 관측 오류');
         await call('backup',2);
         const {view}=await call('load',2);
         let denied=false;

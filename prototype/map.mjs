@@ -78,7 +78,7 @@ export function mapKey(v) {
     <details class="geography"><summary>알고 있는 길의 원자료 보기</summary>
       <div class="geometry" role="status">지도를 불러오는 중입니다.</div>
       <p>선정한 도로 선형과 건물 윤곽입니다. 게임 속 출입구와 같은 건물 안의 연결은 생략했습니다. 장소의 용도와 인물은 허구입니다.</p>
-      <a href="${sourceFiles[0]}" download>선정 지리 데이터</a> · <a href="${sourceFiles[1]}" download>경로 대응표</a>
+      <a href="/licenses/osm-objects.json" download>선정 지리 데이터</a> · <a href="/licenses/osm-paths.json" download>도로 노드열</a>
     </details>
     <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> ·
     <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></p></div>`;

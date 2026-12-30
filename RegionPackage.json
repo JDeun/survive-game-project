@@ -14,12 +14,12 @@
   },
   "files": [
     {
-      "path": "/docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
-      "sha256": "11a03c7b8b70b9ce1195671c05762dc61a447fccc2d2d87686d6adb54c6e85c7"
+      "path": "/licenses/osm-objects.json",
+      "sha256": "fb2fc8646443e0dd939d15265228ee3d90aa78959f0036a51a30a08aac52f27f"
     },
     {
-      "path": "/docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json",
-      "sha256": "6cc10220cc9c3bd0640f4e1bb1303f6fae95cd81f71c55331fe1cbc8137125c1"
+      "path": "/licenses/osm-paths.json",
+      "sha256": "5c63cd88a64e7acf5267dc638cd50fdb189beb2ab23ce0438f54ba3f4d1910a8"
     },
     {
       "path": "/licenses/ODbL-1.0.txt",

@@ -70,7 +70,7 @@
     },
     "geography": {
       "source": "OSM-SEOUL-CITYHALL-20261208",
-      "method": "Existing selected evidence and fictional bindings served unchanged. See publication fields.",
+      "method": "Selected evidence, internal game bindings, separate ODbL object and path extracts. See scripts/region.mjs.",
       "rights": "© OpenStreetMap contributors, ODbL 1.0 for derived geography. https://opendatacommons.org/licenses/odbl/1-0/"
     },
     "music": {
@@ -98,8 +98,8 @@
     {
       "path": "RegionPackage.json",
       "category": "geography",
-      "bytes": 1280,
-      "sha256": "6e90e2a9994b2a6c0b8fc57a37a6e85813c225ccbd92c380e3bb28c2fdfb2d76"
+      "bytes": 1178,
+      "sha256": "ed41922bead97216e6b02f0124251a1eec32e5d3d4399410640c114c3409b009"
     },
     {
       "path": "assets-source/audio/aud.ambience.indoor.base.v001.master24.wav",
@@ -146,14 +146,14 @@
     {
       "path": "desktop/authority.mjs",
       "category": "code",
-      "bytes": 2688,
-      "sha256": "11110dd06346ccb6d65f9f7aac26a915216e48595a12e86a6520e674bca101c7"
+      "bytes": 3015,
+      "sha256": "ac44e4324789e682b820985415b7f3b765ddec524bbf187919c2723533d8fc94"
     },
     {
       "path": "desktop/main.mjs",
       "category": "code",
-      "bytes": 7391,
-      "sha256": "d41f6eb00d335bad8b585cb327dcfcb7ff51ba144e610b2cfa5e8e44bc798a9b"
+      "bytes": 7766,
+      "sha256": "9742c29c13352336416b60625135c770e51c728d7435b6406e932fcd5538a03a"
     },
     {
       "path": "desktop/preload.cjs",
@@ -200,14 +200,26 @@
     {
       "path": "licenses/NOTICE.txt",
       "category": "licenses",
-      "bytes": 1122,
-      "sha256": "738c3f04fdfd32fe43a883ddc2dd414b31c0d376429df787349385700a2d22ab"
+      "bytes": 1127,
+      "sha256": "db8e26e6ecf3b57cd5c70d0674dd3d8eafdd0c9d6e37d7d51571e4cc0a5496ba"
     },
     {
       "path": "licenses/ODbL-1.0.txt",
       "category": "licenses",
       "bytes": 25106,
       "sha256": "24677a27770d0baf4c615b0292432564322ad98d7ff54c52b605bf3122d136c1"
+    },
+    {
+      "path": "licenses/osm-objects.json",
+      "category": "geography",
+      "bytes": 63860,
+      "sha256": "fb2fc8646443e0dd939d15265228ee3d90aa78959f0036a51a30a08aac52f27f"
+    },
+    {
+      "path": "licenses/osm-paths.json",
+      "category": "geography",
+      "bytes": 5930,
+      "sha256": "5c63cd88a64e7acf5267dc638cd50fdb189beb2ab23ce0438f54ba3f4d1910a8"
     },
     {
       "path": "prototype/app.mjs",
@@ -1934,8 +1946,8 @@
     {
       "path": "prototype/game.mjs",
       "category": "code",
-      "bytes": 37244,
-      "sha256": "2a8a3b187e643232c76073d231fefa566d58f6af1041b2bc72acbbe02a82c3cc"
+      "bytes": 37436,
+      "sha256": "3aa050e0c6c39107eef863d111acf3c5ecd080dc2518d3ce0224572fd48c3e4f"
     },
     {
       "path": "prototype/index.html",
@@ -1946,8 +1958,8 @@
     {
       "path": "prototype/map.mjs",
       "category": "code",
-      "bytes": 6898,
-      "sha256": "709959908c3b2fba3a032cd0246ba987860a1f4b660f021efa833f4ea9511c1a"
+      "bytes": 6914,
+      "sha256": "d76c6501a948ee5b65165d6b6b907db9afaa9d39f8c1e6b15b23ac89c8767fca"
     },
     {
       "path": "prototype/model.mjs",
@@ -1964,8 +1976,8 @@
     {
       "path": "prototype/server.mjs",
       "category": "code",
-      "bytes": 4040,
-      "sha256": "8b99201c0f917288a8c97f8430df4629f4751fbd2d69728ac565af34d0f769c0"
+      "bytes": 4121,
+      "sha256": "e15b27aeb30b74b92ec0875a523eb2d46ab80fd1618056082bb4f9ae4305b839"
     },
     {
       "path": "prototype/style.css",
