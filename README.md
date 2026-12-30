@@ -33,9 +33,11 @@ npm run desktop
 
 `npm run package:mac`은 서명을 건너뛴 디렉터리 빌드를 만든다. `npm run package:smoke`는 이를 다시 빌드해 Apple Silicon 시험용 ad hoc 서명을 적용한다. 결과는 `dist/mac-arm64/Til When.app`이다. `npm run test:desktop`은 임시 프로필에서 시험한다. 공개 배포용 서명·공증은 없다. 실제 저장 경로는 `~/Library/Application Support/survive-game/storage/v1/world.sqlite3`이다.
 
-선택형 대화는 이미 실행 중인 로컬 Ollama와 qwen3:0.6b가 있을 때 `npm run desktop -- --local-dialogue`로 켠다. **저장과 설정 → 로컬 연결 확인**을 누른 뒤 이웃과 첫 대화를 마치고 짧은 질문을 입력한다. 입력한 질문을 로컬 서버에 보낸다. 세 의도만 구분하며 연결·응답 검사에 실패하면 기본 문장으로 돌아간다.
+선택형 대화는 이미 실행 중인 로컬 Ollama와 qwen3:0.6b가 있을 때 `npm run desktop -- --local-dialogue`로 켠다. **저장과 설정 → 로컬 연결 확인**을 누른 뒤 이웃과 첫 대화를 마치고 짧은 질문을 입력한다. 입력한 질문을 로컬 서버에 보낸다. 20개 발화 의도를 분류한다. 명확한 한국어 표현은 규칙을 우선하고 나머지는 유효한 모델 분류를 참고한다. 연결·응답 검사에 실패하면 기본 대화를 사용한다. 대화만으로 물품이나 관계가 바뀌지 않는다. [분류 정확도와 한계](docs/adversarial-playtest-20261230.md)를 확인할 수 있다.
 
 ### 검증
+
+`npm run test:release`에는 적대적 회귀 시험이 포함된다. 이 묶음만 실행할 때는 `npm run test:adversarial`을 쓴다. 별도의 `npm run test:adversarial-ollama`는 실행 중인 로컬 qwen3:0.6b로 분류를 다시 측정한다. 모델을 다운로드하지 않는다.
 
 ```sh
 npx playwright install chromium --only-shell

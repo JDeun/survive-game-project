@@ -116,7 +116,7 @@ export function activate(s, event) {
     'supply', 'clinic', 'hazard', 'admin', 'shelterGate', 'care'].includes(type)) {
     s.effects[type] = { id, until: s.t + 720, target };
   }
-  if (['water', 'restrict', 'hold'].includes(type)) s.effects[type] = { until: s.t + DAY + 1, target };
+  if (['water', 'restrict', 'hold'].includes(type)) s.effects[type] = { id, until: s.t + DAY + 1, target };
   if (type === 'restore') delete s.effects.water;
   if (type === 'release') delete s.effects.restrict;
   if (type === 'clear') delete s.effects.hold;
@@ -136,7 +136,11 @@ export function activate(s, event) {
     neighbor.loc = away ? 'R' : neighbor.home;
     neighbor.busyUntil = s.t + (away ? DAY : 0);
   }
-  if (closed(s, s.loc)) { s.inside = false; s.installed = false; }
+  if (closed(s, s.loc)) {
+    s.inside = false;
+    s.installed = false;
+    if (s.injury && s.journal.length >= s.priorTurns) { s.injury.stable = false; s.injury.warmed = false; }
+  }
   const heading = (target ? places[target][0] + ' · ' : '') + title;
   s.pending.push({ id, at: s.t, target, heading, body, type });
   s.stats.incidents++;

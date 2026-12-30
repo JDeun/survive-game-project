@@ -1,0 +1,341 @@
+> survive-game-project@0.3.0 test:release
+> npm test && npm run test:hardening && npm run verify && npm run test:browser && npm run test:campaign-browser && npm run test:access && npm run test:adversarial
+
+
+> survive-game-project@0.3.0 test
+> node tests/run.mjs
+
+{
+  "version": "prototype-v0.1",
+  "runtime": "v24.23.0",
+  "totalChecks": 314,
+  "suites": [
+    {
+      "name": "mechanics-reference",
+      "checkCount": 26
+    },
+    {
+      "name": "core-regression",
+      "checkCount": 38
+    },
+    {
+      "name": "action-and-knowledge",
+      "checkCount": 50
+    },
+    {
+      "name": "save-and-config",
+      "checkCount": 43
+    },
+    {
+      "name": "termination-policy",
+      "checkCount": 44
+    },
+    {
+      "name": "optional-ending-demo",
+      "checkCount": 4
+    },
+    {
+      "name": "sensitivity-method",
+      "checkCount": 11
+    },
+    {
+      "name": "prototype",
+      "checkCount": 33
+    },
+    {
+      "name": "WAR-KR-01",
+      "checkCount": 65
+    }
+  ],
+  "referenceRuns": [
+    "A_home",
+    "B_support",
+    "C_replan",
+    "D_interrupted",
+    "E_minimal",
+    "F_unprepared",
+    "B_heat_loss"
+  ]
+}
+
+> survive-game-project@0.3.0 test:hardening
+> node --test tests/hardening.test.mjs
+
+✔ G01 / G02 independent states, real idle and reads, terminal freeze (43.772333ms)
+✔ G07 historical anchors and schedules independent of route (1.73025ms)
+✔ G08/G09 all 51 runtime definitions, target and expiration boundaries (3.711584ms)
+✔ G10 / G18 public view omits schedule, fresh run resets reports and learned routes (1.139166ms)
+✔ G06 G11 G13 device ledger, replacement and simultaneous illumination (4.164958ms)
+✔ G15 public route consumes actual supplies over 56 days and records each decision (278.065709ms)
+✔ G17 death during drive retains fuel without awarding arrival (0.759167ms)
+✔ vehicle key, refuel, time and risk, parking and deterministic recovery (2.303542ms)
+✔ breakdown costs time, requires repair, no fuel duplication (1.408625ms)
+✔ cold history continues before discovery, through blackout, carrying and spoilage (1.651875ms)
+✔ two bag limits, shared weight, consumption and no loaded bag transfer (2.628792ms)
+✔ SQLite migration from v1 journal to v2 snapshot, real pragma readback, stale revision (33.052792ms)
+✔ DRA09/11 database corruption blocked, explicit verified backup restore preserves original (42.763208ms)
+✔ DRA09/10 corrupt backup, missing primary and failed backup publication preserve prior state (25.840541ms)
+✔ DRA09 payload digest mismatch, foreign DB and future schema fail closed (77.821209ms)
+✔ DRA23 authority closed requests, malformed, stale, export/import, tampered command (40.549125ms)
+✔ Ollama health, validated intent and schema rejection without model text exposure (14.099791ms)
+✔ Ollama disabled, absent or timed out uses deterministic templates (19.731292ms)
+✔ DRA08/24 process kill on either side of SQLite COMMIT retains only the durable state (145.558584ms)
+✔ DRA10 injected SQL write failure publishes no time or revision (25.099833ms)
+✔ G03 conflict stays pending across a boundary reload and cannot be rerolled with a read (22.63425ms)
+✔ G04 / G05 duplicate start CAS and stale actor input do not create a second world (25.461542ms)
+✔ G12/G14 reports are received only on request and persist after later broadcasts (1.488583ms)
+✔ G16 no zero-time nonterminal cycle in the starting, transit and event menus (18.822916ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 926.843166
+
+> survive-game-project@0.3.0 verify
+> node scripts/verify.mjs
+
+412 identities, 13 bindings and 12 routes checked
+{ assets: 329, runtime: 322, served: 317, bytes: 68808796 }
+
+> survive-game-project@0.3.0 test:browser
+> node tests/prototype-browser.mjs
+
+Local listen denied. Using in-process HTTP and single-process Chromium.
+{
+  "version": "prototype-browser-v0.1",
+  "checkCount": 15,
+  "checks": [
+    "mat and gloves use the demo item IDs in preparation and packing",
+    "browser preset satisfies packing",
+    "no purchase after start",
+    "map and reports do not advance the clock",
+    "search results show the observed mat",
+    "unplaced new item cannot commit",
+    "manual rearrangement permits mat",
+    "acquired mat icon remains in the bag",
+    "committed field acquisition advances five minutes and adds weight",
+    "browser reload restores committed run",
+    "optional evacuation through actual browser controls",
+    "mid-route interruption exposes retreat",
+    "interrupted run restored and retreat costs time",
+    "no uncaught browser errors",
+    "mobile viewport without horizontal overflow"
+  ]
+}
+
+> survive-game-project@0.3.0 test:campaign-browser
+> node tests/campaign-browser.mjs
+
+Local listen denied. Using in-process HTTP and single-process Chromium.
+{
+  "checkCount": 74,
+  "checks": [
+    "mobile campaign title screen",
+    "title panorama loads with Korean alt text",
+    "bundled Noto Sans KR loads for Korean text",
+    "server returns 14 scenes as 256×144 PNGs with at most 64 colors each",
+    "server returns 25 portraits as 128×128 PNGs with at most 32 colors each",
+    "server returns 9 2x portraits as 256×256 PNGs with at most 48 colors each",
+    "server returns 9 3x portraits as 384×384 PNGs with at most 48 colors each",
+    "server returns 4 player and anonymous portraits as 128×128 PNGs with at most 48 colors each",
+    "server returns 25 item icons as 64×64 PNGs with at most 16 colors each",
+    "server returns 6 vehicles as 128×64 PNGs with at most 32 colors each",
+    "server returns 31 glyphs as 32×32 PNGs with at most 8 colors each",
+    "server returns 5 markers as 64×64 PNGs with at most 8 colors each",
+    "server returns 4 endings as 256×144 PNGs with at most 64 colors each",
+    "server returns 130 place variants as 256×144 PNGs with at most 64 colors each",
+    "all nine portraits match nearest-neighbor pixels at 256",
+    "all nine portraits match nearest-neighbor pixels at 384",
+    "all 17 WAVs, TTF and OFL are served with correct MIME and nonempty bodies",
+    "asset policy denies traversal, scripts and unlisted files",
+    "Korean play instructions",
+    "five preparation icons render before starting at 18:00",
+    "home kitchen illustration on mobile",
+    "player portrait and decorative glyphs preserve tab names",
+    "native portrait size and 2x/3x density sources",
+    "no sound before explicit opt-in",
+    "initial map hides undiscovered locations and paths",
+    "storage and finite search results have matching icons",
+    "search and collect a finite item",
+    "starting equipment and collected items render alongside matching icons on mobile",
+    "issued report in received records",
+    "tabs and inventory actions do not restart ambience",
+    "the note reveals the warehouse as hearsay",
+    "hall illustration replaces home on arrival",
+    "walk plays footsteps, loops switch with entry and mute pauses all audio",
+    "hall interior uses closer framing",
+    "route map available alongside non-home artwork",
+    "only known or reported facilities receive markers",
+    "selected OSM geometry and download links for known area",
+    "unmet hall neighbor uses a silhouette on mobile",
+    "hall portrait renders after first contact",
+    "neighbor template and mobile layout",
+    "reload preserves time and location",
+    "failed image leaves a readable Korean description",
+    "failed portrait falls back without losing name or conversation",
+    "failed icon leaves item name and quantity intact",
+    "cancelling abandonment is inert",
+    "terminal abandonment receipt and scene",
+    "night variant begins at 19:00",
+    "title and daylight reuse the decoded neutral loop across a night transition",
+    "daytime returns to the base scene",
+    "night tension and indoor wet surface without falling rain",
+    "heavy rain overrides night art and outdoor ambience",
+    "entering the hall removes rain streaks",
+    "eat, drink and clothing cues play when enabled and stop when muted",
+    "strong wind plays one gust",
+    "leaving play stops ambience",
+    "death stops music, ambience and effects",
+    "no food or water ends the run with the death scene",
+    "accepted offer and atomic trade at the shop",
+    "shop artwork on desktop",
+    "daylight search traces and filled container are visible in play",
+    "a half serving remains in the foldable water container",
+    "household portraits preserve anonymity on desktop",
+    "contact reveals only the neighbor who was met",
+    "walking through all 13 locations updates the illustration and Korean alt text",
+    "all 13 markers can be discovered on foot",
+    "desktop resume midway through the campaign",
+    "all six vehicles match their campaign incidents",
+    "a public distribution notice triggers recovery music",
+    "56-day campaign via browser actions and survival scene",
+    "elapsed time on the survival receipt",
+    "closed receipt survives reload",
+    "survived on the road before reaching H4 with the in-transit scene",
+    "in-transit receipt does not imply arrival",
+    "no page or asset errors"
+  ],
+  "turns": 466
+}
+
+> survive-game-project@0.3.0 test:access
+> node tests/access.mjs
+
+Local listen denied. Using in-process HTTP and single-process Chromium.
+title {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+preparation {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+living {"width":1280,"overflow":0,"violations":[],"incomplete":[]}
+layouts [
+  { width: 1280, scale: 1, overflow: 0, clipped: [] },
+  { width: 1280, scale: 2, overflow: 0, clipped: [] },
+  { width: 1440, scale: 1, overflow: 0, clipped: [] },
+  { width: 1440, scale: 2, overflow: 0, clipped: [] },
+  { width: 1920, scale: 1, overflow: 0, clipped: [] },
+  { width: 1920, scale: 2, overflow: 0, clipped: [] }
+]
+vehicle {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+bag {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+settings-mobile {"width":320,"overflow":0,"violations":[],"incomplete":[]}
+move-mobile {"width":320,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+bag-mobile {"width":320,"overflow":0,"violations":[],"incomplete":[]}
+ending-mobile {"width":320,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+19 [ 288, 252, 189, 171, 201 ] []
+
+> survive-game-project@0.3.0 test:adversarial
+> node --test tests/adversarial-dialogue.mjs tests/adversarial-fuzz.mjs tests/adversarial-resources.mjs tests/adversarial-saves.mjs tests/adversarial-world.mjs && node tests/adversarial-browser.mjs
+
+✔ registry coverage and independent forced labels, Korean paraphrases, slang, mixed language, spam (62.4095ms)
+✔ malformed, oversized, aborted, unavailable and slow providers fall back without model text (29.752875ms)
+✔ desktop ask authority with real SQLite, no state, hidden data, commands or model text crossing the seam (237.397083ms)
+✔ replay recorded model classifications through the current adapter, including the frozen holdout (24.241291ms)
+{
+  season: 'spring',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3214,
+  ends: 60,
+  minutes: 323231,
+  families: 36
+}
+{
+  season: 'summer',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3201,
+  ends: 64,
+  minutes: 323855,
+  families: 37
+}
+{
+  season: 'autumn',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3191,
+  ends: 64,
+  minutes: 318585,
+  families: 37
+}
+{
+  season: 'winter',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3051,
+  ends: 69,
+  minutes: 375297,
+  families: 34
+}
+✔ paired random walks · spring (3895.056375ms)
+✔ paired random walks · summer (3305.608625ms)
+✔ paired random walks · autumn (3180.745083ms)
+✔ paired random walks · winter (3241.285ms)
+spring 3 DEAD 2259 DEAD 25322
+spring 14 DEAD 2259 SURVIVED 80640
+spring 64 DEAD 2259 SURVIVED 80640
+spring 3d food 4 H 6000
+spring 3d food 5 H 6000
+spring 3d food 6 H 6000
+summer 3 DEAD 2139 DEAD 25316
+summer 14 DEAD 2139 SURVIVED 80640
+summer 64 DEAD 2139 SURVIVED 80640
+summer 3d food 4 H 6000
+summer 3d food 5 H 6000
+summer 3d food 6 H 6000
+autumn 3 DEAD 2139 DEAD 25316
+autumn 14 DEAD 2139 SURVIVED 80640
+autumn 64 DEAD 2139 SURVIVED 80640
+autumn 3d food 4 H 6000
+autumn 3d food 5 H 6000
+autumn 3d food 6 H 6000
+winter 3 DEAD 2259 DEAD 63330
+winter 14 DEAD 2259 SURVIVED 80640
+winter 64 DEAD 2259 SURVIVED 80640
+winter 3d food 4 H 1232
+winter 3d food 5 H 1232
+winter 3d food 6 H 1232
+✔ all 23 campaign items obtained, used, dropped, reclaimed and checked for exchange eligibility (88.400959ms)
+✔ all unowned uses, zero, negative, duplicate, huge and exactly 10 kg (41.794167ms)
+✔ all bag capacities and cargo, loaded after agreement, consume from packed stock (56.017875ms)
+✔ all six tenders, exact stock, absent merchant, broken promises and double spend (51.177459ms)
+✔ all three perishable cutoffs, heat, powered cold, blackout and active cells (19.324958ms)
+✔ only the car drives, exact fuel, real breakdown and one repair, blocked retreat and parking (13.805625ms)
+✔ hoarding, bridge depletion, repeated searches, and no-intake deaths vs managed runs (6478.223958ms)
+✔ service opening, last complete minute, closing and mid-claim outage (5.997209ms)
+✔ portable checksum, same-duration edits, broken schema, versions, bounds and deterministic next action (19.403959ms)
+✔ SQLite truncation, flipped payload, wrong checksum, invalid snapshots and stale writers (173.506875ms)
+✔ kill while COMMIT is blocked acquiring EXCLUSIVE, not just before or after it (195.150834ms)
+command families 41 distinct samples 88
+unique incident-choice pairs 134
+✔ four real campaign endings, replay and terminal priority at the boundary (754.790416ms)
+✔ real demo evacuation at open and last admissible departure with immutable ending (9.815333ms)
+✔ all authored purposes and additional command families execute, repeat or reject atomically (329.309084ms)
+✔ 51 incidents, every offered response with and without resources, competing effects (99.406458ms)
+✔ visit the 13 places in real play, return by all 12 routes, check knowledge and abuse (73.501292ms)
+✔ every resident reached by walking home after 19:00, met and tested for reciprocal transfers (184.576125ms)
+✔ season-specific nights, blackout during search, exact battery and deadline boundaries (13.172334ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13706.107083
+Local listen denied. Using in-process HTTP and single-process Chromium.
+Chromium abuse passed, 10 screens × [
+   320,  375,  540,
+   768,  960, 1280,
+  1440, 1920
+] and [ 130, 161 ] variant / total images decoded

@@ -15,13 +15,15 @@
     "package:mac": "electron-builder --mac dir --arm64 --publish never",
     "test:desktop": "node tests/desktop-smoke.mjs",
     "test:hardening": "node --test tests/hardening.test.mjs",
+    "test:adversarial": "node --test tests/adversarial-dialogue.mjs tests/adversarial-fuzz.mjs tests/adversarial-resources.mjs tests/adversarial-saves.mjs tests/adversarial-world.mjs && node tests/adversarial-browser.mjs",
+    "test:adversarial-ollama": "node tests/adversarial-ollama.mjs",
     "test:access": "node tests/access.mjs",
     "balance": "node scripts/balance.mjs",
     "region": "node scripts/region.mjs",
     "audio": "node scripts/audio.mjs",
     "verify": "node scripts/verify.mjs",
     "package:smoke": "npm run package:mac && codesign --force --deep --sign - \"dist/mac-arm64/Til When.app\" && codesign --verify --deep \"dist/mac-arm64/Til When.app\"",
-    "test:release": "npm test && npm run test:hardening && npm run verify && npm run test:browser && npm run test:campaign-browser && npm run test:access"
+    "test:release": "npm test && npm run test:hardening && npm run verify && npm run test:browser && npm run test:campaign-browser && npm run test:access && npm run test:adversarial"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

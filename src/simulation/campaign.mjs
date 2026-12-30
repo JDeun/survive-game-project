@@ -4,9 +4,10 @@ import { DAY, DEADLINE, capacity, defaultPrep, items, places, price, random, res
 import { activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
 import { neighborsAt, population, runShift } from './neighbors.mjs';
 import { equipment, ageFood, reconcile } from './equipment.mjs';
-import { options } from './actions.mjs';
+import { options, searchLight } from './actions.mjs';
 
-export const VERSION = 'WAR-KR-01/browser-3';
+export const VERSION = 'WAR-KR-01/browser-4';
+const PREVIOUS = 'WAR-KR-01/browser-3';
 const termination = createTerminationPolicy({ horizon: DEADLINE });
 const check = (valid, message) => { if (!valid) throw Error(message); };
 const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
@@ -33,7 +34,7 @@ function prepare({ name = '정민재', seed = 1, season = 'autumn', reserve = 14
     depots: { G: { water: 24, food: 12 }, R: { water: 24, food: 8 } },
     clinic: { aid: 4, dressing: 2 }, shipments: 0, community: { water: 0, food: 0 },
     weather: null, effects: {}, pending: [], calendar: schedule(seed, season), cursor: 0,
-    reports: [], journal: [], log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
+    reports: [], journal: [], priorTurns: 0, log: [{ at: 0, text: '전쟁이 시작됐다. 수도가 끊겼다. 집에 남은 물은 ' + reserves[reserve].water + '병이다.' }],
     stats: { eaten: 0, drunk: 0, given: 0, lost: 0, claimed: 0, traded: 0, incidents: 0, injuries: 0 },
   };
   check(weight(s) <= capacity, '배낭이 너무 무겁습니다.');
@@ -109,6 +110,7 @@ function apply(s, id) {
   }
   let interrupted = false;
   for (let i = 0; i < action.minutes && s.t < DEADLINE; i++) {
+    if (id === 'search' && s.journal.length >= s.priorTurns && !searchLight(s, 1)) { interrupted = true; break; }
     tick(s, action, grams);
     if (s.outcome) break;
     if (action.emergency && action.helper && !neighborsAt(s).some(n => n.id === action.helper) && i + 1 < action.minutes) {
@@ -181,18 +183,44 @@ function view(s) {
   });
 }
 
+// A synchronous corruption check for the portable journal, not an authenticity claim.
+// The browser's CAS revision is transport metadata, independent of the journal.
+function checksum({version,legacy,priorTurns,start,journal,t,outcome}) {
+  const text = JSON.stringify([version,legacy,priorTurns,start,journal,t,outcome]);
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
 function save(s) {
-  return JSON.stringify({ version: VERSION, legacy:s.legacy, start: s.start, journal: s.journal, t: s.t, outcome: s.outcome });
+  // Pre-spoilage runs retain their browser-3 compatibility envelope.
+  const data = { version: s.legacy ? PREVIOUS : VERSION, legacy:s.legacy, start:s.start,
+    journal:s.journal, priorTurns:s.priorTurns, t:s.t, outcome:s.outcome };
+  return JSON.stringify({ ...data, checksum:checksum(data) });
 }
 
 function restore(raw) {
   check(typeof raw === 'string' && raw.length < 4000000, '저장 파일 크기가 올바르지 않습니다.');
   const data = JSON.parse(raw);
-  check([VERSION, 'WAR-KR-01/browser-2', 'WAR-KR-01/browser-1'].includes(data?.version) && data.start && Object.getPrototypeOf(data.start) === Object.prototype &&
-    ['name', 'seed', 'season', 'reserve', 'prep'].every(k => Object.hasOwn(data.start, k)) && Array.isArray(data.journal) &&
-    data.journal.length <= DEADLINE + 128, '지원하지 않는 저장 형식입니다.');
+  const old = ['WAR-KR-01/browser-1','WAR-KR-01/browser-2'].includes(data?.version);
+  const fields = ['version','legacy','priorTurns','start','journal','t','outcome','revision','checksum'];
+  check((old || data?.version === PREVIOUS || data?.version === VERSION) &&
+    Object.keys(data).every(k => fields.includes(k)) &&
+    (data.revision === undefined || (typeof data.revision === 'string' && /^[a-f0-9-]{36}$/i.test(data.revision))) &&
+    (old ? data.legacy === undefined : typeof data.legacy === 'boolean') &&
+    (data.version !== VERSION || data.legacy === false) &&
+    data.start && Object.getPrototypeOf(data.start) === Object.prototype && Object.keys(data.start).length === 5 &&
+    ['name', 'seed', 'season', 'reserve', 'prep'].every(k => Object.hasOwn(data.start, k)) &&
+    integer(data.t,0,DEADLINE) && Array.isArray(data.journal) && data.journal.length <= data.t + 128 &&
+    [null,'DEAD','ABANDONED','SURVIVED','SURVIVED_IN_TRANSIT'].includes(data.outcome),
+    '지원하지 않는 저장 형식입니다.');
+  if (data.version === VERSION || data.checksum !== undefined)
+    check(integer(data.priorTurns,0,data.journal.length) && data.checksum === checksum(data), '저장 무결성 오류');
+  else check(data.priorTurns === undefined, '이전 기록 형식 오류');
   const s = prepare(data.start);
-  s.legacy=data.version!==VERSION || data.legacy===true;
+  s.legacy = old || data.legacy;
+  // Preserve the old rules only for already completed turns, including on subsequent exports.
+  s.priorTurns = data.priorTurns ?? data.journal.length;
   for (const id of data.journal) {
     check(typeof id==='string' && id.length<=128,'행동 형식 오류');
     apply(s, id);

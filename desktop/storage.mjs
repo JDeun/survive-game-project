@@ -1,6 +1,7 @@
 import { DatabaseSync, backup } from 'node:sqlite';
 import { existsSync, renameSync, statSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
+import { capacity, DEADLINE, items, places, weight } from '../src/simulation/district.mjs';
 import { campaign } from '../src/simulation/campaign.mjs';
 
 const digest = (slot,revision,payload) => createHash('sha256').update(JSON.stringify([slot,revision,payload])).digest('hex');
@@ -37,13 +38,29 @@ function open(path, readOnly=false) {
     return db;
   } catch(error){ db.close();throw error; }
 }
+const snapshotFields=Object.keys(campaign.prepare());
+function validateSnapshot(state) {
+  if (Object.keys(state).length!==snapshotFields.length || !snapshotFields.every(k=>Object.hasOwn(state,k)) ||
+      !Number.isSafeInteger(state.priorTurns) || state.priorTurns<0 || state.priorTurns>state.journal.length ||
+      !Number.isSafeInteger(state.t) || state.t<0 || state.t>DEADLINE ||
+      !Number.isSafeInteger(state.rng) || state.rng<0 || state.rng>0xffffffff ||
+      !Object.hasOwn(places,state.loc) || !Array.isArray(state.journal) ||
+      ![null,'DEAD','SURVIVED','SURVIVED_IN_TRANSIT','ABANDONED'].includes(state.outcome) ||
+      !['H','W','N','S','T','I'].every(k=>Number.isInteger(state.body[k]) && state.body[k]>=0 && state.body[k]<=(k==='I'?3:6000)) ||
+      !Object.keys(items).every(k=>Number.isInteger(state.bag[k]) && state.bag[k]>=0) ||
+      !Number.isInteger(state.morale) || state.morale<0 || state.morale>100 ||
+      !['radio','light'].every(k=>Number.isInteger(state.power[k]) && state.power[k]>=0 && state.power[k]<=120) ||
+      !Number.isSafeInteger(weight(state)) || weight(state)>capacity) throw Error('저장 상태 오류');
+  campaign.view(state);
+}
 function decode(row){
   if (!row) return {revision:0,state:null};
   const {slot,revision,payload,checksum}=row;
   validateSlot(slot);
-  if (digest(slot,revision,payload)!==checksum) throw Error('저장 무결성 오류');
+  if (!Number.isSafeInteger(revision) || revision < 1 || digest(slot,revision,payload)!==checksum) throw Error('저장 무결성 오류');
   const state=JSON.parse(payload);
-  campaign.view(state);
+  if (!Object.hasOwn(state,'priorTurns')) state.priorTurns=state.journal.length;
+  validateSnapshot(state);
   return {revision,state};
 }
 export function storage(path) {
@@ -62,6 +79,7 @@ export function storage(path) {
   }
   function write(slot,expected,state){
     validateSlot(slot);
+    validateSnapshot(state);
     db.exec('BEGIN IMMEDIATE');
     try{
       if(read(slot).revision!==expected) throw Error('저장본이 바뀌었습니다. 다시 여세요.');

@@ -13,9 +13,11 @@ export async function select(slot){
   state=null;
   if(desktop) Object.assign(slots,await request('status'));
   else {
+    base=null;
+    slots.hasSave=slots.backup=false;
     try{
       base=localStorage.getItem(key());
-      slots.hasSave=!!base;
+      slots.hasSave=base!==null;
       slots.backup=!!localStorage.getItem(key()+':backup');
       slots.blocked=false;
     } catch {slots.blocked=true;}
@@ -60,8 +62,12 @@ export async function saveAgain(){if(slots.unsaved) await write(campaign.save(st
 export async function backup(){
   if(desktop) await request('backup');
   else{
-    campaign.restore(base);
-    localStorage.setItem(key()+':backup',base);
+    const name=key();
+    await navigator.locks.request(name,()=>{
+      if(localStorage.getItem(name)!==base)throw Error('다른 탭에서 기록을 바꿨습니다.');
+      campaign.restore(base);
+      localStorage.setItem(name+':backup',base);
+    });
   }
   slots.backup=true;
 }

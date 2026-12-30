@@ -115,13 +115,13 @@ function respond(s, add) {
     drink(s);
     return '빈 병을 거꾸로 세워 마지막 한 방울까지 받았다.';
   });
-  if (type === 'blackout' && !s.lit && s.power.light) {
+  if (type === 'blackout' && s.bag.light && !s.lit && s.power.light) {
     choice('switch_light:event', '손전등을 켠다', 1, () => {
       s.lit = true;
       return '손전등 아래 손바닥만 한 곳이 밝아졌다.';
     });
   }
-  if (type === 'heating' && !s.worn) {
+  if (type === 'heating' && s.bag.coat && !s.worn) {
     choice('wear_or_remove:event', '겉옷을 꺼내 입는다', 1, () => {
       s.worn = true;
       return '지퍼를 끝까지 올렸다. 방 안에서 입김이 났다.';
@@ -129,6 +129,7 @@ function respond(s, add) {
   }
   if (type === 'distribution' && s.depots.G.food) {
     choice('handover:relief', '배급 한 끼를 다른 사람에게 양보한다', 1, () => {
+      if (!s.depots.G.food) return '남은 배급이 없어 양보하지 못했다.';
       s.depots.G.food--;
       s.community.food++;
       s.stats.given++;
@@ -136,7 +137,7 @@ function respond(s, add) {
       return '명단에서 내 몫 하나를 지웠다. 다음 사람의 이름을 부른다.';
     });
   }
-  if (type === 'signal' && s.power.radio >= 20) {
+  if (type === 'signal' && s.bag.radio && s.power.radio >= 20) {
     choice('radio:backup', '주민 방송에 맞춘다', 10, () => record(s, broadcast(s, 'C')));
   }
   if (['detour', 'close', 'block', 'restrict', 'hold', 'hazard', 'shelterGate'].includes(type)) {
@@ -202,7 +203,7 @@ function inventory(s, add) {
     s.warehouseTip = true;
     return record(s, '수첩 · “골목 상점 뒤로 돌아가면 창고가 있다. 문은 잠겨 있었다.”');
   });
-  if (!s.parka) add('bag', 'wear_or_remove', s.worn ? '겉옷 벗기' : '겉옷 입기', 1, 'work', () => { s.worn = !s.worn; });
+  if (b.coat && !s.parka) add('bag', 'wear_or_remove', s.worn ? '겉옷 벗기' : '겉옷 입기', 1, 'work', () => { s.worn = !s.worn; });
   if (b['winter-parka'] && (!s.worn || s.parka))
     add('bag', 'wear_or_remove:parka', s.parka ? '방한 외투 벗기' : '방한 외투 입기', 1, 'work', () => {
       s.worn = s.parka = !s.parka;
@@ -210,11 +211,11 @@ function inventory(s, add) {
   if (b.blanket && s.inside && !s.installed) add('body', 'setup', '담요 펴기', 30, 'work', () => {
     s.installed = true;
   }, { indoor: true });
-  if (s.power.light) add('bag', 'switch_light', s.lit ? '손전등 끄기' : '손전등 켜기', 1, 'wait', () => {
+  if (b.light && s.power.light) add('bag', 'switch_light', s.lit ? '손전등 끄기' : '손전등 켜기', 1, 'wait', () => {
     s.lit = !s.lit && s.power.light > 0;
   });
   if (b.cell) for (const k of ['radio', 'light']) {
-    if (s.power[k] || (k === 'light' && s.lit)) continue;
+    if (!b[k] || s.power[k] || (k === 'light' && s.lit)) continue;
     add('bag', 'replace_cell:' + k, items[k].name + ' 전지 교체', 2, 'work', () => {
       s.batteries.push({device:k,at:s.t,spent:0});
       s.power[k] = 120;
@@ -262,7 +263,9 @@ function people(s, add) {
         n.bag[k]++;
         n.trust += 2;
         s.stats.given++;
-        s.morale += 5;
+        // A gift immediately requested back must not farm morale on every cycle.
+        if (s.journal.length < s.priorTurns || n.giftDay !== day(s.t)) s.morale += 5;
+        n.giftDay = day(s.t);
         return n.name + '의 손으로 ' + items[k].name + ' 한 개가 넘어갔다.';
       });
       if (n.trust >= 2 && n.bag[k] && weight(s) + items[k].g <= capacity)
@@ -315,7 +318,9 @@ function people(s, add) {
     }
   }
   const a = s.agreement;
-  if (!a || load(s,a.pay) || s.t + 3 > a.expires || s.bag[a.pay] < a.qty ||
+  if (!a || !Number.isSafeInteger(a.id) || a.id < 0 || a.id > s.t || a.expires !== a.id + 30 ||
+    !(a.pay === 'water' ? [1, 2, 5].includes(a.qty) : items[a.pay]?.trade && a.qty === 1) ||
+    load(s,a.pay) || s.t + 3 > a.expires || s.bag[a.pay] < a.qty ||
     weight(s) + (items.food.g - items[a.pay].g) * a.qty > capacity) return;
   if (s.t % 3) {
     add('trade', 'wait:trade', '교환 순서 기다리기', 3 - s.t % 3, 'wait');
@@ -385,12 +390,13 @@ function travel(s, add) {
       const chance = escort ? Math.floor(risk / 2) : risk;
       const id = (escort ? 'travel_together:' : 'walk:') + to;
       add('move', id, places[to][0] + (escort ? ' · ' + escort.name + ' 동행' : ''), minutes, 'move', () => {
+        const stillTogether = escort && (s.journal.length < s.priorTurns || neighborsAt(s).includes(escort));
         s.loc = to;
         s.transit = null;
         s.companion = null;
-        if (escort) { escort.loc = to; escort.trust++; }
+        if (stillTogether) { escort.loc = to; escort.trust++; }
         if (!s.visited.includes(to)) s.visited.push(to);
-        if (random(s, 100) < chance) {
+        if (random(s, 100) < (stillTogether ? chance : risk)) {
           const level = random(s, 100) < 85 ? 1 : 2;
           injure(s, level, weather === 'ENV.cold' ? 'cold' : 'trauma', edge.id);
           return places[to][0] + ' 앞에 닿았다. 발을 헛디뎠다. 부상 ' + s.body.I + '단계.';
@@ -399,6 +405,13 @@ function travel(s, add) {
       }, { to, chance, helper: escort?.id });
     }
   }
+}
+
+export function searchLight(s, minutes) {
+  if (s.journal.length < s.priorTurns)
+    return (clock(s.t) >= 360 && clock(s.t) < 1140 && !affected(s, 'blackout')) || (s.lit && s.power.light >= minutes);
+  const daylight = clock(s.t) >= 360 && clock(s.t) + minutes <= 1140 && !affected(s, 'blackout');
+  return daylight || (s.bag.light && s.lit && s.power.light >= minutes);
 }
 
 export function options(s) {
@@ -419,7 +432,6 @@ export function options(s) {
     respond(s, add);
     return out;
   }
-  const night = clock(s.t) < 360 || clock(s.t) >= 1140;
   if (!s.inside && !closed(s, s.loc) && s.loc !== 'W') {
     const privateHome = s.loc !== 'HP' && /^[HZ]/.test(s.loc);
     if (!privateHome || neighborsAt(s).some(n => n.home === s.loc && n.trust >= 2))
@@ -439,7 +451,7 @@ export function options(s) {
       }, { indoor: true });
     }
   }
-  if (!s.searched.includes(s.loc) && (!night && !affected(s, 'blackout') || s.lit && s.power.light >= 5) && s.loc !== 'W')
+  if (!s.searched.includes(s.loc) && searchLight(s, 5) && s.loc !== 'W')
     add('place', 'search', '주변 수색', 5, 'work', () => {
       s.searched.push(s.loc);
       if(s.loc==='HP') s.car.found=true;
@@ -451,7 +463,7 @@ export function options(s) {
     });
   add('place', 'read_record', '게시물 읽기', 2, 'wait', () =>
     record(s, '게시판 · ' + history.findLast(row => row[0] <= s.t)[2] + ' / 회관 배급 09–17시 · 대피소 09–19시 · 상점 교환 09–18시'));
-  if (s.power.radio >= 20) for (const [key, name] of Object.entries({ A: '공식', B: '지역', C: '주민' })) {
+  if (s.bag.radio && s.power.radio >= 20) for (const [key, name] of Object.entries({ A: '공식', B: '지역', C: '주민' })) {
     add('radio', 'radio:' + key, key + ' · ' + name + ' 방송', 10, 'wait', () => {
       const report = history.findLast(row => row[0] <= s.t);
       return record(s, key + ' 채널 · ' + (broadcast(s, key) ?? report[2] + ' — ' + report[3]));

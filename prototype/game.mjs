@@ -188,7 +188,7 @@ function preparation() {
       <div>
         <h2>시작 조건</h2>
         <div class="pair">
-          <label>이름<input name="name" maxlength="16" value="정민재" required></label>
+          <label>이름<input name="name" maxlength="32" value="정민재" required></label>
           <label>회차 번호<input name="seed" type="number" value="${crypto.getRandomValues(new Uint32Array(1))[0]}" min="0" max="4294967295" required></label>
         </div>
         <p class="hint">시작 조건과 회차 번호가 같으면 같은 세계에서 시작합니다.</p>
@@ -474,13 +474,18 @@ function playView(next, reset) {
   if (!v.outcome && (v.event || v.transit)) root.querySelector('.panel')?.scrollIntoView({ block: 'nearest' });
 }
 
+// HTML maxlength counts UTF-16 units. Campaign names are limited to 16 code points.
+function limitName(field){
+  if(field.name==='name' && [...field.value].length>16)field.value=[...field.value].slice(0,16).join('');
+}
 root.addEventListener('compositionstart',()=>{composing=true;});
-root.addEventListener('compositionend',()=>{composing=false;});
+root.addEventListener('compositionend',e=>{composing=false;limitName(e.target);});
 root.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&(composing||e.isComposing||e.keyCode===229))e.preventDefault();
 });
 root.addEventListener('input',e=>{
   const field=e.target;
+  if(!composing)limitName(field);
   if(!Object.hasOwn(settings,field.name))return;
   notice.textContent='';
   settings[field.name]=field.type==='range'?Number(field.value):field.checked;
