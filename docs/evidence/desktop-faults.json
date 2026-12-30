@@ -1,0 +1,68 @@
+{
+  "asar": "11f4da9c51d6b8d3ab948b790906b8f130dcf6fd552245e86b2634a2892b7bdf",
+  "output": [
+    {
+      "fault": "renderer",
+      "utilityRuntime": {
+        "node": "24.23.0",
+        "electron": "45.6.1",
+        "arch": "arm64"
+      },
+      "paused": true,
+      "epochChanged": true,
+      "receipt": {
+        "receipt": {
+          "requestId": "smoke-turn",
+          "slot": 3,
+          "op": "act",
+          "status": "accepted",
+          "revision": 2
+        },
+        "historical": true
+      },
+      "db": "510c641a57f8f28883cb274c47a44b61d12c6fca551f0e3a89db62230c604796"
+    },
+    {
+      "fault": "utility",
+      "utilityRuntime": {
+        "node": "24.23.0",
+        "electron": "45.6.1",
+        "arch": "arm64"
+      },
+      "paused": true,
+      "epochChanged": true,
+      "receipt": {
+        "receipt": {
+          "requestId": "smoke-turn",
+          "slot": 3,
+          "op": "act",
+          "status": "accepted",
+          "revision": 2
+        },
+        "historical": true
+      },
+      "db": "b09fb3ca5084fdd03cdd585989cf7efb694f539aa35666d6c7cb46d74b0cf911"
+    },
+    {
+      "fault": "main",
+      "utilityRuntime": {
+        "node": "24.23.0",
+        "electron": "45.6.1",
+        "arch": "arm64"
+      },
+      "paused": true,
+      "epochChanged": true,
+      "receipt": {
+        "receipt": {
+          "requestId": "smoke-turn",
+          "slot": 3,
+          "op": "act",
+          "status": "accepted",
+          "revision": 2
+        },
+        "historical": true
+      },
+      "db": "2e20cea82c1bf54b37c5a9b3db4d24953f1fe378ca9d93e0b0bd510acfc8183a"
+    }
+  ]
+}

@@ -1,0 +1,3347 @@
+[
+  {
+    "path": "RegionPackage.json",
+    "sha256": "ed41922bead97216e6b02f0124251a1eec32e5d3d4399410640c114c3409b009",
+    "category": "geography",
+    "gitBlob": "5d917549e14c60c49708100cf07de3c6781fee2f",
+    "commit": "fd4351ff305dab3e50dc775a4e1ee1476c99d335",
+    "clearedForRelease": false
+  },
+  {
+    "path": "assets-source/audio/aud.ambience.indoor.base.v001.master24.wav",
+    "sha256": "576db750b844580b6983a1aa6f30ca7362471ee1c45116e97a3805d64faf25ec",
+    "category": "ambience",
+    "gitBlob": "c18de32c272630dbf4fae487b72b826835d5b3a6",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "assets-source/audio/aud.ambience.outdoor.base.v001.master24.wav",
+    "sha256": "b94138749091de1d70fdd1e2ce370040c3b9321c055a3f61d3785b6e65b530db",
+    "category": "ambience",
+    "gitBlob": "f540bd2b3a5622322982234689de976ca9056551",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "assets-source/audio/aud.ambience.rain-loop.conditional.v001.master24.wav",
+    "sha256": "819f5207364c791d5239c6615c9446726b0aff8e40e09814277eb5e96e1da7b4",
+    "category": "ambience",
+    "gitBlob": "ef3954d61f4bd2e5574c25779c5d1f57ebacc2a3",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "assets-source/audio/aud.ambience.wind-gust.conditional.v001.master24.wav",
+    "sha256": "30a624e9661554090ce9b551302c116200f0a9b202851da9d76b5a02d8fbe15c",
+    "category": "ambience",
+    "gitBlob": "b5ab5d3066b0054c56de8731d24bd5bc65264a3e",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "assets-source/audio/aud.music.shared-theme.neutral.v001.master24.wav",
+    "sha256": "d2742fca3fcd679d9e9034c1775643e0e1d48fef0283d4543da85bd65bd7f049",
+    "category": "music",
+    "gitBlob": "f08f77399994b782e3c55ecb51850a07fa0617a6",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "relatedRecipe": "assets-source/music.py",
+    "recipeBlob": "c974f8136f5ade930325c9ee86ee8846bc3dc536",
+    "clearedForRelease": false
+  },
+  {
+    "path": "assets-source/audio/aud.music.shared-theme.recovery.v001.master24.wav",
+    "sha256": "1e53ca2a48da2f2d06950facc923efaea8097073cc18fcdc33420b99f22e180c",
+    "category": "music",
+    "gitBlob": "e94056499798a5d93615a0b04d8ea10a68353df4",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "relatedRecipe": "assets-source/music.py",
+    "recipeBlob": "c974f8136f5ade930325c9ee86ee8846bc3dc536",
+    "clearedForRelease": false
+  },
+  {
+    "path": "assets-source/audio/aud.music.shared-theme.tension.v001.master24.wav",
+    "sha256": "15e3783e416ee95663c2fae42e6d12a468d45c3d023790f3a705565e1e8a0144",
+    "category": "music",
+    "gitBlob": "5409d4e104ef97aa2b4329d1ca1133da9240a0ea",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "relatedRecipe": "assets-source/music.py",
+    "recipeBlob": "c974f8136f5ade930325c9ee86ee8846bc3dc536",
+    "clearedForRelease": false
+  },
+  {
+    "path": "desktop/authority.mjs",
+    "sha256": "4d4aa7bf920ee7008368beedcb554469be6ee06381371b60a8aa064200e1a465",
+    "category": "code",
+    "gitBlob": "9c7745cd3bfe57fbaec467394a6a946ee35a2617",
+    "commit": "97e12bd8b072a52f5a4408871096216e41a89c91",
+    "clearedForRelease": false
+  },
+  {
+    "path": "desktop/main.mjs",
+    "sha256": "7e4911cff940cdc0808e3f5b71a372a8bf71411e7a40f97e4e9f5f61dd21e136",
+    "category": "code",
+    "gitBlob": "011f439aa522a8bf7666f555d6a57b4e7e5c2f8a",
+    "commit": "97e12bd8b072a52f5a4408871096216e41a89c91",
+    "clearedForRelease": false
+  },
+  {
+    "path": "desktop/native.mjs",
+    "sha256": "16f58961178d5d152ff37e69cbd1b7cb967710055d1e4b1d39cda603a30bab5b",
+    "category": "code",
+    "gitBlob": "4b8df277579a78eb6aca6dd0aaf326296dc24708",
+    "commit": "929d615c46fdc7b9ba0a355784d69222b20c7518",
+    "clearedForRelease": false
+  },
+  {
+    "path": "desktop/preload.cjs",
+    "sha256": "7e48406b3dcda3d3326399adc79404ca1965ce9d9b622294dea263cd01442d43",
+    "category": "code",
+    "gitBlob": "290ae4b5d4f8e8a8af72908c5355be79ef7c34d0",
+    "commit": "97e12bd8b072a52f5a4408871096216e41a89c91",
+    "clearedForRelease": false
+  },
+  {
+    "path": "desktop/recovery.mjs",
+    "sha256": "1e3d4b44054db83be1d97b351a9b2bb0ff34427ab7ca145291acfb0584a468a0",
+    "category": "code",
+    "gitBlob": "a4004e7e07095a5d00b105a05835a60388746112",
+    "commit": "929d615c46fdc7b9ba0a355784d69222b20c7518",
+    "clearedForRelease": false
+  },
+  {
+    "path": "desktop/storage.mjs",
+    "sha256": "bc04a34cf1ce63bdc1c53bb22f6a49ccf0ed4d79aae6277caf6f8c473ec0843a",
+    "category": "code",
+    "gitBlob": "137dd2add14224f25167cb841553bf763fcae09b",
+    "commit": "929d615c46fdc7b9ba0a355784d69222b20c7518",
+    "clearedForRelease": false
+  },
+  {
+    "path": "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
+    "sha256": "11a03c7b8b70b9ce1195671c05762dc61a447fccc2d2d87686d6adb54c6e85c7",
+    "category": "geography",
+    "gitBlob": "aeb3b09ca182bc2327462b85772c329e7a6d9e29",
+    "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+    "clearedForRelease": false
+  },
+  {
+    "path": "docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json",
+    "sha256": "6cc10220cc9c3bd0640f4e1bb1303f6fae95cd81f71c55331fe1cbc8137125c1",
+    "category": "geography",
+    "gitBlob": "27a5eda31659237e350afac974591e0ae20bede0",
+    "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+    "clearedForRelease": false
+  },
+  {
+    "path": "experiments/u151-review/assets/style-b.png",
+    "sha256": "bb3d57ded058d7b0db6d660208e15a7d8434cc72efbc12ee0fc09dc2044a6f16",
+    "category": "reference",
+    "gitBlob": "a21a597a7b6cb5b120a423fb598e839a4a945e43",
+    "commit": "116d3641995d6f06b18f2a397016caf1705e0a5e",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "licenses/Chromium.html",
+    "sha256": "fc062f6fafed2689fda0d3e7d88b6375c9873fe18a73e38bebbca898cfc29618",
+    "category": "licenses",
+    "gitBlob": "a0a1a016a663c8b0b8e269bb9d5ad509fa628fa3",
+    "commit": "3d542e9f9e3d0664de59722723e7fbfaf426d7ff",
+    "clearedForRelease": false
+  },
+  {
+    "path": "licenses/Electron.txt",
+    "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+    "category": "licenses",
+    "gitBlob": "536d54efc3fd36ff7e079f82ce55f82c887758cd",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "licenses/NOTICE.txt",
+    "sha256": "4b11a3c00a3e26122a4cc82bed29d0e7172bc5d4b7bd6e43bff672ba18c26e30",
+    "category": "licenses",
+    "gitBlob": "31b936b69dbf75cabe928f7a60c6a18e00495fe6",
+    "commit": "096590e3476a1d9703323fd33dcf259d695959bf",
+    "clearedForRelease": false
+  },
+  {
+    "path": "licenses/ODbL-1.0.txt",
+    "sha256": "24677a27770d0baf4c615b0292432564322ad98d7ff54c52b605bf3122d136c1",
+    "category": "licenses",
+    "gitBlob": "4f5d4002935e4f04ef6e7001ab9d4d46e02bb955",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "licenses/osm-objects.json",
+    "sha256": "fb2fc8646443e0dd939d15265228ee3d90aa78959f0036a51a30a08aac52f27f",
+    "category": "geography",
+    "gitBlob": "b8060ad370a46ab17a6efff0c0bd6b5b890d9e20",
+    "commit": "fd4351ff305dab3e50dc775a4e1ee1476c99d335",
+    "clearedForRelease": false
+  },
+  {
+    "path": "licenses/osm-paths.json",
+    "sha256": "5c63cd88a64e7acf5267dc638cd50fdb189beb2ab23ce0438f54ba3f4d1910a8",
+    "category": "geography",
+    "gitBlob": "1d8db545c9b4afdf50e493b5b7900fef112ea120",
+    "commit": "fd4351ff305dab3e50dc775a4e1ee1476c99d335",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/app.mjs",
+    "sha256": "846029edf2ab7eba8969f9275bde400aeabdc3b737812fb837a4e93a8d3a3393",
+    "category": "code",
+    "gitBlob": "2de668fe1fb7653a21ebb4797251eca3cb4ae8f1",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/artwork.mjs",
+    "sha256": "14537fa4bc094154106edfefae6b5f683d1d1fee788ccb989592f414b90ff351",
+    "category": "code",
+    "gitBlob": "b4693330a0c1f5a3cc701998adbaeb1d916d987b",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.action.drink.base.v001.wav",
+    "sha256": "3d0a70dd9ef356a712e16869e238de8da1d0363970dae902e23e25f24b082783",
+    "category": "action",
+    "gitBlob": "32e6224bece4f727b4045db2dcbba133e424f2cf",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.action.eat.base.v001.wav",
+    "sha256": "7b2dc62e0b0760bced14fda7717875afe94028cdbf63e34593c3c74377b202f2",
+    "category": "action",
+    "gitBlob": "b12f3df04c0f6985869cd9e97101fb34066e3809",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.action.footsteps.base.v001.wav",
+    "sha256": "b75ccb9bd9a8e4b2bf5379b312e369ddb9b15e73f587ec34e2d65517d8853d79",
+    "category": "action",
+    "gitBlob": "ad319d63914bdc1da8277c57981a355e7a8854bd",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.action.wearing.base.v001.wav",
+    "sha256": "7e508a30e3498497fd82e9fddee77d487be945c408ac5bbbad4a3d598586736f",
+    "category": "action",
+    "gitBlob": "bdef2681284c04e1533e4c994856cf533a297134",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ambience.indoor.base.v001.wav",
+    "sha256": "2e9bddfcc6078df060089cd3d317262fca650d9221a2f971ad0d0ec5cc7771fe",
+    "category": "ambience",
+    "gitBlob": "7060ce60c60ec693d9ed8181930c91a2241337fb",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ambience.outdoor.base.v001.wav",
+    "sha256": "64a64b2793479b9caba7ccf12e19f6b281f8f9205c213b2a8c75b04003c75ca4",
+    "category": "ambience",
+    "gitBlob": "56e09fb6567907f5c5f99549215b1bf4cab1d7ae",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ambience.rain-loop.conditional.v001.wav",
+    "sha256": "f7e844fe64aa0115057e604daf611d973b159df9709028308119ae9b6b0c5011",
+    "category": "ambience",
+    "gitBlob": "8a5d0d4d7a403e06374e6479c22ec54f77d10365",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ambience.wind-gust.conditional.v001.wav",
+    "sha256": "b26a7cf36f81ab28066fa5fb93527be4aaa75c947d0bfe63dc90db30ae8ece24",
+    "category": "ambience",
+    "gitBlob": "bea264827e777b1f1d2c9e480b25f20522803427",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "relatedRecipe": "assets-source/ambience.py",
+    "recipeBlob": "0f13233f10dc3eab14fd2cd1d1af39eaf4adcd2d",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.music.shared-theme.neutral.v001.wav",
+    "sha256": "feb90a5d7de5ac3d4d42b89136f186234933889d78a0892f73617c35557f90cd",
+    "category": "music",
+    "gitBlob": "c69fefb2b2e8e3ded20f53c2f5550dbb011965a8",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "relatedRecipe": "assets-source/music.py",
+    "recipeBlob": "c974f8136f5ade930325c9ee86ee8846bc3dc536",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.music.shared-theme.recovery.v001.wav",
+    "sha256": "c9c7a02dd55d32e41a910efbe3fc932b3aa5de58adb3a04f713720e38427e7bb",
+    "category": "music",
+    "gitBlob": "b68e9cda01a41264c7b087d1d033a6e6553e6506",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "relatedRecipe": "assets-source/music.py",
+    "recipeBlob": "c974f8136f5ade930325c9ee86ee8846bc3dc536",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.music.shared-theme.tension.v001.wav",
+    "sha256": "26c594c54ec2a4ca4b78b6404e9d0aab8c52fa7ed2e6395347dd24e2f247bc3a",
+    "category": "music",
+    "gitBlob": "0cb810d8585eea848a0875a5c2ffd2e5493a6ae8",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "relatedRecipe": "assets-source/music.py",
+    "recipeBlob": "c974f8136f5ade930325c9ee86ee8846bc3dc536",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ui.accept.base.v001.wav",
+    "sha256": "8003249668218513d734fb3f3ab7029679621cdefd20f65ddeb89060c4897144",
+    "category": "ui",
+    "gitBlob": "9b5664bb2b3bda3a4cb54cdab611a9e31186f277",
+    "commit": "650fbd073816d6929938305d7c70fd3d3d750569",
+    "relatedRecipe": "prototype/assets/audio/generate-ui-cues.py",
+    "recipeBlob": "b2313b31d9821d695eeb9bb5f500574c302fc14b",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ui.complete.base.v001.wav",
+    "sha256": "eab9fddcad96ed658a5cd8eb067663534094caed6c89fe0b152a973f47e3ba88",
+    "category": "ui",
+    "gitBlob": "47cfbe891dc3e3438a261e20c193b02d24750c1f",
+    "commit": "650fbd073816d6929938305d7c70fd3d3d750569",
+    "relatedRecipe": "prototype/assets/audio/generate-ui-cues.py",
+    "recipeBlob": "b2313b31d9821d695eeb9bb5f500574c302fc14b",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ui.receive.base.v001.wav",
+    "sha256": "edc4c610d1a6177fc37d81c6534af4a8945eade361aee65a3bb54ea80a2bf31c",
+    "category": "ui",
+    "gitBlob": "7b4321110a2e586acf9ec328458e385cf788f232",
+    "commit": "650fbd073816d6929938305d7c70fd3d3d750569",
+    "relatedRecipe": "prototype/assets/audio/generate-ui-cues.py",
+    "recipeBlob": "b2313b31d9821d695eeb9bb5f500574c302fc14b",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ui.reject.base.v001.wav",
+    "sha256": "914c6554d46fdfa4377b6a04f6ac17ce163e571019039278c5bada7c05c9335c",
+    "category": "ui",
+    "gitBlob": "c53f7beb80f64b60daa7a6991d87d81d880b7e32",
+    "commit": "650fbd073816d6929938305d7c70fd3d3d750569",
+    "relatedRecipe": "prototype/assets/audio/generate-ui-cues.py",
+    "recipeBlob": "b2313b31d9821d695eeb9bb5f500574c302fc14b",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ui.review.base.v001.wav",
+    "sha256": "70fb319afda29259e43e539fee7e89e816fc3ed67461a2b807df743e8f67d566",
+    "category": "ui",
+    "gitBlob": "e3108660791526d7414cca5c9e39ebd93e839d8f",
+    "commit": "650fbd073816d6929938305d7c70fd3d3d750569",
+    "relatedRecipe": "prototype/assets/audio/generate-ui-cues.py",
+    "recipeBlob": "b2313b31d9821d695eeb9bb5f500574c302fc14b",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/audio/aud.ui.select.base.v001.wav",
+    "sha256": "af9200837a19f06fe4e784b182e0c09f2d67a2c38db8881bf6b95793100f949f",
+    "category": "ui",
+    "gitBlob": "abc15972d44677bf76035498b891ff3cfcee7794",
+    "commit": "650fbd073816d6929938305d7c70fd3d3d750569",
+    "relatedRecipe": "prototype/assets/audio/generate-ui-cues.py",
+    "recipeBlob": "b2313b31d9821d695eeb9bb5f500574c302fc14b",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/endings/ending-abandoned.png",
+    "sha256": "674780240df00b89b94721fb3dda2126109abfa5215972e95b05c38eb68f81c2",
+    "category": "endings",
+    "gitBlob": "548c6030bd7bc047944e2ea5fe7489fbef821ae2",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/endings/ending-dead.png",
+    "sha256": "094157e55d8182dbc04211424e37da3f7d33b5af5c9bd9f8272ee21c9c0239f6",
+    "category": "endings",
+    "gitBlob": "e8cc16859407fd020510dffaa4da190d31289783",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/endings/ending-survived-in-transit.png",
+    "sha256": "b3a023449cc82912fc90f35df90e95954b37789699d46f6c23c5b6e4923ac634",
+    "category": "endings",
+    "gitBlob": "6b3be5571a70eb1578fcf9986df4febe41ed7ee6",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/endings/ending-survived.png",
+    "sha256": "a5671879375f22bdf9576382c5dd174b7c921c5873d71095b91d3d87576b785a",
+    "category": "endings",
+    "gitBlob": "3a773e6b5e79af4c988425683f5316fbce11fb35",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/font/NotoSansKR-VF.ttf",
+    "sha256": "9e1d729e7e2b36f9ef439da102f8c134c10aabe46f1c843bf0aca5c043b86f76",
+    "category": "font",
+    "gitBlob": "15b3f19b80b9b21c0f0696c70b6c6243bbda231e",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/font/OFL.txt",
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "category": "font",
+    "gitBlob": "d952d62c065f3f35fb83a173496e90b21525aef3",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-01-move.png",
+    "sha256": "f2430e99d910dff924ed4c036a8e65cc5125ad15f1bf1bb8aa52c88734d5637f",
+    "category": "symbols",
+    "gitBlob": "e9f00b941318914a059bf32e6e45402ac996c139",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-02-search.png",
+    "sha256": "652f64df86980ae47ef6c55cb86760ab55ad57531de71c25db2989c98dc0607f",
+    "category": "symbols",
+    "gitBlob": "9d59e54e3915b49596c51bccb117cd171905e391",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-03-sleep.png",
+    "sha256": "f8b490c1161b41dded116f7a61306ffe36f967f27f533ab65b03c1d4f3b0f6fc",
+    "category": "symbols",
+    "gitBlob": "9858127c049ca95562fd06f95438418f3185580c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-04-eat.png",
+    "sha256": "2f49a0ef95ff0b1b737ce5c6a25ee8ec635a0939962ad15644cd256be8d33f65",
+    "category": "symbols",
+    "gitBlob": "431cb9f96f97848d317ff715b97a35082540d3b9",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-05-drink.png",
+    "sha256": "ff4af34e67649f75899b608088dbe62465c4d79b684719a4755a91b32f073e22",
+    "category": "symbols",
+    "gitBlob": "159300bde6388c16df0a84f392cf043b665ba791",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-06-talk.png",
+    "sha256": "a052f09e8a1a62461c5824c3d614ccb657f6a4c5e2c5fd567541b4a362858a8e",
+    "category": "symbols",
+    "gitBlob": "cdd6a5c2cf00e0e50afdcd25aafc90a5f2c336f0",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-07-trade.png",
+    "sha256": "94c88783ede762a2fd94e4727e03b005464b61734296d33ea83f8a9f92f1a855",
+    "category": "symbols",
+    "gitBlob": "ddb1945cd3e2f267f19802a4893b4765fbc17dfa",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-08-bag.png",
+    "sha256": "69c73b0d1f5ef2455a837830a0bdffedda65c8711fedee2fbd35a5d63fffba37",
+    "category": "symbols",
+    "gitBlob": "19718994e66371da7d9dc76101390bd15401e0fa",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-09-repair.png",
+    "sha256": "b1b2f123a2fe738054084390495c5e1c46044c477b5e416617ed583d00e87db4",
+    "category": "symbols",
+    "gitBlob": "8a415aa0e6c59d31861769cd86a421de98dea333",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-10-wait.png",
+    "sha256": "b196c1b1700f86a7130d3f79d61c8421d1e9352f14dd4c8adabb8c2f2558bc54",
+    "category": "symbols",
+    "gitBlob": "eeff370444b0ff7f1bfb0edbda1f081475eafec3",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-11-hide.png",
+    "sha256": "84cc4547f671b9a45a6fbab05e8f185d8949e7e54b47c145aa4ab395d53c7be6",
+    "category": "symbols",
+    "gitBlob": "a06213abf4101b812db3228c6002499ac6d7f19e",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-12-health.png",
+    "sha256": "86c4e7d27ad7b389f55e3fbecffbc576487b9731dc1332dcb803d6085a1aeece",
+    "category": "symbols",
+    "gitBlob": "2115a883aadb85474f224d5969f5a7d77a40b61c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+    "sha256": "1f2ddd0f062520c4989a81b6a4d1bbcfcc16edcfa9d95b5fb5d863f5e2e8fb75",
+    "category": "symbols",
+    "gitBlob": "13a45f6f4082d1de521274e24bdd624f525d7bee",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+    "sha256": "a2a7d522d1fbb474119028d58b412be460fc9fbf28fb2800ac09b89e5e48eb5f",
+    "category": "symbols",
+    "gitBlob": "6a695d452bd328fe02acb92434b6f5529d9e1e59",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+    "sha256": "0565e7ec1f6f294af8db07152876e5c5bdd2105e367590e39c66b82544fad7e9",
+    "category": "symbols",
+    "gitBlob": "2a4520919893e470af5207a60e29037cbd1de4ab",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-16-cold.png",
+    "sha256": "4d941ed55dc89f779a90dcf143301a6e9606c3330b04d29007f813cd324114b9",
+    "category": "symbols",
+    "gitBlob": "435c49283f6b8e0d37a32c1d4a6d4d42d53d596b",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-17-injury.png",
+    "sha256": "2819524ec2db2f3f1baf2e187026c0ed4a26f070275c4630097918da8f2ef926",
+    "category": "symbols",
+    "gitBlob": "77e309b9aca5c7aa39131492083075f12d699684",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-18-illness.png",
+    "sha256": "3ce2cf05aa092f02cc0a2408d9c21e6194f56183e5e8aad4922d9b8cd9cc7d7b",
+    "category": "symbols",
+    "gitBlob": "60af4026cf53d1d156aaa85fd3dfc33ac4bd6ade",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-19-morale.png",
+    "sha256": "55a3e6408a60eb8f20c3f89ffd8d574a6c73e521125a5f19d82a9732f5c899b7",
+    "category": "symbols",
+    "gitBlob": "42d10b003095da9b33f75aec685e2858867f0c9d",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-20-danger.png",
+    "sha256": "afe39c21b64e0dd5e3c03efcb2acd52f07bd6ebfabe07d994748dea5e4cf84a3",
+    "category": "symbols",
+    "gitBlob": "997fcc1da1ec591d55b7fd5018bcfe0276f5982c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-21-unknown.png",
+    "sha256": "5d7ba3108aa1515a63d1fb02cb84222782a2349cc48b71632cf5eac32e991d6d",
+    "category": "symbols",
+    "gitBlob": "8ec80b9dc0b35267f46278102f073996809802ae",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-22-home.png",
+    "sha256": "e9f066550f4305261c2d3c875b8bb1e58fa00c85407166e97ba15f95b9279083",
+    "category": "symbols",
+    "gitBlob": "73a2f57274824fe19e086a3b19397d1c6d74040b",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-23-shop.png",
+    "sha256": "589047ee63582e99e789af57b8b2a3df0a097f5af75ed7d6df19222c1147577f",
+    "category": "symbols",
+    "gitBlob": "b0896b9720991d046a1a9e9509cc6b3ce64be632",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-24-public.png",
+    "sha256": "e5bfdcd361b5a6a352d8002fd90ffb95cbfa0d3eb045e9481767039cce2213ed",
+    "category": "symbols",
+    "gitBlob": "988ec6c597f1b221524c329dbd594663f966d56f",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-25-transport.png",
+    "sha256": "05d1ae78659250a1b78718b088cb4a7ab190bfae6f4851b57b2b69bf065b87f0",
+    "category": "symbols",
+    "gitBlob": "32d416083e1437e068c60b54228888f32deebeb6",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-26-support.png",
+    "sha256": "b33af8e4275e54fa53dcc5ad1f55a0a2521bc6714b2a1cf0b9b5d6309e461389",
+    "category": "symbols",
+    "gitBlob": "b9ad828d56899327130c01eb1e6aa64fd1d3d857",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-27-hazard.png",
+    "sha256": "e238515324836e5f45b758805576da3819e5f99693ea0a6404d3402888f840e7",
+    "category": "symbols",
+    "gitBlob": "dcd4a067d6465eae916cf1ec2e7747d4f2f25780",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-28-blocked.png",
+    "sha256": "304c5b2f154739833ee31e28cf61fbc3e051bde78c8bd114e9cbd9bebffde1f5",
+    "category": "symbols",
+    "gitBlob": "42fef9116fd0da6dfb6ca57d869f923d77660de8",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-29-route.png",
+    "sha256": "60e07065304b8a32abbb114bfcc51a2f0ec68e9b40c153e88f4cdf5563eafa7a",
+    "category": "symbols",
+    "gitBlob": "f41e87681808f679e44323c1ec79b981ebc12c31",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-30-fog.png",
+    "sha256": "11abf756f117c86983b49d447a7f07b7e84a3d21e390b010bdfcb30eeccf82a9",
+    "category": "symbols",
+    "gitBlob": "b3a1f9fbf8bbe60ef23e76d2298f3b0366dd0db6",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/glyphs/glyph-31-save.png",
+    "sha256": "d84c96e758e4e03fcccf646ba472059ef4bded9a68510b0a32495b3dbe8277c8",
+    "category": "symbols",
+    "gitBlob": "717bccab13423907fbc1b4370c99fcc4af40ec07",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/aid.png",
+    "sha256": "cf63063c878dfad0a748cefbe73403cd02abb2a8f3bedf9a8870df4b40d92c69",
+    "category": "items",
+    "gitBlob": "2bb7b673fe3f50c541c2ed7a2f8ff7546d96e3b3",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/blanket.png",
+    "sha256": "cf5bc4d5272ea855681867a4625f1639f0affc43c8c5d94a5ba325edd97535c9",
+    "category": "items",
+    "gitBlob": "affaaf24a4a3fef6b35709ebf3c2af1e72f50e92",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/canned-food.png",
+    "sha256": "9aa41ebbd1f736a898b3d827a4298ad8991277f9e0a8d24fafbfb126d90205c1",
+    "category": "sprites",
+    "gitBlob": "fa7a97d77f964ae0befb5b9a5beb83884e987c2b",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/cell.png",
+    "sha256": "4d6366c38501eab44ae9ec155c839279c977473c1466f93e3041f0b1b8212704",
+    "category": "items",
+    "gitBlob": "6865b9a520b81b5a96b1bf62935927c4957c5673",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/coat.png",
+    "sha256": "76e1e4badd609e5af3fc0df65bfe8acb38080c130c486c8711e0f4e7261eaf8a",
+    "category": "items",
+    "gitBlob": "4a9630e0734ee03a0e4ca38688d5956ea09cac53",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/cooked-food.png",
+    "sha256": "15a6c7e5299703bf7f0ceccc649379861ff241280e5cb57df60b2a512302f27f",
+    "category": "sprites",
+    "gitBlob": "93bf9cb9c96eea6036effa999ed3b3dd2d22fae5",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/daypack.png",
+    "sha256": "3d904b21ffbdbab5e974f30b8517f1f76677e10a03a9526445bab0d75db5174b",
+    "category": "sprites",
+    "gitBlob": "6d9e7db85d0e3b8ab4656ab647694f2c07a34320",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/dressing.png",
+    "sha256": "b475e50fd3198e70979a417b45673505bd860e8f730423ed0d482980bd7a05ff",
+    "category": "items",
+    "gitBlob": "e40161b2d4f851f1604927341c5956bfa9e63fc2",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/duffle-bag.png",
+    "sha256": "31b77323dfd886cf54268160d0020c1ca3ea5e7aa25c3ece51e8b143c852a59d",
+    "category": "sprites",
+    "gitBlob": "d7006bfc75283cebe7d44132497a11b1a75541cc",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/flask.png",
+    "sha256": "0afd9f0c2005649b12a82953faab0b428f195b13b4db0fdc221a9852670a2912",
+    "category": "items",
+    "gitBlob": "6bda0f05bbd5858b81930a82a852ffe2b2c8195b",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/foldable-water-container.png",
+    "sha256": "f7b1662fbd4dc8e47380dbaa58035a000b86303eb9af9abaa1b81ba71a3e947e",
+    "category": "sprites",
+    "gitBlob": "c960b4cba09e3bedc7299d469a9d87f24209279e",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/food.png",
+    "sha256": "331d22625882007827e45d8fb145f173fbdfbbf7345d967acf4d2bd57138f03f",
+    "category": "items",
+    "gitBlob": "1f32349a71ee1e371c52fdb6548a2ad66c5fbb94",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/gloves.png",
+    "sha256": "88c46c814a6375a537382a73f2885cf42e8cd5c3b5e2ef44002076d4c9cc8d12",
+    "category": "sprites",
+    "gitBlob": "d71bd231331cea764420519a0eb5e9f0bc5a5155",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/hiking-backpack.png",
+    "sha256": "7e318b1c91f96ff62f21bdcc46412ec05605337b4b6e3ad89ad23ed87baa8a47",
+    "category": "sprites",
+    "gitBlob": "a1ca283e54430a7d355696e15580d95fee83f139",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/light.png",
+    "sha256": "6942f4eb08d450758cb88bf8c42b8f5e06a9e95cde01b8c569e1100d4a16c69e",
+    "category": "items",
+    "gitBlob": "a697a6121035dc8bf0e0f69b8eb5db7baed6f2f0",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/mat.png",
+    "sha256": "c0439ccc953a88d1f1fa5d244e6947ed9d655556a1b12f4bb9fc78ca803d5263",
+    "category": "sprites",
+    "gitBlob": "b5e4de5fff7aba7e469625ded6dee287494c6a2c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/paper-record.png",
+    "sha256": "8aad918dfa510e1a91c82040a28c1ea46a26eeb7fad1e66f24dde43cad08a4f1",
+    "category": "sprites",
+    "gitBlob": "59a90ad6fae7ef10761addc618944d1aa0ab0924",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/pouch.png",
+    "sha256": "86a049553f6cb420feb495f948a671c768d5842f4adaf06cd89c0aebd29c7aae",
+    "category": "sprites",
+    "gitBlob": "1b1e9571e3da007c0bd8e8070610afe415b9d9eb",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/produce.png",
+    "sha256": "b2ffbe69f5ddf71e13e557ee248f880683767955e8c03e1a47373160e5a610cc",
+    "category": "sprites",
+    "gitBlob": "84131535de7821c0a37ee4ec6308200136a6a7c9",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/radio.png",
+    "sha256": "a86b1939c8c22ec84d6172395726ca4e9c0c2b12feb527b9e700cae641ee1381",
+    "category": "items",
+    "gitBlob": "be6481830f25fc65051a287909b61fa508b6bd56",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/refrigerated-food.png",
+    "sha256": "0e666c08c2534b4ac474909b43b9c675d71bc6525d5d429fdd6f2279f166f20b",
+    "category": "sprites",
+    "gitBlob": "208d41b0f0790d7a12e24943e0de9203805ecf09",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/scissors.png",
+    "sha256": "5922048f3dec4c5ac64c19e84f5b281fc6113bb425076592726eaaa1ec54e621",
+    "category": "items",
+    "gitBlob": "fdb1a92c11b351a2fca4c857f67194d1c29c55fb",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/snack.png",
+    "sha256": "087e4e93e4fea5822ae6ff5d14afa0ca10615293ba51db0dcf032073b896d2c0",
+    "category": "sprites",
+    "gitBlob": "0cb3b83545b86c14d93e7f8385413e903764d1ee",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/water.png",
+    "sha256": "b2408a18b9caddaf90d6434bb48cf1176ab7978eec46c5b5b0743ee7899587bc",
+    "category": "items",
+    "gitBlob": "2b8c42de29dd319c49bc163fbb490fc4b95efcec",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/items/winter-parka.png",
+    "sha256": "54024e9409058525ab43c75617f1a67f802c224d03cab6c64843a0bfba1e16a0",
+    "category": "sprites",
+    "gitBlob": "f7437556f4e0546711e6fe730ae1a66634f7f478",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/markers/marker-commercial.png",
+    "sha256": "452bc9d7ea34a540854a63fa89e75949ea728a28a9f638f3f0049ccdae17c45c",
+    "category": "symbols",
+    "gitBlob": "5157900cca92ed9ce0c67ef441682d0341c00606",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/markers/marker-public.png",
+    "sha256": "f5c2521ab3c40223a939d560dcc87f6178b36bc6a7522da55dfe5da072c16457",
+    "category": "symbols",
+    "gitBlob": "b754512016fb60c86a28a09a0daccbabba687c9a",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/markers/marker-residential.png",
+    "sha256": "4789313ce8422c657c0114d0d9ef6896aaf91a3fc81ef7b1f049da88732373d9",
+    "category": "symbols",
+    "gitBlob": "6a2711fd30d68432b3a9b866ab36844ca81a47de",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/markers/marker-support.png",
+    "sha256": "d21daf8f96546ab0e50397086fc6f7950f7a970c135d098c3877a5e76dc83640",
+    "category": "symbols",
+    "gitBlob": "db6fb67f34f03a05e11300f7b9306bc6b5bc3af2",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/markers/marker-transport.png",
+    "sha256": "04965173a5593e54cb6e6efb57c55e2cc974fc13999952ac8e873d3aeb8db88f",
+    "category": "symbols",
+    "gitBlob": "ec284f8b7b193eaa2289be85ac02d1b4a29b78df",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N01.png",
+    "sha256": "38de0f4ec3e320bd003d0b916435b0a723abbd95c06b0915177cbcd60c562edf",
+    "category": "portraits",
+    "gitBlob": "c1c2aedc3f79f12e61db496a4f064bd3b3159f8d",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N01.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N02.png",
+    "sha256": "7b19cfbd098fe2ef512cfc9e50eaff3cc5136e41bdf32c8580866f495d4cef1b",
+    "category": "portraits",
+    "gitBlob": "65cb382b8e30f6ab6a2ec015dcaebc80b1c785b3",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N02.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N03.png",
+    "sha256": "fdbf771942651c6c5a692bec5ccd48034dd2b5266ea7a3f2a86ce58ce0f49427",
+    "category": "portraits",
+    "gitBlob": "a4b0e3a79d1c2dcb4b5a8a84a166e4296b291188",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N03.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N04.png",
+    "sha256": "3100af51b17902e0333161d85e304a49138c4477ceb6576733f1155c862c9309",
+    "category": "portraits",
+    "gitBlob": "17753338ad269a90e6193192d04d8a2230e8ba35",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N04.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N05.png",
+    "sha256": "b89e9c2987abe19cf212757013b5ac909a71c39054e67c4e5c5fd02a8005b141",
+    "category": "portraits",
+    "gitBlob": "fdf9626837e334e594edf0ee0862f18512fe048c",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N05.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N06.png",
+    "sha256": "a7d3f9cc01b4f16ae1f52dcd8b13304e1635eb053364f9a5d10709847f0a5eb7",
+    "category": "portraits",
+    "gitBlob": "d2943b6691238555d0d972a233a677091daf8cba",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N06.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N07.png",
+    "sha256": "b8fc75b617fa6e1a6f38684c8c398cc1dcb89acaae590d7bc91ec4cf4d5861af",
+    "category": "portraits",
+    "gitBlob": "e06d2049074e12f601be653056f267ce7bddd3b3",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N07.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/N08.png",
+    "sha256": "bef53f80eace3187d5b61fb75fdcb019245710ea7e08adb109171895b6a2a1ed",
+    "category": "portraits",
+    "gitBlob": "ef5f05b7ace49993c7de54ae651bc67e70d51ed7",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N08.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-256/P.png",
+    "sha256": "126416265870571ea2af1d3ca53546e12188afc7e3b059d9e955cf41feadd9b3",
+    "category": "portraits",
+    "gitBlob": "dc9634b61bfbc9eade03e39fde60bb5fac7e1b98",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/P.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N01.png",
+    "sha256": "fb0287e1532ba978d7cf84ad87b9e9c92a5a350f1ffa5785eb510fdb49aed71b",
+    "category": "portraits",
+    "gitBlob": "a1609f301f1221b90165ae1d1cb6d729ce856df4",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N01.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N02.png",
+    "sha256": "c2145c78ad3d4f4c43528e2021354e6cb70672b1d1b7c4ec1ae5ac0cab601391",
+    "category": "portraits",
+    "gitBlob": "bc3f500b5f994e53cd51ae3c266f5c8e96790763",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N02.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N03.png",
+    "sha256": "86d81caac0359621ce0dc63049c714621276771bf395ae3945011184c699aca3",
+    "category": "portraits",
+    "gitBlob": "45da9e74142b188bcc3df27e4fe923d3dca4da06",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N03.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N04.png",
+    "sha256": "b088b4c81318b9433ebe71430e4b2927d74240476a19b0eb27b9dd82ab4884e3",
+    "category": "portraits",
+    "gitBlob": "d8a3ea366cee60e7e5a5cb92af31106d9ec4985e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N04.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N05.png",
+    "sha256": "ad52cacdd6aace259976ea8b986bdd6753d0e92d09e2e94ea460197271041d50",
+    "category": "portraits",
+    "gitBlob": "cfd6a907716c52c6825223801f58b119822848fd",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N05.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N06.png",
+    "sha256": "b8a6479154d58711c4008b55ca58395e7fb97ec58c67ef422baf5281da04a8a5",
+    "category": "portraits",
+    "gitBlob": "3b3d37b00209982e9922a29871167fd36a47d60c",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N06.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N07.png",
+    "sha256": "af818297a512e901fe72a5d3392081e82087f1b7313f8524d5425fb9c61293b1",
+    "category": "portraits",
+    "gitBlob": "15f30c70147916fa03191f00ffdf897393ca5efe",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N07.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/N08.png",
+    "sha256": "5e8bb823f1dd6fc41d701c07b48f2dc68f230ea4a82bb10a8f8f08075794c93e",
+    "category": "portraits",
+    "gitBlob": "f9c63077c19d49a32564e2002c71fad7d35aa29e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/N08.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people-384/P.png",
+    "sha256": "2583f80ecc9e2edd8e1789ca5b29002bcca8e52dccd2e1e3d00fc85ce4e7ffc6",
+    "category": "portraits",
+    "gitBlob": "fd5ebf441dc68f51154305cfc116f96c08819b54",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/people/P.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B1_1.png",
+    "sha256": "1c364f6b123989aaa436040a5aff646e72941b00667a7116bc7fdeb0f064576c",
+    "category": "people",
+    "gitBlob": "abde8e229f5ba74c01928d58f84374fdeb591eed",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B1_2.png",
+    "sha256": "978722de5924b6b4c96ec0b32d1f10e2f5e96fbb9401a2cca16270717ac148d8",
+    "category": "people",
+    "gitBlob": "dff1ac0f24b4f2f0f601504af5498a5c7c682457",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B1_3.png",
+    "sha256": "1524e8e62e88221e91e70b07d919031578d7a20abd67c78e7d5c85d1f45ba689",
+    "category": "people",
+    "gitBlob": "d31e3985a50d701f0e5354c36290af7eb55b6d11",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B1_4.png",
+    "sha256": "bc2b068b260619a9bb33f415935202ad74499b14dc6a63610f1c87c458d8b6d7",
+    "category": "people",
+    "gitBlob": "6435a548d5321c044cb24c01e74dac43575421d4",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B2_1.png",
+    "sha256": "eac2fea283f8a0ecc62afa94c8f01ac9985b3a1a79eb1a2b4f27276dd3673f75",
+    "category": "people",
+    "gitBlob": "6b9f3bf342d490734f5baaa54070f67067d27e59",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B2_2.png",
+    "sha256": "f5ac781018e4e08ca18d65b027821361d618faf43e9d26b3c9a9a32de625eaf2",
+    "category": "people",
+    "gitBlob": "d44c75970762dc38b736fc6d82702512729080ba",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B2_3.png",
+    "sha256": "87d4dc0f1c55c3f409f395fabe49cadb4a258999d4545bc46521fef36061446c",
+    "category": "people",
+    "gitBlob": "22eefc86b36c878bb54449c2baeda1f72d21a738",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B2_4.png",
+    "sha256": "28e796011362d2c22fc2fe58ea5304619d61285422bbe8573ec970bc3ccaad17",
+    "category": "people",
+    "gitBlob": "2f8766cc9c1a3f3ee68b93149b2e440563a7eb4a",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B3_1.png",
+    "sha256": "1d0453d42d6e21d845d15aee3e18ed90a2f5288c8321e6b3803f5812939ad2ae",
+    "category": "people",
+    "gitBlob": "e44c1f8d7b87da2c78b249e5ebd0a2a487d33318",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B3_2.png",
+    "sha256": "b315e18821f9ecd48e224794b521424c0b5deea00bb67480ed36b5540ccf4df9",
+    "category": "people",
+    "gitBlob": "0676309b9a21376bcf7e3c6fe4f8c77d208d8e16",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B3_3.png",
+    "sha256": "2a727fb32fa7e6af283672d8f7fc68ab04deb7b71326bfef1220289d195525e0",
+    "category": "people",
+    "gitBlob": "ddeb59e7f0892d7a326544960cd3f30d763434e9",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B3_4.png",
+    "sha256": "cd6fdfa291f5a879cb0ce9baae8521df65458ce9a47920f4d9b032baf1ed9475",
+    "category": "people",
+    "gitBlob": "e602e756e43738505642a1deed2eb890f7ea5cbd",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B4_1.png",
+    "sha256": "0929d8ab6f85dd4b5005d6cf95572c05b5789b6c538a877c524530de77d5c0fc",
+    "category": "people",
+    "gitBlob": "cc912606370d1fe14137309bc92d55b9ef65b8c4",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B4_2.png",
+    "sha256": "e72ff3a8b72218e57e22385005585e7093310bb9fe42a6a6c6b3497696439a04",
+    "category": "people",
+    "gitBlob": "027129f13ec8b71ce79f8bdf23bd3dd9fcf9cfb4",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B4_3.png",
+    "sha256": "49636fad85d585d81f2a4deb29c889a9f542cf0e4a9fb5ceb52be5ab4aa4d154",
+    "category": "people",
+    "gitBlob": "cfd9f4cd68495c0432e722b062a77f88674577a5",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/B4_4.png",
+    "sha256": "44f3da6a6ae744698217d84c24683d97996ea3ea25829df7f8390beebdb74096",
+    "category": "people",
+    "gitBlob": "1a1d0d3f15244c41fd085433433fdb8983fbdb43",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N01.png",
+    "sha256": "97542f32dd6962a3664a170b5e1fa84722c4831f332531e5246c639129fd0270",
+    "category": "people",
+    "gitBlob": "f3c3718a6b612d376b9934ed1cfe0d4b196d305f",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N02.png",
+    "sha256": "34e07264bf9d508d7d80154c7c805df23945178f0f49cfd8ebda95590be00162",
+    "category": "people",
+    "gitBlob": "4425003950f295e6d65b20d772fc05e3f45689d3",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N03.png",
+    "sha256": "2122586dbf00f431e21191ab4c133e989ba3cd09415db1f7243416e87f7f6431",
+    "category": "people",
+    "gitBlob": "03d45047e2ef18cadbc3e0377717cdf69dcb1bc0",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N04.png",
+    "sha256": "09869cebe64b439bcd7019801b219a03277377e9cd23bd61b94f64c79629edd8",
+    "category": "people",
+    "gitBlob": "7cc9289ca4e15513af1100c8c23940dce87f89a8",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N05.png",
+    "sha256": "7d62d15cbbc6e032e4e0f38d50a552f0612c89a7fe4da647dbe4cc82ed521ddb",
+    "category": "people",
+    "gitBlob": "6f1f9dd27ecb155e2009da876718e19372229f64",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N06.png",
+    "sha256": "252156deb0d7025c67360b708d30257828bafd4b4893376e9bedd8e3f253b0ae",
+    "category": "people",
+    "gitBlob": "9b20392df7396d54699c3c4ee7c1d3433d3145e6",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N07.png",
+    "sha256": "243b953f516005302ba747fa8c2b3923df5f59d215dc4d321a29198526542d1f",
+    "category": "people",
+    "gitBlob": "cc6da2b7df70e28dac26f7a127a9ec6025d90dda",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N08.png",
+    "sha256": "88907b3e9e0ee687f66e41fe0440ab91584e3f20a0cccf83eb5b3e409c6b6043",
+    "category": "people",
+    "gitBlob": "c5756d3a09646d255eaf68fbce01a688727c184d",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/N09.png",
+    "sha256": "b424f3f1e59b8271e425024bdf57637302fefa21dbd488d74cb7d190859c1c9e",
+    "category": "people",
+    "gitBlob": "86970c122a4475f15bd30398f65cf6ae85bcafc3",
+    "commit": "8d4ba5a278ab094d527edf5308f0774c29190f4f",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/P.png",
+    "sha256": "d86266c37938ec90403ad626c916ad24ec124406b82f6034ecdfad9f9300a21a",
+    "category": "sprites",
+    "gitBlob": "4cfc2511fffff4059b6f93a18f21eb2409f0002a",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/anon-1.png",
+    "sha256": "d3c9c04cbc322e18c5fe03000795ea31ca11802385473bcb115c8c3b1dd6c5ca",
+    "category": "sprites",
+    "gitBlob": "075cd94867203931b9f821c019025d0860abb69d",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/anon-2.png",
+    "sha256": "d20604950db517cb933ee657d5aa5e74e23c3eebe76a4b9fc44f2be5b1946a99",
+    "category": "sprites",
+    "gitBlob": "1956c835cdb853d50106e0584cd3907b15e93268",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/people/anon-3.png",
+    "sha256": "187c0f26e66cd569bec7a5480783b51685f1b96122e9ded9569c9d349d1fbb77",
+    "category": "sprites",
+    "gitBlob": "94d9f9d5c059fc5804ff1a004a69eb0a42092f6f",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-damaged.png",
+    "sha256": "9a22e6551b74ee43184c79b0555d6fc7ecea8dfe764bb6d41639069bc7da4777",
+    "category": "overlays",
+    "gitBlob": "8989b8c1165e4e6bf7d59b37bcb3176b7fb4fa18",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/C.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-dusk.png",
+    "sha256": "547ceb742a7803039e3f2156e46b83fbd55ee7d666cf4a8529d39400eac2bb00",
+    "category": "lighting",
+    "gitBlob": "3026aa607abc11985bd0a6b1040ebdbac29c62d0",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/C.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-night.png",
+    "sha256": "a67addcd9cfebba7784c43066a6cdce0f1aeafb6f860758505e433e45db410a9",
+    "category": "lighting",
+    "gitBlob": "72e49252aa630e2d09fb7ca2bb5b83fdb413a88c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/C.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-power-out.png",
+    "sha256": "21700410a2dde3ae8ffcbc18424fa10ee890e9b941e8aa361f1e8f824b84d873",
+    "category": "overlays",
+    "gitBlob": "bfb716843a2cd5a8c6ede6c0fe68782581f797c5",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/C.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-rain.png",
+    "sha256": "7b2be6e39a0b9777f40d84df74b87df55cdfca86fb45878f1297fb384c6bf593",
+    "category": "lighting",
+    "gitBlob": "938c6d4cb3b05bc664eabfb686a62bb4b39763b0",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/C.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-spring.png",
+    "sha256": "f49056d4ca91843281f6cca4cc94c3314c1106cc2c93f17a074ee086a4112fbb",
+    "category": "overlays",
+    "gitBlob": "42e47d8baed0da34215e05876a6fc8aef5ff3c0e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/C.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-summer.png",
+    "sha256": "abfae5622b02d813d4815a5f15ee998bb8d092ba4f2e0af9fd987e777a068ce4",
+    "category": "overlays",
+    "gitBlob": "346d131c907c9630cbabf485ecdd996e8af4188c",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/C.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-traces.png",
+    "sha256": "e909e952c52e580189d56c2b7d73b92fe22eaff9c6ec5ac9ca53f034f2891222",
+    "category": "overlays",
+    "gitBlob": "43c76c9bc71c3eb21b91d7d077395a18b95fd078",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/C.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-wet.png",
+    "sha256": "8fb036d5477905e18fdd2491fbf301149b46503c0aa4d52341e570cb1f832484",
+    "category": "overlays",
+    "gitBlob": "d9b586b73a631e87946d1a43ebdd3231118d87e2",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/C.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/C-winter.png",
+    "sha256": "e3ed1b3566fcc58fa294cd1c10641765c1dab6829c8a986da9f03f1282f73601",
+    "category": "overlays",
+    "gitBlob": "2eba2d3a2d883b832751a8285442453b89e68766",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/C.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-damaged.png",
+    "sha256": "82474ca6ead0fe23281105ca2cbf5b2443b6aed8bb59d485fea87293519070cb",
+    "category": "overlays",
+    "gitBlob": "c99e983f2ba875b4ec18ec838102d091af10d94a",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/G.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-dusk.png",
+    "sha256": "e057a7f090ac3eb35b1623a29718582c7f83e928d8ade891de9f4d5c07d67bde",
+    "category": "lighting",
+    "gitBlob": "c78f09c7fc16b08cbb04fb8fb8429ed46d951d5e",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/G.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-night.png",
+    "sha256": "489581fec3db59c2cc553d4a917ed87fef54dddf0f30b1dbb0004f4dc8d772c7",
+    "category": "lighting",
+    "gitBlob": "45bf1fe5bfe51cc582e976b48e92e7750028b110",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/G.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-power-out.png",
+    "sha256": "b22272511523a6dffd5efbd58ce33fd84b592147aa0ed2d5bf3515d18bb2d32d",
+    "category": "overlays",
+    "gitBlob": "52dea6827051ac707ed3b6194a56789aa2540d5b",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/G.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-rain.png",
+    "sha256": "6148924501d850cb03427782c4ffe6c8b121f24f6f939c92e768d11a530f33fb",
+    "category": "lighting",
+    "gitBlob": "5620549ee66b96f5733f31ec42ce69bff1c69b65",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/G.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-spring.png",
+    "sha256": "4d44b7cd23ca328b33a6044072be24355158fd922f7e66c85dbad324e72ca321",
+    "category": "overlays",
+    "gitBlob": "39f9431beb31c5b71674bd120423ebfb32ca1e68",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/G.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-summer.png",
+    "sha256": "4dce81eac51a3e97d6d59b650697986ef2862a4d636610f00e54088f95c4da13",
+    "category": "overlays",
+    "gitBlob": "13cdf6a7f188f78a2bc9dee227654ce01892d4b5",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/G.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-traces.png",
+    "sha256": "21d9506fef23f431bf785c9f124c79f641311ba39fd5875bdcdaa94b73090356",
+    "category": "overlays",
+    "gitBlob": "b3e7e5f810d1dcec41ed0f6275a905d35697b799",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/G.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-wet.png",
+    "sha256": "78abd27d6fc7b19e370153e6ddc4d002ffc457742c8987c553375b82e5374269",
+    "category": "overlays",
+    "gitBlob": "c854c305aa12ea44559f22d6102bbc329eff7760",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/G.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/G-winter.png",
+    "sha256": "7d92f79e6ea42342b224f02027e9efe4ee046b628427eb1391292cafccb01f4e",
+    "category": "overlays",
+    "gitBlob": "89c193848f7ce046131e6acb6565257a04b73084",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/G.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-damaged.png",
+    "sha256": "f5600372a6be7687d1e0c58a346a63d265839268a12f025379f0b72eebcf9995",
+    "category": "overlays",
+    "gitBlob": "f381d343f0bb2ed47260312079e549c90b2948ca",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-dusk.png",
+    "sha256": "c2a25bd035b2aa6f5aa40c6c2c6252b8ea2b4caeabd5276f108b8fb1dad03972",
+    "category": "lighting",
+    "gitBlob": "7865b635312717231dee756ff22014073c7ca36d",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H1.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-night.png",
+    "sha256": "ea81d831ce11d78280135e4bea02dc813230d47e88a8de2d9e1d59161ad21118",
+    "category": "lighting",
+    "gitBlob": "72b2996adee1767be8633076345561ceb44f3b46",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H1.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-power-out.png",
+    "sha256": "22f7bc8faab24922962d4a8bd0b6eca552e2988e035257fae92bbe106b1e2e57",
+    "category": "overlays",
+    "gitBlob": "3014f2c4e6bc608c796ca88f1b4b81229c47abea",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-rain.png",
+    "sha256": "376b532fa140b4937dd1af1c7a1fd28773f779c87feafdc10a95ae8d9fdd866f",
+    "category": "lighting",
+    "gitBlob": "00adc8511345e8f1093166a2d9e5e89bf34ac771",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H1.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-spring.png",
+    "sha256": "f59335bdd3e427e145a506c901db340a54b2887e5ff99792e0b3c56f87da1913",
+    "category": "overlays",
+    "gitBlob": "cfbf724e8d0bc4f758828a654157f87d3e584361",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-summer.png",
+    "sha256": "c0357a6623c70aa2518219acae12433fc05ecee975c747296bb702a8b5c81bb1",
+    "category": "overlays",
+    "gitBlob": "62445e5b0be3fa8b406e96fc8137d1b4f3acb567",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-traces.png",
+    "sha256": "45a1c87c5ad4565ee7a31bc8befdb708ab9ec3dfb91947d5298b0357f09b253e",
+    "category": "overlays",
+    "gitBlob": "0fbccdb285fd99cfdb7be259dc1b8f5e2cd5c5ea",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-wet.png",
+    "sha256": "01dc650c71b5f1ca1376c71a89aea4dfc3475f6220205e4353f31487732adbf4",
+    "category": "overlays",
+    "gitBlob": "7dbd3d6f695ba39b7a6f818417fd46cca78588bc",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H1-winter.png",
+    "sha256": "e092af5e3e214f2516bd0f058fd39b3f00a0cd989870ec1f086748f227b58f9f",
+    "category": "overlays",
+    "gitBlob": "8498d58ebf5509c06a0b6caa73010ea868a7886e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-damaged.png",
+    "sha256": "0592a8b1792e1486f64bc2535434a9cadf7f1a43db0a63fb3793f34c5e14efcd",
+    "category": "overlays",
+    "gitBlob": "bca843acfd244480492b8abaaff381e0d4d6cdf5",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-dusk.png",
+    "sha256": "45bf341b6d2c8bc62c1cf19fc3700726c1c4daa83f3d1d27ce54b618039688e4",
+    "category": "lighting",
+    "gitBlob": "45623c32c026ca2b0e006776080ee62c95075c77",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H2.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-night.png",
+    "sha256": "df52ea7a0ba4b4922263ebbcaf6481681f5076e99b4950c9ccc6b8d8a36b4eaa",
+    "category": "lighting",
+    "gitBlob": "c6376994f8f8381f4ee155139316d135f7b60bc3",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H2.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-power-out.png",
+    "sha256": "90cb30014fe8251997000eebaa6601635b3687e5dfcd815d486b6666b1f1c3f9",
+    "category": "overlays",
+    "gitBlob": "043dc2142b9702153aaf9d089346c69c7345c739",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-rain.png",
+    "sha256": "d5cebdd1a5d7ad9cb1fc22d753bd1a6ef95158ed3262fa75778a7b9f2f3ef98f",
+    "category": "lighting",
+    "gitBlob": "5c55d454099a25dfd43d5d74d867894448894a93",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H2.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-spring.png",
+    "sha256": "ecbf923bf053182640c2b6ee6120ea86c64f82e8403e380d5bbacbcbf482f2a9",
+    "category": "overlays",
+    "gitBlob": "75ea4d329379b83bb36fa287cad205ea641e91e7",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-summer.png",
+    "sha256": "d08d9c734360572c7847b1a6cbf49bf8ef527e4a0d9390536a74d12411cecd81",
+    "category": "overlays",
+    "gitBlob": "07e526f23abff75d5ecbaabe092ec12388fd5b98",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-traces.png",
+    "sha256": "e5e7723d0fd71c183a8edac28d572b3b8b675d087bf967857aa89cad5e1ebc81",
+    "category": "overlays",
+    "gitBlob": "7f681cd2808aa59d8081ff7fb8fb0db893c38fdb",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-wet.png",
+    "sha256": "d77dea9027c7d400c2c510f02fbd67be69386cfb0e49abf4df1a8f348c1f7f0c",
+    "category": "overlays",
+    "gitBlob": "b4b635b73e78c6481f0d93627c6982c5c4ac49cd",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H2-winter.png",
+    "sha256": "9f02fb9659ef70fc999afe3b304304eba3237ece569b0f4c44059b81aea0a002",
+    "category": "overlays",
+    "gitBlob": "58a24a2c48c97915499965d7ed80addd62d68fcd",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-damaged.png",
+    "sha256": "d74c7ee0cbee9a4daff120870dab5ee1979af1cf2a011e75bbaa6cb1945e35a9",
+    "category": "overlays",
+    "gitBlob": "2fcc33e5d232002fa548495e3c2cc57c7bfd365b",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-dusk.png",
+    "sha256": "d749aa60fa2e197ee95bcfc13e4f618350d5a34b68e4fbf1af93cba104a8ce0e",
+    "category": "lighting",
+    "gitBlob": "bc1cb556ea2525c87d998d9b98030d064a3cbad9",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H3.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-night.png",
+    "sha256": "140802ebb8bf6ac1ac3bee4b6a4882f85fd6c42762f34e232f4a35f6792c4a90",
+    "category": "lighting",
+    "gitBlob": "57bd93dd2cb186a34b06f2baad7fefe7778ec90a",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H3.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-power-out.png",
+    "sha256": "4510a6ca9b74054945198acbedb16a90d4a373bc7dc15ea9c6308694e4618059",
+    "category": "overlays",
+    "gitBlob": "5108c03b601f2ac9b75e58f8eb0a24977f727aac",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-rain.png",
+    "sha256": "0d99582719756461b6d01f1708d271859537e00436533dee1348a18633a9f8b1",
+    "category": "lighting",
+    "gitBlob": "5cac72ff66a15981fc606c9bdb9826e99e3ce189",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H3.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-spring.png",
+    "sha256": "88eea334f03c373aec5ab6bdc17ed67ec11c8141e2a47f4b53574e9d7c9930bf",
+    "category": "overlays",
+    "gitBlob": "d317524b37a4988a8990eefb30a0506c058d324b",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-summer.png",
+    "sha256": "f7a5851d1e63ad5b8c6b0ecc8b829422ce9b58edcfbbf3fecac3e5db28a77241",
+    "category": "overlays",
+    "gitBlob": "4c9e8b7287cadcb23ea236e598d2b250d06e1fa9",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-traces.png",
+    "sha256": "6d8e6859af989e43b2b372ccd129055b4fcabcf1e10438d0e2571b799b4952f4",
+    "category": "overlays",
+    "gitBlob": "29581512b5f2d957dbf9d08ceddfa9f5750e3e1f",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-wet.png",
+    "sha256": "c992172668d8bd756d6943b48ef9f1a96d181fbf6f005543f7f56ee44f4a8a7d",
+    "category": "overlays",
+    "gitBlob": "082accce0c97fa28b80a88df12bbf1a9b7d65c17",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H3-winter.png",
+    "sha256": "c03233457e12ff5b97a14fb8350cbe142ec20b2a2a9209145df0c64f7ebd2e70",
+    "category": "overlays",
+    "gitBlob": "f674a81312bbf9d2a5c1759564c6cf8c28a77e61",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-damaged.png",
+    "sha256": "995c00ce9228d6ec5022870cd71b262faddbbbc852b5babd0a3075768f3b2bb6",
+    "category": "overlays",
+    "gitBlob": "574891d239ef6f4dc54c233b35b3af1df5d4fc7b",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-dusk.png",
+    "sha256": "529f8e4e4b62c98d79138ec8458b6278b39c07237395c75098fccc97a02241dd",
+    "category": "lighting",
+    "gitBlob": "e6f4fdb01dbe4efdb3fe97c80a50e50877a48608",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H4.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-night.png",
+    "sha256": "3849d2e9846dd12161be85e4fe5673385f0304913749311cf750f423ddd6e879",
+    "category": "lighting",
+    "gitBlob": "a973a5a2b89d0e0be4d142046bb374c3dbe9ea80",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H4.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-power-out.png",
+    "sha256": "7a0c15cb8e3aad1753590d2df2d8c32418087968efbb266856cfea4c08d3a796",
+    "category": "overlays",
+    "gitBlob": "4fcee2ff84ba817cbd36012004a0db8cc6bdf52f",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-rain.png",
+    "sha256": "cc936b33304002c1c61bfba50bf1d326165fc5dae5140d5cf0b13feb9ffd3762",
+    "category": "lighting",
+    "gitBlob": "ceef3e44e7417a45d37b314d75b94bae44264ede",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/H4.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-spring.png",
+    "sha256": "238425af45aa1a94a53a16a26fb7bb149568a3eea3a5761af1fbfa7a11b26056",
+    "category": "overlays",
+    "gitBlob": "90f2a3a247ecdc1da7a745820dc15e5eb12ff68a",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-summer.png",
+    "sha256": "01c065e38fe57492b195533124d219ab99b0441aa794606c18f1b7521aa38c4f",
+    "category": "overlays",
+    "gitBlob": "5a7ccc97496d9dc753f9cb18d1883751d81cd5f9",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-traces.png",
+    "sha256": "f0ff6d6b5e02cc6280b9cdeda0c3b00282447cdd64761459e7d272630c464508",
+    "category": "overlays",
+    "gitBlob": "1db8bf951e5327a8da2c395f104d32b3eab947cb",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-wet.png",
+    "sha256": "233295b2380b4c76c96febf955bb38bd1fbd8abe0fe9ba581a86bee3d90e2d66",
+    "category": "overlays",
+    "gitBlob": "606bdb5dba8afa035d364c527c9ee47fa9b08ac9",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/H4-winter.png",
+    "sha256": "d98be1fb7d5c64ad22f94ddf46c4207c972b925def599a005e813b090a2633ec",
+    "category": "overlays",
+    "gitBlob": "a677535290a7a4744f2ec4a39ccabc4f1db8123e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/H4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-damaged.png",
+    "sha256": "25fc8b92a487be8caea1e9debd9e967b0703b05157f86e2c5207fdb94f727f29",
+    "category": "overlays",
+    "gitBlob": "30c00a5bedddd26713243b6b5eecba400f8a680d",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/HP.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-dusk.png",
+    "sha256": "4b01fdd9aa2650427f0a8632136e4a799b5633719b1ae9e75768038fe43885da",
+    "category": "lighting",
+    "gitBlob": "86b0b6cc35ae8e7b17888d6c9e7f8d370ec9aff3",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/HP.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-night.png",
+    "sha256": "4fd230d52cd1e8e5cc910b7fcb275552f8b5f49f9763151383c553156bce6dee",
+    "category": "lighting",
+    "gitBlob": "36c4a54d5d3b7282d3268daf76abb9192619fc7c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/HP.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-power-out.png",
+    "sha256": "f9d49aff9156dc7a00f5beb84d06e625ccdd7e0daef3280605d2528451f1ee16",
+    "category": "overlays",
+    "gitBlob": "6694a93b9793acd79dc55815d97105568434171d",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/HP.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-rain.png",
+    "sha256": "c445223efb2a7222c508a8c0921ee6a3b60792ec5e242692ce88cfe1a13aa46e",
+    "category": "lighting",
+    "gitBlob": "da1684f3bf324d9cf973a7f6e9956f795a275248",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/HP.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-spring.png",
+    "sha256": "ab5ed6691b2f1e5f8065896a749e485f1eced8ab079d247d25536648490593e2",
+    "category": "overlays",
+    "gitBlob": "f5d0cac74f1a5e8d51e4109b383654fa220ddf01",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/HP.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-summer.png",
+    "sha256": "c2a7b8818970009c2578bdf08c9a9d628747c8cad24e2ef21f53b7954300bdaa",
+    "category": "overlays",
+    "gitBlob": "030e76f6fce16f69c4ff4047e92b2f8fef3e9c09",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/HP.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-traces.png",
+    "sha256": "2313f80a85958475808ccf9cf0e18fbb87d03e299432131f0fe541efc8d50430",
+    "category": "overlays",
+    "gitBlob": "3e6d5117b447a396397883fd0fcf48e2e370fa3e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/HP.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-wet.png",
+    "sha256": "673b83ca4302d232fdf1dc6a1913a9e908a641c48c37987a1a8348952eaf72b5",
+    "category": "overlays",
+    "gitBlob": "9cda5bf57b881ed90b4ad6d659221dbd4424bc2a",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/HP.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/HP-winter.png",
+    "sha256": "b13b628b05581b735c674b1e2a7947b491a28fe8a2fa84920e4284821d8aadd7",
+    "category": "overlays",
+    "gitBlob": "f802352b90862e6223472555af86364dddbcec5e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/HP.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-damaged.png",
+    "sha256": "6dcd42c16be13f88bdac62bb43fe7ebdb4eaf30265b470b1f0e14234e4cb0bd1",
+    "category": "overlays",
+    "gitBlob": "024d0f7ea75f339a3362fecaed88b7b8bd47307f",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/R.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-dusk.png",
+    "sha256": "400c1ba53e987ceaf7e6d073b47f3a28393e0ebef2eed0053d4d80e5f673ce19",
+    "category": "lighting",
+    "gitBlob": "90b1ff23ea8fee4f3dc7bfd887304318351a51b3",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/R.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-night.png",
+    "sha256": "1eadbf3702e0d083783cdbe62ef44b4083450ca7b00b5572c4751be2fbe622f8",
+    "category": "lighting",
+    "gitBlob": "542e99e9e504a1b902dde10617dce6f295477c07",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/R.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-power-out.png",
+    "sha256": "d9f05b674d5f7cde859495852a14fb6906de84d96dca9ca934dfa12b9f41f0c8",
+    "category": "overlays",
+    "gitBlob": "65e69932665c6f1d74a22a0965343a3c20118fb1",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/R.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-rain.png",
+    "sha256": "04d233babba56089c4043859fd2d9bd8ae92488210a8fa2501b1059a4b6374b1",
+    "category": "lighting",
+    "gitBlob": "4aa098d763462a1a9de5aba4a2aacf51033e1028",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/R.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-spring.png",
+    "sha256": "a7cf25b522bb13cf46ea232c43b1f8bf41897d8237ead070e86c8d9030ce83ec",
+    "category": "overlays",
+    "gitBlob": "767e62edd7e08a357d9b12f43ecca17f9fe5c13d",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/R.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-summer.png",
+    "sha256": "99bc2b0afea5a19d84f77265697bf61b0a1f4c075223666b74e3461a91b50d39",
+    "category": "overlays",
+    "gitBlob": "05e79f3a3462e57c5cded191d061d1533611a728",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/R.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-traces.png",
+    "sha256": "6ad763375ab308172701d3a3d01ef90acf7270a65b46e90b8217287ac4173afb",
+    "category": "overlays",
+    "gitBlob": "013b6a5d7f75f0ca0b531a86667a7117bb1b146e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/R.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-wet.png",
+    "sha256": "1e6a329026230e8fc54d3fab44edabc3f5eace176552afae39a0629265ba7e5b",
+    "category": "overlays",
+    "gitBlob": "49df740174a00ae9fa00eca7d9df5b4ad828f8a7",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/R.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/R-winter.png",
+    "sha256": "dcd88b318441b6f3ae970349526ce378d3c7ba3cdb65eeb0b052f181be946937",
+    "category": "overlays",
+    "gitBlob": "194612802d400bf02bfdba8ea7d10a5b7aa79cd4",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/R.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-damaged.png",
+    "sha256": "64bf010b02c69341861f41b425226d37a540cf9b366ec640c2539ffe9a7a0729",
+    "category": "overlays",
+    "gitBlob": "d7b9c5555b25f667e6c458063ca95ba0798b42f6",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/W.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-dusk.png",
+    "sha256": "3ab364b3a856ff88aa50593a09c8ddc3ffff7b1fb9254daaf2fa26c3bed70b66",
+    "category": "lighting",
+    "gitBlob": "334fbfa9c828c7c19c3a5c6fc01b935d7feea69c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/W.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-night.png",
+    "sha256": "00ac088c470a8186447b77f46adbb5080f7a3c8bf5d5151ab7d4aab852668a69",
+    "category": "lighting",
+    "gitBlob": "dc94ec09040e7f52a23a7f0fef1af48e6b1a35c1",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/W.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-power-out.png",
+    "sha256": "754e9705446b96237ec1a09e93449b705dea2d9806ffbd4935ed15a8915244aa",
+    "category": "overlays",
+    "gitBlob": "9ab0942f30fe4662f910be7ea854e8cbafed39f6",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/W.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-rain.png",
+    "sha256": "7da94c5442a69ac1e59c5f1880e57bb5fee29de9bb437a0a89cb5b93bae431ad",
+    "category": "lighting",
+    "gitBlob": "34d5d8be4e714b8dcd155285e778048a993380d7",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/W.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-spring.png",
+    "sha256": "8a2eeae4ce60fa506f59032d8cb95602c1ca61f3681bfff3742aeadc77f6e1b3",
+    "category": "overlays",
+    "gitBlob": "f2d229cc9a799b5b57cca0614cf17717527d4fc3",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/W.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-summer.png",
+    "sha256": "c2979e537bee3bc151bb36747d24e0d62cb5cbd278fd270674f71e5906415ed0",
+    "category": "overlays",
+    "gitBlob": "1f6ffb14e4964ef5f5e3a7debcbfa5edd00966c8",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/W.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-traces.png",
+    "sha256": "572764ddc4afec401d50757d1224a8461c9996620867e116922b74ed42cb7654",
+    "category": "overlays",
+    "gitBlob": "7396464a6d3fa5a3b3f8090244e04b934a11eeab",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/W.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-wet.png",
+    "sha256": "b2bc88b68facdea2fd93d38f679bb23a768c3172d70a455f0fab2be97f13305a",
+    "category": "overlays",
+    "gitBlob": "3e647c136695c91f5c761e99207239c722073eb7",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/W.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/W-winter.png",
+    "sha256": "26f9dc811cfbf230447c738abcb51ce092880e46428f21a86636db3296c535d1",
+    "category": "overlays",
+    "gitBlob": "33765c4a8f7ba4365e9b7ddb99ff96cbd58e13a0",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/W.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-damaged.png",
+    "sha256": "9b223da44d0adae95e164f77965bd72cf3489f446a7ba55942d6d2258360d15b",
+    "category": "overlays",
+    "gitBlob": "63fdd0c230d931ddd1e8f241023d847358424fcc",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-dusk.png",
+    "sha256": "cff20d1aeec2ba6a06bb01318f3aac5e8ea0f3720e2e1c93cd38058fe113efc5",
+    "category": "lighting",
+    "gitBlob": "e392eb24a96daf2fd630dd7bad444d72fac53a53",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z1.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-night.png",
+    "sha256": "c1a4191f06007fddf50c665844263b95a1323200b20da949208fe972a9172ea0",
+    "category": "lighting",
+    "gitBlob": "a0490d1b71b2eff3eff5bad3f83cef6934b4939a",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z1.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-power-out.png",
+    "sha256": "b2f314629d1c4b56cf4a8d7d178835d970541b5e30c4d525a803f84da4bfc243",
+    "category": "overlays",
+    "gitBlob": "cfb38bf5c4e59909ca2b0be286b9e280c2cb8ba0",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-rain.png",
+    "sha256": "f88da2ff4a69c8a8f6229bea9887e2ded82cbafd5048a1f81bf37cd2b770f18a",
+    "category": "lighting",
+    "gitBlob": "ee42ae6c0d86514c2afe28c0b797e8997866b121",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z1.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-spring.png",
+    "sha256": "34968a6aee93395f8a8f223d93c6e8d757315ff0383f79016f431e24cf84b738",
+    "category": "overlays",
+    "gitBlob": "ab22dab989759587ece8e9b4dda39f3a1fc18a38",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-summer.png",
+    "sha256": "bb91ef3d00267ef08641096cf47c4c4f8dcf123dbcaee80958012f92b8c61851",
+    "category": "overlays",
+    "gitBlob": "a41796d5261d81015ca02293eaf58075c282526c",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-traces.png",
+    "sha256": "ec8ff187018b08c0941526e2a40c91d8f4331268bf2ed23f116aea5556210620",
+    "category": "overlays",
+    "gitBlob": "c54c1e35240dc61697c769f262d114a470982420",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-wet.png",
+    "sha256": "f0bc4496b9951d17099c57a9c384ede123652f7903487cab82bf6ab9be45ba5a",
+    "category": "overlays",
+    "gitBlob": "469eee23fefc2d9a17ae0a223429b9fb474602d3",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z1-winter.png",
+    "sha256": "a5b185e6517496dcf5a3fa873f6cc84d3987201c2ad0b8ebb63e6767c6d61e0e",
+    "category": "overlays",
+    "gitBlob": "672c334fce2fa9ee090ef51c07b00b8498023d2f",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z1.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-damaged.png",
+    "sha256": "5e82b0b2426d677f85f3bf37e3a71e8c31cc77609ff4ac0c82aa0f616f96b762",
+    "category": "overlays",
+    "gitBlob": "54788577672b1aae2c9bd1bf8c92a75a5c792172",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-dusk.png",
+    "sha256": "a77dd21875d89e289a51b8fbc15dcb79163f844eab4b8782ea6b00a99ebf4c7e",
+    "category": "lighting",
+    "gitBlob": "91ef25d5752d515cb04315791a584b151fa89ff1",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z2.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-night.png",
+    "sha256": "a365865ff81bd4392f0f49b2580da8337409b75f161005f51932a02425dfa3ea",
+    "category": "lighting",
+    "gitBlob": "07131188df839ea4d8e057e63f2e30f6e6394466",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z2.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-power-out.png",
+    "sha256": "191b7eaa3a7eedc9798e2739a014bc84696b3f683f809c7e2142c8b34d542287",
+    "category": "overlays",
+    "gitBlob": "59aced1d08f9768bb02b6923beb53ea146ca066a",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-rain.png",
+    "sha256": "68bfb4ce060b4bbbd1e21a300299ab167956323707984eead03d82bfb2b1c543",
+    "category": "lighting",
+    "gitBlob": "1022b66cbd586bafc8367434da1b4fe8af6fa4a6",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z2.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-spring.png",
+    "sha256": "9dfb7668793f8c750539af643786ae0cad81efaf1dcb2b4ac17c2ff30647d3ef",
+    "category": "overlays",
+    "gitBlob": "3693c71cf959b2f1859786467ef53376eb574bc2",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-summer.png",
+    "sha256": "2b35c30fbd4a48a46fb941a86cf09e6b4d1f1394a8ebe4282fbfb3d419a71f3c",
+    "category": "overlays",
+    "gitBlob": "6762df0938865f0efc5152a71b832760d2547f8b",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-traces.png",
+    "sha256": "fee8aa511dd2c34b4d765546db46864fc07680475486d56bc0191cc02213b083",
+    "category": "overlays",
+    "gitBlob": "d0e4c47bfaeb11ba250d53ca12231acd00264570",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-wet.png",
+    "sha256": "7c4c3b5abd7205cfc679533d94a7815735b4f5db827c21d2161c321b75af7bc3",
+    "category": "overlays",
+    "gitBlob": "4d996bf50f79c222ae8ab4ada181ef4be28285f6",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z2-winter.png",
+    "sha256": "5014c40677db5e1747d53265496e56fac052f8c35341e941984a04183c880328",
+    "category": "overlays",
+    "gitBlob": "1ca97746e52720a0def006f7e94599ced8184c94",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z2.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-damaged.png",
+    "sha256": "293d15f15776a56bbc24b8c1c1ffdfe6eaa15fd656258ba8e0b4a82c44c94a72",
+    "category": "overlays",
+    "gitBlob": "b534ba82d0def827360c7e8bf145236942b50c3a",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-dusk.png",
+    "sha256": "4ec6f93a3aec0b5708519ee1b555ed9c106ffaeaddb61b559a5f16d3187a6866",
+    "category": "lighting",
+    "gitBlob": "c0da943ce5027771a6a90885a859418f5ac04963",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z3.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-night.png",
+    "sha256": "a14803c2edcc237f80965e0dd932ed926995b6977692d71a371af4f5470854fd",
+    "category": "lighting",
+    "gitBlob": "50b07026112ae52f347155f31b6819af6e7c53d0",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z3.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-power-out.png",
+    "sha256": "e7dce4bb192ee8fa1ca252538c56833f07a6fe666f88d15aac29a67659a49f33",
+    "category": "overlays",
+    "gitBlob": "91578b2234b5c136d6c1309e645c24562c416227",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-rain.png",
+    "sha256": "8d08423c32dd4b64d1245661df6229668b6c754df0ad7baa9ad19271b937a30f",
+    "category": "lighting",
+    "gitBlob": "db592cd3458356c3cf0c75ff6a644c98e1fe4e61",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z3.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-spring.png",
+    "sha256": "4fb8ab1364986efd1a345b09015cd458d744e4d09d91a0a8ec58725ce9a6f3eb",
+    "category": "overlays",
+    "gitBlob": "0a3a90be482382b0cb81821d18a87a48673ce9c5",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-summer.png",
+    "sha256": "48afdf2bf43fdc300a50f6067b77efc96de035b74a8c977998f41e8ec6e22f55",
+    "category": "overlays",
+    "gitBlob": "2a4c2092595c91dbf2bb92c54a4e2a910ea52621",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-traces.png",
+    "sha256": "373a14a740c4908dab651b8333e9e795631cb6b00dcddd51ef69117cd44b4bd5",
+    "category": "overlays",
+    "gitBlob": "343cfaa080a8c4ab6ffe7af1dd499f74f18a7b1f",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-wet.png",
+    "sha256": "c044e844eff3f0cfd595fec5722c9a75d84dcc233fadadf8517b7b15d6e0b834",
+    "category": "overlays",
+    "gitBlob": "d8f9177a4b14acdf9100e8d37eab1324e67f37be",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z3-winter.png",
+    "sha256": "c3bb6e7db4913ab976e9036ebfb721d71a4ea5cde3ff0ad477ef887c8cc1aae7",
+    "category": "overlays",
+    "gitBlob": "0ac65f2ccd5537fce8d6b6c1cf773168487a471d",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z3.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-damaged.png",
+    "sha256": "63736a2388259a5fb14fedb062d85a2b7d82760e1564dafe502d58a3e6268786",
+    "category": "overlays",
+    "gitBlob": "b3f3ace9e0ef2ab38e9b7013cd389e2518c3f771",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-dusk.png",
+    "sha256": "f885c8bc0b1d4c9c4fca6009aee2ca387822d3550095a272dfcfc9d53a4720e0",
+    "category": "lighting",
+    "gitBlob": "a530dd3a2cdb0b02434b133a0ebddf507b188e3c",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z4.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-night.png",
+    "sha256": "3303ccea8bc5d3b8308f36736dd82e46a0db8cf971b4010390d9465c7b25122e",
+    "category": "lighting",
+    "gitBlob": "a91993decd23bfadd1d1c8a4dcce018405099354",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z4.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-power-out.png",
+    "sha256": "56b15e98ee417ea930cb55f21ec8571f1ff37c3a0e3f0743820b0375503ecea2",
+    "category": "overlays",
+    "gitBlob": "47488beceac460e2c89c20c84aa85bef4353f00a",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-rain.png",
+    "sha256": "1412d3ba1399e4008484fa65e42219b29b9ae0668688993f6092d95997a38538",
+    "category": "lighting",
+    "gitBlob": "2a06d501aff1a4b7248014c23548bb87eed6abeb",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "parent": "prototype/assets/places/Z4.png",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-spring.png",
+    "sha256": "d2a5fb7c7892837f0ba36a398f39f298ec375bf5aab4e6e0ae34d2400f03ef6a",
+    "category": "overlays",
+    "gitBlob": "724a1c36a8ca0e2330a48b07338621c8f902ee5a",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-summer.png",
+    "sha256": "1815f0385251719401ac85c83e1ecaa150b0c0b793bd2f9d087be40d5076ea31",
+    "category": "overlays",
+    "gitBlob": "baeb147574bafb892f5cbab70264270868e4181c",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-traces.png",
+    "sha256": "bc18978dda3e52664ef5a4c4781f455577425546431bca0a091054b4b608d9c4",
+    "category": "overlays",
+    "gitBlob": "9c2cce225f9c96d25bb85164ec7280dcb06b0b24",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-wet.png",
+    "sha256": "344cdd44121c39296a9b2b9ccb4e01c559eb40a987577ff7143dfdef313817ce",
+    "category": "overlays",
+    "gitBlob": "ca0af33d2b71a833b3dad340175cefb8ed175f1e",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places-variants/Z4-winter.png",
+    "sha256": "70572cb2e40e319be4fabc9952939c750dbe81c5dee46e41b373d327099c6724",
+    "category": "overlays",
+    "gitBlob": "730aad200fd0bcc6b5307e66cbe9a74638280501",
+    "commit": "5bb65aed7a7a5225d4c0bc96aeac592b0e7a85ce",
+    "parent": "prototype/assets/places/Z4.png",
+    "relatedRecipe": "assets-source/artwork.py",
+    "recipeBlob": "44d2dbe902b656be64bfc645dde1f7d5a0cd59de",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/C.png",
+    "sha256": "a050ac0b5246afae79868ee44655d00f03940115c5b299834f85aa7e344ef418",
+    "category": "places",
+    "gitBlob": "4a364c99036cf80f8b81eb3905ad883045fbbdbd",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/G.png",
+    "sha256": "b1b14b992761ce1a6633f0b1c71e15c9d4c7629f9d0a025ce25634d1d4572203",
+    "category": "places",
+    "gitBlob": "14bee4746a2bc23641245d9705f630fdf3152af0",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/H1.png",
+    "sha256": "c5e1433e1874ab5490051892830c66e49e4b071c2fb9ef25bf597979268b6163",
+    "category": "places",
+    "gitBlob": "98d2ab30f584b198316e53e46a44a1f4e8575228",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/H2.png",
+    "sha256": "2eac7a1ea334283df81679d7d15daed3974ff868c2d4fa1be9aae393652094d0",
+    "category": "places",
+    "gitBlob": "4c250ab29ce3c66533debb85b3a62bb617aefa6e",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/H3.png",
+    "sha256": "8864464fffb8f55a3dcc89eb5c217735b48cb586a48d8e2f3fef17e463ef7ea5",
+    "category": "places",
+    "gitBlob": "584066d2af745c99a774c92f84a380f6562206d1",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/H4.png",
+    "sha256": "9e91142dd407d04f1b63a4f9127ef1421ca0b96b9936bd8f4d6ffbe029c033da",
+    "category": "places",
+    "gitBlob": "76915449a2b9eb2e99b7555127f4891b8150273e",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/HP.png",
+    "sha256": "703b066b60d5b0a0e8177921565e12aec82288468d42d9ba83a6a724bc74c7ba",
+    "category": "places",
+    "gitBlob": "18a3aefdd5ae1d2775559ddc434c860a2cb2a7b5",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/R.png",
+    "sha256": "0032a151d9f7fbd03f69d86fb7e97268dc69cec2665ccfbc95c2695cee95b1a7",
+    "category": "places",
+    "gitBlob": "e38da01aa7241d7f0d033c4d063d23a8bca01da5",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/W.png",
+    "sha256": "7f47f50e500b7cd0d3dc6ca7844eaa77a092972247bcd5ff6646074f67b67486",
+    "category": "places",
+    "gitBlob": "6133b1e36d781db518ff53ef5516c741fd9d526e",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/Z1.png",
+    "sha256": "53c77a052b8dc7151055e0c98e7cc4c5246331cabe2144d4e86ef10d9c61e536",
+    "category": "places",
+    "gitBlob": "4cfea8989a3eb7d51601a54f4f539f7d5c42fa0f",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/Z2.png",
+    "sha256": "0dc369fb1b236759d7c6e4a5bb67eef8c1b964365bfb38b6347b6501c87c5c4a",
+    "category": "places",
+    "gitBlob": "2a261e495545e1165752879604105c26b6d8af76",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/Z3.png",
+    "sha256": "04a7d4e36d1fb10ecc28aabf452ecfb49aeef2d7ea42035ed266f831b1b4132c",
+    "category": "places",
+    "gitBlob": "f6f5d0ad4c779bf001a71a9b4d0dba90d691e276",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/Z4.png",
+    "sha256": "a18e2bc4a9c57bfeb8095259c8b644db53b7863d3d0e53d0772ad05d2bc97ebc",
+    "category": "places",
+    "gitBlob": "fcea1f95e8aef9f45ac4ebea77912a5069dffcf7",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/places/title.png",
+    "sha256": "e8fc5d6cc1bd774991b24d22372ef82ddd10b62ee9ae807d145fd54807b7be45",
+    "category": "places",
+    "gitBlob": "e543fe3ee0a418acf60d758dd39a6ddd4aff0a5e",
+    "commit": "04abacbaab540e0e040fcd3b4f9f2cb281e96337",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/vehicles/bicycle.png",
+    "sha256": "0c041f66e0add2871b52f4eafc1661a8f1be886b9873e3bbb725de47ab99eba5",
+    "category": "sprites",
+    "gitBlob": "e62bb4bc9c6a54d77f902e446956188a941936d5",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/vehicles/bus.png",
+    "sha256": "9683f2181f0408a7458e157d2973929a963757158bafcf7a5871b03c22a3776f",
+    "category": "sprites",
+    "gitBlob": "23809c6e553934ca324430283aec02906d39ac86",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/vehicles/car.png",
+    "sha256": "68e710969e8df1390db95042def55cb0f9f7defc7fdf6fc8c542d1d5a48460e8",
+    "category": "sprites",
+    "gitBlob": "68c97355c70d3705ab48aef8ff29611ed8d06ed6",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/vehicles/cart.png",
+    "sha256": "15f1d39abe4031530fe21779ad5672a10922aac4c2e150984ae72aaaf2707a11",
+    "category": "sprites",
+    "gitBlob": "92716b3f29c8b8e3cf211023cc7a4ee0f655606b",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/vehicles/motorcycle.png",
+    "sha256": "ca3f5d03509a1c0e9b02cd3e2027eb5c8800fc2c828286e323088c507d704773",
+    "category": "sprites",
+    "gitBlob": "18b2ed8f193241511ea823ef3a7d04e370f9f0cd",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/assets/vehicles/relief-truck.png",
+    "sha256": "5a0552f5f284dbed4996542a40f984d8509970e70d4d26f6027491284266ce0f",
+    "category": "sprites",
+    "gitBlob": "cfc16ae6d011ac866b7dd92001551bacb37c9b05",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "upstreamRecord": "unknown",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/audio.mjs",
+    "sha256": "349277573e96cb915ccd9f5115a806d3305daf97b982a763c10598e86d7079e1",
+    "category": "code",
+    "gitBlob": "4aa8606f7ab11fe6d8d3ddb2d6a96f1e50da352c",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/font.css",
+    "sha256": "5338a7ece2eeb7624da769d0cf5c70bb63736caaf0b984b5d39d6b61ab04798b",
+    "category": "code",
+    "gitBlob": "b79a35828eaa5869121e6d8231c37355b3612be7",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/game.css",
+    "sha256": "5024c82b7baa4a6f772097c77d8649b23e901f000d9d1b310a4827bf7eca7f5e",
+    "category": "code",
+    "gitBlob": "597ce6a01ac11758c4e6892db91373a77c169504",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/game.html",
+    "sha256": "9971260a20615d90fc7ddd40ca907d23f092db12962ba622c09b2b1e4a3730bc",
+    "category": "code",
+    "gitBlob": "1e83ded63582f58bdb7ae67c64ea5a0cee3d9b18",
+    "commit": "6f83d1e5fdba4e2777a3012cb93388e86b551338",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/game.mjs",
+    "sha256": "de257cf68718739834bf1d683dd41a8ac38ff60455821ec27767ef2c2b9190ec",
+    "category": "code",
+    "gitBlob": "eced587a0d0988f83b36be5d3048fbf6832c08fd",
+    "commit": "6eda83353e094eb9ab10a5b9313015d598b0b3fb",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/index.html",
+    "sha256": "903635490587eec0bfd7f6793a0234f0c4ab18209bc9e6f40814d85eff640f6b",
+    "category": "code",
+    "gitBlob": "f7c5dfb38ee500ec04365df52ca39a5d6b546ab6",
+    "commit": "f241ff8f96b7c7c610e7a9a0037399f76930d386",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/map.mjs",
+    "sha256": "d76c6501a948ee5b65165d6b6b907db9afaa9d39f8c1e6b15b23ac89c8767fca",
+    "category": "code",
+    "gitBlob": "000250ca6ace9bd32d69b7ebe948536cbde4da96",
+    "commit": "fd4351ff305dab3e50dc775a4e1ee1476c99d335",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/model.mjs",
+    "sha256": "61b95eaa68ed902a341c0bc8562a415c408b0b44611665dba2c142f15de081c5",
+    "category": "code",
+    "gitBlob": "6eed1f22051d8f42f77859d86261ef5692206973",
+    "commit": "6f83d1e5fdba4e2777a3012cb93388e86b551338",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/saves.mjs",
+    "sha256": "fd5dc9f328780e2eff17cb736f10e8a450615c2cf4b2ab43d24057d6467ab896",
+    "category": "code",
+    "gitBlob": "c2e305eabd53b7df2f8edc6002cc88cb9788d781",
+    "commit": "929d615c46fdc7b9ba0a355784d69222b20c7518",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/server.mjs",
+    "sha256": "6eaa7d6a2e99962940860eb88c58f9490c49c0de45928359b9d826b43a556187",
+    "category": "code",
+    "gitBlob": "808cc6c6185c1507dc0e0b9b8cef7cece942e1e1",
+    "commit": "75ef09209b1530113d9b027acc70b300c618934c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "prototype/style.css",
+    "sha256": "5579456a514cb0802cc57f8bf9168fe6dc28d978f0781fb479ebf4fd7922275c",
+    "category": "code",
+    "gitBlob": "906d540575a92cb129a1cdaee14b916544a6d963",
+    "commit": "c9f459d6e31c880d8399d18d1cb62f2057183f14",
+    "clearedForRelease": false
+  },
+  {
+    "path": "scenarios/winter-disruption-demo.json",
+    "sha256": "1aea4b3a2c18b49fc55f3a973989745f4a4d8e68f6d5f1686a794b5f1d586c16",
+    "category": "code",
+    "gitBlob": "76a06a9c184000f145e0ae2dae55a8ed024ec903",
+    "commit": "2fd9a290604bc2d06b47204213cab5b987b23a22",
+    "clearedForRelease": false
+  },
+  {
+    "path": "scenarios/winter-evacuation-demo.json",
+    "sha256": "3c2237f78a4289a2d3e96086e14841799d209cecd078f02ccf3f625ec821a1e0",
+    "category": "code",
+    "gitBlob": "a5ac0377afa6b80e263bc62d000a43a7eb8120ce",
+    "commit": "2fd9a290604bc2d06b47204213cab5b987b23a22",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/actions.mjs",
+    "sha256": "9fadd0ce451bfb49583ad9402faefde6ff32a47192aa5d3ee01d7c6c8d32b797",
+    "category": "code",
+    "gitBlob": "b7888fc753153155897dcd07a17c7933d9a62100",
+    "commit": "1f7bb9907b32493d4b4190190fb7e4ed1f53a8de",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/campaign.mjs",
+    "sha256": "a6bd2c9421200b82e494824db9e006962e439aa67c0c1180ff2f4aa0893ec403",
+    "category": "code",
+    "gitBlob": "639c8379d768eb3cc64baa043a5c122a3b7712db",
+    "commit": "6eda83353e094eb9ab10a5b9313015d598b0b3fb",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/contracts.mjs",
+    "sha256": "26714def237e3ee4ca2affb679b7f37e5686f5c608d9a9b6d734ac1a6343ae62",
+    "category": "code",
+    "gitBlob": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a",
+    "commit": "d024234354ee7a21df479d4c01350827307f94b8",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/core.mjs",
+    "sha256": "ee896943ae108e3b34533a520dbefae255f9d5cf830f2a0eb5958c21a466940d",
+    "category": "code",
+    "gitBlob": "da2c47be308ad287fa94cf0ab7155bf485af7ab9",
+    "commit": "008a088a8de2b1577fbf966e21228165332a752e",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/dialogue.mjs",
+    "sha256": "63d4fe21f4a20423be0f0638f3e0904a5ced1b16a84b76ea8046bd5fe275bb68",
+    "category": "code",
+    "gitBlob": "82737bce0f81277ab931eda093b33a9e7a1405e0",
+    "commit": "52ecab22296b016a582a4375ae101f8160c6414b",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/district.mjs",
+    "sha256": "ca7a26c02339ecedfa47b29cd904bae60336532e8e17f3f01ad95f9657bce329",
+    "category": "code",
+    "gitBlob": "2d651239038e22438e6c9161cd4608e9e152be62",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/equipment.mjs",
+    "sha256": "7bc71e7356ee576a37fc47fa2c26f1d0959ebedd21506ceeca45add89906e9f2",
+    "category": "code",
+    "gitBlob": "6787ba3986c7ca0a124f9d0c984bf3c0b678a30b",
+    "commit": "6eda83353e094eb9ab10a5b9313015d598b0b3fb",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/history.mjs",
+    "sha256": "e4dabb78482863eb8bfe0b49742ff4eaa76c66f03bb021af24554dc580f3b8f8",
+    "category": "code",
+    "gitBlob": "ca5560b7239dc9fb8318f3129794f50bbe632cfe",
+    "commit": "a414c0d3ea820810970ab7f4907cd469578aba5c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/incidents.mjs",
+    "sha256": "03ba924243d250bfa2150474e64e10da5a724c393a3172ee906162d821cefae3",
+    "category": "code",
+    "gitBlob": "604e08eb62f347c9ef4f8e83bc0d42b8d270574f",
+    "commit": "6eda83353e094eb9ab10a5b9313015d598b0b3fb",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/neighbors.mjs",
+    "sha256": "62a7bc4ecc3093c07cf866cee1cee378f8d04da98853c342638787ade5841a23",
+    "category": "code",
+    "gitBlob": "e3ca47673ff576ed4c0253c89acdde3c0397272c",
+    "commit": "75ef09209b1530113d9b027acc70b300c618934c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/physiology.mjs",
+    "sha256": "ecf46ccb7785679669117d41d0ba04bae5eaf81c7a8a38e9815ce0d86ed6fb50",
+    "category": "code",
+    "gitBlob": "587a76345ce8c6da58558cac5d3f0a687424f001",
+    "commit": "008a088a8de2b1577fbf966e21228165332a752e",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/radio.mjs",
+    "sha256": "cca0fa2f6443c576339c6a4d3c25231bd9e5d727b54f82bc69453e15a8a8f561",
+    "category": "code",
+    "gitBlob": "652d75875d154ba2a8b77194aec089687aff73b2",
+    "commit": "75ef09209b1530113d9b027acc70b300c618934c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/resources.mjs",
+    "sha256": "341fa43b86ee23c37388519b6d342f809d5eb0fe9073f28cfcc44bc14ad44b55",
+    "category": "code",
+    "gitBlob": "3485e979a7bc99b38f12d137fc9cceb3fe8685d7",
+    "commit": "75ef09209b1530113d9b027acc70b300c618934c",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/slots.mjs",
+    "sha256": "d665a1da2f5baf10f3366d90fca9e34084a756af88dc3af05ce134849960dcc0",
+    "category": "code",
+    "gitBlob": "aa921ed9fa69b47dd65b3b27127e504118df0e15",
+    "commit": "62d815498828120c0fb8ed8eb79352de904c48de",
+    "clearedForRelease": false
+  },
+  {
+    "path": "src/simulation/termination.mjs",
+    "sha256": "a84e84b5325067c8cb590ae02af2c20b549d28b6a42c22ff7d7cfaef29f3039f",
+    "category": "code",
+    "gitBlob": "b54abaac4d6d89bc0b9f82810fd794fb2be72a90",
+    "commit": "d024234354ee7a21df479d4c01350827307f94b8",
+    "clearedForRelease": false
+  }
+]

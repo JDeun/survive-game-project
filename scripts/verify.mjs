@@ -2,6 +2,7 @@ import {strict as assert} from 'node:assert';
 import {createHash} from 'node:crypto';
 import {readFileSync,readdirSync,lstatSync,readlinkSync,writeFileSync} from 'node:fs';
 import {manifest} from '../assets-source/manifest.mjs';
+import {verifyLineage} from '../assets-source/lineage.mjs';
 import {allowed} from '../prototype/server.mjs';
 import asar from '@electron/asar';
 import './region.mjs';
@@ -9,6 +10,7 @@ import './region.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const file=JSON.parse(readFileSync('AssetManifest.json'));
 assert.deepEqual(file,manifest());
+verifyLineage(file.assets);
 assert.equal(file.packEligibility,false);
 const runtime=file.assets.filter(a=>!a.path.startsWith('assets-source/'));
 const paths=new Set(runtime.map(a=>a.path));
@@ -42,7 +44,41 @@ if(process.argv.includes('--package')){
     if(stat.isDirectory())continue;
     files[name]=stat.isSymbolicLink()?{link:readlinkSync(path)}:hash(readFileSync(path));
   }
-  const bundle={files,asarPaths:list.length,metadata:hash(asar.extractFile(archive,'package.json')),manifest:hash(asar.extractFile(archive,'AssetManifest.json'))};
+  const lock=JSON.parse(readFileSync('package-lock.json')).packages;
+  const production=Object.keys(lock).filter(k=>k && !lock[k].dev);
+  assert.deepEqual(production,[]);
+  assert.ok(!list.some(k=>k.startsWith('node_modules/')));
+  const electron=readFileSync('node_modules/electron/dist/version','utf8').trim();
+  assert.equal(electron,'45.6.1');
+  assert.equal(lock['node_modules/electron'].version,electron);
+  assert.equal(devDependencies.electron,electron);
+  const notices={};
+  for(const [name,original] of [['Electron.txt','LICENSE'],['Chromium.html','LICENSES.chromium.html']]){
+    const bytes=asar.extractFile(archive,'licenses/'+name);
+    assert.deepEqual(bytes,readFileSync('node_modules/electron/dist/'+original));
+    notices[name]=hash(bytes);
+  }
+  const credits=asar.extractFile(archive,'licenses/Chromium.html').toString();
+  for(const title of ['Squirrel','Node.js','SwiftShader','ffmpeg'])
+    assert.ok(credits.includes('<span class="title">'+title+'</span>'),title);
+  const notice=asar.extractFile(archive,'licenses/NOTICE.txt');
+  notices['NOTICE.txt']=hash(notice);
+  const extra={
+    Mantle:['2a8e2123a3931038179ee06105c9e6ec336b12ea',2445,'285eede6f638adc9c352be7d66134611e5ea95044095a84de9867fb864e66eab'],
+    ReactiveObjC:['74ab5baccc6f7202c8ac69a8d1e152c29dc1ea76',1093,'095fec1a3d6ad029fe0661fa6092a272d50af016b1771992e0bba9b2a73e7763']
+  };
+  for(const [ref,length,digest] of Object.values(extra)){
+    const marker=ref+'/LICENSE.md\n',pos=notice.indexOf(marker);
+    assert.ok(pos>=0);
+    assert.equal(hash(notice.subarray(pos+marker.length,pos+marker.length+length)),digest);
+  }
+  const frameworks=readdirSync(root+'Contents/Frameworks').filter(n=>n.endsWith('.framework')).sort();
+  assert.deepEqual(frameworks,['Electron Framework','Mantle','ReactiveObjC','Squirrel'].map(n=>n+'.framework'));
+  const libraries=Object.keys(files).filter(k=>k.includes('/Versions/A/') && k.endsWith('.dylib')).map(k=>k.split('/').at(-1));
+  assert.deepEqual(libraries,['libffmpeg.dylib','libvk_swiftshader.dylib']);
+  const zipSHA256=JSON.parse(readFileSync('node_modules/electron/checksums.json'))['electron-v'+electron+'-darwin-arm64.zip'];
+  const runtimeNotices={electron,zipSHA256,production,notices,frameworks,libraries,extra};
+  const bundle={files,runtimeNotices,asarPaths:list.length,metadata:hash(asar.extractFile(archive,'package.json')),manifest:hash(asar.extractFile(archive,'AssetManifest.json'))};
   if(process.argv.includes('--record'))writeFileSync('docs/evidence/mac-files.json',JSON.stringify(bundle,null,2)+'\n');
   else assert.deepEqual(JSON.parse(readFileSync('docs/evidence/mac-files.json')),bundle);
   console.log('Verified app payload',list.length,'files and',Object.keys(files).length,'bundle entries');
