@@ -1,5 +1,7 @@
 # 'Til When? · 0.3.0 완료 검증
 
+> 이 문서는 과거 판정과 당시 수치를 보존한다. 아래 `evidence/`의 공용 경로는 재실행하면 갱신된다. 12월 30일 원본은 `git show ace9d1e:docs/evidence/<파일명>`으로 확인한다. [현재 검증 범위](../IMPLEMENTATION-STATUS.md#빌드와-증거)를 별도로 기록했다.
+
 2026-12-30 · `feat/game-implementation-20261230` · 패키지 빌드 입력 `b6d9606`
 
 **PASS 23 (±0) · FAIL 0 (−1) · BLOCKED-HUMAN 39 (+1). 상용 출시 보류.** 전체 62건의 근거와 외부 조치는 [정식 인수 장부](commercial-acceptance-20261230.md)와 [상용 감사](../COMMERCIAL-AUDIT.md)에 있다.
@@ -24,7 +26,7 @@
 
 [패키지 파일·fuses·라이브러리](evidence/packages.json) · [macOS 실행](evidence/desktop.json) · [macOS 파일 전체 해시](evidence/mac-files.json)
 
-재현에는 `npm run package:smoke`, `hdiutil create -format UDZO -volname 'Til When 0.3.0' -srcfolder dist/mac-arm64 'dist/Til When-0.3.0-arm64-dra04.dmg'`, Windows ZIP용 `npm run package:windows`를 사용한다. DMG를 마운트해 앱을 복사한 뒤 `TIL_APP`을 해당 앱 사본으로 지정해 `npm run test:desktop`과 `npm run test:packaged`를 실행한다. 긴 명령 정지와 다른 창 정지를 함께 재현하려면 `npm run test:packaged -- npc-intake window`를 사용한다. [파일 대조 스크립트](../scripts/reconcile-packages.mjs)는 앱 사본, DMG, Windows ZIP, Electron 원 배포 ZIP을 인수로 받는다.
+현재 [재생성 절차](../assets-source/README.md#증거-갱신-순서)에서는 일반 DMG와 폐기용 장애 시험 앱을 분리한다. 이 절에 기록한 DMG의 실행 결과는 12월 30일 판본에만 해당한다.
 
 DMG 설치 사본에서 39가지 사례를 실행했다. DRA04의 60분 대기에서 시각 959에 시작하고 NPC 접수 직전인 960에 멈췄다. 실제 Escape와 창 최소화가 진행 중 요청보다 우선했다. 늦은 이전 focus와 창 binding은 거절했고 양성 상태는 재개 가능 여부만 바꿨다. 화면의 계속하기를 누른 뒤 시각 1019에 배급 1회와 원 요청의 완료 영수증을 확인했다. 중단 없는 실행과 최종 저장 해시가 일치했다. macOS 세션이 잠겨 있었으므로 실제 창 이벤트는 최소화·복원으로 재현했다. [분 경계 회귀 시험](../tests/pause.test.mjs)
 

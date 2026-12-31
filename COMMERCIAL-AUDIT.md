@@ -1,8 +1,8 @@
 # 'Til When? · 상용 출시 심사
 
-2026-12-31 · 0.3.0 · WAR-KR-01 · 재검수 기준 `ace9d1e`의 작업 트리
+2026-12-31 · 0.3.0 · WAR-KR-01 · 재생성 빌드 입력 `e4b063f`
 
-**출시 보류 · 반대 계열 검수 FAIL 유지.** 첫 지역의 [실제 행동 경로](tests/region-play.test.mjs)와 [재생성 후 화면 11장](docs/evidence/art-visual-check.json)을 다시 검사했다. 참고 원화의 인물·실내 묘사 수준은 미달이다. 과거 설치본과 현재 빌드의 해시는 다르다. 일반 macOS 앱에는 참고 PNG와 장애 주입 모듈을 넣지 않았고 시험 앱은 별도로 만들었다. 시험 앱의 결과를 일반 배포본 실행 증거로 전용하지 않는다. `packEligibility=false`를 유지한다.
+**출시 보류 · 반대 계열 검수 FAIL 유지.** 첫 지역의 [실제 행동 경로](tests/region-play.test.mjs)와 [재생성 후 화면 11장](docs/evidence/art-visual-check.json)을 다시 검사했다. [ART-B 화풍과 §25.1 수량](IMPLEMENTATION-STATUS.md#art-b-재제작-판정)은 모두 FAIL이다. 과거 설치본과 현재 빌드의 해시는 다르다. 일반 macOS 앱에는 참고 PNG와 장애 주입 모듈을 넣지 않았고 시험 앱은 별도로 만들었다. 시험 앱의 결과를 일반 배포본 실행 증거로 전용하지 않는다. `packEligibility=false`를 유지한다.
 
 아래는 `b6d9606` 기준 [2026-12-30 인수 62건](docs/commercial-acceptance-20261230.md)의 **당시 집계**다. G01·G02·G06의 축소 판정과 이번 분 경계 대조 범위는 장부에 구분했다. 화풍과 아래 국내 출시 요건은 이 숫자에 포함되지 않는다.
 
@@ -16,15 +16,24 @@
 
 ## 2026-12-30 실행 이력
 
-- 사건 정의 51개의 개별 시험과 준비 조합 80개를 검사했다. 이때 첫 지역의 실제 경로에서 갈등·구호 카드가 생성되는지는 검증하지 못했다. [당시 보고서](docs/completion-acceptance-20261230.md) · [당시 회귀 출력](docs/evidence/release-final.log)
-- macOS DMG 복사본에서 Electron 45.6.1과 Node 24.23.0 utilityProcess를 확인했다. 강제 종료, 실제 창 입력, 디스크 용량·권한·동기화·이름 교체 오류, 손상·백업·삭제 등 39가지 패키지 시나리오를 기록했다. Windows ZIP은 x64 빌드와 압축 해제 후 파일·고지·fuses를 대조했다. [패키지·고지](docs/evidence/packages.json) · [장애 시험](docs/evidence/packaged.json)
+- 사건 정의 51개의 개별 시험과 준비 조합 80개를 검사했다. 이때 첫 지역의 실제 경로에서 갈등·구호 카드가 생성되는지는 검증하지 못했다. [당시 보고서](docs/completion-acceptance-20261230.md) · 당시 회귀 출력은 `ace9d1e:docs/evidence/release-final.log`에 있다.
+- macOS DMG 복사본에서 Electron 45.6.1과 Node 24.23.0 utilityProcess를 확인했다. 강제 종료, 실제 창 입력, 디스크 용량·권한·동기화·이름 교체 오류, 손상·백업·삭제 등 39가지 패키지 시나리오를 기록했다. Windows ZIP은 x64 빌드와 압축 해제 후 파일·고지·fuses를 대조했다. 당시 파일은 `ace9d1e:docs/evidence/`에 보존했다.
 - 당시 337개였던 [계보 장부](assets-source/lineage.json)는 현재 실행 파일 311개와 마스터 7개를 담는다. 참고 이미지의 보관·사용 권리는 별도 검토 대상으로 남는다.
 
-## 2026-12-31 작업 트리 검증
+## 2026-12-31 증거 재생성
 
-[릴리스 회귀 로그](docs/evidence/review-release-20261231.log)와 [패키지별 대조 결과](docs/evidence/review-builds-20261231.json)를 별도로 남겼다. 일반 macOS 디렉터리 빌드의 ASAR 313개 파일과 시험용 ASAR 314개 파일에서 공통 실행 파일 311개의 해시를 대조했다. 시험용에만 `tilLab`과 `desktop/exercise.mjs`가 있다. 시험 도구는 일반 앱을 넘기면 실행 전에 거부한다. 시험 앱에서는 스모크와 창 정지·배급 재개·잘못된 요청·복원 중 동시 요청 4개 시나리오를 재검증했다.
+이전 `b7c39e3`의 [회귀 로그](docs/evidence/review-release-20261231.log)와 [빌드 기록](docs/evidence/review-builds-20261231.json)은 당시 자료다. 그때는 이전 매니페스트를 가리키는 추적과 커밋 누락 226건으로 두 게이트가 실패했다. [재생성 절차](assets-source/README.md#증거-갱신-순서)를 따라 새 자산을 먼저 커밋하고 같은 입력으로 다시 실행했다.
 
-현재 `scripts/acceptance.mjs`는 이전 추적의 자산 해시에서 실패한다. 당시 추적·시험·설치본은 한 ASAR에 묶여 있었다. 분리한 시험판의 실행 결과로 일반 설치본의 동일성 검사를 통과시킬 수 없다. 현재 작업 트리의 파일 226개는 계보 장부에 아직 커밋 사본이 없어 `--committed`도 실패한다.
+| 검사 | 판정 | 확인 범위 |
+|---|---|---|
+| [회귀 실행](docs/evidence/release-final.log) | PASS | 기본 314, 강화 197, 브라우저 15, 캠페인 74, 접근성 23, 적대적 Node 27. 별도 Chromium 10화면 × 8너비. |
+| [증거](docs/evidence/suites.json)와 [계보](assets-source/lineage.json) | PASS | `acceptance.mjs`와 `verify.mjs --committed` 종료 0. 318개 경로의 커밋·Git 객체 일치. 게임 PNG 245장, 갤러리, 화면 11장 대조. |
+| [색 대비](docs/evidence/access.json) | PASS | axe 보류 5화면 49개 요소를 렌더링으로 계산. 최저 8.44 대 1, 미판정 0건. |
+| [일반 DMG·ZIP](docs/evidence/packages.json) | PASS | 정적 대조. 읽기 전용 macOS DMG에서 [번들 760항목](docs/evidence/mac-files.json)과 Mach-O 28개, Windows ZIP에서 업스트림 71개를 확인했다. 두 ASAR 모두 313파일로 해시가 같다. |
+| [시험 앱](docs/evidence/desktop.json) | PASS | 별도 ASAR 314파일에서 [39개 사례](docs/evidence/packaged.json)와 [ACK 전 중단 3종](docs/evidence/desktop-faults.json)을 재실행했다. 일반판의 실행 증거로 사용하지 않는다. |
+| [ART-B와 수량](docs/evidence/art-gallery.png) | FAIL | 얼굴·재질 묘사 미달. 계획 92장 대비 실행 245장으로 153장 초과. |
+
+세 ASAR는 매니페스트와 공통 실행 파일 311개의 해시를 공유한다. 시험판에는 `tilLab`과 `desktop/exercise.mjs`가 추가된다. [인수 검사](scripts/acceptance.mjs)는 양 일반판의 동일성, 시험판과 일반판의 차이, 시험 실행 세 보고서와 해당 ASAR의 일치를 각각 요구한다. 이전 실행의 시각·지연·서명과 임시 프로필은 재현할 수 없으므로 이전 기록을 새 빌드에 재귀속하지 않았다. 균형, 동결 대화, Ollama와 OSM 독립 표본은 과거 자료의 내부 조건만 검사했다.
 
 ## 2026-12-30 DRA04의 설치본 검증
 

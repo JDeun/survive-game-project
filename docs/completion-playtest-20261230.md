@@ -1,5 +1,7 @@
 # 'Til When? 재시험 · 2026-12-30
 
+> 이 문서는 과거 판정과 당시 수치를 보존한다. 아래 `evidence/`의 공용 경로는 재실행하면 갱신된다. 12월 30일 원본은 `git show ace9d1e:docs/evidence/<파일명>`으로 확인한다. [현재 검증 범위](../IMPLEMENTATION-STATUS.md#빌드와-증거)를 별도로 기록했다.
+
 **상용 출시 보류.** [첫 시험](adversarial-playtest-20261230.md)의 종료 커밋 `d69a5ae`에서 작업을 시작했다. 게임 코드는 `6eda833`, 고지까지 포함한 빌드 입력은 `096590e`다. [62건 판정표](commercial-acceptance-20261230.md)에 원래 판정과 이번 실행 근거를 구분했다.
 
 ## 처음 보는 한국어 100문장
@@ -64,22 +66,6 @@
 
 [저장 경계 시험](../tests/recovery.test.mjs)은 Node 자식 프로세스의 강제 종료 9지점과 삭제 4지점, 잘린 로그와 앵커 불일치, 쓰기·동기화·이름 교체 오류 주입을 다뤘다. [기존 저장본](../tests/save-d69a5ae.json)은 변경 전 엔진으로 만든 34분 시점이다. 브라우저 4판과 SQLite v2에서 읽어 15분 진행한 뒤 전체 상태를 비교했다. 실제 전원 차단이나 양 OS 설치 제품의 복구 검증은 남았다.
 
-## macOS에서 재검증하는 순서
+## 현재 판본 재검증
 
-Node 24.23.0과 설치된 Electron 45.6.1을 사용한다. 아래 중단 시험은 `--til-smoke`가 만든 폐기용 프로필 안에서만 실행된다. 각 앱이 종료된 후 다음 항목으로 진행한다. 새 빌드에서 `--record`는 기존 증거 장부를 교체하므로 별도 체크아웃에서 실행한다.
-
-```sh
-npm run package:smoke
-node scripts/verify.mjs --package --record
-node scripts/verify.mjs --package
-npm run test:desktop
-open -W -n "dist/mac-arm64/Til When.app" --args --til-smoke --til-fault=renderer
-open -W -n "dist/mac-arm64/Til When.app" --args --til-smoke --til-fault=utility
-open -W -n "dist/mac-arm64/Til When.app" --args --til-smoke --til-fault=main
-node tests/desktop-faults.mjs
-node scripts/checks.mjs
-node scripts/trace.mjs
-node scripts/acceptance.mjs
-```
-
-이번 시험의 정상 실행은 `open -W -n "dist/mac-arm64/Til When.app" --args --til-smoke` 후 `node tests/desktop-smoke.mjs --inspect`로 실행과 판독을 나눴다. 강제 종료 지점은 [앱 진입부](../desktop/main.mjs), 재개 및 중복 방지 검사는 [중단 시험](../tests/desktop-faults.mjs)에 있다.
+[현재 재생성 절차](../assets-source/README.md#증거-갱신-순서)를 따른다. 12월 30일 이후 일반 앱과 시험 앱이 분리됐다. 일반 앱에 장애 플래그를 넘기면 실제 프로필이 열리므로 폐기용 시험 앱에서만 중단 시험을 실행한다. 현재 [색 대비 판정](../IMPLEMENTATION-STATUS.md#색-대비-판정)은 이 보고서의 수동 확인 대기 수치와 구분한다.

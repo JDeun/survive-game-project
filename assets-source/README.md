@@ -2,7 +2,7 @@
 
 [AssetManifest.json](../AssetManifest.json)에 실행 파일 311개와 오디오 마스터 7개의 경로, 크기, SHA-256과 제작 근거를 담았다. [파일별 계보](lineage.json)는 파일 바이트의 Git 객체와 해당 사본을 기록한 커밋을 구분한다. 커밋 전에는 `--working-tree`로 작성하고 미기록 사본은 `commit: null`로 표시한다. 파일이 이력에 들어간 뒤 전체 이력이 있는 체크아웃에서 `node assets-source/lineage.mjs`로 다시 생성하고 `node scripts/verify.mjs --committed`로 확인한다. 상용 인수는 비어 있는 커밋을 허용하지 않는다.
 
-[재생성 코드](rebuild.py)는 [출력 목록](rebuild-record.json)과 프로젝트 소스로 PNG 245장과 행동음 4개를 만든다. 장소 14장의 구도는 `51428b9`에서 온 프로젝트 벡터를 사용한다. [참고 그림 제작 기록](../experiments/u151-review/assets-generation.json)은 저장소에만 보관한다. 해당 PNG는 실행 목록과 서버 및 일반 패키지에서 제외했다. 권리 검토가 남아 `packEligibility=false`다.
+[재생성 코드](rebuild.py)는 [출력 목록](rebuild-record.json)과 프로젝트 소스로 PNG 245장과 행동음 4개를 만든다. 장소·시작 장면 14장 중 부엌은 직접 그리며, 나머지 13장은 `51428b9`의 프로젝트 구도에 네이티브 그림을 덧그린다. [참고 그림 제작 기록](../experiments/u151-review/assets-generation.json)은 저장소에만 보관한다. 해당 PNG는 실행 목록과 서버 및 일반 패키지에서 제외했다. 권리 검토가 남아 `packEligibility=false`다.
 
 ## 재생성
 
@@ -13,6 +13,8 @@ python3 -B assets-source/ambience.py
 python3 -B assets-source/music.py
 python3 -B assets-source/rebuild.py
 python3 -B assets-source/rebuild.py --verify
+python3 -B assets-source/gallery.py
+python3 -B assets-source/gallery.py --verify
 node scripts/icon.mjs
 node assets-source/manifest.mjs
 node assets-source/lineage.mjs --working-tree
@@ -23,7 +25,7 @@ npm test
 
 `--verify`는 출력 249개를 다시 만들어 파일 바이트와 제작 기록을 대조한다. 네이티브 원본에 대해 크기와 2×2 복제 여부를 검사한다. 개별 초상은 128px 얼굴 영역(x 26–101, y 20–97)에 V07의 RGB 선별식을 적용하고 피부 6단계 및 p1–p99 대비 5 대 1 이상을 확인한다. PNG 인코더와 부동소수점 환경에 따라 바이트가 달라질 수 있다.
 
-그림이나 화면을 의도적으로 변경한 뒤에만 `--record-art`로 Chromium 화면을 새로 찍는다. [검사기](../scripts/art-evidence.mjs)는 화면 PNG, 모든 게임 PNG와 화면 소스·서체의 SHA-256을 대조한다. 촬영 때 수신한 파일의 해시와 렌더링 크기도 기록한다. `npm run verify`는 기존 증거를 덮어쓰지 않는다. 해시 일치로 화풍과 권리 승인을 판정하지 않는다.
+그림이나 화면을 의도적으로 변경한 뒤에만 `--record-art`로 Chromium 화면을 새로 찍는다. [검사기](../scripts/art-evidence.mjs)는 화면 PNG, 모든 게임 PNG와 화면 소스·서체의 SHA-256을 대조한다. 촬영 때 수신한 파일의 해시와 렌더링 크기도 기록한다. `npm run verify`는 기존 증거를 덮어쓰지 않는다. 해시 일치로 화풍과 권리 승인을 판정하지 않는다. [갤러리](../docs/evidence/art-gallery.png)는 모든 PNG를 한 번씩 수록한 검토용 축소판이다. 글리프·표식과 확대본은 원본 크기가 다르다. 갤러리 파일과 생성기 해시도 화면 증거에 포함한다.
 
 ## 오디오
 
@@ -47,7 +49,28 @@ npm test
 
 ## 도트 그림
 
-초상은 128×128에서 그린 뒤 P와 N01–N08만 최근접 이웃 방식으로 256·384판을 출력한다. 물품과 시설 표식은 64×64, 글리프는 32×32, 차량은 128×64로 그린다. [artwork.py](artwork.py)의 구도별 벽과 바닥 좌표를 활용해 256×144 장소 그림 13곳에 각각 10가지 변형을 만든다. 생존 엔딩은 아침 창과 식탁, 식기, 수첩을 별도로 그린다. 참고 원화에 비해 얼굴과 실내의 묘사가 단순해 ART-B 화풍은 미달이다.
+[초상](rebuild.py)은 측면·사선 두 구도로 128×128에서 그린 뒤 P와 N01–N08의 256·384판을 출력한다. [물품과 차량](props.py)은 각각 64×64, 128×64에서 그린다. 글리프는 32×32, 시설 표식은 64×64다. [장소](rooms.py)는 부엌을 새로 그리고 13개 프로젝트 장면의 명암 경계와 장소별 물체를 256×144에서 처리한다. [변형](artwork.py)은 13곳별로 10종을 만든다. 제목과 결말에는 장소 변형을 적용하지 않는다. [§25.1 차이와 화풍 미달 근거](../IMPLEMENTATION-STATUS.md#art-b-재제작-판정)를 참조한다.
+
+## 증거 갱신 순서
+
+위 작업으로 출력·제작 기록·매니페스트·갤러리·화면을 함께 기록하고, 변경된 실행 파일을 먼저 커밋한다. 다음 명령은 전체 Git 이력과 로컬 macOS arm64 빌드 환경에서 같은 커밋을 유지하며 실행한다. 공식 Windows Electron ZIP 경로를 인수로 넘기며 저장소의 checksums.json과 대조한다.
+
+```sh
+node assets-source/lineage.mjs
+node scripts/verify.mjs --committed
+node scripts/trace.mjs
+node scripts/checks.mjs
+bash scripts/record-packages.sh "$HOME"/Library/Caches/electron/*/electron-v45.6.1-win32-x64.zip
+node scripts/art-evidence.mjs
+node scripts/acceptance.mjs
+git diff --check
+```
+
+- 계보는 파일별 커밋과 경로에서 Git 객체를 다시 찾아 현재 바이트의 blob ID와 비교한다. 미기록 항목을 임시로 허용하는 `--working-tree`는 최종 검사에 쓰지 않는다.
+- `checks.mjs`는 실제 `npm run test:release` 종료 코드와 로그를 기록한다. 사건·준비 시험을 별도로 다시 실행해 80개 추적을 내보내고 음향 17개를 재측정한다. 별도 139건은 릴리스 건수와 중복된다.
+- [패키지 기록](../scripts/record-packages.sh)은 일반 앱에 로컬 ad hoc 서명을 적용하고 DMG와 미서명 Windows ZIP을 만든다. 일반 DMG를 읽기 전용으로 마운트해 파일을 두 번 대조한다. 장애 시험은 별도 `dist/lab` 앱의 일회용 프로필에서만 실행한다. 24 MiB 시험 볼륨을 채우는 사례가 있다. 같은 커밋 이름의 DMG는 덮어쓰지 않는다.
+- [패키지 대조](../scripts/reconcile-packages.mjs)는 세 ASAR의 파일 목록과 실행 파일 전부를 매니페스트에 대조한다. 일반 두 판은 동일해야 한다. 시험판은 `tilLab: true`와 `desktop/exercise.mjs`만 추가한다. 세 실행 보고서는 모두 시험 ASAR의 SHA-256과 일치해야 한다.
+- 이전 실행 시각·측정 지연·무작위 세션 ID·패키지 서명은 과거 그대로 재생할 수 없다. 12월 30일 원본은 `git show ace9d1e:docs/evidence/<파일명>`으로 읽는다. 12월 31일 첫 검수의 `review-*` 파일도 보존한다. 재실행한 자료만 새 매니페스트에 연결한다. 인수 검사는 과거 균형·동결 대화·Ollama·독립 OSM 표본의 내부 조건을 별도 이력으로 확인하며 외부 인수 판정을 승계하지 않는다.
 
 ## 선정 지리 자료
 

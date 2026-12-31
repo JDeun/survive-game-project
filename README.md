@@ -48,7 +48,9 @@ node scripts/trace.mjs
 npm run balance
 ```
 
-`node scripts/checks.mjs`는 자동 검사 출력을 갱신한다. 균형 실험은 기준 커밋 `d69a5ae`를 로컬 Git에서 읽는다. `node scripts/region.mjs`는 고정 자료를 검사한다. 같은 경계로 수집한 OSM XML 경로를 .osm 인수로 넘기면 독립 대조를 다시 수행한다. 일반 앱을 만든 뒤 `node scripts/verify.mjs --package --record`로 해당 빌드의 파일 장부를 만들고 `--record` 없이 재검사한다. 새 빌드의 장부를 기록하기 전에 기존 결과와 변경 범위를 확인한다. `node scripts/acceptance.mjs`는 62개 원문 제목과 판정표, 시험 자료와 패키지 해시의 대응을 검사한다.
+[갤러리 245장](docs/evidence/art-gallery.png) · [화풍·수량과 색 대비 판정](IMPLEMENTATION-STATUS.md#art-b-재제작-판정) · [빌드별 증거 재생성 순서](assets-source/README.md#증거-갱신-순서)
+
+`node scripts/checks.mjs`는 `npm run test:release`를 실행해 회귀 로그와 요약을 갱신하고 사건·준비와 음향 검사를 다시 실행한다. 균형 실험은 기준 커밋 `d69a5ae`를 로컬 Git에서 읽는다. `node scripts/region.mjs`는 고정 자료를 검사한다. 같은 경계로 수집한 OSM XML 경로를 .osm 인수로 넘기면 독립 대조를 다시 수행한다. 일반 앱을 만든 뒤 `node scripts/verify.mjs --package --record`로 해당 빌드의 파일 장부를 만들고 `--record` 없이 재검사한다. 새 빌드의 장부를 기록하기 전에 기존 결과와 변경 범위를 확인한다. `node scripts/acceptance.mjs`는 62개 원문 제목과 판정표, 시험 자료와 패키지 해시의 대응을 검사한다.
 
 ## 구현 이전 조사 기록
 

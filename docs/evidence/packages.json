@@ -1,13 +1,17 @@
 {
-  "buildCommit": "b6d960652b1faaf579e803065430d9942df57275",
+  "buildCommit": "e4b063f1b936b2786c0c5f2d7833385790d2e44f",
   "electron": "45.6.1",
-  "manifestHash": "ea1434dc6ad95602715bf210802f5c11cb9260d29ec5b2ca860857434967210e",
+  "manifestHash": "96a050c036b6ced71741ae76e16ab663635c8f2d3faa2beb1fafbd24c68973cc",
   "dmg": {
-    "bytes": 178788153,
-    "sha256": "91d595bac3fba5deaedb4b9bf4114c4cc25ea1dd5f0cc07ac699ba7dffca6369",
+    "bytes": 177421211,
+    "sha256": "903ba2680d9925a7f30a60985e3b774536e7d66796c1c22e3ede3da13a42ef0d",
     "payload": {
-      "asar": "3ef1f10f40c44cea05c8774a5fe56f7595c14cff3050e30138c07b017d9ea060",
-      "files": 332
+      "asar": "f08b836f78b8ad2dad35d092397252a68922c1d12401edebeeceac835b48139e",
+      "files": 313,
+      "runtime": 311,
+      "manifest": "96a050c036b6ced71741ae76e16ab663635c8f2d3faa2beb1fafbd24c68973cc",
+      "tilLab": false,
+      "exercise": null
     },
     "fuses": {
       "0": 48,
@@ -24,7 +28,7 @@
     "native": [
       {
         "path": "MacOS/Til When",
-        "sha256": "37f035a276d35c4a103d83854f3a725bc320a88b441459a48fc2a5e4bfb137d9",
+        "sha256": "89a73fb04a4e8a69e56a4968ddf1b2772919e58bb07521179f59c7d205ad3679",
         "libraries": [
           "@rpath/Electron Framework.framework/Electron Framework",
           "/usr/lib/libSystem.B.dylib"
@@ -527,8 +531,8 @@
     ]
   },
   "windows": {
-    "bytes": 200706155,
-    "sha256": "ac2a18aaff094a75cf93e5b6841488e72d5aa5a84765a0ce594947a1c729e5ac",
+    "bytes": 199056935,
+    "sha256": "a557660b232445524d33a27899a6ac6f810415ef8d6a13bd3e090ae87362815a",
     "upstream": {
       "bytes": 158652403,
       "sha256": "e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d"
@@ -540,7 +544,7 @@
       "chrome_200_percent.pak": "0627475518ecb15650c05a0c438ce27e84568739657f76ad6faf867b5d95ac4f",
       "d3dcompiler_47.dll": "f5c95e919b4ffa1ac71049cd45b9f986d2965e6888395ca2806337985334fa56",
       "dxcompiler.dll": "c1b8c03905d2921d91baf7ee84c44195b84b9fc09ee7d1391934dd19d34c1d5c",
-      "Til When.exe": "96b1f4a526663b75b0874ac31e7f71cdc6d7a1b1ceeabb273275719cadbe453f",
+      "Til When.exe": "9d97867ea7fc1284326cd859fb5a942e1361b56e17635b1aadc7647f838ca1b4",
       "electron_wer.dll": "0d3c5c17829ae216d0646c66baf236b21502a4b96525405f1bf23b042b660baa",
       "ffmpeg.dll": "cd214d64bfe65edeee5c6ea292779724f700ae278f21c6d327c117af87202385",
       "icudtl.dat": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2",
@@ -621,8 +625,12 @@
       "version": "1"
     },
     "payload": {
-      "asar": "3ef1f10f40c44cea05c8774a5fe56f7595c14cff3050e30138c07b017d9ea060",
-      "files": 332
+      "asar": "f08b836f78b8ad2dad35d092397252a68922c1d12401edebeeceac835b48139e",
+      "files": 313,
+      "runtime": 311,
+      "manifest": "96a050c036b6ced71741ae76e16ab663635c8f2d3faa2beb1fafbd24c68973cc",
+      "tilLab": false,
+      "exercise": null
     },
     "noticeOwner": {
       "electron": "LICENSE.electron.txt",
@@ -634,6 +642,33 @@
       "d3dcompiler_47.dll": "upstream Electron distribution; Microsoft redistribution review pending",
       "icudtl.dat": "icu",
       "electron_wer.dll": "Electron distribution"
+    }
+  },
+  "lab": {
+    "payload": {
+      "asar": "a04ba8ead46ead36161c34d1e69eda82027cf8142db9c4653b82938683d3614e",
+      "files": 314,
+      "runtime": 311,
+      "manifest": "96a050c036b6ced71741ae76e16ab663635c8f2d3faa2beb1fafbd24c68973cc",
+      "tilLab": true,
+      "exercise": "ed65082a24cf3b6c9428de5816236a5ee73fce949d2090f348efffd7b7773895"
+    },
+    "fuses": {
+      "0": 48,
+      "1": 48,
+      "2": 48,
+      "3": 48,
+      "4": 49,
+      "5": 49,
+      "6": 48,
+      "7": 49,
+      "8": 49,
+      "version": "1"
+    },
+    "reports": {
+      "desktop": "88304d4083e7aa6cb1e8128b4ebd41cb7adef1d73f31875558af8264a207b96b",
+      "desktop-faults": "383d60b7dd36ca19bbff293cb7e57224a8a4649e6dcb4d9d280f9b6dda3fd2f2",
+      "packaged": "51006c83cdfd04aa48f37773048a220136cdc7cee7de6e8dd55c3c5c5a2556b4"
     }
   }
 }
