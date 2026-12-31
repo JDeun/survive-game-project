@@ -94,7 +94,11 @@ export function createAuthority(path,{strict=false,checkpoint}={}) {
     }
     if(op==='act' && controls)return advance(r.id,request);
     let state;
-    try{state=op==='start'?campaign.prepare(r.start,{unlocked:store.unlocked(slot)}):op==='import'?campaign.restore(r.raw):campaign.dispatch(row.state,r.id).state;}
+    try{
+      if(op==='start')state=campaign.prepare(r.start,{unlocked:store.unlocked(slot)});
+      else if(op==='import')state=campaign.importSave(r.raw,{outcome:row.state?.outcome,unlocked:store.unlocked(slot)});
+      else state=campaign.dispatch(row.state,r.id).state;
+    }
     catch(e){return reject(e);}
     const view=campaign.view(state);
     if(request)request.revision=revision+1;

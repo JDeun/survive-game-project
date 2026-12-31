@@ -167,6 +167,7 @@ try {
   const probe = await context.newPage();
   await probe.goto(url);
   const denied = await probe.evaluate(() => Promise.all([
+    '/experiments/u151-review/assets/style-b.png', '/desktop/exercise.mjs', './assets/people/N09.png',
     './assets/audio/generate-ui-cues.py', './assets/font/unknown.txt', './assets/font/..%2F..%2Fserver.mjs',
     './assets/%2e%2e/%2e%2e/package.json', './assets/font/NotoSansKR.ttf',
   ].map(async path => (await fetch(path)).status)));
@@ -219,7 +220,7 @@ try {
   await hearLoop('indoor');
   await click('sound');
   check(await page.evaluate(() => window.played.every(a => a.paused) && window.tracks.every(a => a.context.state === 'closed')), 'walk plays footsteps, loops switch with entry and mute pauses all audio');
-  check(await showsArt('G') && await page.locator('.scene.inside').isVisible(), 'hall interior uses closer framing');
+  check(await showsArt('G') && await page.locator('.scene.inside').isVisible(), 'hall interior keeps the full scene');
   await click('tab:move');
   check(await page.locator('.contents .map').isVisible() && await showsArt('G'), 'route map available alongside non-home artwork');
   const pins = await page.locator('.map image').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')).sort());
@@ -361,8 +362,8 @@ try {
         await neighbors.locator('img[src*="/anon-"]').count() === 4 &&
         !(await text('.contents')).includes('김민수') && await fits(), 'household portraits preserve anonymity on desktop');
       await click('do:contact:B1.1');
-      check(await showsImage(neighbors.first().locator('img.illustration'), peopleArtwork['B1.1']) &&
-        await neighbors.locator('img[src*="/anon-"]').count() === 3, 'contact reveals only the neighbor who was met');
+      check(await showsImage(neighbors.first().locator('img.illustration'), portraitArtwork['anon-2']) && (await text('.contents')).includes('김민수') &&
+        await neighbors.locator('img[src*="/anon-"]').count() === 4, 'contact reveals a name but keeps the shared portrait');
     }
     visited.add(id);
   }

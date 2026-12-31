@@ -1,38 +1,1309 @@
 {
-  "visualSample": "living.png, 1280px",
-  "browserLog": "release-final.log",
+  "inputs": {
+    "prototype/artwork.mjs": "36d3771e9c3e09a98ad4e92995ec914e41c933548376e1ad25baa14795627236",
+    "prototype/assets/endings/ending-abandoned.png": "44ec858105ca3e95925aa1fba2b74c80f055b2766d5bae52f6a83b8e6f6b0a24",
+    "prototype/assets/endings/ending-dead.png": "63a3ae782413164bd93f05bfd7220ceb802f56a5eba07a1cdb7150235bd747fe",
+    "prototype/assets/endings/ending-survived-in-transit.png": "46023a4fad0467b7366cfe33ea23da1517fb8dfc84e273abfba83351610fe79e",
+    "prototype/assets/endings/ending-survived.png": "e0cc18acca2d30f9c6514d795e5f7fec91ee6fc3d0274aa7ca12ed59ffc7d5af",
+    "prototype/assets/font/NotoSansKR-VF.ttf": "9e1d729e7e2b36f9ef439da102f8c134c10aabe46f1c843bf0aca5c043b86f76",
+    "prototype/assets/glyphs/glyph-01-move.png": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae",
+    "prototype/assets/glyphs/glyph-02-search.png": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6",
+    "prototype/assets/glyphs/glyph-03-sleep.png": "e11577119914aa7f13a3236bd7cce761e3e68ae63d0ca89c6795cf34c6da30aa",
+    "prototype/assets/glyphs/glyph-04-eat.png": "187177e731a066e40f6bce15749fdf92599b7c2b94db2e9bb120378ede43f256",
+    "prototype/assets/glyphs/glyph-05-drink.png": "800e53b8784d17e6e26b8eca972152ecdbce9df73462147bae92b3facf10c1c6",
+    "prototype/assets/glyphs/glyph-06-talk.png": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c",
+    "prototype/assets/glyphs/glyph-07-trade.png": "e7610c9c8cb6c528e5497705643c6f5f121cf5d0115505b9ce8645a9267cf334",
+    "prototype/assets/glyphs/glyph-08-bag.png": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc",
+    "prototype/assets/glyphs/glyph-09-repair.png": "9b25700c5e1e7ae7d34d31b9e46c05dcc4af0b60562fa2db747f190bf0c56ae0",
+    "prototype/assets/glyphs/glyph-10-wait.png": "8248ccb39c69ad99c8b0937b8a1f39b7a26d7c9f5a0c05c5c08ff57bf806b0d0",
+    "prototype/assets/glyphs/glyph-11-hide.png": "727da7691802dc121374fe5170272c8bfd5ecabb462bfda573691b7f8721a0c8",
+    "prototype/assets/glyphs/glyph-12-health.png": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2",
+    "prototype/assets/glyphs/glyph-13-hunger.png": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d",
+    "prototype/assets/glyphs/glyph-14-thirst.png": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c",
+    "prototype/assets/glyphs/glyph-15-fatigue.png": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81",
+    "prototype/assets/glyphs/glyph-16-cold.png": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde",
+    "prototype/assets/glyphs/glyph-17-injury.png": "a88180854ec8e068fa1dba0236b767ba178cf98563267b00c7f1d3a62363e3a8",
+    "prototype/assets/glyphs/glyph-18-illness.png": "f630aababbd6edce168638ba0f99a1ff6b48c19779f94345fd9751ce80ae71fe",
+    "prototype/assets/glyphs/glyph-19-morale.png": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72",
+    "prototype/assets/glyphs/glyph-20-danger.png": "52883ef3a96070b56763cc171e7098a907d51791ec84992ff3b36c5894899a21",
+    "prototype/assets/glyphs/glyph-21-unknown.png": "8eed06e262ad2339e41ec29bec7a93382fbc9d21d59ed45370e46c89b66d6daa",
+    "prototype/assets/glyphs/glyph-22-home.png": "037ba00130fa84c53d7911cd95d167b797d2659dc2e1269fde4154bcbd17cd2b",
+    "prototype/assets/glyphs/glyph-23-shop.png": "c5729ef88b3e5c15c2b5736e39e2788b5e7b8ffa22f4f294cf222df4188eb9e9",
+    "prototype/assets/glyphs/glyph-24-public.png": "d8787656440b0ab5f854b78fe82802d3a32a546ac154ea1855bd961d880f78cf",
+    "prototype/assets/glyphs/glyph-25-transport.png": "00ff86653dcb4ff4fe79805bae6cbafb751614118ce9d60046b7dcfd08a8ba12",
+    "prototype/assets/glyphs/glyph-26-support.png": "4345b8ce070fc47718a55996b8f190b502699c5f64131f2bf6af8d1ae22739f5",
+    "prototype/assets/glyphs/glyph-27-hazard.png": "d0794bf548814c85e3a6653495d545d0c1e3efb3d18e7d0d0b9eb920d3e8e3e9",
+    "prototype/assets/glyphs/glyph-28-blocked.png": "7dac0cbe4cbbf3b956025e6cedbde6c22e1b5b3a8d11331adeb9dc8686da3ab0",
+    "prototype/assets/glyphs/glyph-29-route.png": "01ce45fdf647aa5ea05af864dff9f5e34da3a6e020631998b2acb216cb7c54d1",
+    "prototype/assets/glyphs/glyph-30-fog.png": "bdb9a107404e298fda39ed999429b31416adccad509b3d7582343420530a9074",
+    "prototype/assets/glyphs/glyph-31-save.png": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e",
+    "prototype/assets/items/aid.png": "f9bf49ff4391650146c97251e97d4754ab2d1eb8e5e733a7e5138c9dd1c20b69",
+    "prototype/assets/items/blanket.png": "8dab6f1b1b49d26235884b3ee2c521dd0848e8349a131c864471a32425e0e51e",
+    "prototype/assets/items/canned-food.png": "a105c85013375e611b7026b94c9bcfdbd2ab3fa4626d18bf2193b02fcfcf0c12",
+    "prototype/assets/items/cell.png": "5cef862da4844d423b126df3c8e22e5bb5aa97c59de3d4ea6406066c269e7365",
+    "prototype/assets/items/coat.png": "1c07d5bcf2cbb81ed80f09b96e752d40834a10e5eb340faa0ed06776e542cbe9",
+    "prototype/assets/items/cooked-food.png": "ed8ce3c861d0ee92f70d642523723af6475799e13c2e415c7c6b7f3168a68fc5",
+    "prototype/assets/items/daypack.png": "a685b80f85f05ab85ba89fda0f8519c45d045a89e233d75966190dca45b6f74a",
+    "prototype/assets/items/dressing.png": "e3602070b2015a0a201bfc63fd18bdf951e8cfb0dd153fd1f7258d0c88925dc1",
+    "prototype/assets/items/duffle-bag.png": "32fe30d3d5bd7f577a9aa005a1ce5f8d597804903846cc0f757f4fb0f5809ba0",
+    "prototype/assets/items/flask.png": "b3b7bcbd8a8e3ee0e865054de40ae03942d14f531f8c185c352914bfc24587fb",
+    "prototype/assets/items/foldable-water-container.png": "f9ab74782d81d9df2e436460d212d8150a8d3375ffbf193fd779c19a3aff6ea2",
+    "prototype/assets/items/food.png": "da0fb8b4517c5a887cce96632228d37b3b706100757dd85125367c4f67b59ef6",
+    "prototype/assets/items/gloves.png": "c59536ff2a3acdb5bf45a0a72ba77cc4d97ed8595e415b9416f92dbfdf87a65a",
+    "prototype/assets/items/hiking-backpack.png": "a40fdffdbb1211585a4521e1e9e634caf20cf345587406df0da2dbbdbb1f2a82",
+    "prototype/assets/items/light.png": "fd1dee58286cb8fae4194901bff9b8b41f3c2d19f8cb8d96c86b38fb18b2693e",
+    "prototype/assets/items/mat.png": "fe6d3d857dec7001eceb721afc9ade1c13d32b978fa52cade00e6e89ba7f79f2",
+    "prototype/assets/items/paper-record.png": "7dae606dbf34bf2973e972222ec098037ca64773f70f3ad394593e0c06a7cf29",
+    "prototype/assets/items/pouch.png": "2aa712cb8eaa7b4a985cd57002487ef9929b33cdd1c64029f6a76efea094c397",
+    "prototype/assets/items/produce.png": "b24cd8910952dd8535400b6c129e64d31288b8eae9678a67414e23c6bfb9f38a",
+    "prototype/assets/items/radio.png": "d67788b017538dbc2871a42b7117633071163221f80995f11910d7b26b2fa6e9",
+    "prototype/assets/items/refrigerated-food.png": "21d99d3299929153ad15a6edfa0675d7301a57eeb52b7b3615427b57e6881f94",
+    "prototype/assets/items/scissors.png": "c5bda1bbaebc8f0ad80364c165d5f7e400f820bbc03190b0bf3e713a02c5fc4d",
+    "prototype/assets/items/snack.png": "86491c9061862d2c2fcbffb29a30b88c64bb8bd8b26ad50c61e13c52ba849fd6",
+    "prototype/assets/items/water.png": "e43d46746f32236e16c3b37748b10ecb5247cca2d7896eec86015c79d9a9772c",
+    "prototype/assets/items/winter-parka.png": "cba4749350497155697fb416b58faed3bee28dda1da9773e4e1b14d61aa03a19",
+    "prototype/assets/markers/marker-commercial.png": "55f45840225e8f9ec597e56a9c4fb7e490bb4ddfeabea238c9ce21953e4ca143",
+    "prototype/assets/markers/marker-public.png": "d32de4fe182983740e17d096fac1e9cbe0cc7724e0ed5380e9f1f36b6999528a",
+    "prototype/assets/markers/marker-residential.png": "19c73025f12c4f9974ba62dc76a12571a445eb29aea5445f614da4408bfba47d",
+    "prototype/assets/markers/marker-support.png": "2fb8e1843b91fbf5a1c2ffa68692f8869a68fa3963a4de25061b39cb50857918",
+    "prototype/assets/markers/marker-transport.png": "a40b3b6897f9ddc8273081ba918f43c8bd9233e48319ef8a92b952db8344f201",
+    "prototype/assets/people-256/N01.png": "a87f2b09326b2ddbbea1916d2c1f39959d815dd31ae98935b8a4dc7d1b270809",
+    "prototype/assets/people-256/N02.png": "d69c924f88e2d1f34a408fb4173c9ea23f545264baa56bd3bd3a67a6a955faec",
+    "prototype/assets/people-256/N03.png": "7eb95e906b6e27caae511648c731ca7fccc2506cab7bb5f958bf84345bd62e5f",
+    "prototype/assets/people-256/N04.png": "702eddb77d5c1f8c0ced265cdbc51a910402ad7857dd7a7cba1a925d93498cd9",
+    "prototype/assets/people-256/N05.png": "8323fa03bb774eed06e1ea6e57528b0f8237b2936813cfba052b451a21f9f49a",
+    "prototype/assets/people-256/N06.png": "e86009b20501e6e18cf2fd5524e1af50e6b8c8676aa45a3d8611e90595c2dd6d",
+    "prototype/assets/people-256/N07.png": "e748132397140ff90748a2d3166e4b63b1396ae67d2d8fe0fc0e243971b1fc25",
+    "prototype/assets/people-256/N08.png": "0adde973827f4a1aca8cea1afe56bf5e0f0add542bd82f731b6900f4a30731da",
+    "prototype/assets/people-256/P.png": "e6ad5b90bd21f5bda922a32cef12b938e81bea9fc3b082e981f532b1e1b388dc",
+    "prototype/assets/people-384/N01.png": "aee3a4ea5e02cd7586ec4195ec0607b244d3d4e16ee1dc0767d2f0ce45b9d8b3",
+    "prototype/assets/people-384/N02.png": "0833e4a719c1d4eeaf297556b2440542cd0f38e95aa409b2da4dc90f7d689c52",
+    "prototype/assets/people-384/N03.png": "6bd2a62aac9439715269872a1559a9ee5cd7004d13abc9ecb6040068a1767f0f",
+    "prototype/assets/people-384/N04.png": "56094a29ba1cb608c23a891c490c9cc12eaad6378682f1c6763344590ae5f63f",
+    "prototype/assets/people-384/N05.png": "1fdb933211a26f48a2e2b8669f5b1ebcf8388bd5b6b4e81325f389c306d6aeb1",
+    "prototype/assets/people-384/N06.png": "c356a5d3fe2a3366bde5f5792bb0ce5a713d8728e9e926466ca5b49cc88f2185",
+    "prototype/assets/people-384/N07.png": "7b6a77996c6a1acd517a0d4061ac3e8de28684598474a2564c19f0f6a72e575a",
+    "prototype/assets/people-384/N08.png": "cd3e0ab0fb483dd644717ed3f7a45352570c9e62aae5623edec14d5a3d8e6a25",
+    "prototype/assets/people-384/P.png": "1e11530bbe5483d8732d0ecec61a611cad187e3fdcecaaca88818841a68f8a81",
+    "prototype/assets/people/N01.png": "0f75a7411276745cf8e9034b12ed27cd30bc9f3aee34270869e807c5f1601832",
+    "prototype/assets/people/N02.png": "2ee233e1d91a87b511fa69949b1756336be69ed8a231a231c42de3532b5e08b1",
+    "prototype/assets/people/N03.png": "145651e2a12465eb95bea5f1d627227fd84550ca47eb303f80577ce3c54cc109",
+    "prototype/assets/people/N04.png": "9da93207ab855aad52f188aa223d33f8b7344446969c9c2d8e87d1528f8cdc4e",
+    "prototype/assets/people/N05.png": "411a85c4aded0f8f88370073b5bbe0c08a86e3576458105d06aa3e181fad0ad8",
+    "prototype/assets/people/N06.png": "b3d69c0ee9e1c42d01b850b9b66a5e808305a4d57001c91b7cab6615d6a53e91",
+    "prototype/assets/people/N07.png": "4a8bab8daff07737bc20a544ed8412de3ffab86162d70bf074c6ffbe05396d85",
+    "prototype/assets/people/N08.png": "237e3480a6b93755325e012cc2b360ca83389d2f29fea157c42110fc5f02171b",
+    "prototype/assets/people/P.png": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3",
+    "prototype/assets/people/anon-1.png": "8642edccec8820a74a45c4d9978f45f8382ed9233137bfddaa8315895503cf14",
+    "prototype/assets/people/anon-2.png": "83756e914ff97076962229534b2d96fe536c094cccdcff1e10b627cabb308934",
+    "prototype/assets/people/anon-3.png": "68ce266d7164d08ef8b43306999ee9ebf1424d355db9516611652b1704de6886",
+    "prototype/assets/places-variants/C-damaged.png": "7ee7b736dacad669ae84ae22f1a6ff0165df26a8f5bab81809c843fafa45e3ff",
+    "prototype/assets/places-variants/C-dusk.png": "2f8508e1f744c66c679eb13798a3a592a7ead535440e744cb734e6e79c0986e5",
+    "prototype/assets/places-variants/C-night.png": "92220bbe16713b0db4114b2eae4cf229565bca7bb43ea410462b46db9016f875",
+    "prototype/assets/places-variants/C-power-out.png": "36c7057cdab2d2d44b17b4682c4ee13b131f68c382832e29f98451558803f90c",
+    "prototype/assets/places-variants/C-rain.png": "64b0f4bde7999ca8807d161f1ec1ca7972050437c706e64c24bf41a7d7b27a05",
+    "prototype/assets/places-variants/C-spring.png": "2c0d49a9ec857c5ff84ca03f2e8848d1b38f81f22858b2d5fd3b6aa84964026b",
+    "prototype/assets/places-variants/C-summer.png": "ca3a090057aac1e64b9c92126196c94471feeb496a49cd45ab6441d593165bb9",
+    "prototype/assets/places-variants/C-traces.png": "d7dfe3a2ec0141bd826f6787c5a7d986130a1285d949b7b466bcea49bf5858e0",
+    "prototype/assets/places-variants/C-wet.png": "b9cce1218ed187f527d3717f9bd0a0f9ade79b6592411b8b76e3a0259a04c1c0",
+    "prototype/assets/places-variants/C-winter.png": "1cb6024dd307a10cb3b630292c5d95710354fa41b738c343def91b0db856184e",
+    "prototype/assets/places-variants/G-damaged.png": "a2221f6397b4ca9a4aed0fc0bf34a3cfae8fe817545d2bdd93d4148231624400",
+    "prototype/assets/places-variants/G-dusk.png": "852865589006f241807561abaf01511c27c5e2eda94ea60e3a8d637b166127c3",
+    "prototype/assets/places-variants/G-night.png": "278bd29cf59b6ee860eb2e9a13cb438834d246d8248a048a4071f740e84881aa",
+    "prototype/assets/places-variants/G-power-out.png": "2402a0c8bf025f3f87dc5d3d0cd87c53884a77a2a8adf57766d8460becbf3c14",
+    "prototype/assets/places-variants/G-rain.png": "01d5fb96b610bc9c88b54bb48c114913aa7cf303d4c155722e659d6f8e060c94",
+    "prototype/assets/places-variants/G-spring.png": "f2e6d235935f2b3c35c04ae77f66ad198f0ac191ea38d397cb37fd3c3c90fb6c",
+    "prototype/assets/places-variants/G-summer.png": "f3e06205ca58606af579e579c8c8f174afecec3e6c5aa94913a60961536ace86",
+    "prototype/assets/places-variants/G-traces.png": "fe9b897535ef8d3c97ef41a7b3d13be3e013ee89158092a7d69ff87026111fbd",
+    "prototype/assets/places-variants/G-wet.png": "cafb890ad24974f7c8dbf17f8f6a33e4223eabef2d34741e5066e3b536f2fbd5",
+    "prototype/assets/places-variants/G-winter.png": "c19d43fa8871072aad7558778a452441ba2a00cd871826739979175443073065",
+    "prototype/assets/places-variants/H1-damaged.png": "43523ab6b432366a365754f6b0d2a3473cd24cf97e539796322ed45738b5bd97",
+    "prototype/assets/places-variants/H1-dusk.png": "0739eaed0fe1f9901e5ea9af4b9a9c1552ee9f605aa10b86cfde73ab7e45a9f4",
+    "prototype/assets/places-variants/H1-night.png": "072a9a1fa40fc1d672f8f5fb6eb249df96f4e8f854c1cf3c395eda25d41acde8",
+    "prototype/assets/places-variants/H1-power-out.png": "fba7684cd9e5e978e96ec764f8c18294b8e09793026e760df9de099d124b8a5c",
+    "prototype/assets/places-variants/H1-rain.png": "1e6ccc4ace73e7a5821450a830104c29e45e24fddd9afdf208bee4f4bf2f0e83",
+    "prototype/assets/places-variants/H1-spring.png": "bbdf45f976031dd583bdd7fb1bd59f448d37f8572e9d9d334e3dd7fdf5d09ab3",
+    "prototype/assets/places-variants/H1-summer.png": "bb2d3fc22495d602ed52415bf1102c14f26c435a81e6107b4395dcd315f757ca",
+    "prototype/assets/places-variants/H1-traces.png": "dc3289aa6dba58d6c51ca28ff0c37d6ad8c447313cd4ba1c2fbe7155cea05b02",
+    "prototype/assets/places-variants/H1-wet.png": "28ebfcf9e44d1f291681b739b01e16c1272baaefff07f83f66ec56761aac1087",
+    "prototype/assets/places-variants/H1-winter.png": "18163e21f82d2b74bd87f6d9f8f06ad9c031c2d8d549cc727062bf3b996e61aa",
+    "prototype/assets/places-variants/H2-damaged.png": "b79caecb48156bdafb35c51cf899c52a748c4dc341d1732a073869407d3884b3",
+    "prototype/assets/places-variants/H2-dusk.png": "a9af84d129e107e9dcc46d39579ce5804507528298b4529dcbbcf1275576677d",
+    "prototype/assets/places-variants/H2-night.png": "9a415e7bcb5aeafb20d249f3d596bc2227a94e325e1065e0615086776a7a8af6",
+    "prototype/assets/places-variants/H2-power-out.png": "1d67d8b84de264d6d453c5e11e8032efebf64b79396bd4733efcfc4323db53c0",
+    "prototype/assets/places-variants/H2-rain.png": "2e0ce813aed8b214e8960a1aa5d8b09f446792a1983f50f4a8b540f61630a7f9",
+    "prototype/assets/places-variants/H2-spring.png": "7a71835323d22aa0e3cb9ab570e4710a437f0dda217f5d5ff7f93531f0a896d8",
+    "prototype/assets/places-variants/H2-summer.png": "033c67c747281af4add938edaab12c8aef9feaa49086482e70715ec0c660e1a7",
+    "prototype/assets/places-variants/H2-traces.png": "5da461263b164cec85e5b15f684c126970ae88a555713629d2011fd7dd5ab5d2",
+    "prototype/assets/places-variants/H2-wet.png": "774c52b10217335b928deb1a490deabf6360a8bdbe7d002126ef25d2f6a3db5b",
+    "prototype/assets/places-variants/H2-winter.png": "20c17434b84f5689652c9668c7c13ffd3b293492ba22e065fc2e0e713cd667ff",
+    "prototype/assets/places-variants/H3-damaged.png": "69965d9f301110d8b50786fcafd259f1a73812eb343dc7b50437fac6ee68563f",
+    "prototype/assets/places-variants/H3-dusk.png": "7affdfecdb56302c5b58a6e975e90c1f0bf31b99f81ae6995c64eae6e6cd5470",
+    "prototype/assets/places-variants/H3-night.png": "490fa408fed69752ddd40b3439b1c574f1592dd9d5d8c3d5dea2f02d5cc86379",
+    "prototype/assets/places-variants/H3-power-out.png": "2fc0070644e54b9105ed356bd5ecbcbc98e6ba27e4cad93a0ec6328a8ae57f26",
+    "prototype/assets/places-variants/H3-rain.png": "adcfababcdf93356143f075e8f6a56b6a43ee8ce570f97ea5e9c15bc3cf3e22d",
+    "prototype/assets/places-variants/H3-spring.png": "eaa405881a5c0d3aa13e0f8934112641c7beff0f9d5ce3105a43842eab593671",
+    "prototype/assets/places-variants/H3-summer.png": "53ace9fc6ccc3b152658fc7d813ffc38fa8cb93695b053c18042e9ab8c6ce664",
+    "prototype/assets/places-variants/H3-traces.png": "b018721b3461427539d5cf45690adbfd0cc8e373439c0cda32eb2b09e6ae916d",
+    "prototype/assets/places-variants/H3-wet.png": "5cf83ab940bb53111a1c1772867aaa26f333dd6fa86e5a48669c4c58abd6119e",
+    "prototype/assets/places-variants/H3-winter.png": "0d77ed0633a0f235e49f8dad16c8bc21dce3ba38c919d2028c138679f481c684",
+    "prototype/assets/places-variants/H4-damaged.png": "e972f1c6b47ca4a1aab6cf69d5a313673294854bdfb278cf6a99389687fd1d86",
+    "prototype/assets/places-variants/H4-dusk.png": "76829cc93ae3f8a295e12bf4ff2934676a1a12c7996d7a8b4b4e01f146843757",
+    "prototype/assets/places-variants/H4-night.png": "e845605fb83fe06bdb51850526cf4b5fa3385debec7eb663621c1fe59b758911",
+    "prototype/assets/places-variants/H4-power-out.png": "1fc7dabd6f0249e8f5e8340756d2556cd53dade0ad0412e0f4f48b37db8d5777",
+    "prototype/assets/places-variants/H4-rain.png": "dc686a7f4555f3215f46b69bc413d7e38594d616c377406ebf056a2ea86db19f",
+    "prototype/assets/places-variants/H4-spring.png": "71963d9dae5f937597d665c263098276457868a1b0c028a88f3aba6a948e5bc4",
+    "prototype/assets/places-variants/H4-summer.png": "cbc70496ca8c7b1c6567e3b6f2d8d58ffc486fa912f4bfc43df29eee4b003eab",
+    "prototype/assets/places-variants/H4-traces.png": "530b65ab6333e79863f427deba50d9568a3951c05452e69b0d9d5702ded32edf",
+    "prototype/assets/places-variants/H4-wet.png": "929e1ba5d25cfbb9538008ec32eaef10e650f2bfbe607b1e7e193fcca0e61889",
+    "prototype/assets/places-variants/H4-winter.png": "94d7f079d532bb5b4868522eca8bce05ec5fd0c6b57d942b9f86442c7b3028ad",
+    "prototype/assets/places-variants/HP-damaged.png": "e5354da29132bc9d76aba9b2ffc44e729a99414feb8a8640ea474a9a0dc7d616",
+    "prototype/assets/places-variants/HP-dusk.png": "4fb81c04c127cf43371602ffd647841df5f77dfe2a9545e2d7db9686cde5f1de",
+    "prototype/assets/places-variants/HP-night.png": "119d9fc11435a22cddc420fcc3ff0bbbdacc5878c4bb47efbebb11268702b4b7",
+    "prototype/assets/places-variants/HP-power-out.png": "2e522f41b5fcfdbc754d24081b3cd97ddc035fd0c9cd554baa4516b35016aa93",
+    "prototype/assets/places-variants/HP-rain.png": "2dfdd069c895a7f13623a6164943abafa523b28f8db9440c0c9e9dfa7103f775",
+    "prototype/assets/places-variants/HP-spring.png": "48929d593121a6c42eedcf43bb7ab4def3465817767f03a059f37c54a8d4883e",
+    "prototype/assets/places-variants/HP-summer.png": "28406a7bd373375c5a9593ded3cf0f5eab329aea1416d3ace014b91842e6521d",
+    "prototype/assets/places-variants/HP-traces.png": "d23e486a4a0cfbee5bef8fd567a1f3b7954ae2991ca778c2ac59b23cd21b9b3e",
+    "prototype/assets/places-variants/HP-wet.png": "1b991fd6fd50bfd5c0ead8fe3d2ad327fdb06a881616866d691ea383f743f16c",
+    "prototype/assets/places-variants/HP-winter.png": "82f647b420b4469d80e414795a4b97223cb9b3d4bd41bcefb602d42884b95d1d",
+    "prototype/assets/places-variants/R-damaged.png": "a80fed2e874b0c561cf7057daf3bf8e28e0ea46c3d85cc33bc60e477c20c7f3c",
+    "prototype/assets/places-variants/R-dusk.png": "3588d2c5f065168cd92c2dc72d347a51b73edd5dee7a4e78e6c75c75e10a4257",
+    "prototype/assets/places-variants/R-night.png": "3db6170b59faa11cfadd97a31a5e4701fd03faf3fd8b7b04b30e9ad678e48edc",
+    "prototype/assets/places-variants/R-power-out.png": "40f46282acc7d54d425405f4da05655ce95e9339f52f3df2c81466e99756af7e",
+    "prototype/assets/places-variants/R-rain.png": "cb7702a0f5709e2a926e92a95a335cf236ff70fceace066c1688185361ed7838",
+    "prototype/assets/places-variants/R-spring.png": "34705d9589624489f61535c5fa17f84b630c19f71264b52a5e1b94d38a8fc483",
+    "prototype/assets/places-variants/R-summer.png": "579acf3dc0c7b9239668109b1834598517c2fdf3f2c1a3c9bab4c8ec3f36aa68",
+    "prototype/assets/places-variants/R-traces.png": "9b96ae90a332cbc37c40329b574047ae6eb5563815ac80ed04a7b1bb02a520d5",
+    "prototype/assets/places-variants/R-wet.png": "895f5dba17b9264d4a755ee5d7dac9a269e3c7f644f31d52352a8cf5eb0e9d69",
+    "prototype/assets/places-variants/R-winter.png": "36cbdff01770039eb2c3d135f12ddec091339bca46cd18a7f3f4267d2e6a764f",
+    "prototype/assets/places-variants/W-damaged.png": "87778ecbfdb4862f7f27ce1ba0401b72d212ba6b303e526894ae11805b848035",
+    "prototype/assets/places-variants/W-dusk.png": "94adbc371760b0b1a57fcddb9b384e01e45a1362a8cecf56eea8aedc216b25da",
+    "prototype/assets/places-variants/W-night.png": "42c851d356d087d368cc8a926a801d27b6f4203b931728540c8e2fb7e3b20c00",
+    "prototype/assets/places-variants/W-power-out.png": "7cb70e802bfc4ae995153ad91632cb2426149ee3a8a5e6bfcb5defc215af065d",
+    "prototype/assets/places-variants/W-rain.png": "f4856bbb052d4abb29be33d90f6460ec4a15c270986479a72bac2f1d738e0784",
+    "prototype/assets/places-variants/W-spring.png": "7d47eb4924881fe0bafbd1fe112ccb282a614166dafa16c417520631f9b48341",
+    "prototype/assets/places-variants/W-summer.png": "6a7b0005a58c76bc91f7729607827e58e9ed401a71391e3c4801f580d673867f",
+    "prototype/assets/places-variants/W-traces.png": "e0bfb73448f508be3b444793ea7b78f6d1d579f69a5d2a69e0f735855cb7a953",
+    "prototype/assets/places-variants/W-wet.png": "7cac900f4030fb1e6fea024c6d9248d931e00c4b1627d59f28a9c03123012101",
+    "prototype/assets/places-variants/W-winter.png": "d2b4d3e0bdd828702caa5a979dc86cf834d7519a5aae03ec3fee217f78abf25a",
+    "prototype/assets/places-variants/Z1-damaged.png": "4e0185989d138f302d0345aae9230965d21bb4e237f1ca87767d8baf5a006f0c",
+    "prototype/assets/places-variants/Z1-dusk.png": "6549f1466131a20ad2a1caff8f63606fc22cd04a031cfd9ab7895697667438bf",
+    "prototype/assets/places-variants/Z1-night.png": "c8ec5ed7fa2a320736a84df8159c7024f6a41989c40275b7a7c45418f691ad01",
+    "prototype/assets/places-variants/Z1-power-out.png": "116445b7911251b5914e27556546c8f5ed2bbfcd57e45d7ba7fe19494497d987",
+    "prototype/assets/places-variants/Z1-rain.png": "26bce848a1f56bf565cb498b3241d60c3f1925a3e4469eadfef0f13fb33eeb05",
+    "prototype/assets/places-variants/Z1-spring.png": "8a7031faf1ce7da64875127dc6a52fbce122cda749a2d054f168f5648980a4e2",
+    "prototype/assets/places-variants/Z1-summer.png": "a6a848829f8d3bde11eef21a418bd3aa989c674bd46075c95453328af93c8749",
+    "prototype/assets/places-variants/Z1-traces.png": "3cc12b17e1360bca638df117cf22486877e5f7ad7aad2a6ad2e613db5cb85d6c",
+    "prototype/assets/places-variants/Z1-wet.png": "f201997372d6c5ffb5c9544c03c9a4329f90e4b96a1119967392719da4a52e8e",
+    "prototype/assets/places-variants/Z1-winter.png": "cda64856fff23504ebb7db79d22072c2abd4d4d9d246507413d7dde6eb76b001",
+    "prototype/assets/places-variants/Z2-damaged.png": "9cf65231096d3857c491c6b3d1fae5ef6c4b6b8bb0dff4bf859a04c98e6b2b19",
+    "prototype/assets/places-variants/Z2-dusk.png": "f6d729178dab5778eda759605df9877579d3804e735d15bc37fa52721d1295d7",
+    "prototype/assets/places-variants/Z2-night.png": "975970c860b679ca79ba30edba19c6a217375615c2aba92bdae4b56cde6678a9",
+    "prototype/assets/places-variants/Z2-power-out.png": "658cf20db3c378818c111153c9cac4ab07e7030928a60de6658351c470d12c40",
+    "prototype/assets/places-variants/Z2-rain.png": "8cd9be47ce8d9341ce35418aae2a2fdc9ae4c129a9ad492771b65e17cb8ad648",
+    "prototype/assets/places-variants/Z2-spring.png": "422eb1f4a3550cda66dd4f9580b1a71feababe65828cb97ffcbb876ea678bb8e",
+    "prototype/assets/places-variants/Z2-summer.png": "a331bb7c8a83761d6408cf6ada0aa9dd1fd409fa889201935f153af90197c0a5",
+    "prototype/assets/places-variants/Z2-traces.png": "06e34cc1d47b24268ad512b547f5226630c8c43230a5397e772ff207eb8906bb",
+    "prototype/assets/places-variants/Z2-wet.png": "27a753824d11f8015cbb8f8da6cda87d6fc861382d04c0ed121d13a0c30592f5",
+    "prototype/assets/places-variants/Z2-winter.png": "3428c4d15594e2c0edc027105d0f4951046d26264039cb632ffce662b0ec30e4",
+    "prototype/assets/places-variants/Z3-damaged.png": "00062c63a9dbbd4be6b70a2c40401bc28fd68f6e83c92464dec795091764a817",
+    "prototype/assets/places-variants/Z3-dusk.png": "371669b05ce5ae39679b55e5e3829e267595d75578837ffabefe9f294bb63fb5",
+    "prototype/assets/places-variants/Z3-night.png": "79ddac6e4aff4d23f03e218a1844b6c3e9a32b138ad16ae71413e7235f159ea9",
+    "prototype/assets/places-variants/Z3-power-out.png": "40db9ca249de8478ce2ec30f56a5018a2eea68419ad91f38279101440a7b5815",
+    "prototype/assets/places-variants/Z3-rain.png": "9e296e48c82cf046ad4e77647ae597b534bd10028ddfe4185496ddaa2e1a3694",
+    "prototype/assets/places-variants/Z3-spring.png": "03a0a8d08381191074d183f219589a1d38f276861d7653e5eb32ca22f5c6df4f",
+    "prototype/assets/places-variants/Z3-summer.png": "d1a89e43897a9fc581d2a64da3c403ad0dd940ba89ce5c875f71cbcafe643cb5",
+    "prototype/assets/places-variants/Z3-traces.png": "8c7b72271e32fba800c19e13890243228eb3ddfe95e8ceabae48a4d9f88e81ef",
+    "prototype/assets/places-variants/Z3-wet.png": "ebd6846a6c643aed283750ffce8dcba1ccc90c8dba0f19bfe781b749027852ed",
+    "prototype/assets/places-variants/Z3-winter.png": "de0039693b1cc1b783982a93e8c18f5a66aaa8577a22838e744856c2e88dc99a",
+    "prototype/assets/places-variants/Z4-damaged.png": "4a1b04905a61240f8339f12d8c39b9d783f0f8684892468ba7c9b67403a48cb0",
+    "prototype/assets/places-variants/Z4-dusk.png": "7f6b9e11faf3d8481897b4ecd90bd66660caad014756e5712cfeae80d0536c76",
+    "prototype/assets/places-variants/Z4-night.png": "48e096f976ba7a7cf2dd2e7c784aef98841d4d19f8b6b993bbea39431de30fce",
+    "prototype/assets/places-variants/Z4-power-out.png": "a041cf3b58cbbee27577c3e0295f53a7da302d11d6533c9214646ea36f6f7db2",
+    "prototype/assets/places-variants/Z4-rain.png": "5e8dc8943fab81fe8f7f2faefa7f69e41b2c5830d2b5ecb40737b48c096955af",
+    "prototype/assets/places-variants/Z4-spring.png": "dbab03773cfb57aa3086fe4ebdc2467eb51d2e131c0b1a25eb3f254f4b125eb4",
+    "prototype/assets/places-variants/Z4-summer.png": "8a86e3f88bf288028312bef44c5441dee6b67056ac78dde09b637412ac5681be",
+    "prototype/assets/places-variants/Z4-traces.png": "7b48a5b0e11ca076ca9acc44c2c7e939e3086cfe1c030448bab6c8ea72beef9b",
+    "prototype/assets/places-variants/Z4-wet.png": "659237d98a62c610227278873d000ee90b4aff25da63c68eb7cac31cbbf217aa",
+    "prototype/assets/places-variants/Z4-winter.png": "40cb4375a2d7c29b269ab8c996d41358cd5184850d980d2a032e9c552d510219",
+    "prototype/assets/places/C.png": "d6c2b533680feddb5206e4bd912a429b92a5d5a11b30cd194a176a94e3a61cb6",
+    "prototype/assets/places/G.png": "ae2b34180c7cce555ab272d9cf8b1d8bf42b347e673eb79f1a702622d142148a",
+    "prototype/assets/places/H1.png": "e60bccebc612a34c7c36ccf4dc730b4b20385de2c13634d06aeb5c9ce74dbf56",
+    "prototype/assets/places/H2.png": "5a55b25a2625a75a1ed16f76727f71621a0b2b27db46aadf05104f17e4234bf9",
+    "prototype/assets/places/H3.png": "908da3419604484bd1ddb5194091d00219d52f6c445c91330485302ce5021db6",
+    "prototype/assets/places/H4.png": "740d86243553348554fa5a817badd49e181a655092132ca07bbce7fab753a502",
+    "prototype/assets/places/HP.png": "45f836f2eeb67f4031924cb5649f1532ce69f993b90f655722c754787cbfe0d5",
+    "prototype/assets/places/R.png": "042bcbb5d4bb6df891fea777c8743675c58c8280fec295c1f8f2f3a3c89cd7e4",
+    "prototype/assets/places/W.png": "9cb314880414380c8f28ad8284664c66816036808d29cffb3fef4a63992f4060",
+    "prototype/assets/places/Z1.png": "8a6acb63417e9660b0239eb8b76e8bb94c11ac38ec492d40f9176e123398d5e7",
+    "prototype/assets/places/Z2.png": "45c439f5b6dcc2538bec7016b303954fd3b73919ee708b16eb4d6e98d34526f6",
+    "prototype/assets/places/Z3.png": "bfaa7bff4963d68afe33b65301d8821dbfaf26c685d77d20506a2a91b57b9d6a",
+    "prototype/assets/places/Z4.png": "69ee10a866038ea16394ef5ae305c3970513e1331eb7475678bfe41c26502478",
+    "prototype/assets/places/title.png": "9c99ca3a3f78c82a0b297df6ebaa6cf8eb69b76402bcbb4e1cea4d66c5908468",
+    "prototype/assets/vehicles/bicycle.png": "f51456466016f60a31a0416a64558177e53dc499ebba770508dd277330c5f8cf",
+    "prototype/assets/vehicles/bus.png": "d4751b25196f0f89c2c04a44e8fbe87288c81fa029641a07df4008bd1397d0ea",
+    "prototype/assets/vehicles/car.png": "0a06eeda468456111e32478cbf621a9ee25ff4239c09e715386b5bde760a47b9",
+    "prototype/assets/vehicles/cart.png": "145f3facd1938f39f2d5465673d24c9381a686a551d6893a1cb20eb71563ac2b",
+    "prototype/assets/vehicles/motorcycle.png": "0e70c943ea93151cbe125dc52e4743383e2816777370e77c1dbeb1e3ce983992",
+    "prototype/assets/vehicles/relief-truck.png": "fdd2ac159aca9e14947b86f7ae4a712a444f3df8ddeadc92b79361b1f842290d",
+    "prototype/game.css": "c283e3b0c9b95952da0fdb914cbc966ab1b1f761dc2cd9d3aae026d2aa9efae3",
+    "prototype/game.mjs": "f5a77ec89de9b3e1fa7d5ab118fc8f72c677c690eb4c07c9841f56015dfff52f",
+    "prototype/map.mjs": "bf4997ff7c0c7c8a87cd78f8f0d141bd6b83f3d83a7ea81c0a9d5ac096f4c39a"
+  },
   "captures": [
     {
-      "name": "bag-mobile.png",
-      "sha256": "e24b3d2a4a4535b133a364a2b7faf20d8b0f1acf74d396fc78e66e55b53f4f01"
+      "name": "title",
+      "width": 1280,
+      "height": 800,
+      "sha256": "4e384c3ed7ed344cc8e66dff5c85f0e264e35ad032e5ba1d7f50010a3459bffe",
+      "rendered": [
+        {
+          "path": "prototype/assets/places/title.png",
+          "w": 768,
+          "h": 432,
+          "sha256": "9c99ca3a3f78c82a0b297df6ebaa6cf8eb69b76402bcbb4e1cea4d66c5908468"
+        }
+      ]
     },
     {
-      "name": "bag.png",
-      "sha256": "ca3c3d53a457f16dcda4c6676231fceb312486681dcfbcb2c67e0dd3b17574b8"
+      "name": "preparation",
+      "width": 1280,
+      "height": 800,
+      "sha256": "1119fcfc24d09fe0906fd8860bcd6771837cd3c4c6a08fc6ac600ec7af9d4913",
+      "rendered": [
+        {
+          "path": "prototype/assets/items/water.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "e43d46746f32236e16c3b37748b10ecb5247cca2d7896eec86015c79d9a9772c"
+        },
+        {
+          "path": "prototype/assets/items/food.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "da0fb8b4517c5a887cce96632228d37b3b706100757dd85125367c4f67b59ef6"
+        },
+        {
+          "path": "prototype/assets/items/aid.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "f9bf49ff4391650146c97251e97d4754ab2d1eb8e5e733a7e5138c9dd1c20b69"
+        },
+        {
+          "path": "prototype/assets/items/cell.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "5cef862da4844d423b126df3c8e22e5bb5aa97c59de3d4ea6406066c269e7365"
+        },
+        {
+          "path": "prototype/assets/items/blanket.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "8dab6f1b1b49d26235884b3ee2c521dd0848e8349a131c864471a32425e0e51e"
+        }
+      ]
     },
     {
-      "name": "ending-mobile.png",
-      "sha256": "de3a34797a36a04358a2315f6be3d0e92da91e68800a72d8878b8e25d50377d6"
+      "name": "living",
+      "width": 1280,
+      "height": 800,
+      "sha256": "6f52f9a4bed25f835d1978d87022a202b32f5271edbc80bb769958d74de55a2b",
+      "rendered": [
+        {
+          "path": "prototype/assets/glyphs/glyph-31-save.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e"
+        },
+        {
+          "path": "prototype/assets/places-variants/HP-dusk.png",
+          "w": 512,
+          "h": 288,
+          "sha256": "4fb81c04c127cf43371602ffd647841df5f77dfe2a9545e2d7db9686cde5f1de"
+        },
+        {
+          "path": "prototype/assets/markers/marker-residential.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "19c73025f12c4f9974ba62dc76a12571a445eb29aea5445f614da4408bfba47d"
+        },
+        {
+          "path": "prototype/assets/people/P.png",
+          "w": 128,
+          "h": 128,
+          "sha256": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-12-health.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-16-cold.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-19-morale.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-08-bag.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-02-search.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-01-move.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-06-talk.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-05-drink.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "800e53b8784d17e6e26b8eca972152ecdbce9df73462147bae92b3facf10c1c6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-04-eat.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "187177e731a066e40f6bce15749fdf92599b7c2b94db2e9bb120378ede43f256"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-03-sleep.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "e11577119914aa7f13a3236bd7cce761e3e68ae63d0ca89c6795cf34c6da30aa"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-10-wait.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "8248ccb39c69ad99c8b0937b8a1f39b7a26d7c9f5a0c05c5c08ff57bf806b0d0"
+        }
+      ]
     },
     {
-      "name": "living.png",
-      "sha256": "ca6d2487878a73685050ed54cd78c37a5fd5ad16680cf781952a4208b3aabfbd"
+      "name": "vehicle",
+      "width": 1280,
+      "height": 800,
+      "sha256": "6b75e5db8903963e49ad9f0f414c9d1472e9c0aa5dd63b4ecdb2ea6a7eaeeece",
+      "rendered": [
+        {
+          "path": "prototype/assets/glyphs/glyph-31-save.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e"
+        },
+        {
+          "path": "prototype/assets/places-variants/HP-dusk.png",
+          "w": 512,
+          "h": 288,
+          "sha256": "4fb81c04c127cf43371602ffd647841df5f77dfe2a9545e2d7db9686cde5f1de"
+        },
+        {
+          "path": "prototype/assets/markers/marker-residential.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "19c73025f12c4f9974ba62dc76a12571a445eb29aea5445f614da4408bfba47d"
+        },
+        {
+          "path": "prototype/assets/people/P.png",
+          "w": 128,
+          "h": 128,
+          "sha256": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-12-health.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-16-cold.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-19-morale.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-08-bag.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-02-search.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-01-move.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-06-talk.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-29-route.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "01ce45fdf647aa5ea05af864dff9f5e34da3a6e020631998b2acb216cb7c54d1"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-24-public.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d8787656440b0ab5f854b78fe82802d3a32a546ac154ea1855bd961d880f78cf"
+        },
+        {
+          "path": "prototype/assets/vehicles/car.png",
+          "w": 128,
+          "h": 64,
+          "sha256": "0a06eeda468456111e32478cbf621a9ee25ff4239c09e715386b5bde760a47b9"
+        },
+        {
+          "path": "prototype/assets/vehicles/bicycle.png",
+          "w": 128,
+          "h": 64,
+          "sha256": "f51456466016f60a31a0416a64558177e53dc499ebba770508dd277330c5f8cf"
+        },
+        {
+          "path": "prototype/assets/markers/marker-public.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d32de4fe182983740e17d096fac1e9cbe0cc7724e0ed5380e9f1f36b6999528a"
+        },
+        {
+          "path": "prototype/assets/markers/marker-commercial.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "55f45840225e8f9ec597e56a9c4fb7e490bb4ddfeabea238c9ce21953e4ca143"
+        },
+        {
+          "path": "prototype/assets/markers/marker-support.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "2fb8e1843b91fbf5a1c2ffa68692f8869a68fa3963a4de25061b39cb50857918"
+        }
+      ]
     },
     {
-      "name": "move-mobile.png",
-      "sha256": "f52a8ca96930554dc7c12b7b48dc7385f2b215929c5b893abf2e1fe2fbc336f1"
+      "name": "bag",
+      "width": 1280,
+      "height": 800,
+      "sha256": "2a6bfcf1f7db75d0af5b4777927143740c901f28ada519bce1ed6032f2513d8c",
+      "rendered": [
+        {
+          "path": "prototype/assets/glyphs/glyph-31-save.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e"
+        },
+        {
+          "path": "prototype/assets/places-variants/G-dusk.png",
+          "w": 512,
+          "h": 288,
+          "sha256": "852865589006f241807561abaf01511c27c5e2eda94ea60e3a8d637b166127c3"
+        },
+        {
+          "path": "prototype/assets/markers/marker-public.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d32de4fe182983740e17d096fac1e9cbe0cc7724e0ed5380e9f1f36b6999528a"
+        },
+        {
+          "path": "prototype/assets/people/P.png",
+          "w": 128,
+          "h": 128,
+          "sha256": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-12-health.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-16-cold.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-19-morale.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-08-bag.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-02-search.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-01-move.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-06-talk.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c"
+        },
+        {
+          "path": "prototype/assets/items/water.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "e43d46746f32236e16c3b37748b10ecb5247cca2d7896eec86015c79d9a9772c"
+        },
+        {
+          "path": "prototype/assets/items/food.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "da0fb8b4517c5a887cce96632228d37b3b706100757dd85125367c4f67b59ef6"
+        },
+        {
+          "path": "prototype/assets/items/aid.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "f9bf49ff4391650146c97251e97d4754ab2d1eb8e5e733a7e5138c9dd1c20b69"
+        },
+        {
+          "path": "prototype/assets/items/cell.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "5cef862da4844d423b126df3c8e22e5bb5aa97c59de3d4ea6406066c269e7365"
+        },
+        {
+          "path": "prototype/assets/items/blanket.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "8dab6f1b1b49d26235884b3ee2c521dd0848e8349a131c864471a32425e0e51e"
+        },
+        {
+          "path": "prototype/assets/items/coat.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "1c07d5bcf2cbb81ed80f09b96e752d40834a10e5eb340faa0ed06776e542cbe9"
+        },
+        {
+          "path": "prototype/assets/items/radio.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d67788b017538dbc2871a42b7117633071163221f80995f11910d7b26b2fa6e9"
+        },
+        {
+          "path": "prototype/assets/items/light.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "fd1dee58286cb8fae4194901bff9b8b41f3c2d19f8cb8d96c86b38fb18b2693e"
+        },
+        {
+          "path": "prototype/assets/items/flask.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "b3b7bcbd8a8e3ee0e865054de40ae03942d14f531f8c185c352914bfc24587fb"
+        },
+        {
+          "path": "prototype/assets/items/daypack.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "a685b80f85f05ab85ba89fda0f8519c45d045a89e233d75966190dca45b6f74a"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-09-repair.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "9b25700c5e1e7ae7d34d31b9e46c05dcc4af0b60562fa2db747f190bf0c56ae0"
+        }
+      ]
     },
     {
-      "name": "preparation.png",
-      "sha256": "8a56a9360326898c1901164228a01904709bc449cf70c3f24c59d093001d587f"
+      "name": "settings-mobile",
+      "width": 320,
+      "height": 740,
+      "sha256": "9700258f0ed11a451fba6859802677f59540ba50132a57479c59e9db784994b2",
+      "rendered": []
     },
     {
-      "name": "title.png",
-      "sha256": "b176037309fe5bf0d8f5b1b40f9f5251419e322265edb45965fd51b7ea4ab1f2"
+      "name": "move-mobile",
+      "width": 320,
+      "height": 740,
+      "sha256": "471133f1d0227467ed794797e741a870b4efccb0083f105b683b5f883ae39b6b",
+      "rendered": [
+        {
+          "path": "prototype/assets/glyphs/glyph-31-save.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e"
+        },
+        {
+          "path": "prototype/assets/places-variants/G-dusk.png",
+          "w": 256,
+          "h": 144,
+          "sha256": "852865589006f241807561abaf01511c27c5e2eda94ea60e3a8d637b166127c3"
+        },
+        {
+          "path": "prototype/assets/markers/marker-public.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d32de4fe182983740e17d096fac1e9cbe0cc7724e0ed5380e9f1f36b6999528a"
+        },
+        {
+          "path": "prototype/assets/people/P.png",
+          "w": 128,
+          "h": 128,
+          "sha256": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-12-health.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-16-cold.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-19-morale.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-08-bag.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-02-search.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-01-move.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-06-talk.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-29-route.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "01ce45fdf647aa5ea05af864dff9f5e34da3a6e020631998b2acb216cb7c54d1"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-22-home.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "037ba00130fa84c53d7911cd95d167b797d2659dc2e1269fde4154bcbd17cd2b"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-23-shop.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "c5729ef88b3e5c15c2b5736e39e2788b5e7b8ffa22f4f294cf222df4188eb9e9"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-26-support.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "4345b8ce070fc47718a55996b8f190b502699c5f64131f2bf6af8d1ae22739f5"
+        },
+        {
+          "path": "prototype/assets/vehicles/car.png",
+          "w": 128,
+          "h": 64,
+          "sha256": "0a06eeda468456111e32478cbf621a9ee25ff4239c09e715386b5bde760a47b9"
+        },
+        {
+          "path": "prototype/assets/markers/marker-residential.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "19c73025f12c4f9974ba62dc76a12571a445eb29aea5445f614da4408bfba47d"
+        },
+        {
+          "path": "prototype/assets/markers/marker-commercial.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "55f45840225e8f9ec597e56a9c4fb7e490bb4ddfeabea238c9ce21953e4ca143"
+        },
+        {
+          "path": "prototype/assets/markers/marker-support.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "2fb8e1843b91fbf5a1c2ffa68692f8869a68fa3963a4de25061b39cb50857918"
+        }
+      ]
     },
     {
-      "name": "vehicle.png",
-      "sha256": "cd7b593af7c5c1baf13cbe624172ce8e816a26c72822f4be7b97a92878dace23"
+      "name": "bag-mobile",
+      "width": 320,
+      "height": 740,
+      "sha256": "3877984216959dbeef3b6b6ee878706ed3cfeef15a769a07ae8125631946ff57",
+      "rendered": [
+        {
+          "path": "prototype/assets/glyphs/glyph-31-save.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e"
+        },
+        {
+          "path": "prototype/assets/places-variants/G-dusk.png",
+          "w": 256,
+          "h": 144,
+          "sha256": "852865589006f241807561abaf01511c27c5e2eda94ea60e3a8d637b166127c3"
+        },
+        {
+          "path": "prototype/assets/markers/marker-public.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d32de4fe182983740e17d096fac1e9cbe0cc7724e0ed5380e9f1f36b6999528a"
+        },
+        {
+          "path": "prototype/assets/people/P.png",
+          "w": 128,
+          "h": 128,
+          "sha256": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-12-health.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-16-cold.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-19-morale.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-08-bag.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-02-search.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-01-move.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-06-talk.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c"
+        },
+        {
+          "path": "prototype/assets/items/water.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "e43d46746f32236e16c3b37748b10ecb5247cca2d7896eec86015c79d9a9772c"
+        },
+        {
+          "path": "prototype/assets/items/food.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "da0fb8b4517c5a887cce96632228d37b3b706100757dd85125367c4f67b59ef6"
+        },
+        {
+          "path": "prototype/assets/items/aid.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "f9bf49ff4391650146c97251e97d4754ab2d1eb8e5e733a7e5138c9dd1c20b69"
+        },
+        {
+          "path": "prototype/assets/items/cell.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "5cef862da4844d423b126df3c8e22e5bb5aa97c59de3d4ea6406066c269e7365"
+        },
+        {
+          "path": "prototype/assets/items/blanket.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "8dab6f1b1b49d26235884b3ee2c521dd0848e8349a131c864471a32425e0e51e"
+        },
+        {
+          "path": "prototype/assets/items/coat.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "1c07d5bcf2cbb81ed80f09b96e752d40834a10e5eb340faa0ed06776e542cbe9"
+        },
+        {
+          "path": "prototype/assets/items/radio.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d67788b017538dbc2871a42b7117633071163221f80995f11910d7b26b2fa6e9"
+        },
+        {
+          "path": "prototype/assets/items/light.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "fd1dee58286cb8fae4194901bff9b8b41f3c2d19f8cb8d96c86b38fb18b2693e"
+        },
+        {
+          "path": "prototype/assets/items/flask.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "b3b7bcbd8a8e3ee0e865054de40ae03942d14f531f8c185c352914bfc24587fb"
+        },
+        {
+          "path": "prototype/assets/items/daypack.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "a685b80f85f05ab85ba89fda0f8519c45d045a89e233d75966190dca45b6f74a"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-09-repair.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "9b25700c5e1e7ae7d34d31b9e46c05dcc4af0b60562fa2db747f190bf0c56ae0"
+        }
+      ]
+    },
+    {
+      "name": "ending-mobile",
+      "width": 320,
+      "height": 740,
+      "sha256": "f8aecae62cf688c4ef87e724373ef75af301a396decf3cb5a75ad042d7d99895",
+      "rendered": [
+        {
+          "path": "prototype/assets/endings/ending-abandoned.png",
+          "w": 256,
+          "h": 144,
+          "sha256": "44ec858105ca3e95925aa1fba2b74c80f055b2766d5bae52f6a83b8e6f6b0a24"
+        },
+        {
+          "path": "prototype/assets/items/water.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "e43d46746f32236e16c3b37748b10ecb5247cca2d7896eec86015c79d9a9772c"
+        },
+        {
+          "path": "prototype/assets/items/food.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "da0fb8b4517c5a887cce96632228d37b3b706100757dd85125367c4f67b59ef6"
+        },
+        {
+          "path": "prototype/assets/items/aid.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "f9bf49ff4391650146c97251e97d4754ab2d1eb8e5e733a7e5138c9dd1c20b69"
+        },
+        {
+          "path": "prototype/assets/items/cell.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "5cef862da4844d423b126df3c8e22e5bb5aa97c59de3d4ea6406066c269e7365"
+        },
+        {
+          "path": "prototype/assets/items/blanket.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "8dab6f1b1b49d26235884b3ee2c521dd0848e8349a131c864471a32425e0e51e"
+        },
+        {
+          "path": "prototype/assets/items/coat.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "1c07d5bcf2cbb81ed80f09b96e752d40834a10e5eb340faa0ed06776e542cbe9"
+        },
+        {
+          "path": "prototype/assets/items/radio.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d67788b017538dbc2871a42b7117633071163221f80995f11910d7b26b2fa6e9"
+        },
+        {
+          "path": "prototype/assets/items/light.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "fd1dee58286cb8fae4194901bff9b8b41f3c2d19f8cb8d96c86b38fb18b2693e"
+        },
+        {
+          "path": "prototype/assets/items/flask.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "b3b7bcbd8a8e3ee0e865054de40ae03942d14f531f8c185c352914bfc24587fb"
+        },
+        {
+          "path": "prototype/assets/items/daypack.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "a685b80f85f05ab85ba89fda0f8519c45d045a89e233d75966190dca45b6f74a"
+        }
+      ]
+    },
+    {
+      "name": "region-conflict",
+      "width": 1280,
+      "height": 800,
+      "sha256": "7e97a904b30755c4c092a5c1617b502e6da00edf6098fc9a341a6ca9c04ca937",
+      "rendered": [
+        {
+          "path": "prototype/assets/glyphs/glyph-31-save.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e"
+        },
+        {
+          "path": "prototype/assets/places/G.png",
+          "w": 512,
+          "h": 288,
+          "sha256": "ae2b34180c7cce555ab272d9cf8b1d8bf42b347e673eb79f1a702622d142148a"
+        },
+        {
+          "path": "prototype/assets/markers/marker-public.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d32de4fe182983740e17d096fac1e9cbe0cc7724e0ed5380e9f1f36b6999528a"
+        },
+        {
+          "path": "prototype/assets/people/P.png",
+          "w": 128,
+          "h": 128,
+          "sha256": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-12-health.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-16-cold.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-19-morale.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-08-bag.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-02-search.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-01-move.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-06-talk.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-10-wait.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "8248ccb39c69ad99c8b0937b8a1f39b7a26d7c9f5a0c05c5c08ff57bf806b0d0"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-20-danger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "52883ef3a96070b56763cc171e7098a907d51791ec84992ff3b36c5894899a21"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-11-hide.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "727da7691802dc121374fe5170272c8bfd5ecabb462bfda573691b7f8721a0c8"
+        }
+      ]
+    },
+    {
+      "name": "region-aid",
+      "width": 1280,
+      "height": 800,
+      "sha256": "63a007d216685a03220e190e5de8cd520c94c0cf2da7effbb3311b623daee52f",
+      "rendered": [
+        {
+          "path": "prototype/assets/glyphs/glyph-31-save.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d464713b2f44291f3363a158a393d3090f2808361e08258732892c2418b8727e"
+        },
+        {
+          "path": "prototype/assets/places-variants/G-night.png",
+          "w": 512,
+          "h": 288,
+          "sha256": "278bd29cf59b6ee860eb2e9a13cb438834d246d8248a048a4071f740e84881aa"
+        },
+        {
+          "path": "prototype/assets/markers/marker-public.png",
+          "w": 64,
+          "h": 64,
+          "sha256": "d32de4fe182983740e17d096fac1e9cbe0cc7724e0ed5380e9f1f36b6999528a"
+        },
+        {
+          "path": "prototype/assets/people/P.png",
+          "w": 128,
+          "h": 128,
+          "sha256": "33164ee323032e55d4b3cdc4ed1e4134b869d326d2ff0d8c463c8d0f4d8737e3"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-12-health.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "a51aaf5f72cb729e947e6cf7d1ec35cfbb75fd22f5d09baa1744b88efd188bd2"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-14-thirst.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fbaa12f1e64d14e4a9433e1980fc442cba94574cc033bdd7ff4e9f3b5bb203c"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-13-hunger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "d6cff6d1883bf9b59cce6b2156c4077cc9f5203cbb3385c9badb1f5b8128251d"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-15-fatigue.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "08b9d9e0cdb40bb10c25a62161d24aacf5ba62660a0f33083b2b0831fd8f2c81"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-16-cold.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "6abd873bc67378907a7fbc2d78376fb3c6ce6d4e7e0a2caf0e5a32365648afde"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-19-morale.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "badfafef40dbdfe04abf7e5e18fe779f13182cc352d3eb5799ae920ef9d14d72"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-08-bag.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "fe0331d8469b983b566cc9db11744ffda9b5179acd920d25ab934d43d795f7dc"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-20-danger.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "52883ef3a96070b56763cc171e7098a907d51791ec84992ff3b36c5894899a21"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-02-search.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "1d9020df609d53457d3ab6023e59ed6abcccd0403b05ebb8e9a70d1c32fbf4b6"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-01-move.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "5fa7e5cbd104c862fc86698cfb58dda35398783030d6ec64fa39b064c013a5ae"
+        },
+        {
+          "path": "prototype/assets/glyphs/glyph-06-talk.png",
+          "w": 32,
+          "h": 32,
+          "sha256": "18e1c315be60b8ba50bbce7d31f45977a0b2aa6da541e7e1e47967d0cbe16c0c"
+        },
+        {
+          "path": "prototype/assets/vehicles/relief-truck.png",
+          "w": 128,
+          "h": 64,
+          "sha256": "fdd2ac159aca9e14947b86f7ae4a712a444f3df8ddeadc92b79361b1f842290d"
+        }
+      ]
     }
   ]
 }

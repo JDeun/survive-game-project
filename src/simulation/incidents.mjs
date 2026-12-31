@@ -133,11 +133,34 @@ function causes(s,key) {
   return [head,...others].filter(e=>e.until>s.t);
 }
 
+export function card(s,id,target,body=catalogue[id][1],actor){
+  const [title,,type]=catalogue[id];
+  const heading=(target?places[target][0]+' · ':'')+title;
+  s.pending.push({id,at:s.t,target,heading,body,type,...(actor?{actor}:{})});
+  return heading;
+}
+
 export function activate(s, event) {
   if(s.region){
     if(!transition(s,event))return null;
     s.stats.incidents++;
-    return event.target===s.loc&&event.id!=='SVC.communication_interruption'?catalogue[event.id][0]:null;
+    const {id,target,receipt}=event;
+    if(s.journal.length<s.priorTurns)return target===s.loc&&id!=='SVC.communication_interruption'?catalogue[id][0]:null;
+    if(id==='REC.aid_arrival'){
+      // The remaining two shares stay with the community. Settle all three
+      // in the same transfer so their batch origin survives the split.
+      for(const [item,n] of [['water',112],['food',56]]){
+        s.depots.G[item]-=n;
+        s.community[item]+=n;
+      }
+    }
+    if(!s.t||id==='thaw'||id==='SVC.communication_interruption'||target&&(target!==s.loc||s.transit))return null;
+    if(id==='REC.support_cancellation')return card(s,id,target,'이번 구호 차량은 오지 않는다. 이미 들어온 배급분은 그대로 남는다.');
+    if(id==='REC.aid_plan'){
+      const due=s.region.plans[receipt.batch].due;
+      return card(s,id,target,'회관 게시판에 '+receipt.batch+'차 구호 일정이 붙었다. 도착 예정은 '+day(due)+'일째 저녁이다. 아직 받은 물자는 없다.');
+    }
+    return card(s,id,target??null);
   }
   const { id, target } = event;
   const [title, body, type] = catalogue[id];

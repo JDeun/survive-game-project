@@ -50,11 +50,18 @@ export async function run(op,fields={}){
     return {view:result.view,paused:!result.historical&&result.paused};
   }
   if(op==='load'){
-    if(!slots.unsaved)state=campaign.restore(base);
+    if(!slots.unsaved)state=campaign.restore(base,{unlocked:slots.unlocked});
     return {view:campaign.view(state)};
   }
-  const next=op==='start'?campaign.prepare(fields.start,{unlocked:earned()||savedSurvival(base)}):op==='import'?campaign.restore(fields.raw):
-    campaign.dispatch(state,fields.id).state;
+  let next;
+  if(op==='import'){
+    let outcome=state?.outcome;
+    // A corrupt slot still needs its backup. The write lock compares base
+    // again before replacing it, including after a terminal write elsewhere.
+    try{outcome||=JSON.parse(base)?.outcome;}catch{}
+    next=campaign.importSave(fields.raw,{outcome,unlocked:earned()});
+  }else if(op==='start')next=campaign.prepare(fields.start,{unlocked:earned()||savedSurvival(base)});
+  else next=campaign.dispatch(state,fields.id).state;
   try {await write(campaign.save(next),op==='act'&&next.outcome?.startsWith('SURVIVED'));}
   catch(error){
     if(op==='import')throw error;
@@ -72,7 +79,7 @@ export async function backup(){
     const name=key();
     await navigator.locks.request(name,()=>{
       if(localStorage.getItem(name)!==base)throw Error('다른 탭에서 기록을 바꿨습니다.');
-      campaign.restore(base);
+      campaign.restore(base,{unlocked:slots.unlocked});
       localStorage.setItem(name+':backup',base);
     });
   }

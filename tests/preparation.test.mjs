@@ -27,6 +27,12 @@ for(const [i,date] of matrix.seasonStarts.entries())for(const reserve of matrix.
         const old=s;s=campaign.dispatch(s,id).state;auditResources(s);
         assert.ok(s.t>old.t&&!s.outcome,id);
         trace.push([s.t,id,s.loc,s.bag.water,s.bag.food,s.depots.G.water,s.depots.G.food,s.npcClaims.food]);
+        while(campaign.view(s).event){
+          const response=has('pass')?'pass':'withdraw';
+          s=campaign.dispatch(s,response).state;
+          auditResources(s);
+          trace.push([s.t,response,s.loc,s.bag.water,s.bag.food,s.depots.G.water,s.depots.G.food,s.npcClaims.food]);
+        }
       }
     };
     assert.ok(!has('claim_service:food:1'));
@@ -57,7 +63,7 @@ for(const [i,date] of matrix.seasonStarts.entries())for(const reserve of matrix.
     const prior=s.depots.G.water;
     act('claim_service:water:1');
     assert.equal(s.depots.G.water,prior-1);
-    assert.deepEqual(campaign.restore(campaign.save(s)),s);
+    assert.deepEqual(campaign.restore(campaign.save(s),{unlocked:true}),s);
     evidence.push({date,...input,initial,trace});
   });
 }

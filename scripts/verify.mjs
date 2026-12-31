@@ -6,11 +6,13 @@ import {verifyLineage} from '../assets-source/lineage.mjs';
 import {allowed} from '../prototype/server.mjs';
 import asar from '@electron/asar';
 import './region.mjs';
+import {verifyArt} from './art-evidence.mjs';
 
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const file=JSON.parse(readFileSync('AssetManifest.json'));
 assert.deepEqual(file,manifest());
 verifyLineage(file.assets);
+verifyArt();
 assert.equal(file.packEligibility,false);
 const runtime=file.assets.filter(a=>!a.path.startsWith('assets-source/'));
 const paths=new Set(runtime.map(a=>a.path));
@@ -18,11 +20,16 @@ assert.equal(paths.size,runtime.length);
 for(const root of ['prototype','src/simulation','desktop','licenses']){
   for(const name of readdirSync(root,{recursive:true})){
     const path=root+'/'+name;
-    if(lstatSync(path).isDirectory()||path==='prototype/assets/audio/generate-ui-cues.py')continue;
+    if(lstatSync(path).isDirectory()||path==='prototype/assets/audio/generate-ui-cues.py'||path==='desktop/exercise.mjs')continue;
     assert.ok(paths.has(path),'Unexpected file '+path);
   }
 }
 for(const path of allowed.keys())assert.ok(paths.has(path.slice(1)),path);
+const config=JSON.parse(readFileSync('package.json'));
+assert.ok(!config.tilLab&&!config.build.extraMetadata?.tilLab&&config.build.files.includes('!desktop/exercise.mjs'));
+assert.ok(!config.build.files.some(path=>path.includes('experiments/')));
+for(const path of ['experiments/u151-review/assets/style-b.png','desktop/exercise.mjs'])
+  assert.ok(!paths.has(path)&&!allowed.has('/'+path),path);
 assert.equal(hash(readFileSync('prototype/assets/font/NotoSansKR-VF.ttf')),'9e1d729e7e2b36f9ef439da102f8c134c10aabe46f1c843bf0aca5c043b86f76');
 assert.equal(hash(readFileSync('prototype/assets/font/OFL.txt')),'6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2');
 const bytes=runtime.reduce((n,a)=>n+a.bytes,0);

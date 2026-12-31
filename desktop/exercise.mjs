@@ -71,7 +71,15 @@ export async function exercise({app,win,scenario,gate,worker,db,pending,labEvent
     const requestId=await js("localStorage.getItem('til:last-request:1')");
     const pendingReceipt=(await call('receipt',0,{requestId})).receipt;
     assert.equal(pendingReceipt.status,'pending');
+    // Restore/focus signals advance the native revision. Finish that actual
+    // window transition before sending the explicit resume from the UI.
+    const restored=once(win,'restore');
     win.restore();
+    await restored;
+    win.focus();
+    for(let i=0;i<80&&!win.isFocused();i++)await delay(25);
+    assert.ok(win.isFocused());
+    web.focus();
     await js('til.pause()');
     const positive=gate.state();
     assert.ok(positive.paused&&positive.canResume);

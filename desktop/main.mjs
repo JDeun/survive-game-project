@@ -8,10 +8,11 @@ import {tmpdir} from 'node:os';
 import {allowed,security} from '../prototype/server.mjs';
 import {once,EventEmitter} from 'node:events';
 import {validateRequest} from './authority.mjs';
+import metadata from '../package.json' with {type:'json'};
 
 const here=dirname(fileURLToPath(import.meta.url));
 const home='til://game/prototype/game.html';
-const smoke=process.argv.includes('--til-smoke');
+const smoke=(!app.isPackaged||metadata.tilLab===true)&&process.argv.includes('--til-smoke');
 const lab=smoke&&process.argv.find(v=>/^--til-lab=[a-f0-9-]{36}$/.test(v))?.slice(10);
 const scenario=lab&&process.argv.find(v=>/^--til-case=[a-z0-9-]+$/.test(v))?.slice(11);
 if(smoke)app.setPath('userData',await mkdtemp(join(tmpdir(),'til-smoke-')));

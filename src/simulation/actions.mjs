@@ -111,7 +111,7 @@ function respond(s, add) {
         // P4 transfer and impact are a single result. Earlier lethal damage skips both.
         if(s.job.roll<15){
           s.body.H=clamp(s.body.H-60);
-          if(!s.body.H){s.cause=['몸싸움'];s.outcome='DEAD';}
+          if(!s.body.H)s.cause=['몸싸움'];
           return '한 팩을 내줬다. 밀려 넘어지며 바닥에 어깨를 찧었다.';
         }
       }
@@ -146,7 +146,7 @@ function respond(s, add) {
       return '지퍼를 끝까지 올렸다. 방 안에서 입김이 났다.';
     });
   }
-  if (type === 'distribution' && s.depots.G.food) {
+  if (!s.region && type === 'distribution' && s.depots.G.food) {
     choice('handover:relief', '배급 한 끼를 다른 사람에게 양보한다', 1, () => {
       if (!s.depots.G.food) return '남은 배급이 없어 양보하지 못했다.';
       s.depots.G.food--;

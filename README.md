@@ -20,7 +20,7 @@ npm run play
 - 추가 가방은 비워야 두거나 교환할 수 있다. 정전과 상온 노출이 길어지면 음식이 변질된다. 회관의 건조식이 부족하면 대피소에서 물자를 옮기는 일을 돕는다. 집에 40팩 넘게 보관할 때는 **물자 → 비축 상자 방습 점검**을 확인한다.
 - 회관 수신기에는 전지를 먼저 넣는다. 채널을 바꾸는 1분 동안은 방송을 들을 수 없다. 이웃에게 물을 주기로 약속했다면 12시간 안에 직접 건넨다.
 - **정지** 또는 Esc로 멈추고 **계속하기**로 돌아온다. **처음으로 → 저장과 설정**에서 음량·큰 글자·움직임 줄이기와 저장 칸 1~3을 고른다. 소리는 처음에 꺼져 있다. 행동마다 자동 저장한다.
-- **기록 내보내기**로 JSON을 보관하고 다른 칸이나 앱에서 **기록 가져오기**로 옮긴다. 파일에는 이름과 선택 기록이 있다. 두 탭이 같은 칸을 열었다면 저장 실패를 표시한 탭을 닫기 전에 내보낸다. 앱은 SQLite 전체를, 브라우저는 한 칸을 백업한다. 복원하면 백업 이후 변경이 사라진다.
+- **기록 내보내기**로 JSON을 보관한다. **기록 가져오기**와 브라우저 백업 복원은 진행 중인 기록을 빈 칸이나 진행 중인 칸으로 옮길 때만 가능하다. 750mL 용기가 있는 기록은 받는 칸에서 이미 해금돼 있어야 한다. 종료 기록은 기존 칸에서 복기한다. 파일에는 이름과 선택 기록이 있다. 두 탭이 같은 칸을 열었다면 저장 실패를 표시한 탭을 닫기 전에 내보낸다. 앱은 SQLite 전체를, 브라우저는 한 칸을 백업한다. 복원하면 백업 이후 변경이 사라진다.
 
 ### macOS arm64
 
@@ -32,7 +32,7 @@ npm run desktop:install
 npm run desktop
 ```
 
-`npm run package:mac`은 서명을 건너뛴 디렉터리 빌드를 만든다. `npm run package:smoke`는 이를 다시 빌드해 Apple Silicon 시험용 ad hoc 서명을 적용한다. 결과는 `dist/mac-arm64/Til When.app`이다. `npm run test:desktop`은 임시 프로필에서 시험한다. 공개 배포용 서명·공증은 없다. 실제 저장 경로는 `~/Library/Application Support/survive-game/storage/v1/world.sqlite3`이다.
+`npm run package:mac`은 서명하지 않은 일반 앱을 `dist/mac-arm64/Til When.app`에 만든다. 일반 앱은 시험 플래그를 무시한다. `npm run package:smoke`는 `dist/lab/mac-arm64/Til When.app`에 장애 주입용 모듈과 `tilLab` 설정을 포함한 별도 앱을 만들고 Apple Silicon 시험용 ad hoc 서명을 적용한다. `npm run test:desktop`은 이 시험 앱의 임시 프로필을 사용한다. 시험 앱은 배포 대상에서 제외한다. 공개 배포용 서명·공증은 없다. 실제 저장 경로는 `~/Library/Application Support/survive-game/storage/v1/world.sqlite3`이다.
 
 선택형 대화는 이미 실행 중인 로컬 Ollama와 qwen3:0.6b가 있을 때 `npm run desktop -- --local-dialogue`로 켠다. **저장과 설정 → 로컬 연결 확인**을 누른 뒤 이웃과 첫 대화를 마치고 짧은 질문을 입력한다. 입력한 질문을 로컬 서버에 보낸다. 20개 발화 의도를 분류한다. 명확한 한국어 표현은 규칙을 우선하고 나머지는 유효한 모델 분류를 참고한다. 연결·응답 검사에 실패하면 기본 대화를 사용한다. 대화만으로 물품이나 관계가 바뀌지 않는다. [분류 정확도와 한계](docs/completion-playtest-20261230.md)를 확인할 수 있다.
 
@@ -48,7 +48,7 @@ node scripts/trace.mjs
 npm run balance
 ```
 
-`node scripts/checks.mjs`는 자동 검사 출력을 갱신한다. 균형 실험은 기준 커밋 `d69a5ae`를 로컬 Git에서 읽는다. `node scripts/region.mjs`는 고정 자료를 검사한다. 같은 경계로 수집한 OSM XML 경로를 .osm 인수로 넘기면 독립 대조를 다시 수행한다. 앱을 만든 뒤 `node scripts/verify.mjs --package --record`로 해당 빌드의 파일 장부를 만들고 `--record` 없이 재검사한다. 새 빌드의 장부를 기록하기 전에 기존 결과와 변경 범위를 확인한다. `node scripts/acceptance.mjs`는 62개 원문 제목과 판정표, 시험 자료와 패키지 해시의 대응을 검사한다.
+`node scripts/checks.mjs`는 자동 검사 출력을 갱신한다. 균형 실험은 기준 커밋 `d69a5ae`를 로컬 Git에서 읽는다. `node scripts/region.mjs`는 고정 자료를 검사한다. 같은 경계로 수집한 OSM XML 경로를 .osm 인수로 넘기면 독립 대조를 다시 수행한다. 일반 앱을 만든 뒤 `node scripts/verify.mjs --package --record`로 해당 빌드의 파일 장부를 만들고 `--record` 없이 재검사한다. 새 빌드의 장부를 기록하기 전에 기존 결과와 변경 범위를 확인한다. `node scripts/acceptance.mjs`는 62개 원문 제목과 판정표, 시험 자료와 패키지 해시의 대응을 검사한다.
 
 ## 구현 이전 조사 기록
 

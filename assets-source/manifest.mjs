@@ -6,8 +6,7 @@ import { allowed } from '../prototype/server.mjs';
 const review = 'Production lineage is attached to each file. Commercial release review remains pending.';
 const synth = 'Original project synthesis. No external samples or recordings. Release review pending.';
 const categories = {
-  reference: ['experiments/u151-review/assets-generation.json', 'Recorded ImageGen edit of style-a.png, with byte identity and dated prompts', review],
-  places: ['51428b9 and assets-source/scenes.mjs', 'Historical project scene drawings rasterized to 256x144 ART-B dot art, up to 64 colors', review],
+  places: ['51428b9, assets-source/scenes.mjs and rebuild.py', '256x144 scene raster, stepped palette, edge ink and kitchen details, up to 64 colors', review],
   people: ['assets-source/rebuild.py', 'Original keyed 128px neighbor portraits', review],
   items: ['assets-source/rebuild.py', 'Original 64px pixel item icons', review],
   sprites: ['assets-source/rebuild.py', 'Original player, silhouette, item and vehicle drawings', review],
@@ -33,7 +32,6 @@ function category(path) {
   if (path.startsWith('licenses/osm-'))return 'geography';
   if (path.startsWith('licenses/')) return 'licenses';
   if (path==='RegionPackage.json' || path.startsWith('docs/')) return 'geography';
-  if (path.startsWith('experiments/')) return 'reference';
   if (/\.(mjs|cjs|html|css|json)$/.test(path))return 'code';
   const [folder, file] = path.split('/').slice(-2);
   if (folder === 'audio') return file.split('.')[1];
@@ -54,7 +52,7 @@ const historicalArtCommit='51428b9';
 
 export function manifest() {
   const paths=[...allowed.keys()].map(path=>path.slice(1));
-  paths.push('prototype/server.mjs',...readdirSync('desktop').map(f=>'desktop/'+f),
+  paths.push('prototype/server.mjs',...readdirSync('desktop').filter(f=>f!=='exercise.mjs').map(f=>'desktop/'+f),
     ...readdirSync('assets-source/audio').filter(f=>f.endsWith('.wav')).map(f=>'assets-source/audio/'+f));
   const assets = paths.sort().map(path => {
     const data = readFileSync(path);
@@ -64,11 +62,10 @@ export function manifest() {
     if(record?.sha256!==undefined && record.sha256!==sha256)throw Error('Regenerate or verify '+path);
     const lineage=record && {
       method:record.method, seed:record.seed,
-      toolchain:record.method==='recorded-imagegen-edit'?'ImageGen, model revision not exposed':'Python 3.13.13, Pillow 12.3.0, NumPy 2.4.4, Playwright 1.66.0',
-      inputs:[...(record.method==='recorded-imagegen-edit'?[]:[generator]),...record.inputs]
+      toolchain:'Python 3.13.13, Pillow 12.3.0, NumPy 2.4.4, Playwright 1.66.0',
+      inputs:[generator,...record.inputs]
         .map(path=>({path,sha256:sha(readFileSync(path)),...(path==='assets-source/scenes.mjs'?{derivedFromGit:historicalArtCommit}:{})})),
-      rightsBasis:record.method==='recorded-imagegen-edit'?'Tool and input recorded. Terms and distribution rights require review.':
-        'Generated from versioned project code and inputs. Distribution approval pending.',
+      rightsBasis:'Generated from project code and inputs. Distribution approval pending.',
     };
     return {path,category:key,bytes:data.length,sha256,...(lineage?{lineage}:{})};
   });

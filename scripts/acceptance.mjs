@@ -2,6 +2,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {createHash} from 'node:crypto';
+import {verifyArt} from './art-evidence.mjs';
 const json=path=>JSON.parse(readFileSync(path));
 const report=name=>json('docs/evidence/'+name+'.json');
 const sources=['gameplay-and-ux-validation','desktop-runtime-acceptance','asset-and-data-rights'];
@@ -24,11 +25,13 @@ for(const name of ['COMMERCIAL-AUDIT.md','IMPLEMENTATION-STATUS.md','docs/commer
     if(!link.includes('://'))assert.ok(existsSync(new URL('../'+name.split('/').slice(0,-1).concat(link).join('/'),import.meta.url)),link);
 }
 const digest=createHash('sha256').update(readFileSync('AssetManifest.json')).digest('hex');
+verifyArt();
 assert.equal(report('traces').manifest,digest);
 assert.equal(report('suites').manifestSHA256,digest);
 assert.equal(report('mac-files').manifest,digest);
 const packages=report('packages'),packaged=report('packaged');
 assert.equal(packages.manifestHash,digest);
+for(const row of json('assets-source/lineage.json'))assert.match(row.commit,/^[0-9a-f]{40}$/,row.path);
 assert.equal(packaged.asar,report('desktop').asarSHA256);
 assert.equal(packaged.asar,packages.dmg.payload.asar);
 assert.equal(packages.windows.payload.asar,packaged.asar);

@@ -25,7 +25,6 @@ allowed.set('/prototype/audio.mjs','text/javascript; charset=utf-8');
 allowed.set('/prototype/font.css','text/css; charset=utf-8');
 allowed.set('/prototype/assets/font/NotoSansKR-VF.ttf','font/ttf');
 allowed.set('/prototype/assets/font/OFL.txt','text/plain; charset=utf-8');
-allowed.set('/experiments/u151-review/assets/style-b.png','image/png');
 allowed.set('/prototype/artwork.mjs','text/javascript; charset=utf-8');
 for (const {src} of [artwork, peopleArtwork, portraitArtwork, ...Object.values(scaledPortraits), itemArtwork, vehicleArtwork,
  glyphArtwork, markerArtwork, endingArtwork, placeVariants].flatMap(Object.values))

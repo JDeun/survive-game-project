@@ -1,0 +1,556 @@
+2026-12-31 · ace9d1e + working tree
+AssetManifest SHA-256 a12a1160637877a76eda75f517cd0f37f1abb2d4b0ce97fad5170eade371afce
+
+> survive-game-project@0.3.0 test:release
+> npm test && npm run test:hardening && npm run verify && npm run test:browser && npm run test:campaign-browser && npm run test:access && npm run test:adversarial
+
+
+> survive-game-project@0.3.0 test
+> node tests/run.mjs
+
+{
+  "version": "prototype-v0.1",
+  "runtime": "v24.23.0",
+  "totalChecks": 314,
+  "suites": [
+    {
+      "name": "mechanics-reference",
+      "checkCount": 26
+    },
+    {
+      "name": "core-regression",
+      "checkCount": 38
+    },
+    {
+      "name": "action-and-knowledge",
+      "checkCount": 50
+    },
+    {
+      "name": "save-and-config",
+      "checkCount": 43
+    },
+    {
+      "name": "termination-policy",
+      "checkCount": 44
+    },
+    {
+      "name": "optional-ending-demo",
+      "checkCount": 4
+    },
+    {
+      "name": "sensitivity-method",
+      "checkCount": 11
+    },
+    {
+      "name": "prototype",
+      "checkCount": 33
+    },
+    {
+      "name": "WAR-KR-01",
+      "checkCount": 65
+    }
+  ],
+  "referenceRuns": [
+    "A_home",
+    "B_support",
+    "C_replan",
+    "D_interrupted",
+    "E_minimal",
+    "F_unprepared",
+    "B_heat_loss"
+  ]
+}
+
+> survive-game-project@0.3.0 test:hardening
+> node --test tests/hardening.test.mjs tests/completion.test.mjs tests/recovery.test.mjs tests/incidents.test.mjs tests/preparation.test.mjs tests/authority.test.mjs tests/pause.test.mjs tests/region-play.test.mjs
+
+✔ DRA23 every operation rejects extra keys and stale/forged epochs before execution (717.346375ms)
+✔ DRA23 bound NPC proposals and P use the same closed command and ration guards (6.537958ms)
+✔ closed slots reject import and a portable journal cannot grant its own 750 mL unlock (517.313333ms)
+✔ G03 DRA05 three-minute shared opportunity, late response and immutable paused DB (286.925958ms)
+✔ G17 P3 lethal cost preempts P4, lethal joint impact retains atomic handover (3.0425ms)
+✔ G05 G10 G15 G16 proposal order, individual observation, stock contention, next P0 guards and no retries (11.572042ms)
+✔ G10 personal consent, kept, withdrawn, expired promises, death and no resurrection (9.73725ms)
+✔ all five additional vehicles discovered from home, distinct access, fuel, parking, wear, failure and repair (76.142042ms)
+✔ G08 overlapping causes, target guard, exact release and expiration preserve unrelated closures (0.762583ms)
+✔ G09 every group, stage, percentile and tier agrees with Q1 weights, absence and tier masks retain none mass (19.565875ms)
+✔ G15 early redistribution has a finite source and no supply during closure (1.631583ms)
+✔ G11 G12 independent receivers, switch operator misses a minute, others hear previous channel (6.772875ms)
+✔ G13 G14 partial reception, late listener, noise, actual correction only and no replay of a missed bulletin (7.545958ms)
+✔ G06 every owner and source batch: mL split, gift, storage, charge and exact losses (12.561083ms)
+✔ G06 full public run reconciles personal, household, warehouse and relief ledgers at every command (502.336958ms)
+✔ G15 a ration visible at admission cannot be claimed twice when an NPC takes it before handover (1.353041ms)
+✔ damp checks reduce ordinary losses, severe damp can still reach the raised boxes (3.314917ms)
+✔ G01 / G02 independent states, real idle and reads, terminal freeze (57.187333ms)
+✔ G07 historical anchors and schedules independent of route (2.289458ms)
+✔ G08/G09 all 51 runtime definitions, target and expiration boundaries (8.262041ms)
+✔ G10 / G18 public view omits schedule, fresh run resets reports and learned routes (2.34625ms)
+✔ G06 G11 G13 device ledger, replacement and simultaneous illumination (10.754ms)
+✔ G15 public route consumes actual supplies over 56 days and records each decision (585.888417ms)
+✔ G17 death during drive retains fuel without awarding arrival (1.599375ms)
+✔ vehicle key, refuel, time and risk, parking and deterministic recovery (5.331167ms)
+✔ breakdown costs time, requires repair, no fuel duplication (4.603875ms)
+✔ cold history continues before discovery, through blackout, carrying and spoilage (8.365084ms)
+✔ two bag limits, shared weight, consumption and no loaded bag transfer (8.346584ms)
+✔ SQLite migration from v1 journal to v2 snapshot, real pragma readback, stale revision (403.584125ms)
+✔ DRA09/11 database corruption blocked, explicit verified backup restore preserves original (542.272875ms)
+✔ DRA09/10 corrupt backup, missing primary and failed backup publication preserve prior state (173.826917ms)
+✔ DRA09 payload digest mismatch, foreign DB and future schema fail closed (338.318417ms)
+✔ DRA23 authority closed requests, malformed, stale, export/import, tampered command (136.200416ms)
+✔ Ollama health, validated intent and schema rejection without model text exposure (21.032791ms)
+✔ Ollama disabled, absent or timed out uses deterministic templates (18.464541ms)
+✔ DRA08/24 process kill on either side of SQLite COMMIT retains only the durable state (312.640959ms)
+✔ DRA10 injected SQL write failure publishes no time or revision (82.988667ms)
+✔ G03 conflict stays pending across a boundary reload and cannot be rerolled with a read (129.450833ms)
+✔ G04 / G05 duplicate start CAS and stale actor input do not create a second world (93.552917ms)
+✔ G12/G14 reports are received only on request and persist after later broadcasts (3.615333ms)
+✔ G16 no zero-time nonterminal cycle in the starting, transit and event menus (31.037958ms)
+✔ G08 CON.air_conflict_context · authored_context_record (16.006042ms)
+✔ G08 CON.shelling_context · authored_context_record (3.993583ms)
+✔ G08 CON.ground_force_context · authored_context_record (4.179458ms)
+✔ G08 CON.nuclear_context · authored_context_record (3.096459ms)
+✔ G08 CON.biological_context · authored_context_record (3.366709ms)
+✔ G08 CON.chemical_context · authored_context_record (2.833333ms)
+✔ G08 CON.emp_context · authored_context_record (3.502542ms)
+✔ G08 ENV.heavy_rain · selected_weather_derivation (22.03275ms)
+✔ G08 ENV.snow · selected_weather_derivation (19.532125ms)
+✔ G08 ENV.heat · selected_weather_derivation (18.708833ms)
+✔ G08 ENV.cold · selected_weather_derivation (18.469917ms)
+✔ G08 ENV.strong_wind · selected_weather_derivation (18.722625ms)
+✔ G08 ENV.dry_period · selected_weather_derivation (21.990875ms)
+✔ G08 ENV.earthquake_context · authored_context_record (2.805541ms)
+✔ G08 PHY.fire · civilian_fact_admission_from_selected_group_or_explicit_transition (38.078834ms)
+✔ G08 PHY.inundation · civilian_fact_admission_from_selected_group_or_explicit_transition (35.023708ms)
+✔ G08 PHY.structural_damage · civilian_fact_admission_from_selected_group_or_explicit_transition (33.406333ms)
+✔ G08 PHY.passage_blocked · civilian_fact_admission_from_selected_group_or_explicit_transition (29.142084ms)
+✔ G08 PHY.vehicle_damage · explicit_authorized_state_transition (1.857708ms)
+✔ G08 PHY.stock_quality_loss · civilian_fact_admission_from_selected_group_or_explicit_transition (39.324292ms)
+✔ G08 SVC.power_interruption · civilian_fact_admission_from_selected_group_or_explicit_transition (35.024167ms)
+✔ G08 SVC.water_interruption · civilian_fact_admission_from_selected_group_or_explicit_transition (20.001416ms)
+✔ G08 SVC.communication_interruption · civilian_fact_admission_from_selected_group_or_explicit_transition (24.28975ms)
+✔ G08 SVC.transport_interruption · explicit_authorized_state_transition (15.542291ms)
+✔ G08 SVC.thermal_service_interruption · civilian_fact_admission_from_selected_group_or_explicit_transition (29.44625ms)
+✔ G08 SVC.sanitation_interruption · civilian_fact_admission_from_selected_group_or_explicit_transition (34.299209ms)
+✔ G08 SVC.supply_interruption · civilian_fact_admission_from_selected_group_or_explicit_transition (17.109458ms)
+✔ G08 SVC.medical_interruption · explicit_authorized_state_transition (4.10025ms)
+✔ G08 SOC.departure · committed_action_receipt (18.41325ms)
+✔ G08 SOC.arrival · committed_action_receipt (20.057916ms)
+✔ G08 SOC.cooperation · committed_action_receipt (66.563208ms)
+✔ G08 SOC.coercion_loss · committed_action_receipt (56.991875ms)
+✔ G08 SOC.group_conflict · committed_action_receipt (61.609ms)
+✔ G08 SOC.household_separation · committed_action_receipt (57.793375ms)
+✔ G08 SOC.household_reunion · committed_action_receipt (57.064542ms)
+✔ G08 HLT.environment_assessment · explicit_authorized_state_transition (8.096167ms)
+✔ G08 HLT.use_hold · explicit_authorized_state_transition (7.93475ms)
+✔ G08 HLT.health_burden · explicit_authorized_state_transition (4.921542ms)
+✔ G08 HLT.illness_context · explicit_authorized_state_transition (9.542292ms)
+✔ G08 HLT.hygiene_deterioration · explicit_authorized_state_transition (8.637792ms)
+✔ G08 GOV.local_control_change · explicit_authorized_state_transition (2.365209ms)
+✔ G08 GOV.access_restriction · explicit_authorized_state_transition (7.905375ms)
+✔ G08 GOV.local_admin_change · civilian_fact_admission_from_selected_group_or_explicit_transition (7.31475ms)
+✔ G08 GOV.shelter_access_change · explicit_authorized_state_transition (4.116625ms)
+✔ G08 REC.aid_plan · explicit_authorized_state_transition (2.57225ms)
+✔ G08 REC.aid_arrival · explicit_authorized_state_transition (2.578458ms)
+✔ G08 REC.aid_distribution · committed_action_receipt (4.513458ms)
+✔ G08 REC.partial_restoration · explicit_authorized_state_transition (13.170625ms)
+✔ G08 REC.restriction_release · explicit_authorized_state_transition (8.69725ms)
+✔ G08 REC.assessment_clearance · explicit_authorized_state_transition (8.68275ms)
+✔ G08 REC.support_cancellation · explicit_authorized_state_transition (2.175125ms)
+✔ G08 fixed calendars · 16 group slots · no synthetic special, dormant, receipt or aid events (8.804625ms)
+✔ G08 same entrance · no early observation, duplicate or collateral release, thaw before dry (0.752875ms)
+✔ G08 P1 cost kept, P2 zone restriction preempts P4 handover without moving occupant (4.945583ms)
+✔ G08 Q0 keeps the same lot in storage and disallows using it as a ration (1.581791ms)
+✔ G08 ordinary review uses five actual operator minutes and a later P2 release (3.890625ms)
+✔ G08 movement receipts belong to the actual trip, and one weather interval has one cause (7.535625ms)
+✔ DRA04 persists the minute before NPC P0, resumes after reopen and awards one original receipt (531.057541ms)
+✔ DRA04 another pause at a parked boundary cannot debit or commit a new revision (477.483292ms)
+✔ DRA04 a backup with pending intake cannot reactivate an already completed request (613.142709ms)
+✔ G15 03-01 18:00 reference.HP {"full500":0,"empty750":0} (149.913125ms)
+✔ G15 03-01 18:00 reference.HP {"full500":0,"empty750":1} (119.855334ms)
+✔ G15 03-01 18:00 reference.HP {"full500":1,"empty750":0} (107.100542ms)
+✔ G15 03-01 18:00 reference.HP {"full500":1,"empty750":1} (92.745459ms)
+✔ G15 03-01 18:00 reference.HP {"full500":2,"empty750":0} (97.653042ms)
+✔ G15 03-01 18:00 reserve.low {"full500":0,"empty750":0} (95.497334ms)
+✔ G15 03-01 18:00 reserve.low {"full500":0,"empty750":1} (107.405333ms)
+✔ G15 03-01 18:00 reserve.low {"full500":1,"empty750":0} (92.339209ms)
+✔ G15 03-01 18:00 reserve.low {"full500":1,"empty750":1} (90.023709ms)
+✔ G15 03-01 18:00 reserve.low {"full500":2,"empty750":0} (88.500667ms)
+✔ G15 03-01 18:00 reserve.medium {"full500":0,"empty750":0} (82.746334ms)
+✔ G15 03-01 18:00 reserve.medium {"full500":0,"empty750":1} (88.255208ms)
+✔ G15 03-01 18:00 reserve.medium {"full500":1,"empty750":0} (81.999083ms)
+✔ G15 03-01 18:00 reserve.medium {"full500":1,"empty750":1} (87.270042ms)
+✔ G15 03-01 18:00 reserve.medium {"full500":2,"empty750":0} (82.758083ms)
+✔ G15 03-01 18:00 reserve.long {"full500":0,"empty750":0} (81.044417ms)
+✔ G15 03-01 18:00 reserve.long {"full500":0,"empty750":1} (86.168875ms)
+✔ G15 03-01 18:00 reserve.long {"full500":1,"empty750":0} (80.329583ms)
+✔ G15 03-01 18:00 reserve.long {"full500":1,"empty750":1} (84.166667ms)
+✔ G15 03-01 18:00 reserve.long {"full500":2,"empty750":0} (83.309125ms)
+✔ G15 06-01 18:00 reference.HP {"full500":0,"empty750":0} (77.032167ms)
+✔ G15 06-01 18:00 reference.HP {"full500":0,"empty750":1} (80.517375ms)
+✔ G15 06-01 18:00 reference.HP {"full500":1,"empty750":0} (77.0035ms)
+✔ G15 06-01 18:00 reference.HP {"full500":1,"empty750":1} (92.300333ms)
+✔ G15 06-01 18:00 reference.HP {"full500":2,"empty750":0} (86.51875ms)
+✔ G15 06-01 18:00 reserve.low {"full500":0,"empty750":0} (77.428334ms)
+✔ G15 06-01 18:00 reserve.low {"full500":0,"empty750":1} (81.855167ms)
+✔ G15 06-01 18:00 reserve.low {"full500":1,"empty750":0} (81.032875ms)
+✔ G15 06-01 18:00 reserve.low {"full500":1,"empty750":1} (88.569208ms)
+✔ G15 06-01 18:00 reserve.low {"full500":2,"empty750":0} (79.769042ms)
+✔ G15 06-01 18:00 reserve.medium {"full500":0,"empty750":0} (77.278208ms)
+✔ G15 06-01 18:00 reserve.medium {"full500":0,"empty750":1} (79.732916ms)
+✔ G15 06-01 18:00 reserve.medium {"full500":1,"empty750":0} (78.028083ms)
+✔ G15 06-01 18:00 reserve.medium {"full500":1,"empty750":1} (84.575333ms)
+✔ G15 06-01 18:00 reserve.medium {"full500":2,"empty750":0} (75.978542ms)
+✔ G15 06-01 18:00 reserve.long {"full500":0,"empty750":0} (79.222416ms)
+✔ G15 06-01 18:00 reserve.long {"full500":0,"empty750":1} (77.931708ms)
+✔ G15 06-01 18:00 reserve.long {"full500":1,"empty750":0} (72.163583ms)
+✔ G15 06-01 18:00 reserve.long {"full500":1,"empty750":1} (79.244166ms)
+✔ G15 06-01 18:00 reserve.long {"full500":2,"empty750":0} (74.423042ms)
+✔ G15 09-01 18:00 reference.HP {"full500":0,"empty750":0} (75.449292ms)
+✔ G15 09-01 18:00 reference.HP {"full500":0,"empty750":1} (79.857292ms)
+✔ G15 09-01 18:00 reference.HP {"full500":1,"empty750":0} (71.083125ms)
+✔ G15 09-01 18:00 reference.HP {"full500":1,"empty750":1} (77.328208ms)
+✔ G15 09-01 18:00 reference.HP {"full500":2,"empty750":0} (72.633125ms)
+✔ G15 09-01 18:00 reserve.low {"full500":0,"empty750":0} (75.586125ms)
+✔ G15 09-01 18:00 reserve.low {"full500":0,"empty750":1} (80.348459ms)
+✔ G15 09-01 18:00 reserve.low {"full500":1,"empty750":0} (76.848ms)
+✔ G15 09-01 18:00 reserve.low {"full500":1,"empty750":1} (78.617916ms)
+✔ G15 09-01 18:00 reserve.low {"full500":2,"empty750":0} (76.057042ms)
+✔ G15 09-01 18:00 reserve.medium {"full500":0,"empty750":0} (77.766292ms)
+✔ G15 09-01 18:00 reserve.medium {"full500":0,"empty750":1} (81.820333ms)
+✔ G15 09-01 18:00 reserve.medium {"full500":1,"empty750":0} (74.426625ms)
+✔ G15 09-01 18:00 reserve.medium {"full500":1,"empty750":1} (80.708ms)
+✔ G15 09-01 18:00 reserve.medium {"full500":2,"empty750":0} (79.182416ms)
+✔ G15 09-01 18:00 reserve.long {"full500":0,"empty750":0} (75.600667ms)
+✔ G15 09-01 18:00 reserve.long {"full500":0,"empty750":1} (79.088291ms)
+✔ G15 09-01 18:00 reserve.long {"full500":1,"empty750":0} (76.000542ms)
+✔ G15 09-01 18:00 reserve.long {"full500":1,"empty750":1} (79.593917ms)
+✔ G15 09-01 18:00 reserve.long {"full500":2,"empty750":0} (77.06025ms)
+✔ G15 12-01 18:00 reference.HP {"full500":0,"empty750":0} (86.171ms)
+✔ G15 12-01 18:00 reference.HP {"full500":0,"empty750":1} (79.12725ms)
+✔ G15 12-01 18:00 reference.HP {"full500":1,"empty750":0} (73.717792ms)
+✔ G15 12-01 18:00 reference.HP {"full500":1,"empty750":1} (78.727666ms)
+✔ G15 12-01 18:00 reference.HP {"full500":2,"empty750":0} (76.477042ms)
+✔ G15 12-01 18:00 reserve.low {"full500":0,"empty750":0} (77.104667ms)
+✔ G15 12-01 18:00 reserve.low {"full500":0,"empty750":1} (83.551041ms)
+✔ G15 12-01 18:00 reserve.low {"full500":1,"empty750":0} (82.503291ms)
+✔ G15 12-01 18:00 reserve.low {"full500":1,"empty750":1} (84.144083ms)
+✔ G15 12-01 18:00 reserve.low {"full500":2,"empty750":0} (78.001125ms)
+✔ G15 12-01 18:00 reserve.medium {"full500":0,"empty750":0} (80.262875ms)
+✔ G15 12-01 18:00 reserve.medium {"full500":0,"empty750":1} (83.517458ms)
+✔ G15 12-01 18:00 reserve.medium {"full500":1,"empty750":0} (78.560416ms)
+✔ G15 12-01 18:00 reserve.medium {"full500":1,"empty750":1} (81.334208ms)
+✔ G15 12-01 18:00 reserve.medium {"full500":2,"empty750":0} (79.393791ms)
+✔ G15 12-01 18:00 reserve.long {"full500":0,"empty750":0} (82.147958ms)
+✔ G15 12-01 18:00 reserve.long {"full500":0,"empty750":1} (83.269375ms)
+✔ G15 12-01 18:00 reserve.long {"full500":1,"empty750":0} (76.976792ms)
+✔ G15 12-01 18:00 reserve.long {"full500":1,"empty750":1} (82.124916ms)
+✔ G15 12-01 18:00 reserve.long {"full500":2,"empty750":0} (77.886291ms)
+✔ G15 purchase guards, complete matrix and trace export (0.280292ms)
+✔ G15 a durable first-success grants later attempts and is revoked by profile deletion (543.577208ms)
+✔ G04 G18 accepted, rejected and deleted profile receipts are historical only (1210.418125ms)
+✔ DRA04 lower native revisions, obsolete windows, pause before busy and positive state only permits resume (0.500416ms)
+before-commit [
+  '1d184cf640669c18d2a63e6c13aad8fbfbf3ae142aed63800a2bb819346d12e2',
+  'd162b1e4c733e81a563cd19801ef4ad775f066750254c41c16059ad4465052ba'
+] no receipt
+after-commit [
+  '36d901e2d2685ac820cb9d39c7a69969feea8374d270a79ebfb601c9fec86fe0',
+  'cc6da395897681e4c8728d99e9a05723b4d33c3ebfc361ed544120c9493989f9'
+] receipt 2
+profile-append [
+  'de21554649ef86713e4d1414c3933870eb3a352e5ef660031b210f74bb7e83dd',
+  '37d0120c07057fe0f6bce69e9d356dd4b417267dadda083cbbdee69277ba30f1'
+] receipt 2
+profile-sync [
+  '4d3c52dcb6de762ac70fb6bb90130578828b4947f8ef16c2b3ef44db87ebd395',
+  'e4ba75fc0c9e453fc89ad6d8ed2496fba006bafc842aafa0f04e4644eb033080'
+] receipt 2
+global-append [
+  'c86e63186862b26efc84df854f4091f09f3f87b3f68504b46450678c1c181a09',
+  '8aa95396fd559a170e13ce2919465db24f7dcfdbcfb59270baef1b9d2d30af35'
+] receipt 2
+global-sync [
+  '3dd6afa57206dbe76b55793ee9d4e6fef33115c83a7f9af851af0f262bd61519',
+  '1f2a065a26f1de737001bd9e61a96ce8db1414218599caebf063d766bf989a27'
+] receipt 2
+anchor [
+  '2969cd4dc66e2feb2fb5332a6217d2890e74d2bd6bb0f2be57f970e2dd2023fe',
+  'e538fea2b09382ac80c30d48050e2c7ae674f0ff2d046404fe229856728d9876'
+] receipt 2
+before-ack [
+  'ba76d28797664dacf045fef4a78423341c3f426d7ae14b746abbffdf4df2a070',
+  'e97318072a7e4a4ae3f6f0fe7e8beb7fe03b72ca833a2b25226d34d081fedc51'
+] receipt 2
+after-ack [
+  'd8f86adf18489d9948d0e91fe1c41ad679ce6d4fb6d76c8560ab385ea3caf2d6',
+  'a917533d1f13deab69284e4093bed85d5399eac5af7ab93401285be928ff5edf'
+] receipt 2
+✔ DRA06 DRA11 DRA23 restart and restore replace sessions, reject stale input and retain minimal receipt (668.099ms)
+✔ DRA08 process interruption before/after COMMIT, both log append/sync, anchor and ACK (1849.64525ms)
+✔ DRA09 partial tails, wrong anchors, middle corruption and missing published names preserve all bytes (730.942458ms)
+✔ DRA10 injected log and publication errors never ACK, preservation on failed restore rename (759.004292ms)
+✔ DRA12 durable retirement survives every cleanup interruption and sanitizes both copies (1830.289125ms)
+✔ DRA06 one automatic recovery per process per rolling minute (0.289667ms)
+✔ DRA11 interrupted publication retains previous pair and restore cannot reopen terminal (250.1725ms)
+✔ G02 first region · paused SQLite turn matches uninterrupted play at every minute (592.271125ms)
+✔ G03 first region · real queue, late response and paused SQLite restart (1186.168333ms)
+✔ G17 first region · two more minutes without water preempt the same final handover (42.14025ms)
+✔ first region · four finite batches, cancellation, delay and no reroll after replay (435.458875ms)
+✔ G01 G02 G06 first region · independent minute boundaries through actual delivery and claim (7784.380834ms)
+ℹ game kcal lost 22000
+ℹ 24037 paired minutes, 7 real waits, 206 commands
+ℹ tests 197
+ℹ suites 0
+ℹ pass 197
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10146.982375
+
+> survive-game-project@0.3.0 verify
+> node scripts/verify.mjs
+
+412 identities, 13 bindings and 12 routes checked
+Lineage 318 files, 226 awaiting a committed copy
+Visual evidence: 11 screens, 245 PNG hashes
+{ assets: 318, runtime: 311, served: 304, bytes: 64038020 }
+
+> survive-game-project@0.3.0 test:browser
+> node tests/prototype-browser.mjs
+
+{
+  "version": "prototype-browser-v0.1",
+  "checkCount": 15,
+  "checks": [
+    "mat and gloves use the demo item IDs in preparation and packing",
+    "browser preset satisfies packing",
+    "no purchase after start",
+    "map and reports do not advance the clock",
+    "search results show the observed mat",
+    "unplaced new item cannot commit",
+    "manual rearrangement permits mat",
+    "acquired mat icon remains in the bag",
+    "committed field acquisition advances five minutes and adds weight",
+    "browser reload restores committed run",
+    "optional evacuation through actual browser controls",
+    "mid-route interruption exposes retreat",
+    "interrupted run restored and retreat costs time",
+    "no uncaught browser errors",
+    "mobile viewport without horizontal overflow"
+  ]
+}
+
+> survive-game-project@0.3.0 test:campaign-browser
+> node tests/campaign-browser.mjs
+
+{
+  "checkCount": 74,
+  "checks": [
+    "mobile campaign title screen",
+    "title panorama loads with Korean alt text",
+    "bundled Noto Sans KR loads for Korean text",
+    "server returns 14 scenes as 256×144 PNGs with at most 64 colors each",
+    "server returns 8 portraits as 128×128 PNGs with at most 32 colors each",
+    "server returns 9 2x portraits as 256×256 PNGs with at most 48 colors each",
+    "server returns 9 3x portraits as 384×384 PNGs with at most 48 colors each",
+    "server returns 4 player and anonymous portraits as 128×128 PNGs with at most 48 colors each",
+    "server returns 25 item icons as 64×64 PNGs with at most 16 colors each",
+    "server returns 6 vehicles as 128×64 PNGs with at most 32 colors each",
+    "server returns 31 glyphs as 32×32 PNGs with at most 8 colors each",
+    "server returns 5 markers as 64×64 PNGs with at most 8 colors each",
+    "server returns 4 endings as 256×144 PNGs with at most 64 colors each",
+    "server returns 130 place variants as 256×144 PNGs with at most 64 colors each",
+    "all nine portraits match nearest-neighbor pixels at 256",
+    "all nine portraits match nearest-neighbor pixels at 384",
+    "all 17 WAVs, TTF and OFL are served with correct MIME and nonempty bodies",
+    "asset policy denies traversal, scripts and unlisted files",
+    "Korean play instructions",
+    "five preparation icons render before starting at 18:00",
+    "home kitchen illustration on mobile",
+    "player portrait and decorative glyphs preserve tab names",
+    "native portrait size and 2x/3x density sources",
+    "no sound before explicit opt-in",
+    "initial map hides undiscovered locations and paths",
+    "storage and finite search results have matching icons",
+    "search and collect a finite item",
+    "starting equipment and collected items render alongside matching icons on mobile",
+    "issued report in received records",
+    "tabs and inventory actions do not restart ambience",
+    "the note reveals the warehouse as hearsay",
+    "hall illustration replaces home on arrival",
+    "walk plays footsteps, loops switch with entry and mute pauses all audio",
+    "hall interior keeps the full scene",
+    "route map available alongside non-home artwork",
+    "only known or reported facilities receive markers",
+    "selected OSM geometry and download links for known area",
+    "unmet hall neighbor uses a silhouette on mobile",
+    "hall portrait renders after first contact",
+    "neighbor template and mobile layout",
+    "reload preserves time and location",
+    "failed image leaves a readable Korean description",
+    "failed portrait falls back without losing name or conversation",
+    "failed icon leaves item name and quantity intact",
+    "cancelling abandonment is inert",
+    "terminal abandonment receipt and scene",
+    "night variant begins at 19:00",
+    "title and daylight reuse the decoded neutral loop across a night transition",
+    "daytime returns to the summer scene",
+    "night tension and indoor wet surface without falling rain",
+    "heavy rain overrides night art and outdoor ambience",
+    "entering the hall removes rain streaks",
+    "eat, drink and clothing cues play when enabled and stop when muted",
+    "strong wind plays one gust",
+    "leaving play stops ambience",
+    "death stops music, ambience and effects",
+    "no food or water ends the run with the death scene",
+    "accepted offer and atomic trade at the shop",
+    "shop artwork on desktop",
+    "daylight search traces and filled container are visible in play",
+    "a half serving remains in the foldable water container",
+    "household portraits preserve anonymity on desktop",
+    "contact reveals a name but keeps the shared portrait",
+    "walking through all 13 locations updates the illustration and Korean alt text",
+    "all 13 markers can be discovered on foot",
+    "desktop resume midway through the campaign",
+    "all six vehicles match their campaign incidents",
+    "a public distribution notice triggers recovery music",
+    "56-day campaign via browser actions and survival scene",
+    "elapsed time on the survival receipt",
+    "closed receipt survives reload",
+    "survived on the road before reaching H4 with the in-transit scene",
+    "in-transit receipt does not imply arrival",
+    "no page or asset errors"
+  ],
+  "turns": 473
+}
+
+> survive-game-project@0.3.0 test:access
+> node tests/access.mjs
+
+title {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+preparation {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+living {"width":1280,"overflow":0,"violations":[],"incomplete":[]}
+layouts [
+  { width: 1280, scale: 1, overflow: 0, clipped: [] },
+  { width: 1280, scale: 2, overflow: 0, clipped: [] },
+  { width: 1440, scale: 1, overflow: 0, clipped: [] },
+  { width: 1440, scale: 2, overflow: 0, clipped: [] },
+  { width: 1920, scale: 1, overflow: 0, clipped: [] },
+  { width: 1920, scale: 2, overflow: 0, clipped: [] }
+]
+vehicle {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+bag {"width":1280,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+settings-mobile {"width":320,"overflow":0,"violations":[],"incomplete":[]}
+move-mobile {"width":320,"overflow":0,"violations":[],"incomplete":["color-contrast"]}
+bag-mobile {"width":320,"overflow":0,"violations":[],"incomplete":[]}
+ending-mobile {"width":320,"overflow":0,"violations":[],"incomplete":[]}
+22 [ 94, 57, 57, 57, 58 ] []
+
+> survive-game-project@0.3.0 test:adversarial
+> node --test tests/adversarial-dialogue.mjs tests/adversarial-fuzz.mjs tests/adversarial-resources.mjs tests/adversarial-saves.mjs tests/adversarial-world.mjs && node tests/adversarial-browser.mjs
+
+✔ registry coverage and independent forced labels, Korean paraphrases, slang, mixed language, spam (50.827916ms)
+✔ malformed, oversized, aborted, unavailable and slow providers fall back without model text (28.625625ms)
+✔ desktop ask authority with real SQLite, no state, hidden data, commands or model text crossing the seam (452.378375ms)
+✔ replay recorded model classifications through the current adapter, including the frozen holdout (29.874458ms)
+{
+  season: 'spring',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3127,
+  ends: 59,
+  minutes: 348214,
+  families: 37
+}
+{
+  season: 'summer',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3136,
+  ends: 59,
+  minutes: 345909,
+  families: 37
+}
+{
+  season: 'autumn',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3113,
+  ends: 67,
+  minutes: 355881,
+  families: 37
+}
+{
+  season: 'winter',
+  seeds: [ 0, 1, 42, 2026, 2147483648, 4294967295 ],
+  actions: 4500,
+  uniform: 3018,
+  ends: 66,
+  minutes: 378247,
+  families: 36
+}
+✔ paired random walks · spring (8533.412208ms)
+✔ paired random walks · summer (7694.494583ms)
+✔ paired random walks · autumn (7663.678458ms)
+✔ paired random walks · winter (7547.987375ms)
+spring 3 DEAD 2259 SURVIVED 80640
+spring 14 DEAD 2259 SURVIVED 80640
+spring 64 DEAD 2259 SURVIVED 80640
+spring 3d food 4 H 6000
+spring 3d food 5 H 6000
+spring 3d food 6 H 6000
+summer 3 DEAD 2259 SURVIVED 80640
+summer 14 DEAD 2259 SURVIVED 80640
+summer 64 DEAD 2259 SURVIVED 80640
+summer 3d food 4 H 6000
+summer 3d food 5 H 6000
+summer 3d food 6 H 6000
+autumn 3 DEAD 2259 SURVIVED 80640
+autumn 14 DEAD 2259 SURVIVED 80640
+autumn 64 DEAD 2259 SURVIVED 80640
+autumn 3d food 4 H 6000
+autumn 3d food 5 H 6000
+autumn 3d food 6 H 6000
+winter 3 DEAD 2259 SURVIVED 80640
+winter 14 DEAD 2259 SURVIVED 80640
+winter 64 DEAD 2259 SURVIVED 80640
+winter 3d food 4 H 6000
+winter 3d food 5 H 6000
+winter 3d food 6 H 6000
+✔ all 23 campaign items obtained, used, dropped, reclaimed and checked for exchange eligibility (163.678667ms)
+✔ all unowned uses, zero, negative, duplicate, huge and exactly 10 kg (54.08625ms)
+✔ all bag capacities and cargo, loaded after agreement, consume from packed stock (124.670542ms)
+✔ all six tenders, exact stock, absent merchant, broken promises and double spend (126.824875ms)
+✔ all three perishable cutoffs, heat, powered cold, blackout and active cells (40.137542ms)
+✔ car rejects malformed drives, exact fuel, real breakdown and one repair, blocked retreat and parking (29.733625ms)
+✔ hoarding, bridge depletion, repeated searches, and no-intake deaths vs managed runs (12651.1455ms)
+✔ service opening, last complete minute, closing and mid-claim outage (11.294791ms)
+✔ portable checksum, same-duration edits, broken schema, versions, bounds and deterministic next action (25.462541ms)
+✔ SQLite truncation, flipped payload, wrong checksum, invalid snapshots and stale writers (491.182792ms)
+✔ kill while COMMIT is blocked acquiring EXCLUSIVE, not just before or after it (244.408542ms)
+✔ d69a5ae browser-4 and SQLite v2 retain the same active trip and next turn (63.871959ms)
+command families 43 distinct samples 97
+unique incident-choice pairs 136
+✔ four real campaign endings, replay and terminal priority at the boundary (1213.237ms)
+✔ real demo evacuation at open and last admissible departure with immutable ending (9.009791ms)
+✔ all authored purposes and additional command families execute, repeat or reject atomically (561.8045ms)
+✔ 51 incidents, every offered response with and without resources, competing effects (161.901875ms)
+✔ visit the 13 places in real play, return by all 12 routes, check knowledge and abuse (132.589375ms)
+✔ every resident reached by walking home after 19:00, met and tested for reciprocal transfers (434.183291ms)
+✔ season-specific nights, blackout during search, exact battery and deadline boundaries (13.793875ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31528.862084
+Chromium abuse passed, 10 screens × [
+   320,  375,  540,
+   768,  960, 1280,
+  1440, 1920
+] and [ 130, 161 ] variant / total images decoded
+
+EXIT 0

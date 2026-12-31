@@ -1,4 +1,4 @@
-// Run against a copy of the mounted app. Only create and touch disposable profiles.
+// Run against a lab app. Only create and touch disposable profiles.
 import {strict as assert} from 'node:assert';
 import {DatabaseSync} from 'node:sqlite';
 import {spawn,execFileSync} from 'node:child_process';
@@ -12,8 +12,8 @@ import {activate} from '../src/simulation/incidents.mjs';
 import {storage} from '../desktop/storage.mjs';
 import {hash,frames,profilePath} from '../desktop/recovery.mjs';
 
-const app=process.env.TIL_APP??'dist/mac-arm64/Til When.app';
-const output={asar:hash(readFileSync(app+'/Contents/Resources/app.asar')),cases:[]};
+import {labApp as app,labArchive} from './lab-app.mjs';
+const output={asar:hash(readFileSync(labArchive)),cases:[]};
 const only=process.argv.slice(2);
 const volume='/Volumes/TilFaultLab';
 const dmg='dist/TilFaultLab.dmg';
@@ -194,5 +194,5 @@ for(const name of [...others,...cuts,...corrupt,...swaps,...deletion]){
     output.cases.push(result);console.log('ok',name,run.errors);
   }finally{if(name==='full')execFileSync('hdiutil',['detach',volume]);}
 }
-writeFileSync(only.length?'dist/partial.json':'docs/evidence/packaged.json',JSON.stringify(output,null,2)+'\n');
+writeFileSync(only.length?'dist/lab/partial.json':'dist/lab/packaged.json',JSON.stringify(output,null,2)+'\n');
 console.log(output.cases.length,'packaged checks');

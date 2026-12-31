@@ -1,10 +1,8 @@
 # 'Til When? 자산 원본과 재생성
 
-[AssetManifest.json](../AssetManifest.json)은 실행 파일과 오디오 마스터의 경로, 바이트, SHA-256과 제작 근거를 담는다. [파일별 계보 장부](lineage.json)의 Git 객체와 커밋은 일치하는 저장소 사본을 지목한다.
+[AssetManifest.json](../AssetManifest.json)에 실행 파일 311개와 오디오 마스터 7개의 경로, 크기, SHA-256과 제작 근거를 담았다. [파일별 계보](lineage.json)는 파일 바이트의 Git 객체와 해당 사본을 기록한 커밋을 구분한다. 커밋 전에는 `--working-tree`로 작성하고 미기록 사본은 `commit: null`로 표시한다. 파일이 이력에 들어간 뒤 전체 이력이 있는 체크아웃에서 `node assets-source/lineage.mjs`로 다시 생성하고 `node scripts/verify.mjs --committed`로 확인한다. 상용 인수는 비어 있는 커밋을 허용하지 않는다.
 
-기존 계보 미확인 267개 중 266개가 현재 [재생성 코드](rebuild.py)의 출력이다. 장소 14개는 `51428b9`에 기록된 프로젝트 SVG 원본을 재사용하며, ART-B 격자와 팔레트로 래스터화한다. 초상·아이템·차량·아이콘·종료 화면을 코드로 그린다. 변형과 확대본은 기본 이미지에서 만들고, 행동음 4개는 샘플 없이 합성한다. 나머지 1개는 [U151 ImageGen 비교 이미지의 제작 기록](../experiments/u151-review/assets-generation.json)과 원 입력 이미지 및 양쪽 SHA-256을 확인한 기존 편집본이다. ImageGen 모델의 정확한 판본은 제작 당시 공개되지 않았다. 상업적 사용과 배포 승인 전까지 `packEligibility=false`를 유지한다.
-
-실행 파일을 바꾸면 장부를 갱신하고 해당 변경을 로컬 Git에 기록한 다음 전체 이력이 있는 체크아웃에서 `node assets-source/lineage.mjs`를 실행한다. `npm run verify`는 기록한 경로·SHA-256·Git 객체·부모 경로·관련 생성 코드가 현재 파일과 일치하는지 확인한다. 새 이력으로 상업적 허가를 추정하지 않는다.
+[재생성 코드](rebuild.py)는 [출력 목록](rebuild-record.json)과 프로젝트 소스로 PNG 245장과 행동음 4개를 만든다. 장소 14장의 구도는 `51428b9`에서 온 프로젝트 벡터를 사용한다. [참고 그림 제작 기록](../experiments/u151-review/assets-generation.json)은 저장소에만 보관한다. 해당 PNG는 실행 목록과 서버 및 일반 패키지에서 제외했다. 권리 검토가 남아 `packEligibility=false`다.
 
 ## 재생성
 
@@ -17,10 +15,15 @@ python3 -B assets-source/rebuild.py
 python3 -B assets-source/rebuild.py --verify
 node scripts/icon.mjs
 node assets-source/manifest.mjs
+node assets-source/lineage.mjs --working-tree
+node tests/access.mjs --record-art
+npm run verify
 npm test
 ```
 
-환경음은 기존 검증 입력과 대조한다. 그림은 저장소의 벡터 원본과 생성 코드에서 다시 그린다. `--verify`는 재실행한 266개 파일의 바이트와 ImageGen 입력·출력 해시, 초상의 피부색 단계와 강건 대비를 검사한다. 의도한 변경일 때만 장부도 갱신한다. 플랫폼의 부동소수점 연산과 PNG 인코더가 달라지면 해시가 다를 수 있다. 마스터와 생성기는 게임 서버의 허용 목록에 없다.
+`--verify`는 출력 249개를 다시 만들어 파일 바이트와 제작 기록을 대조한다. 네이티브 원본에 대해 크기와 2×2 복제 여부를 검사한다. 개별 초상은 128px 얼굴 영역(x 26–101, y 20–97)에 V07의 RGB 선별식을 적용하고 피부 6단계 및 p1–p99 대비 5 대 1 이상을 확인한다. PNG 인코더와 부동소수점 환경에 따라 바이트가 달라질 수 있다.
+
+그림이나 화면을 의도적으로 변경한 뒤에만 `--record-art`로 Chromium 화면을 새로 찍는다. [검사기](../scripts/art-evidence.mjs)는 화면 PNG, 모든 게임 PNG와 화면 소스·서체의 SHA-256을 대조한다. 촬영 때 수신한 파일의 해시와 렌더링 크기도 기록한다. `npm run verify`는 기존 증거를 덮어쓰지 않는다. 해시 일치로 화풍과 권리 승인을 판정하지 않는다.
 
 ## 오디오
 
@@ -44,7 +47,7 @@ npm test
 
 ## 도트 그림
 
-[artwork.py](artwork.py)는 기존 128×128 초상화 9장에 최근접 이웃 보간을 적용한다. 256×144 장소 그림 13장에는 구도별 벽과 바닥 좌표를 지정해 손상, 젖은 표면과 수색 흔적을 표시한다. 정전과 세 계절의 빛은 팔레트를 조절한다. 가을 낮에는 기본 그림을 쓴다. 64색 상한을 지키며 기존 스테이징의 밤·해 질 녘·호우 파일은 그대로 유지했다. 모든 조합을 그리지는 않는다.
+초상은 128×128에서 그린 뒤 P와 N01–N08만 최근접 이웃 방식으로 256·384판을 출력한다. 물품과 시설 표식은 64×64, 글리프는 32×32, 차량은 128×64로 그린다. [artwork.py](artwork.py)의 구도별 벽과 바닥 좌표를 활용해 256×144 장소 그림 13곳에 각각 10가지 변형을 만든다. 생존 엔딩은 아침 창과 식탁, 식기, 수첩을 별도로 그린다. 참고 원화에 비해 얼굴과 실내의 묘사가 단순해 ART-B 화풍은 미달이다.
 
 ## 선정 지리 자료
 

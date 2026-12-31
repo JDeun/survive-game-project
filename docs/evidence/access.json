@@ -16,16 +16,19 @@
     "import and slot separation",
     "large text / reduced motion",
     "settings survive reload",
+    "first-region conflict via the hall entrance",
+    "late response finishes after two more minutes",
+    "first-region delivery displays truck and arrival text",
     "no page exceptions",
     "local title and font under 4 s",
     "axe WCAG tags and horizontal fit"
   ],
   "loads": [
-    111,
-    79,
-    79,
-    92,
-    70
+    94,
+    57,
+    57,
+    57,
+    58
   ],
   "screens": [
     {
@@ -99,9 +102,7 @@
       "width": 320,
       "overflow": 0,
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     }
   ],
   "errors": []

@@ -1,9 +1,10 @@
 import { places, routes } from '../src/simulation/district.mjs';
 import { facility, markerArtwork } from './artwork.mjs';
 
-const points = { HP: [38, 100], G: [153, 100], C: [276, 100], W: [390, 100],
+const layout = { HP: [38, 100], G: [153, 100], C: [276, 100], W: [390, 100],
   H1: [105, 30], Z1: [30, 30], H2: [308, 30], Z2: [390, 30],
   H3: [308, 171], Z3: [390, 171], H4: [105, 171], Z4: [30, 171], R: [208, 171] };
+const points=Object.fromEntries(Object.entries(layout).map(([id,[x,y]])=>[id,[x+3,Math.round(y*1.4)+13]]));
 // actor.P.known.edgeRefs in local-population finalAuthoringBindings.
 export const familiar = ['HP-G', 'G-C', 'G-R'];
 const knowledge = { observed: '직접 방문', known: '기억·이정표', hearsay: '전언', undiscovered: '미발견' };
@@ -43,15 +44,15 @@ export function diagram(v) {
     const title = state === 'undiscovered' ? knowledge[state] : places[id][0] + ' · ' + knowledge[state];
     const name = places[id][0].replace(' 주택', '').replace(' 가구', '').replace('임시 ', '');
     const content = state === 'undiscovered' ? '<text y="3">?</text>' :
-      `<circle r="4"/><image href="${markerArtwork[facility[id]].src}" x="-14" y="-26" width="28" height="28"/>
+      `<circle r="4"/><image href="${markerArtwork[facility[id]].src}" x="-32" y="-52" width="64" height="64"/>
       <text y="17">${name}</text><text class="evidence" y="30">${here ? '현재 위치' : knowledge[state]}</text>`;
     return `<g transform="translate(${x} ${y})" class="${state}${here ? ' here' : ''}"><title>${title}</title>${content}</g>`;
   });
   const location = v.transit ? places[v.transit.to][0] + ' 방향 이동 중단' : '현재 위치 ' + places[v.location][0];
   const names = Object.entries(nodes).filter(([, state]) => state !== 'undiscovered')
     .map(([id, state]) => places[id][0] + ' ' + knowledge[state]);
-  return `<svg class="map" viewBox="0 0 425 211" role="img" aria-label="생활권 연결도. ${location}. ${names.join(', ')}">
-    ${lines.join('')}${markers.join('')}</svg>`;
+  return `<div class="mapWindow" tabindex="0" role="region" aria-label="가로로 살펴보는 연결도"><svg class="map" viewBox="0 0 432 300" role="img" aria-label="생활권 연결도. ${location}. ${names.join(', ')}">
+    ${lines.join('')}${markers.join('')}</svg></div>`;
 }
 
 export const sourceFiles = [

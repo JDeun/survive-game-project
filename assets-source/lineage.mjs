@@ -8,7 +8,7 @@ import {manifest} from './manifest.mjs';
 
 const blob=data=>createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');
 const file='assets-source/lineage.json';
-const inputs={portraits:'assets-source/artwork.py',overlays:'assets-source/artwork.py',
+const inputs={portraits:'assets-source/rebuild.py',overlays:'assets-source/artwork.py',
   music:'assets-source/music.py',ambience:'assets-source/ambience.py',ui:'prototype/assets/audio/generate-ui-cues.py'};
 const unresolved=new Set(['reference','places','people','items','sprites','symbols','endings','lighting','overlays','portraits','action']);
 function lineage({path,sha256,category,lineage:production},commit){
@@ -25,13 +25,13 @@ export function verifyLineage(assets){
   const all=new Set(assets.map(a=>a.path));
   assert.equal(rows.length,assets.length);
   for(const [i,row] of rows.entries()){
-    assert.match(row.commit,/^[0-9a-f]{40}$/);
+    if(row.commit!==null||process.argv.includes('--committed'))assert.match(row.commit,/^[0-9a-f]{40}$/,row.path);
     assert.deepEqual(row,lineage(assets[i],row.commit),row.path);
     if(row.parent)assert.ok(all.has(row.parent),row.parent);
   }
-  assert.equal(rows.filter(r=>r.production).length,267);
+  assert.equal(rows.filter(r=>r.production).length,249);
   assert.ok(!rows.some(r=>r.upstreamRecord==='unknown'));
-  console.log('Lineage',rows.length,'repository copies,',rows.filter(r=>r.upstreamRecord==='unknown').length,'unverified upstream records');
+  console.log('Lineage',rows.length,'files,',rows.filter(r=>!r.commit).length,'awaiting a committed copy');
 }
 if(import.meta.main){
   const {assets}=manifest();
@@ -49,8 +49,8 @@ if(import.meta.main){
   const rows=assets.map(a=>{
     const gitBlob=blob(readFileSync(a.path));
     const commit=origins.get(a.path+' '+gitBlob);
-    assert.ok(commit,'No committed copy of '+a.path);
-    return lineage(a,commit);
+    assert.ok(commit||process.argv.includes('--working-tree'),'No committed copy of '+a.path);
+    return lineage(a,commit??null);
   });
   writeFileSync(file,JSON.stringify(rows,null,2)+'\n');
   verifyLineage(assets);

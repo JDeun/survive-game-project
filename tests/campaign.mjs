@@ -62,17 +62,18 @@ function assertPngs(images, width, height) {
 
 test('ART-B scenes are distinct 256×144 PNGs', () => assertPngs(artwork, 256, 144));
 
-test('all 25 neighbors have distinct 128×128 portraits without name spoilers', () => {
-  const { npcs } = prepare();
-  assert.deepEqual(new Set(Object.keys(peopleArtwork)), new Set(npcs.map(n => n.id)));
-  assert.equal(Object.keys(peopleArtwork).length, 25);
-  for (const { id, name } of npcs) {
-    const { src, alt } = peopleArtwork[id];
-    assert.equal(src, './assets/people/' + id.replace('.', '_') + '.png');
-    assert.match(alt, /[가-힣]/);
-    if (id.startsWith('B')) assert.ok(!alt.includes(name), id);
+test('§25.1 only N01–N08 have individual neighbor portraits, all other IDs use shared marks', () => {
+  const {npcs}=prepare();
+  const named=npcs.filter(n=>/^N0[1-8]$/.test(n.id));
+  assert.deepEqual(Object.keys(peopleArtwork), named.map(n=>n.id));
+  assert.equal(npcs.length-named.length,17);
+  for(const {id,name} of named){
+    const {src,alt}=peopleArtwork[id];
+    assert.equal(src,'./assets/people/'+id+'.png');
+    assert.match(alt,/[가-힣]/);
+    assert.ok(!alt.includes(name));
   }
-  assertPngs(peopleArtwork, 128, 128);
+  assertPngs(peopleArtwork,128,128);
 });
 
 const assets = new URL('../prototype/assets/', import.meta.url);
@@ -93,7 +94,7 @@ test('all 23 campaign items and two demo additions have distinct Korean-describe
 
 for (const [folder, images, count, width, height] of [
   ['vehicles', vehicleArtwork, 6, 128, 64],
-  ['people', { ...peopleArtwork, ...portraitArtwork }, 29, 128, 128],
+  ['people', { ...peopleArtwork, ...portraitArtwork }, 12, 128, 128],
   ['glyphs', glyphArtwork, 31, 32, 32],
   ['markers', markerArtwork, 5, 64, 64],
   ['endings', endingArtwork, 4, 256, 144],

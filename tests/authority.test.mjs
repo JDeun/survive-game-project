@@ -44,3 +44,23 @@ test('DRA23 bound NPC proposals and P use the same closed command and ration gua
   assert.throws(()=>campaign.dispatch(s,p.id));
   admit(s,false,()=>true);assert.equal(n.lastReceipt.status,'rejected');
 });
+
+test('closed slots reject import and a portable journal cannot grant its own 750 mL unlock',async()=>{
+  const path=join(mkdtempSync(join(tmpdir(),'til-import-')),'world.sqlite');
+  const run=createAuthority(path);
+  const base={slot:1,revision:0};
+  const start=campaign.prepare({reserve:'reference.HP'}).start;
+  const upgraded=campaign.prepare({...start,prep:{empty750:1,full500:0}},{unlocked:true});
+  const raw=campaign.save(upgraded);
+  assert.throws(()=>campaign.restore(raw),/예산/);
+  assert.deepEqual(campaign.restore(raw,{unlocked:true}),upgraded);
+  await assert.rejects(run({...base,op:'import',raw}),/예산/);
+  await run({...base,op:'start',start});
+  const backup=await run({...base,op:'export',revision:1});
+  await run({...base,op:'act',id:'abandon',revision:1});
+  await assert.rejects(run({...base,op:'import',...backup,revision:2,requestId:'revive'}),/종료/);
+  assert.equal((await run({...base,op:'receipt',requestId:'revive'})).receipt.status,'rejected');
+  assert.equal((await run({...base,op:'load',revision:2})).view.outcome,'ABANDONED');
+  const ended=await run({...base,op:'export',revision:2});
+  await assert.rejects(run({...base,op:'import',slot:2,...ended}),/종료/);
+});

@@ -137,6 +137,19 @@ try {
   await p.reload();await ready();await click('continue');
   assert.match(await p.locator('.ending').innerText(),/ABANDONED/);
   assert.equal(await p.locator('[data-key^="do:"]').count(),0);
+  const terminal=await raw();
+  await click('home');await click('settings');await click('recover');
+  assert.match(await p.locator('#notice').innerText(),/종료/);
+  assert.equal(await raw(),terminal);
+  const upload=async data=>{
+    await p.locator('#file').setInputFiles({name:'save.json',mimeType:'application/json',buffer:Buffer.from(data)});
+    await p.getByText(/가져오지 못했습니다/).waitFor();
+  };
+  await upload(retried);assert.equal(await raw(),terminal);
+  await click('slot:2');
+  const locked=campaign.prepare({reserve:'reference.HP',prep:{full500:0,empty750:1}},{unlocked:true});
+  await upload(campaign.save(locked));
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k+':2'),key),null);
   assert.deepEqual(errors,[]);
   console.log('Chromium abuse passed, 10 screens ×',widths,'and',counts,'variant / total images decoded');
 }finally{await close();}

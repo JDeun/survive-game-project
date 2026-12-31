@@ -1,17 +1,18 @@
 import {authorize} from './commands.mjs';
-import {firstRegion,reviewAtBoundary,transition} from './selected.mjs';
-import {beginLedger,foodAvailable,moveLot,transfer} from './resources.mjs';
+import {firstRegion,reviewAtBoundary,transition,aidAtBoundary} from './selected.mjs';
+import {beginLedger,foodAvailable,moveLot,transfer,units} from './resources.mjs';
 import {radioState,radioMinute} from './radio.mjs';
 import { advanceBody, clamp } from './physiology.mjs';
 import { createTerminationPolicy } from './termination.mjs';
 import { DAY, DEADLINE, capacity, defaultPrep, items, places, routes, price, random, profiles, reserves, seasons, weight } from './district.mjs';
 import { slots } from './slots.mjs';
-import { activeEffects, activate, affected, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
+import { activeEffects, activate, affected, card, catalogue, closed, schedule, weatherNow } from './incidents.mjs';
 import { neighborsAt, population, runShift, admit, observeDepot, expireCommitments } from './neighbors.mjs';
 import { equipment, ageFood, reconcile, fleet, parked } from './equipment.mjs';
 import { options, searchLight, serviceOpen } from './actions.mjs';
 
-export const VERSION = 'WAR-KR-01/browser-5';
+export const VERSION = 'WAR-KR-01/browser-6';
+const BEFORE_CARDS = 'WAR-KR-01/browser-5';
 const CLASSIC = 'WAR-KR-01/browser-4';
 const PREVIOUS = 'WAR-KR-01/browser-3';
 const termination = createTerminationPolicy({ horizon: DEADLINE });
@@ -117,11 +118,13 @@ function tick(s, action, grams, first) {
   if (s.transit) s.transit.elapsed += action.to ? 1 : -1;
   if (s.t % DAY === 0) s.morale -= s.body.W < 1200 || s.body.N < 1200 ? 10 : 5;
   if (s.t % 60 === 0 || s.npcs.some(n => n.hauling && n.busyUntil === s.t)) runShift(s);
-  while (s.calendar[s.cursor]?.at === s.t) {
-    const event=s.calendar[s.cursor++];
+  function apply(event){
     const title = transfer(s,event.id,()=>activate(s,event));
     if(title)s.log.unshift({ at: s.t, text: title });
   }
+  while (s.calendar[s.cursor]?.at === s.t) apply(s.calendar[s.cursor++]);
+  if(s.region&&s.journal.length>=s.priorTurns&&s.t%DAY===0)
+    for(const event of aidAtBoundary(s))apply(event);
   if(s.region)reviewAtBoundary(s);
   if(!s.classic) {
     if(s.commitments.length)expireCommitments(s);
@@ -138,6 +141,7 @@ function* minutes(s, id) {
   const start = s.t, grams = weight(s), startLoc=s.loc, helper=action.helper;
   if(!s.classic)beginLedger(s);
   const previous={...s.bag};
+  const encounter=action.joint?s.pending[0]:null;
   const seq=s.classic?null:admit(s,!s.job && id!=='abandon');
   if(action.joint) {
     const e=s.pending[0];
@@ -190,6 +194,9 @@ function* minutes(s, id) {
       break;
     }
   }
+  const claim=s.region&&id.startsWith('claim_service:')?id.split(':')[1]:null;
+  const aidHeld=()=>s.ledger[claim]?.reduce((n,lot)=>n+(lot.origin.startsWith('aid.')?lot.held.P??0:0),0)??0;
+  const beforeAid=claim?aidHeld():0;
   let message;
   if (interrupted && action.emergency) {
     if (!action.helper) s.injury.solo = true;
@@ -209,14 +216,33 @@ function* minutes(s, id) {
       movementEvent('SOC.arrival',{completed:true,capacity:1});
     const actionName=id.split(':')[0],at=s.t,loc=s.loc;
     function project(event,ref,extra={}){
-      transition(s,{id:event,cause:event+'@'+at,ref,at,
+      return transition(s,{id:event,cause:event+'@'+at,ref,at,
         receipt:{event,ref,committed:true,actor:'P',action:actionName,at,loc,...extra}});
+    }
+    // A crowded entrance creates a choice, not a completed transfer. Keep
+    // the same local participant until the three-minute response settles.
+    if(id==='access_or_return'&&s.inside&&s.depots[loc]&&!s.pending.length&&
+       s.journal.length>=s.priorTurns&&at%60<57){
+      const queue=neighborsAt(s).filter(n=>!['N04','N05','N09'].includes(n.id));
+      if(queue.length>=2){
+        const event=loc==='G'&&s.bag.food?'SOC.coercion_loss':'SOC.group_conflict';
+        card(s,event,loc,undefined,queue[0].id);
+        s.stats.incidents++;
+      }
+    }
+    if(encounter&&s.job.elapsed===3){
+      project(encounter.id,'actor.P',{other:encounter.actor,action:id==='handover:yield'?'nonconsensual_transfer':id,
+        quantity:previous.food-s.bag.food,opportunity:s.job.opportunity});
     }
     if(actionName==='claim_service'&&s.depots[loc]){
       const item=id.split(':')[1],quantity=s.bag[item]-previous[item];
       if(quantity>0){
-        const source=s.ledger[item]?.some(lot=>lot.origin.startsWith('aid.')&&lot.held.P);
-        if(source)project('REC.aid_distribution','svc.'+loc+'.distribution',{quantity,item});
+        const aidReceived=(aidHeld()-beforeAid)/units[item];
+        if(s.journal.length>=s.priorTurns&&aidReceived>0&&
+           project('REC.aid_distribution','svc.'+loc+'.distribution',{quantity:aidReceived,item})){
+          card(s,'REC.aid_distribution',loc,'구호 물자에서 '+items[item].name+' '+aidReceived+'개를 받았다. 가방에 넣고 명단에 표시했다.');
+          s.stats.incidents++;
+        }
         project('SOC.cooperation','actor.P',{quantity,item});
       }
     }
@@ -228,6 +254,8 @@ function* minutes(s, id) {
     if(actionName==='travel_together'&&loc!==startLoc&&s.npcs.some(n=>n.id===helper&&n.loc===loc))
       project('SOC.cooperation','actor.P',{other:helper});
   }
+  // A fatal P4 impact and its receipt are one committed result.
+  if(!s.body.H)s.outcome='DEAD';
   if(s.job && (s.job.elapsed===3 || s.outcome))s.job=null;
   reconcile(s,previous);
   s.morale = Math.min(100, Math.max(0, s.morale));
@@ -263,6 +291,7 @@ function receipt(s) {
 function view(s) {
   const weather = weatherNow(s);
   const nearby = s.transit ? [] : neighborsAt(s);
+  const {actor,...event}=s.pending[0]??{};
   return structuredClone({
     start: s.start, phase: s.outcome ? 'TERMINAL' : 'ACTIVE', outcome: s.outcome, t: s.t,
     location: s.loc, transit: s.transit, inside: s.inside, closed: Boolean(closed(s, s.loc)), visited: s.visited,
@@ -280,7 +309,7 @@ function view(s) {
     receiver:s.classic?null:{channel:s.channels.radio,...(s.loc==='G'&&s.inside?{hall:s.channels.hall,hallQ:s.hallQ}: {})},
     power: s.power, lit: s.lit, worn: s.worn, parka: s.parka, warehouseTip: s.warehouseTip,
     installed: s.installed, searched: s.searched.includes(s.loc), cache: s.caches[s.loc],
-    depot: s.inside ? s.depots[s.loc] : null, event: s.transit ? null : s.pending[0], reports: s.reports, log: s.log,
+    depot: s.inside ? s.depots[s.loc] : null, event: s.transit ? null : s.pending.length?event:undefined, reports: s.reports, log: s.log,
     job:s.job && {elapsed:s.job.elapsed,reserved:s.job.reserved,response:s.job.response},
     commitments:s.commitments.map(({npc,at,due,status})=>({npc,at,due,status:status==='void'?(s.deaths.some(d=>d.npc===npc&&d.witnessed)?'closed':s.t>due?'broken':'open'):status})),
     people: nearby.map(n => ({ id: n.id, name: n.met || n.id.startsWith('N') ? n.name : '낯선 이웃',
@@ -306,30 +335,32 @@ function save(s) {
   return JSON.stringify({ ...data, checksum:checksum(data) });
 }
 
-function restore(raw) {
+function restore(raw,{unlocked=false}={}) {
   check(typeof raw === 'string' && raw.length < 4000000, '저장 파일 크기가 올바르지 않습니다.');
   const data = JSON.parse(raw);
   const old = ['WAR-KR-01/browser-1','WAR-KR-01/browser-2'].includes(data?.version);
   const fields = ['version','legacy','priorTurns','start','journal','t','outcome','revision','checksum'];
-  check((old || [PREVIOUS,CLASSIC,VERSION].includes(data?.version)) &&
+  const modern=[BEFORE_CARDS,VERSION].includes(data?.version);
+  check((old || modern || [PREVIOUS,CLASSIC].includes(data?.version)) &&
     Object.keys(data).every(k => fields.includes(k)) &&
     (data.revision === undefined || (typeof data.revision === 'string' && /^[a-f0-9-]{36}$/i.test(data.revision))) &&
     (old ? data.legacy === undefined : typeof data.legacy === 'boolean') &&
-    (![VERSION,CLASSIC].includes(data.version) || data.legacy === false) &&
+    (!(modern||data.version===CLASSIC) || data.legacy === false) &&
     data.start && Object.getPrototypeOf(data.start) === Object.prototype && Object.keys(data.start).length === 5 &&
     ['name', 'seed', 'season', 'reserve', 'prep'].every(k => Object.hasOwn(data.start, k)) &&
     integer(data.t,0,DEADLINE) && Array.isArray(data.journal) && data.journal.length <= data.t + 128 &&
     [null,'DEAD','ABANDONED','SURVIVED','SURVIVED_IN_TRANSIT'].includes(data.outcome),
     '지원하지 않는 저장 형식입니다.');
-  if ([VERSION,CLASSIC].includes(data.version) || data.checksum !== undefined)
+  if (modern || data.version===CLASSIC || data.checksum !== undefined)
     check(integer(data.priorTurns,0,data.journal.length) && data.checksum === checksum(data), '저장 무결성 오류');
   else check(data.priorTurns === undefined, '이전 기록 형식 오류');
-  const s = prepare(data.start,{unlocked:true});
+  const s = prepare(data.start,{unlocked});
+  check(!s.region||modern,'지원하지 않는 첫 지역 저장 형식입니다.');
   s.legacy = old || data.legacy;
-  s.classic = data.version !== VERSION;
+  s.classic = !modern;
   if(s.classic){s.calendar=schedule(s.start.seed,s.start.season,true);s.draws=[];}
   // Preserve the old rules only for already completed turns, including on subsequent exports.
-  s.priorTurns = data.priorTurns ?? data.journal.length;
+  s.priorTurns = s.region&&data.version===BEFORE_CARDS?data.journal.length:data.priorTurns ?? data.journal.length;
   for (const id of data.journal) {
     check(typeof id==='string' && id.length<=128,'행동 형식 오류');
     finish(minutes(s,id));
@@ -340,6 +371,12 @@ function restore(raw) {
 
 export const campaign = {
   prepare, view, save, restore, beginTurn,
+  importSave(raw,{outcome,unlocked}){
+    check(!outcome,'종료된 회차는 복구할 수 없습니다.');
+    const next=restore(raw,{unlocked});
+    check(!next.outcome,'종료된 회차는 가져올 수 없습니다.');
+    return next;
+  },
   dispatch(state, id) {
     const turn=beginTurn(state,id);
     return {state:turn.state,result:finish(turn.steps)};

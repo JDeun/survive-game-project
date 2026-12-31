@@ -16,7 +16,7 @@
     "test:packaged": "node tests/packaged.mjs",
     "package:windows": "electron-builder --config scripts/windows.cjs --win zip --x64 --publish never",
     "test:desktop": "node tests/desktop-smoke.mjs",
-    "test:hardening": "node --test tests/hardening.test.mjs tests/completion.test.mjs tests/recovery.test.mjs tests/incidents.test.mjs tests/preparation.test.mjs tests/authority.test.mjs tests/pause.test.mjs",
+    "test:hardening": "node --test tests/hardening.test.mjs tests/completion.test.mjs tests/recovery.test.mjs tests/incidents.test.mjs tests/preparation.test.mjs tests/authority.test.mjs tests/pause.test.mjs tests/region-play.test.mjs",
     "test:adversarial": "node --test tests/adversarial-dialogue.mjs tests/adversarial-fuzz.mjs tests/adversarial-resources.mjs tests/adversarial-saves.mjs tests/adversarial-world.mjs && node tests/adversarial-browser.mjs",
     "test:adversarial-ollama": "node tests/adversarial-ollama.mjs",
     "test:access": "node tests/access.mjs",
@@ -24,7 +24,7 @@
     "region": "node scripts/region.mjs",
     "audio": "node scripts/audio.mjs",
     "verify": "node scripts/verify.mjs",
-    "package:smoke": "npm run package:mac && codesign --force --deep --sign - \"dist/mac-arm64/Til When.app\" && codesign --verify --deep \"dist/mac-arm64/Til When.app\"",
+    "package:smoke": "electron-builder --config scripts/lab.cjs --mac dir --arm64 --publish never && codesign --force --deep --sign - \"dist/lab/mac-arm64/Til When.app\" && codesign --verify --deep \"dist/lab/mac-arm64/Til When.app\"",
     "test:release": "npm test && npm run test:hardening && npm run verify && npm run test:browser && npm run test:campaign-browser && npm run test:access && npm run test:adversarial"
   },
   "devDependencies": {
@@ -51,11 +51,11 @@
     "afterPack": "scripts/pack-clean.cjs",
     "files": [
       "desktop/**/*",
+      "!desktop/exercise.mjs",
       "prototype/**/*",
       "!prototype/**/*.py",
       "src/simulation/**/*",
       "scenarios/winter-{disruption,evacuation}-demo.json",
-      "experiments/u151-review/assets/style-b.png",
       "docs/research-data/selected-region-osm-source-evidence-2026-12-08.json",
       "docs/research-data/selected-region-source-and-fictional-bindings-2026-12-08.json",
       "licenses/**/*",

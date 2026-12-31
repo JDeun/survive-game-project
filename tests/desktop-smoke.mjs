@@ -1,14 +1,13 @@
 import { readFileSync,writeFileSync,readdirSync,existsSync,statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join,resolve } from 'node:path';
+import { join } from 'node:path';
 import { strict as assert } from 'node:assert';
 import { DatabaseSync } from 'node:sqlite';
 import { getCurrentFuseWire } from '@electron/fuses';
 import { createHash } from 'node:crypto';
 import { storage } from '../desktop/storage.mjs';
-const path=resolve(process.env.TIL_APP??'dist/mac-arm64/Til When.app');
-const archive=path+'/Contents/Resources/app.asar';
+import {labApp as path,labArchive as archive} from './lab-app.mjs';
 const start=process.argv.includes('--inspect')?statSync(archive).mtimeMs:Date.now();
 if(!process.argv.includes('--inspect')){
   execFileSync('open',['-W','-n',path,'--args','--til-smoke',...(process.argv.includes('--local-dialogue')?['--local-dialogue']:[])],{timeout:40000});
@@ -33,6 +32,6 @@ for(const key of [0,2,3])assert.equal(data.fuses[key],48);
 for(const key of [4,5])assert.equal(data.fuses[key],49);
 data.asarSHA256=createHash('sha256').update(readFileSync(archive)).digest('hex');
 data.asarBytes=statSync(archive).size;
-if(probes.length)writeFileSync('docs/evidence/ollama.json',JSON.stringify(probes,null,2)+'\n');
-writeFileSync('docs/evidence/desktop.json',JSON.stringify(data,null,2)+'\n');
+if(probes.length)writeFileSync('dist/lab/ollama.json',JSON.stringify(probes,null,2)+'\n');
+writeFileSync('dist/lab/desktop.json',JSON.stringify(data,null,2)+'\n');
 console.log(data,probes);

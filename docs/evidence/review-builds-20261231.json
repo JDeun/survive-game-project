@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-31",
+  "base": "ace9d1e + working tree",
+  "platform": "darwin",
+  "arch": "arm64",
+  "manifestSHA256": "a12a1160637877a76eda75f517cd0f37f1abb2d4b0ce97fad5170eade371afce",
+  "releaseLogSHA256": "e7082ac440d190c02db8ea04ac7c78c5bc39debc38020c49e6ea51dda6326972",
+  "artEvidenceSHA256": "870eda59fe684611d2416f6e4f3c008a9dbeef9d791ad76ea8862350ec6a3c86",
+  "production": {
+    "asarSHA256": "c95411baed22b43e03aa7f275230c310716f0a9d2e9ee9c68265961aad447734",
+    "files": 313,
+    "verifiedRuntimeFiles": 311,
+    "tilLab": false,
+    "exercise": false,
+    "referencePng": false
+  },
+  "lab": {
+    "asarSHA256": "e1e030a0e8929dbc761f9a2ed0591b343373aa18bba353f70131d0b08c665fda",
+    "files": 314,
+    "verifiedRuntimeFiles": 311,
+    "tilLab": true,
+    "exercise": true,
+    "referencePng": false,
+    "tests": {
+      "utilityRuntime": {
+        "node": "24.23.0",
+        "electron": "45.6.1",
+        "arch": "arm64"
+      },
+      "smoke": {
+        "resume": "18:05",
+        "isolated": true,
+        "deniedPaths": [
+          404,
+          404,
+          404,
+          404
+        ]
+      },
+      "cases": [
+        "window",
+        "npc-intake",
+        "negative",
+        "race"
+      ],
+      "npcIntake": {
+        "t": [
+          959,
+          960,
+          1019
+        ],
+        "stage": {
+          "t": 960,
+          "claims": 0,
+          "seq": 2,
+          "elapsed": 1
+        },
+        "receipt": [
+          "pending",
+          "accepted"
+        ],
+        "revisions": [
+          1,
+          2,
+          3
+        ],
+        "finalStateSha256": "7498676ef9e1c3f23eb24aa534b41365156ab96a3a8bbcf98e047a13ace7f3e1",
+        "uninterruptedStateSha256": "7498676ef9e1c3f23eb24aa534b41365156ab96a3a8bbcf98e047a13ace7f3e1"
+      }
+    }
+  }
+}

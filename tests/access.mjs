@@ -2,8 +2,11 @@ import {browserSession} from './browser-session.mjs';
 import axeCore from 'axe-core';
 import {strict as assert} from 'node:assert';
 import {writeFileSync,readFileSync} from 'node:fs';
+import {artRecorder} from '../scripts/art-evidence.mjs';
+import {campaign} from '../src/simulation/campaign.mjs';
 const {context,url,close}=await browserSession(4192,{width:1280,height:800});
 const page=await context.newPage();
+const art=process.argv.includes('--record-art')?artRecorder(page):null;
 page.setDefaultTimeout(6000);
 const checks=[],screens=[],loads=[],errors=[];
 const test=(v,name)=>{assert.ok(v,name);checks.push(name);};
@@ -21,7 +24,7 @@ const snap=async name=>{
   });
   screens.push({name,...audit});
   console.log(name,JSON.stringify(audit));
-  await page.screenshot({path:'docs/evidence/'+name+'.png',fullPage:true});
+  await art?.capture(name);
 };
 const read=()=>page.evaluate(()=>localStorage.getItem('survive:WAR-KR-01:v1'));
 try{
@@ -40,8 +43,8 @@ try{
   test(await page.locator(':focus').getAttribute('data-key')==='prepare','first tab opens preparation');
   await page.keyboard.press('Enter');
   test(await page.locator('h1').evaluate(el=>el===document.activeElement),'heading receives focus');
-  await snap('preparation');
   await page.locator('[name=seed]').fill('2026');
+  await snap('preparation');
   await page.locator('[name=name]').fill('가을');
   await page.locator('[name=name]').evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true})));
   await page.keyboard.press('Enter');
@@ -128,9 +131,42 @@ try{
   await click('do:abandon');await snap('ending-mobile');
   await page.reload();await ready(page);
   test(await page.evaluate(()=>document.documentElement.classList.contains('reduce')&&JSON.parse(localStorage.getItem('til:settings')).volume===35),'settings survive reload');
+  await page.setViewportSize({width:1280,height:800});
+  async function region(){
+    await click('prepare');
+    await page.locator('[name=profile]').selectOption('reserve.long');
+    await page.locator('[name=seed]').fill('2');
+    await page.locator('button[type=submit]').click();
+    await page.locator('.clock').waitFor();
+  }
+  await region();
+  for(const id of ['do:sleep:12','do:sleep:4','tab:move','do:walk:G','do:access_or_return'])await click(id);
+  test(await page.locator('.incident').isVisible()&&await page.locator('[data-key="do:resist"]').isVisible(),'first-region conflict via the hall entrance');
+  await art?.capture('region-conflict');
+  await click('do:wait:joint');await click('pause');await click('continue');
+  await click('do:withdraw');await click('do:withdraw');
+  test(!await page.locator('.incident').count(),'late response finishes after two more minutes');
+  await click('home');await region();
+  let s=campaign.prepare({seed:2,reserve:'reserve.long'});
+  while(s.t<17*1440&&!s.outcome&&s.journal.length<250){
+    const v=campaign.view(s),has=id=>v.actions.some(a=>a.id===id);
+    if(v.event?.id==='REC.aid_arrival')break;
+    const id=v.event?(has('pass')?'pass':'withdraw'):!v.worn?'wear_or_remove':
+      v.body.W<3600&&v.bag.water?'drink':v.body.N<3600&&v.bag.food?'eat':
+      v.location==='G'?(v.inside?'sleep:4':'access_or_return'):
+      v.t<21500&&v.body.W<3600?'drink:large':v.bag.food<2?'relocate_asset:food:5':
+      v.t<21500?'sleep:12':v.bag.water<3?'relocate_asset:water:5':'walk:G';
+    if(!await page.locator('[data-key="do:'+id+'"]').count())await click('tab:'+v.actions.find(a=>a.id===id).group);
+    await click('do:'+id);
+    s=campaign.dispatch(s,id).state;
+  }
+  test(campaign.view(s).event?.id==='REC.aid_arrival'&&await page.locator('.incident img[src$="/relief-truck.png"]').isVisible()&&
+    (await page.locator('.incident').innerText()).includes('트럭이 왔다'),'first-region delivery displays truck and arrival text');
+  await art?.capture('region-aid');
   test(!errors.length,'no page exceptions');
   test(Math.max(...loads)<4000,'local title and font under 4 s');
   test(screens.every(s=>!s.overflow&&!s.violations.length),'axe WCAG tags and horizontal fit');
+  art?.save();
 } finally {
   writeFileSync('docs/evidence/access.json',JSON.stringify({checks,loads,screens,errors},null,2)+'\n');
   console.log(checks.length,loads,errors);

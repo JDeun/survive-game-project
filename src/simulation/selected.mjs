@@ -1,5 +1,6 @@
 // First-region authoring (Q1). Only the simulation supplies causes and receipts.
 import {DAY,random,routes} from './district.mjs';
+import {history} from './history.mjs';
 import {recipes,slots,weather,stream} from './slots.mjs';
 
 const edges=routes.slice(0,8).map(e=>'edge.'+e.id);
@@ -8,6 +9,27 @@ const distribution=recipes['SVC.supply_interruption'].refs;
 const radio=recipes['SVC.communication_interruption'].refs;
 const admins=['svc.G.information'];
 const source='aid.source.external.1';
+const announcement=history.find(row=>row[1]==='W04')[0];
+const arrivals=[16,20,32,44].map(day=>day*DAY);
+
+// §25.3.1. Only issue the next receipt at its own boundary. The plan owns
+// the single delay/cancellation draw, never the UI or a calendar lottery.
+export function* aidAtBoundary(s){
+  if(s.t<announcement||s.t%DAY)return;
+  for(const [index,due] of arrivals.entries()){
+    const batch=index+1,plan=s.region.plans[batch],at=s.t;
+    const receipt={at,ref:source,batch,destination:'G',revision:1,authorized:true,committed:true};
+    let id;
+    if(!plan&&at===due-2*DAY){
+      id='REC.aid_plan';
+      Object.assign(receipt,{W04:true,due});
+    }else if(plan&&!plan.closed&&at===plan.due){
+      id=plan.cancel||blocked(s,'G')?'REC.support_cancellation':'REC.aid_arrival';
+      if(id==='REC.aid_arrival')Object.assign(receipt,{transported:true,capacity:252});
+    }else continue;
+    yield {id,at,ref:source,target:'G',cause:id+'/'+batch,receipt};
+  }
+}
 const operators={C:'N03',G:'N04',R:'N05',W:'N03'};
 const weatherIds={heavyRain:'heavy_rain',snow:'snow',veryCold:'cold',hot:'heat',wind:'strong_wind'};
 const conditions=['cool','wind','cold','veryCold'];

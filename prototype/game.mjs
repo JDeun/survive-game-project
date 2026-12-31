@@ -357,7 +357,7 @@ function inventory() {
 }
 
 function people() {
-  let html = v.commitments.map(p=>hint((peopleArtwork[p.npc]?.alt??p.npc)+' · 물 한 병 · '+
+  let html = v.commitments.map(p=>hint((v.people.find(n=>n.id===p.npc)?.name??'약속한 이웃')+' · 물 한 병 · '+
     ({kept:'지킴',broken:'지키지 못함',closed:'종료',open:'남은 시간 '+duration(Math.max(0,p.due-v.t))})[p.status])).join('');
   if (v.location === 'C') html += heading('물물교환 · 09–18시') + (group('trade').length ?
     buttons(group('trade')) + hint('제안 후 30분 안에 이행하세요. 매시 정각부터 3분 간격으로 교환할 수 있습니다.') :
@@ -396,7 +396,7 @@ const effects = {
   fire: '화재', close: '폐쇄', block: '통행 차단', detour: '이동 지연', blackout: '정전', signal: '통신 중단',
   heating: '난방 중단', sanitation: '위생 악화', supply: '배급 중단', clinic: '휴진', hazard: '통행 위험',
   admin: '회관 배급 중단', shelterGate: '대피소 출입 제한', care: '수면 제한', water: '물 배급 중단',
-  restrict: '출입 제한', hold: '이용 보류',
+  restrict: '출입 제한', hold: '이용 보류', entry: '진입 차단', structure: '구조 손상', episode: '재난 발생', hygiene: '위생 제한',
 };
 
 function play() {

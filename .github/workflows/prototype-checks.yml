@@ -30,6 +30,7 @@ jobs:
           node-version-file: '.nvmrc'
       - run: npm ci
       - run: npm run desktop:install
-      - run: npm run package:smoke
+      - run: npm run package:mac
       - run: node scripts/verify.mjs --package --record
+      - run: npm run package:smoke
       - run: npm run test:desktop

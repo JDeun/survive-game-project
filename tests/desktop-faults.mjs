@@ -6,7 +6,7 @@ import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createAuthority} from '../desktop/authority.mjs';
 import {hash} from '../desktop/recovery.mjs';
-const archive=(process.env.TIL_APP??'dist/mac-arm64/Til When.app')+'/Contents/Resources/app.asar';
+import {labArchive as archive} from './lab-app.mjs';
 const files=readdirSync(tmpdir()).filter(n=>/^til-smoke-[a-zA-Z0-9]{6}$/.test(n))
   .map(n=>join(tmpdir(),n,'fault.json')).filter(p=>existsSync(p)&&statSync(p).mtimeMs>=statSync(archive).mtimeMs);
 const output=[];
@@ -29,5 +29,5 @@ for(const fault of ['renderer','utility','main']){
   assert.deepEqual(retry,receipt);
   output.push({fault,utilityRuntime:original.utilityRuntime,paused:status.paused,epochChanged:true,receipt,db:hash(readFileSync(db))});
 }
-writeFileSync('docs/evidence/desktop-faults.json',JSON.stringify({asar:hash(readFileSync(archive)),output},null,2)+'\n');
+writeFileSync('dist/lab/desktop-faults.json',JSON.stringify({asar:hash(readFileSync(archive)),output},null,2)+'\n');
 console.log('Packaged pre-ACK interruptions checked',output.map(row=>row.fault));
