@@ -10,7 +10,7 @@ const digest=path=>hash(readFileSync(path));
 const required=['title','preparation','living','vehicle','bag','settings-mobile','move-mobile','bag-mobile','ending-mobile','region-conflict','region-aid'];
 function inputs(){
   const files=[...allowed.keys()].filter(k=>k.endsWith('.png')).map(k=>k.slice(1));
-  files.push('prototype/game.css','prototype/game.mjs','prototype/artwork.mjs','prototype/map.mjs','prototype/assets/font/NotoSansKR-VF.ttf');
+  files.push('assets-source/gallery.py',directory+'art-gallery.png','prototype/game.css','prototype/game.mjs','prototype/artwork.mjs','prototype/map.mjs','prototype/assets/font/NotoSansKR-VF.ttf');
   return Object.fromEntries(files.sort().map(path=>[path,digest(path)]));
 }
 
@@ -30,7 +30,7 @@ export function verifyArt(){
     }
   }
   assert.notEqual(data.inputs['prototype/assets/places/HP.png'],data.inputs['prototype/assets/endings/ending-survived.png']);
-  console.log('Visual evidence:',data.captures.length,'screens,',Object.keys(data.inputs).filter(k=>k.endsWith('.png')).length,'PNG hashes');
+  console.log('Visual evidence:',data.captures.length,'screens,',Object.keys(data.inputs).filter(k=>k.startsWith('prototype/')&&k.endsWith('.png')).length,'PNG hashes and contact sheet');
 }
 
 export function artRecorder(page){

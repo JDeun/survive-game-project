@@ -29,6 +29,12 @@ export function verifyLineage(assets){
     assert.deepEqual(row,lineage(assets[i],row.commit),row.path);
     if(row.parent)assert.ok(all.has(row.parent),row.parent);
   }
+  if(process.argv.includes('--committed')){
+    const objects=execFileSync('git',['cat-file','--batch-check=%(objectname)'],{
+      input:rows.map(r=>r.commit+':'+r.path+'\n').join(''),encoding:'utf8',
+    }).trim().split('\n');
+    for(const [i,row] of rows.entries())assert.equal(objects[i],row.gitBlob,row.path);
+  }
   assert.equal(rows.filter(r=>r.production).length,249);
   assert.ok(!rows.some(r=>r.upstreamRecord==='unknown'));
   console.log('Lineage',rows.length,'files,',rows.filter(r=>!r.commit).length,'awaiting a committed copy');

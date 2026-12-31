@@ -21,14 +21,15 @@
     "first-region delivery displays truck and arrival text",
     "no page exceptions",
     "local title and font under 4 s",
-    "axe WCAG tags and horizontal fit"
+    "axe WCAG tags and horizontal fit",
+    "all axe pending nodes checked against rendered backgrounds"
   ],
   "loads": [
-    94,
-    57,
-    57,
-    57,
-    58
+    153,
+    64,
+    64,
+    64,
+    56
   ],
   "screens": [
     {
@@ -36,8 +37,95 @@
       "width": 1280,
       "overflow": 0,
       "violations": [],
-      "incomplete": [
+      "axeIncomplete": [
         "color-contrast"
+      ],
+      "incomplete": [],
+      "contrast": [
+        {
+          "selector": "h1",
+          "reason": "Element's background color could not be determined due to a pseudo element",
+          "foreground": "rgb(245, 236, 223)",
+          "samples": 8066,
+          "minimum": 14.64,
+          "worst": [
+            27,
+            27,
+            33
+          ]
+        },
+        {
+          "selector": "p",
+          "reason": "Element's background color could not be determined due to a pseudo element",
+          "foreground": "rgb(225, 222, 216)",
+          "samples": 3129,
+          "minimum": 13.79,
+          "worst": [
+            18,
+            19,
+            26
+          ]
+        },
+        {
+          "selector": ".primary",
+          "reason": "Element's background color could not be determined due to a pseudo element",
+          "foreground": "rgb(21, 33, 37)",
+          "samples": 395,
+          "minimum": 10.19,
+          "worst": [
+            169,
+            212,
+            208
+          ]
+        },
+        {
+          "selector": "button[data-key=\"guide\"]",
+          "reason": "Element's background color could not be determined due to a pseudo element",
+          "foreground": "rgb(214, 217, 216)",
+          "samples": 430,
+          "minimum": 13.25,
+          "worst": [
+            13,
+            18,
+            21
+          ]
+        },
+        {
+          "selector": "button[data-key=\"settings\"]",
+          "reason": "Element's background color could not be determined due to a pseudo element",
+          "foreground": "rgb(214, 217, 216)",
+          "samples": 611,
+          "minimum": 13.24,
+          "worst": [
+            13,
+            18,
+            22
+          ]
+        },
+        {
+          "selector": "span",
+          "reason": "Element's background color could not be determined due to a pseudo element",
+          "foreground": "rgb(200, 199, 195)",
+          "samples": 711,
+          "minimum": 11.2,
+          "worst": [
+            13,
+            17,
+            20
+          ]
+        },
+        {
+          "selector": "button[data-key=\"sound\"]",
+          "reason": "Element's background color could not be determined due to a pseudo element",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 251,
+          "minimum": 10.42,
+          "worst": [
+            13,
+            18,
+            22
+          ]
+        }
       ]
     },
     {
@@ -45,8 +133,71 @@
       "width": 1280,
       "overflow": 0,
       "violations": [],
-      "incomplete": [
+      "axeIncomplete": [
         "color-contrast"
+      ],
+      "incomplete": [],
+      "contrast": [
+        {
+          "selector": "button[data-key=\"less:water\"]",
+          "reason": "Element content contains only non-text characters",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 20,
+          "minimum": 12.42,
+          "worst": [
+            37,
+            45,
+            53
+          ]
+        },
+        {
+          "selector": "button[data-key=\"less:food\"]",
+          "reason": "Element content contains only non-text characters",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 20,
+          "minimum": 12.42,
+          "worst": [
+            37,
+            45,
+            53
+          ]
+        },
+        {
+          "selector": "button[data-key=\"less:aid\"]",
+          "reason": "Element content contains only non-text characters",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 20,
+          "minimum": 12.42,
+          "worst": [
+            37,
+            45,
+            53
+          ]
+        },
+        {
+          "selector": "button[data-key=\"less:cell\"]",
+          "reason": "Element content contains only non-text characters",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 20,
+          "minimum": 12.42,
+          "worst": [
+            37,
+            45,
+            53
+          ]
+        },
+        {
+          "selector": "button[data-key=\"less:blanket\"]",
+          "reason": "Element content contains only non-text characters",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 20,
+          "minimum": 12.42,
+          "worst": [
+            37,
+            45,
+            53
+          ]
+        }
       ]
     },
     {
@@ -54,15 +205,284 @@
       "width": 1280,
       "overflow": 0,
       "violations": [],
-      "incomplete": []
+      "axeIncomplete": [],
+      "incomplete": [],
+      "contrast": []
     },
     {
       "name": "vehicle",
       "width": 1280,
       "overflow": 0,
       "violations": [],
-      "incomplete": [
+      "axeIncomplete": [
         "color-contrast"
+      ],
+      "incomplete": [],
+      "contrast": [
+        {
+          "selector": ".hint:nth-child(14)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 1508,
+          "minimum": 9.79,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": ".observed > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 212, 138)",
+          "samples": 176,
+          "minimum": 10.52,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": ".observed > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(169, 212, 208)",
+          "samples": 209,
+          "minimum": 9.45,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(156 153)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 160,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(156 153)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 163,
+          "minimum": 8.44,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(279 153)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 185,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(279 153)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 163,
+          "minimum": 8.44,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(211 252)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 119,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(211 252)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 163,
+          "minimum": 8.44,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": ".lines > span:nth-child(1)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 250,
+          "minimum": 15.74,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": ".lines > span:nth-child(2)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 312,
+          "minimum": 15.74,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "div:nth-child(1) > dt",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 278,
+          "minimum": 15.74,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "div:nth-child(1) > dd",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 178,
+          "minimum": 9.79,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "div:nth-child(2) > dt",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 309,
+          "minimum": 15.74,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "div:nth-child(2) > dd",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 876,
+          "minimum": 9.79,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "div:nth-child(3) > dt",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 222,
+          "minimum": 15.74,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "div:nth-child(3) > dd",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 85,
+          "minimum": 9.79,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": ".mapKey > p:nth-child(3)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 1750,
+          "minimum": 9.79,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "summary",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(169, 212, 208)",
+          "samples": 717,
+          "minimum": 10.95,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": ".mapKey > p:nth-child(5)",
+          "reason": "Element content is too short to determine if it is actual text content",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 1365,
+          "minimum": 9.79,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "a[target=\"_blank\"][rel=\"noopener\"]:nth-child(1)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(169, 212, 208)",
+          "samples": 1076,
+          "minimum": 10.95,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "a[target=\"_blank\"][rel=\"noopener\"]:nth-child(2)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(169, 212, 208)",
+          "samples": 285,
+          "minimum": 10.95,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        }
       ]
     },
     {
@@ -70,8 +490,47 @@
       "width": 1280,
       "overflow": 0,
       "violations": [],
-      "incomplete": [
+      "axeIncomplete": [
         "color-contrast"
+      ],
+      "incomplete": [],
+      "contrast": [
+        {
+          "selector": "h2:nth-child(7)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 340,
+          "minimum": 15.74,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": ".hint:nth-child(8)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 2225,
+          "minimum": 9.79,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        },
+        {
+          "selector": "h2:nth-child(10)",
+          "reason": "Element's background color could not be determined because it's partially obscured by another element",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 599,
+          "minimum": 15.74,
+          "worst": [
+            20,
+            25,
+            30
+          ]
+        }
       ]
     },
     {
@@ -79,15 +538,164 @@
       "width": 320,
       "overflow": 0,
       "violations": [],
-      "incomplete": []
+      "axeIncomplete": [],
+      "incomplete": [],
+      "contrast": []
     },
     {
       "name": "move-mobile",
       "width": 320,
       "overflow": 0,
       "violations": [],
-      "incomplete": [
+      "axeIncomplete": [
         "color-contrast"
+      ],
+      "incomplete": [],
+      "contrast": [
+        {
+          "selector": "g[transform=\"translate(41 153)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 157,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(41 153)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(169, 212, 208)",
+          "samples": 164,
+          "minimum": 9.45,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": ".here > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 212, 138)",
+          "samples": 318,
+          "minimum": 10.52,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": ".here > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(169, 212, 208)",
+          "samples": 225,
+          "minimum": 9.45,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(279 153)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 230,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(279 153)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 183,
+          "minimum": 8.44,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(108 55)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 273,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(108 55)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 183,
+          "minimum": 8.44,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(108 252)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 272,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(108 252)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 183,
+          "minimum": 8.44,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(211 252)\"] > text[y=\"17\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(240, 242, 243)",
+          "samples": 163,
+          "minimum": 13.58,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        },
+        {
+          "selector": "g[transform=\"translate(211 252)\"] > .evidence[y=\"30\"]",
+          "reason": "Element's background color could not be determined because element contains an image node",
+          "foreground": "rgb(184, 194, 204)",
+          "samples": 183,
+          "minimum": 8.44,
+          "worst": [
+            32,
+            38,
+            45
+          ]
+        }
       ]
     },
     {
@@ -95,14 +703,18 @@
       "width": 320,
       "overflow": 0,
       "violations": [],
-      "incomplete": []
+      "axeIncomplete": [],
+      "incomplete": [],
+      "contrast": []
     },
     {
       "name": "ending-mobile",
       "width": 320,
       "overflow": 0,
       "violations": [],
-      "incomplete": []
+      "axeIncomplete": [],
+      "incomplete": [],
+      "contrast": []
     }
   ],
   "errors": []

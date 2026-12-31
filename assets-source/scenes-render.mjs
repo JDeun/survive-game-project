@@ -7,6 +7,7 @@ const browser=await chromium.launch();
 try{
   const page=await browser.newPage();
   for(const [name,draw] of Object.entries(drawings)){
+    if(name==='HP')continue; // The kitchen is now drawn directly in rooms.py.
     const png=await page.evaluate(async svg=>{
       const img=new Image();
       const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));

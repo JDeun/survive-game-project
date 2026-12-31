@@ -6,12 +6,12 @@ import { allowed } from '../prototype/server.mjs';
 const review = 'Production lineage is attached to each file. Commercial release review remains pending.';
 const synth = 'Original project synthesis. No external samples or recordings. Release review pending.';
 const categories = {
-  places: ['51428b9, assets-source/scenes.mjs and rebuild.py', '256x144 scene raster, stepped palette, edge ink and kitchen details, up to 64 colors', review],
+  places: ['assets-source/rooms.py, rebuild.py and 13 project layouts from scenes.mjs (51428b9)', '256x144 native kitchen, scene-specific material layers and ink, up to 64 colors', review],
   people: ['assets-source/rebuild.py', 'Original keyed 128px neighbor portraits', review],
-  items: ['assets-source/rebuild.py', 'Original 64px pixel item icons', review],
-  sprites: ['assets-source/rebuild.py', 'Original player, silhouette, item and vehicle drawings', review],
+  items: ['assets-source/props.py', 'Original 64px pixel item icons', review],
+  sprites: ['assets-source/rebuild.py and props.py', 'Original player, silhouette, item and vehicle drawings', review],
   symbols: ['assets-source/rebuild.py', 'Original transparent pixel glyphs and facility markers', review],
-  endings: ['assets-source/rebuild.py and scenes.mjs', 'Original scene-based compositions, up to 64 colors', review],
+  endings: ['assets-source/rebuild.py, rooms.py, props.py and scenes.mjs', 'Original scene-based compositions, up to 64 colors', review],
   lighting: ['prototype/assets/places and assets-source/rebuild.py', 'Palette shifts and seeded rain streaks', review],
   overlays: ['prototype/assets/places', 'assets-source/artwork.py, per-place overlays and palette transforms, 64 colors', review],
   portraits: ['prototype/assets/people', 'assets-source/rebuild.py, nearest-neighbor 2x and 3x', review],

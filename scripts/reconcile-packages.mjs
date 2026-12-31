@@ -5,6 +5,7 @@ import {existsSync,lstatSync,mkdtempSync,readFileSync,readdirSync,rmSync,statSyn
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import asar from '@electron/asar';
+import {labApp,labArchive} from '../tests/lab-app.mjs';
 import {getCurrentFuseWire} from '@electron/fuses';
 
 const [app,dmg,winZip,electronZip]=process.argv.slice(2).map(p=>resolve(p));
@@ -22,16 +23,20 @@ const unpack=(zip,dest)=>execFileSync('unzip',['-q',zip,'-d',dest]);
 const files=root=>readdirSync(root,{recursive:true}).sort().filter(n=>!lstatSync(join(root,n)).isDirectory());
 const commands=(tool,args)=>execFileSync(tool,args,{encoding:'utf8'});
 function artifact(path){return {bytes:statSync(path).size,sha256:fileHash(path)};}
-function payload(archive){
+function payload(archive,lab=false){
   const items=asar.listPackage(archive).map(p=>p.slice(1)).filter(n=>!asar.statFile(archive,n).files);
   const runtime=expected.assets.filter(a=>!a.path.startsWith('assets-source/'));
-  assert.deepEqual(items.sort(),[...runtime.map(a=>a.path),'AssetManifest.json','package.json'].sort());
+  const extra=lab?['desktop/exercise.mjs']:[];
+  assert.deepEqual(items.sort(),[...runtime.map(a=>a.path),'AssetManifest.json','package.json',...extra].sort());
   for(const item of runtime)assert.equal(hash(asar.extractFile(archive,item.path)),item.sha256,item.path);
   assert.equal(hash(asar.extractFile(archive,'AssetManifest.json')),manifestHash);
   const meta=JSON.parse(asar.extractFile(archive,'package.json'));
   assert.equal(meta.main,'desktop/main.mjs');assert.equal(meta.version,'0.3.0');
   assert.ok(!meta.dependencies&&!meta.devDependencies);
-  return {asar:fileHash(archive),files:items.length};
+  const {scripts,devDependencies,build,...metadata}=JSON.parse(readFileSync('package.json'));
+  assert.deepEqual(meta,lab?{...metadata,tilLab:true}:metadata);
+  return {asar:fileHash(archive),files:items.length,runtime:runtime.length,manifest:manifestHash,
+    tilLab:!!meta.tilLab,exercise:lab?hash(asar.extractFile(archive,extra[0])):null};
 }
 async function fuses(path){
   const f=await getCurrentFuseWire(path);
@@ -44,6 +49,9 @@ const output={buildCommit:commands('git',['rev-parse','HEAD']).trim(),electron,m
 const mac=join(app,'Contents');
 const macAr=join(mac,'Resources/app.asar');
 output.dmg.payload=payload(macAr);
+commands('codesign',['--verify','--deep','--strict',labApp]);
+output.lab={payload:payload(labArchive,true),fuses:await fuses(labApp)};
+assert.notEqual(output.lab.payload.asar,output.dmg.payload.asar);
 assert.ok(!existsSync(join(mac,'Resources/default_app.asar')));
 commands('codesign',['--verify','--deep','--strict',app]);
 output.dmg.fuses=await fuses(app);
@@ -108,5 +116,16 @@ try{
     'vulkan-1.dll':'Vulkan Loader Components','d3dcompiler_47.dll':'upstream Electron distribution; Microsoft redistribution review pending',
     'icudtl.dat':'icu','electron_wer.dll':'Electron distribution'};
 }finally{rmSync(temp,{recursive:true,force:true});}
+assert.deepEqual(output.windows.payload,output.dmg.payload);
+// Only the isolated test app has the harness. Require all three actual runs
+// to reference this exact ASAR before publishing any of their reports.
+const runs=['desktop','desktop-faults','packaged'].map(name=>{
+  const bytes=readFileSync('dist/lab/'+name+'.json');
+  const run=JSON.parse(bytes);
+  assert.equal(run.asarSHA256??run.asar,output.lab.payload.asar,name);
+  return [name,bytes];
+});
+output.lab.reports=Object.fromEntries(runs.map(([name,bytes])=>[name,hash(bytes)]));
+for(const [name,bytes] of runs)writeFileSync('docs/evidence/'+name+'.json',bytes);
 writeFileSync('docs/evidence/packages.json',JSON.stringify(output,null,2)+'\n');
 console.log('DMG',output.dmg.payload.files,'ASAR files,',native.length,'Mach-O entries. Windows',Object.keys(output.windows.files).length,'upstream files and',output.windows.payload.files,'ASAR files.');

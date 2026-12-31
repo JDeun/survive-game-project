@@ -24,7 +24,8 @@ for(const name of ['COMMERCIAL-AUDIT.md','IMPLEMENTATION-STATUS.md','docs/commer
   for(const [,link] of readFileSync(name,'utf8').matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g))
     if(!link.includes('://'))assert.ok(existsSync(new URL('../'+name.split('/').slice(0,-1).concat(link).join('/'),import.meta.url)),link);
 }
-const digest=createHash('sha256').update(readFileSync('AssetManifest.json')).digest('hex');
+const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
+const digest=hash('AssetManifest.json');
 verifyArt();
 assert.equal(report('traces').manifest,digest);
 assert.equal(report('suites').manifestSHA256,digest);
@@ -33,8 +34,22 @@ const packages=report('packages'),packaged=report('packaged');
 assert.equal(packages.manifestHash,digest);
 for(const row of json('assets-source/lineage.json'))assert.match(row.commit,/^[0-9a-f]{40}$/,row.path);
 assert.equal(packaged.asar,report('desktop').asarSHA256);
-assert.equal(packaged.asar,packages.dmg.payload.asar);
-assert.equal(packages.windows.payload.asar,packaged.asar);
+const production=packages.dmg.payload,lab=packages.lab.payload;
+const runtime=json('AssetManifest.json').assets.filter(a=>!a.path.startsWith('assets-source/')).length;
+assert.deepEqual(packages.windows.payload,production);
+assert.equal(packages.buildCommit,report('suites').buildCommit);
+assert.match(packages.buildCommit,/^[0-9a-f]{40}$/);
+for(const [payload,isolated] of [[production,false],[lab,true]]){
+  assert.equal(payload.manifest,digest);
+  assert.equal(payload.runtime,runtime);
+  assert.equal(payload.files,runtime+(isolated?3:2));
+  assert.equal(payload.tilLab,isolated);
+  assert.equal(payload.exercise,isolated?hash('desktop/exercise.mjs'):null);
+}
+assert.notEqual(production.asar,lab.asar);
+assert.equal(packaged.asar,lab.asar);
+for(const name of ['desktop','desktop-faults','packaged'])
+  assert.equal(packages.lab.reports[name],hash('docs/evidence/'+name+'.json'),name);
 assert.equal(packages.windows.authenticode,false);
 assert.equal(packages.windows.machine,'0x8664');
 assert.equal(new Set(packaged.cases.map(r=>r.name)).size,39);
@@ -58,7 +73,15 @@ assert.equal(release['test:hardening'].fail,0);
 assert.equal(release['test:adversarial'].fail,0);
 assert.match(readFileSync('docs/evidence/release-final.log','utf8'),/\nEXIT 0\s*$/);
 assert.match(readFileSync('docs/evidence/definitions-and-preparation.log','utf8'),/ℹ pass 139\b/);
-assert.equal(report('mac-files').files['Contents/Resources/app.asar'],report('desktop').asarSHA256);
+assert.equal(report('mac-files').files['Contents/Resources/app.asar'],production.asar);
+assert.equal(report('mac-files').asarPaths,production.files);
+for(const [file,suite] of [['release-final',release['test:release']],['definitions-and-preparation',release.preparation]]){
+  const path='docs/evidence/'+file+'.log';
+  assert.equal(suite.logSHA256,hash(path));
+  assert.ok(readFileSync(path,'utf8').startsWith('Build '+packages.buildCommit+'\nAssetManifest SHA-256 '+digest+'\n'));
+}
+assert.equal(release.preparation.traceSHA256,hash('docs/evidence/preparation-80.json'));
+assert.equal(release.preparation.pass,139);
 const faults=report('desktop-faults');
 assert.equal(faults.asar,report('desktop').asarSHA256);
 assert.deepEqual(faults.output.map(f=>f.fault),['renderer','utility','main']);
@@ -89,6 +112,21 @@ assert.ok(audit.includes('PASS '+counts.PASS+' · FAIL '+counts.FAIL+' · BLOCKE
 assert.equal(report('balance').rows.length,12);
 assert.equal(report('osm').diff.length,0);
 assert.equal(report('audio').rows.filter(x=>x.pass).length,17);
-assert.equal(report('access').screens.length,9);
+const {screens,errors}=report('access');
+assert.equal(screens.length,9);
+assert.deepEqual(errors,[]);
+assert.deepEqual(screens,release['test:access'].screens);
+let measured=0;
+for(const screen of screens){
+  assert.deepEqual(screen.violations,[]);
+  assert.deepEqual(screen.incomplete,[]);
+  if(screen.axeIncomplete.includes('color-contrast'))assert.ok(screen.contrast.length>0,screen.name);
+  for(const row of screen.contrast){
+    assert.ok(row.samples>0&&row.minimum>=4.5,screen.name+' '+row.selector);
+    measured++;
+  }
+}
+console.log('Current build',packages.buildCommit,'production',production.files,'lab',lab.files,'files,',measured,'rendered contrast checks');
+console.log('Historical checks only: balance, frozen dialogue/Ollama and independent OSM sample. No new external acceptance.');
 assert.ok(report('ollama').slice(1).every(row=>row.result.fallback===false));
 console.log('62 verdicts, source titles, links and evidence checked',counts);

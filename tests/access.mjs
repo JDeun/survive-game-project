@@ -1,4 +1,5 @@
 import {browserSession} from './browser-session.mjs';
+import {measureContrast} from './contrast.mjs';
 import axeCore from 'axe-core';
 import {strict as assert} from 'node:assert';
 import {writeFileSync,readFileSync} from 'node:fs';
@@ -17,14 +18,24 @@ const click=async (id,p=page)=>{
 const ready=async p=>p.locator('#game:not([aria-busy]) h1').waitFor();
 const snap=async name=>{
   await page.evaluate(()=>document.fonts.ready);
-  const audit=await page.evaluate(async ()=>{
+  const {targets,...audit}=await page.evaluate(async ()=>{
     const {violations,incomplete}=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});
     return {width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,
-      violations:violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),incomplete:incomplete.map(v=>v.id)};
+      violations:violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),axeIncomplete:incomplete.map(v=>v.id),
+      targets:incomplete.filter(v=>v.id==='color-contrast').flatMap(v=>v.nodes.map(n=>{
+        if(n.target.length!==1)throw Error('Unsupported axe target');
+        return {selector:n.target[0],reason:n.failureSummary.split('\n').at(-1).trim()};
+      }))};
   });
-  screens.push({name,...audit});
-  console.log(name,JSON.stringify(audit));
   await art?.capture(name);
+  const scroll=await page.evaluateHandle(()=>[...document.querySelectorAll('*')].filter(n=>n.scrollHeight>n.clientHeight||n.scrollWidth>n.clientWidth)
+    .map(n=>[n,n.scrollTop,n.scrollLeft]));
+  const contrast=await measureContrast(page,targets);
+  await scroll.evaluate(rows=>rows.forEach(([n,top,left])=>n.scrollTo({top,left,behavior:'instant'})));
+  await scroll.dispose();
+  const incomplete=audit.axeIncomplete.filter(id=>id!=='color-contrast'||!targets.length||contrast.length!==targets.length);
+  screens.push({name,...audit,incomplete,contrast});
+  console.log(name,JSON.stringify(audit),'measured',contrast.length);
 };
 const read=()=>page.evaluate(()=>localStorage.getItem('survive:WAR-KR-01:v1'));
 try{
@@ -166,6 +177,7 @@ try{
   test(!errors.length,'no page exceptions');
   test(Math.max(...loads)<4000,'local title and font under 4 s');
   test(screens.every(s=>!s.overflow&&!s.violations.length),'axe WCAG tags and horizontal fit');
+  test(screens.every(s=>!s.incomplete.length),'all axe pending nodes checked against rendered backgrounds');
   art?.save();
 } finally {
   writeFileSync('docs/evidence/access.json',JSON.stringify({checks,loads,screens,errors},null,2)+'\n');
