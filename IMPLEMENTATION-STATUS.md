@@ -2,7 +2,7 @@
 
 2026-12-31 · WAR-KR-01 · `feat/game-implementation-20261230`
 
-**출시 보류.** [적대적 플레이 시험과 잔여 범위](docs/completion-playtest-20261230.md) · [상용 감사](COMMERCIAL-AUDIT.md) · [정식 인수 62건](docs/commercial-acceptance-20261230.md). 로컬 브라우저와 macOS arm64 시험 앱에서 준비부터 개인 종료와 복기까지 플레이할 수 있다. 이 문서는 이번 브랜치에서 실행한 범위만 다룬다. 설계 장부의 과거 승인·인수·출시 상태는 변경하지 않았다.
+**출시 보류.** [적대적 플레이 시험과 잔여 범위](docs/completion-playtest-20261230.md) · [상용 감사](COMMERCIAL-AUDIT.md) · [정식 인수 62건](docs/commercial-acceptance-20261230.md). 로컬 브라우저와 macOS arm64 시험 앱에서 준비부터 개인 종료와 복기까지 플레이할 수 있다. 이 문서는 이번 브랜치에서 실행한 범위만 다룬다. 과거 표결은 보존하고, 2026-12-31 23:27 조용은이 승인한 래스터 수량과 게임 인수 축소 기준을 별도로 기록했다.
 
 ## 플레이 방법
 
@@ -42,12 +42,13 @@
 
 | 항목 | 판정 | 근거 |
 |---|---|---|
-| 네이티브 격자와 명암 | PASS | [초상](assets-source/rebuild.py) 9명 전원의 128px 얼굴 영역에 피부색 6단계가 있으며 V07 선별식 p1–p99 대비는 5.66 대 1이다. 확대판 18장의 최근접 이웃 픽셀 대조도 통과했다. |
-| 얼굴과 머리카락 | FAIL | P·N02·N05의 측면과 6명의 사선 구도를 분리하고 눈꺼풀·콧등·입술·턱·귀·머리카락 덩어리를 그렸다. P와 N02의 눈·코·입 윤곽이 좌우 반전한 같은 골격에 가깝고, N01·N03·N08의 눈매와 입 주변 명암도 반복된다. |
-| 재질과 그림자 | FAIL | [물품·차량](assets-source/props.py)은 천의 솔기와 접힘, PET 요철, 차창 반사와 강판 이음새를 별도로 그렸다. [부엌](assets-source/rooms.py)은 256×144에서 창틀·나뭇가지·식기·금속 반사를 다시 그렸다. 나머지 13장은 기존 구도 위에 장소별 픽셀을 더했다. 회관 의자와 게시물의 투영 그림자, 외투 주름, 차체 반사면에는 원화의 광원에 따른 질감 변화가 부족하다. |
-| **ART-B 화풍 종합** | **FAIL** | 얼굴 구조와 재질 두 항목이 미달이다. 독립 재검수와 V26 전신 표본·제작 시간 검증도 남았다. |
+| 네이티브 격자와 명암 | PASS | [재생성 검사](assets-source/rebuild.py)에서 128×128 초상 9명 모두 피부색 6단계, V07 얼굴 영역 p1–p99 대비 5.34~6.20:1을 확인했다. 확대판 18장은 최근접 이웃 방식으로 원본과 일치했다. |
+| 자산별 팔레트 | PASS | 투명 픽셀을 제외하고 개별 초상 23~25색, 물품 7~15색, 글리프 2~4색, 기본 장면·장소 상태·결말은 최대 64색이다. |
+| 얼굴과 머리카락 | PASS | 반대 계열 검수자 Muse가 [새 갤러리](docs/evidence/art-gallery.png)에서 [9명](assets-source/portraits.py)의 얼굴 골격을 육안으로 구별했다. 넓은 얼굴과 긴 얼굴, 측면 윤곽, 노인의 얼굴과 둥근 얼굴 등에서 차이를 확인했다. |
+| 재질과 그림자 | PASS | Muse가 [물품·차량](assets-source/props.py)의 천 주름과 금속·유리 반사, [장소](assets-source/rooms.py)의 그림자와 [상태별 변형](assets-source/artwork.py)을 육안으로 확인했다. 장소마다 창으로 드는 빛, 빗물 반사, 정전 시 광원과 수색 흔적이 달라진다. |
+| **ART-B 화풍 종합** | **PASS** | Muse의 갤러리 육안 판정으로 1차 재제작 화풍이 합격했다. V26 전신 표본과 초상 제작 시간 측정은 별도 과제로 남았다. |
 
-**§25.1 래스터 수량 FAIL · 계획 92장, 실행 목록 245장, 초과 153장.** 설계는 주거·상업·공공 지원·옥외·공용·창고 그림을 공유한다. 현재는 장소를 구별하고 공개된 상황만 표시하도록 [화면별 그림](prototype/artwork.mjs)을 파일로 나눴다. 존재하는 화면을 유지하며 차이를 기록했다. 이 변경에 대한 수량 승인 기록은 없다.
+**§25.1 래스터 수량 · 승인 기준 PASS.** 2026-12-31 23:27 KST 조용은이 원 계획 92장에서 [실행 목록](AssetManifest.json) 245장으로 변경을 승인했다. 추가 153장은 기본 장면 8장, 장소 상태 130장, 결말 4장, 시설 표식·차량 11장이다. 아래 표는 원 계획과 승인된 실제 수량을 비교한다.
 
 | 분류 | 계획 | 실제 | 차이와 사용처 |
 |---|---:|---:|---|
@@ -133,7 +134,7 @@
 
 ## 2026-12-31 수정본 재검증
 
-[실제 플레이 회귀](tests/region-play.test.mjs)에서 첫 지역의 늦은 갈등 참여와 저장 재개, 인계 전 탈수와 인계 도중 사망, 구호 4배치와 원천별 수령을 대조했다. [인수 장부 정정](docs/commercial-acceptance-20261230.md)에 분 경계 24,037곳과 별도 60분 정지 시험의 범위를 기록했다. [생활](docs/evidence/living.png) · [차량](docs/evidence/vehicle.png) · [갈등](docs/evidence/region-conflict.png) · [구호](docs/evidence/region-aid.png) · [회귀 출력](docs/evidence/release-final.log)
+[실제 플레이 회귀](tests/region-play.test.mjs)에서 첫 지역의 늦은 갈등 참여와 저장 재개, 인계 전 탈수와 인계 도중 사망, 구호 4배치와 원천별 수령을 대조했다. **G01·G02·G06은 승인된 축소 기준으로 PASS**다. 2026-12-31 23:27 KST 조용은이 당시 확정 행동 경계의 PASS와 [분 경계 재시험](docs/commercial-acceptance-20261230.md) 범위(24,037분·206개 명령)를 승인했다. 별도 60분 정지 시험을 포함하며 원 기준 전체를 인증하지 않았다. [생활](docs/evidence/living.png) · [차량](docs/evidence/vehicle.png) · [갈등](docs/evidence/region-conflict.png) · [구호](docs/evidence/region-aid.png) · [회귀 출력](docs/evidence/release-final.log)
 
 ### 색 대비 판정
 
@@ -151,7 +152,7 @@
 
 ### 빌드와 증거
 
-[재생성 절차](assets-source/README.md#증거-갱신-순서) · [실행 묶음](docs/evidence/suites.json) · [패키지 대조](docs/evidence/packages.json) · [시험 앱 장애 주입](docs/evidence/packaged.json). 빌드 입력은 `e4b063f`다. [확정 행동 추적](docs/evidence/traces.json)은 생존한 두 회차에서 462개·432개, 사망한 회차에서 6개로 총 900개다. [저장 계측](docs/evidence/performance.json)의 중앙값은 48.696ms, p95는 75.248ms, 최대는 582.674ms다. 480분 이상 행동 209회의 엔진 p95는 1.894ms다.
+[재생성 절차](assets-source/README.md#증거-갱신-순서) · [실행 묶음](docs/evidence/suites.json) · [패키지 대조](docs/evidence/packages.json) · [시험 앱 장애 주입](docs/evidence/packaged.json). 직전 증거의 빌드 입력은 `e4b063f`다. [확정 행동 추적](docs/evidence/traces.json)은 생존한 두 회차에서 462개·432개, 사망한 회차에서 6개로 총 900개다. [저장 계측](docs/evidence/performance.json)의 중앙값은 48.696ms, p95는 75.248ms, 최대는 582.674ms다. 480분 이상 행동 209회의 엔진 p95는 1.894ms다.
 
 **증거 게이트 2종과 릴리스 회귀 PASS.** `node scripts/acceptance.mjs`는 62개 과거 판정의 대응을 확인했고, `node scripts/verify.mjs --committed`는 계보 318개에서 누락 0건을 확인했다. `npm run test:release`는 기본 314건·강화 197건·브라우저 15건·캠페인 74건·접근성 23건·적대적 Node 27건과 Chromium 10화면 × 8너비를 통과했다.
 

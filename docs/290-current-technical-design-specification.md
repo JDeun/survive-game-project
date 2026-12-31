@@ -770,7 +770,7 @@ Electron **45.6.1** / 내장 Node **24.23.0** / SQLite **3.54.1**, React19.3.1·
 
 첫 지원 설계는 Windows11 x64와 Apple Silicon macOS다. 정확 최소 OS·현재 보안 patch floor·SDK·Xcode·MSIX/DMG 산출명은 runtime manifest/contract가 소유한다. Windows ARM·Intel Mac·Linux 제품·모바일·브라우저 배포는 현재 지원하지 않는다. Windows는 Store 관리 업데이트, macOS는 앱 종료 후 전체 DMG 교체를 선택하고 stable data root 및 저장 판본 검사를 유지한다.
 
-래스터92개를 전량 동시에 해제된 픽셀로 유지하면67,664,896bytes로64MiB를 초과한다. 현재/전환 장면과 보이는 자산만 적재하고 실제 활성/전환 목표32MiB, 논리 cache hard cap64MiB를 구분한다. 실제 Chromium/GPU 복사본·전체 RAM은 별도 측정 대상이다. 기존8GiB RAM/논리 CPU4/1280×720/여유2GiB의 시험 환경 및 receipt/긴 턴/시작/지도·RSS 목표와 표본 정의를 런타임 계약에 고정한다. 측정 전 최소 하드웨어 보장으로 쓰지 않는다.
+아래 용량 계산은 원 계획 92장에 한정한다. [292 §25.1](292-current-design-system.md#251-art-b-v26-제작-목록-2026-12-11-승인)에서 변경 승인된 245장의 실측값은 별도로 확인해야 한다. 원 계획의 래스터 92장을 전량 동시에 해제된 픽셀로 유지하면67,664,896bytes로64MiB를 초과한다. 현재/전환 장면과 보이는 자산만 적재하고 실제 활성/전환 목표32MiB, 논리 cache hard cap64MiB를 구분한다. 실제 Chromium/GPU 복사본·전체 RAM은 별도 측정 대상이다. 기존8GiB RAM/논리 CPU4/1280×720/여유2GiB의 시험 환경 및 receipt/긴 턴/시작/지도·RSS 목표와 표본 정의를 런타임 계약에 고정한다. 측정 전 최소 하드웨어 보장으로 쓰지 않는다.
 
 ## 37. 재전송·준비 수명·세계 정지·접수 순서 보완 (2026-12-09)
 

@@ -25,11 +25,11 @@
     "all axe pending nodes checked against rendered backgrounds"
   ],
   "loads": [
-    122,
-    78,
-    79,
-    72,
-    70
+    202,
+    77,
+    87,
+    64,
+    62
   ],
   "screens": [
     {
@@ -47,11 +47,11 @@
           "reason": "Element's background color could not be determined due to a pseudo element",
           "foreground": "rgb(245, 236, 223)",
           "samples": 8066,
-          "minimum": 14.64,
+          "minimum": 14.76,
           "worst": [
             27,
-            27,
-            33
+            26,
+            32
           ]
         },
         {

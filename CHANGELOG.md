@@ -2,7 +2,8 @@
 
 ## 0.3.0 · 2026-12-31 · 재검수
 
-- 인물, 물품, 차량과 장소를 다시 제작하고 [전체 갤러리](docs/evidence/art-gallery.png)를 추가했다. [화풍과 수량](IMPLEMENTATION-STATUS.md#art-b-재제작-판정) 판정은 FAIL이다.
+- 인물, 물품, 차량과 장소를 다시 제작하고 [전체 갤러리](docs/evidence/art-gallery.png)를 추가했다. Muse가 갤러리를 육안 검수해 [ART-B 화풍](IMPLEMENTATION-STATUS.md#art-b-재제작-판정)을 합격으로 판정했다.
+- 2026-12-31 23:27 KST 조용은이 §25.1 래스터 245장(원 계획 92장)과 [G01·G02·G06 축소 기준](docs/commercial-acceptance-20261230.md)을 승인했다. 게임 세 항목은 당시 확정 행동 경계 PASS와 분 경계 재시험(24,037분·206개 명령)에 한정한다.
 - axe가 보류한 5개 화면의 요소 49개를 실제 렌더링 배경으로 검사한다.
 - 일반 DMG·ZIP과 별도 시험 앱의 파일 목록 및 실행 증거를 구분하고 Git 사본 대조와 릴리스 기록 생성을 자동화했다.
 

@@ -1,10 +1,10 @@
 # 'Til When? · 상용 출시 심사
 
-2026-12-31 · 0.3.0 · WAR-KR-01 · 재생성 빌드 입력 `e4b063f`
+2026-12-31 · 0.3.0 · WAR-KR-01 · 직전 증거의 빌드 입력 `e4b063f`
 
-**출시 보류 · 반대 계열 검수 FAIL 유지.** 첫 지역의 [실제 행동 경로](tests/region-play.test.mjs)와 [재생성 후 화면 11장](docs/evidence/art-visual-check.json)을 다시 검사했다. [ART-B 화풍과 §25.1 수량](IMPLEMENTATION-STATUS.md#art-b-재제작-판정)은 모두 FAIL이다. 과거 설치본과 현재 빌드의 해시는 다르다. 일반 macOS 앱에는 참고 PNG와 장애 주입 모듈을 넣지 않았고 시험 앱은 별도로 만들었다. 시험 앱의 결과를 일반 배포본 실행 증거로 전용하지 않는다. `packEligibility=false`를 유지한다.
+**출시 보류 · ART-B 1차 재제작 화풍 PASS.** 첫 지역의 [실제 행동 경로](tests/region-play.test.mjs)와 [재생성 후 화면 11장](docs/evidence/art-visual-check.json)을 다시 검사했다. 반대 계열 검수자 Muse가 [갤러리](docs/evidence/art-gallery.png)를 육안 검수해 화풍을 합격으로 판정했다. 과거 설치본과 현재 빌드의 해시는 다르다. 일반 macOS 앱에는 참고 PNG와 장애 주입 모듈을 넣지 않았고 시험 앱은 별도로 만들었다. 시험 앱의 결과를 일반 배포본 실행 증거로 전용하지 않는다. `packEligibility=false`를 유지한다.
 
-아래는 `b6d9606` 기준 [2026-12-30 인수 62건](docs/commercial-acceptance-20261230.md)의 **당시 집계**다. G01·G02·G06의 축소 판정과 이번 분 경계 대조 범위는 장부에 구분했다. 화풍과 아래 국내 출시 요건은 이 숫자에 포함되지 않는다.
+아래는 `b6d9606` 기준 [2026-12-30 인수 62건](docs/commercial-acceptance-20261230.md)의 **당시 집계**다. 2026-12-31 23:27 KST 조용은이 G01·G02·G06의 당시 확정 행동 경계 PASS와 분 경계 재시험(24,037분·206개 명령)을 축소 기준으로 승인했다. 원 기준 전체를 인증하지 않았다. 화풍과 아래 국내 출시 요건은 이 숫자에 포함되지 않는다.
 
 | 분야 | PASS | FAIL | BLOCKED-HUMAN |
 |---|---:|---:|---:|
@@ -31,7 +31,8 @@
 | [색 대비](docs/evidence/access.json) | PASS | axe 보류 5화면 49개 요소를 렌더링으로 계산. 최저 8.44 대 1, 미판정 0건. |
 | [일반 DMG·ZIP](docs/evidence/packages.json) | PASS | 정적 대조. 읽기 전용 macOS DMG에서 [번들 760항목](docs/evidence/mac-files.json)과 Mach-O 28개, Windows ZIP에서 업스트림 71개를 확인했다. 두 ASAR 모두 313파일로 해시가 같다. |
 | [시험 앱](docs/evidence/desktop.json) | PASS | 별도 ASAR 314파일에서 [39개 사례](docs/evidence/packaged.json)와 [ACK 전 중단 3종](docs/evidence/desktop-faults.json)을 재실행했다. 일반판의 실행 증거로 사용하지 않는다. |
-| [ART-B와 수량](docs/evidence/art-gallery.png) | FAIL | 얼굴·재질 묘사 미달. 계획 92장 대비 실행 245장으로 153장 초과. |
+| [ART-B 화풍](docs/evidence/art-gallery.png) | PASS | Muse가 인물 9명의 서로 다른 얼굴 골격, 재질 표현과 장소별 변형을 확인했다. 피부 대비 5.34~6.20:1. |
+| [§25.1 래스터 수량](IMPLEMENTATION-STATUS.md#art-b-재제작-판정) | PASS | 2026-12-31 23:27 KST 조용은이 원 계획 92장에 153장을 추가한 245장을 승인했다. 실행 목록이 승인 기준과 일치한다. |
 
 세 ASAR는 매니페스트와 공통 실행 파일 311개의 해시를 공유한다. 시험판에는 `tilLab`과 `desktop/exercise.mjs`가 추가된다. [인수 검사](scripts/acceptance.mjs)는 양 일반판의 동일성, 시험판과 일반판의 차이, 시험 실행 세 보고서와 해당 ASAR의 일치를 각각 요구한다. 이전 실행의 시각·지연·서명과 임시 프로필은 재현할 수 없으므로 이전 기록을 새 빌드에 재귀속하지 않았다. 균형, 동결 대화, Ollama와 OSM 독립 표본은 과거 자료의 내부 조건만 검사했다.
 
@@ -41,7 +42,7 @@ macOS 설치본에서 60분 대기 중 첫 분이 끝나고 NPC 배급 접수 �
 
 ## 외부 검증과 필요한 조치
 
-1. 수정된 플레이 경로와 최신 그림, 분 경계 대조 및 배포 파일을 독립 검토자에게 재검수받는다. 최종 후보와 같은 판본의 설치·시험 증거를 확보하고 장부의 해시를 재검사한다.
+1. 수정된 플레이 경로와 분 경계 대조 및 배포 파일을 독립 검토자에게 재검수받는다. 최종 후보와 같은 판본의 설치·시험 증거를 확보하고 장부의 해시를 재검사한다.
 2. **DRA01–15·18–24 및 AR-C06.** Windows 11 x64 실기기와 같은 identity로 서명한 MSIX 두 판본을 준비한다. 설치·업데이트·Repair·Reset·제거·재설치와 AppData 가상화, 패키지 파일·고지·fuses, SQLite와 NTFS, 창·잠금·종료·절전, 프로세스별 복구와 권한 거절을 기록한다. 실제 오프라인 실행, 기기 성능, 보조 기술 및 전원 차단의 진술 범위를 확인한다.
 3. **DRA02·03·16–22·24 및 AR-C08.** Mac 키체인에 개인 키와 Developer ID Application 인증서를 준비한다. notarization, ticket 부착과 Gatekeeper 검증 뒤 오프라인 첫 실행, 호환·비호환 앱 교체를 시험한다. 두 OS에서 실제 IME·화면 낭독·서로 다른 물리 DPI·절전·로그오프·망 차단·장치 캐시 내구성을 확인한다.
 4. **U01–08.** 실제 한국어 사용자와 보조 기술 사용자에게 준비·휴식·방송·손실 이해 과제를 관찰한다. Narrator와 VoiceOver, 한글 IME, 무음·확대·고대비, 긴 회차 피로와 재방문을 기록한다.
